@@ -6,7 +6,7 @@ use std::collections::BTreeMap;
 
 use super::preprocessor::{Dialect, PpLine, code_text, scan_full};
 use super::value::{Comment, classify, decode_escapes};
-use super::{finish, warn};
+use super::{Collect, finish, warn};
 use crate::model::{ParseOutput, Variant};
 
 const FUNCTIONS: &[&str] = &[
@@ -191,7 +191,7 @@ fn when_of(lines: &[PpLine<'_>], line: usize) -> Option<String> {
         .map(str::to_string)
 }
 
-pub fn parse(text: &str) -> ParseOutput {
+pub fn parse_with(text: &str, want_lines: bool) -> ParseOutput {
     // `\0` is EOF in prefs files.
     let text = text.split('\0').next().unwrap_or("");
     let sc = scan_full(text, Dialect::Mozilla);
@@ -203,7 +203,7 @@ pub fn parse(text: &str) -> ParseOutput {
         i: 0,
         line: 1,
     };
-    let mut prefs: BTreeMap<String, Vec<Variant>> = BTreeMap::new();
+    let mut collected = Collect::new();
 
     loop {
         p.skip_trivia(&mut warnings);
@@ -234,7 +234,10 @@ pub fn parse(text: &str) -> ParseOutput {
         match parse_call(&mut p, kind, &mut warnings) {
             Ok((name, mut variant)) => {
                 variant.when = when_of(&sc.lines, line);
-                prefs.entry(name).or_default().push(variant);
+                collected
+                    .entry(name)
+                    .or_default()
+                    .push((variant, line as u32));
             }
             Err(msg) => {
                 warn(&mut warnings, format!("line {line}: {msg}"));
@@ -242,9 +245,10 @@ pub fn parse(text: &str) -> ParseOutput {
             }
         }
     }
-    finish(&mut prefs);
+    let (prefs, lines) = finish(collected, want_lines);
     ParseOutput {
         prefs,
+        lines,
         warnings,
         ..Default::default()
     }
@@ -322,6 +326,10 @@ fn parse_call(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn parse(text: &str) -> ParseOutput {
+        parse_with(text, true)
+    }
 
     /// `(name, when, value, type, kind, locked, sticky)`.
     type Want = (
@@ -557,6 +565,71 @@ mod tests {
                 c.name,
                 out.warnings
             );
+        }
+    }
+
+    #[test]
+    fn definition_lines() {
+        struct Case {
+            name: &'static str,
+            input: &'static str,
+            want: &'static [(&'static str, &'static [u32])],
+        }
+        let cases = [
+            Case {
+                name: "one line each",
+                input: "pref(\"a\", 1);\npref(\"b\", 2);\n",
+                want: &[("a", &[1]), ("b", &[2])],
+            },
+            Case {
+                name: "multi-line pref reports its first line",
+                input: "\npref(\"m\",\n     \"a\"\n);\npref(\"n\", 1);\n",
+                want: &[("m", &[2]), ("n", &[5])],
+            },
+            Case {
+                name: "variants follow sorted variant order",
+                input: "#ifdef A\npref(\"x\", 2);\n#else\npref(\"x\", 1);\n#endif\n",
+                want: &[("x", &[4, 2])],
+            },
+            Case {
+                name: "block comment above",
+                input: "/* a\n b */\npref(\"c\", 1);\n",
+                want: &[("c", &[3])],
+            },
+            Case {
+                name: "CRLF",
+                input: "pref(\"a\", 1);\r\n\r\npref(\"b\", 2);\r\n",
+                want: &[("a", &[1]), ("b", &[3])],
+            },
+            Case {
+                name: "lone CR",
+                input: "pref(\"a\", 1);\rpref(\"b\", 2);\r",
+                want: &[("a", &[1]), ("b", &[2])],
+            },
+            Case {
+                name: "expand",
+                input: "\n#expand pref(\"v\", \"__X__\");\n",
+                want: &[("v", &[2])],
+            },
+            Case {
+                name: "duplicates keep the lowest line",
+                input: "pref(\"d\", 1);\n\npref(\"d\", 1);\n",
+                want: &[("d", &[1])],
+            },
+            Case {
+                name: "NUL cut",
+                input: "pref(\"a\", 1);\0\npref(\"b\", 2);",
+                want: &[("a", &[1])],
+            },
+        ];
+        for c in cases {
+            let out = parse(c.input);
+            let got: Vec<(&str, &[u32])> = out
+                .lines
+                .iter()
+                .map(|(k, v)| (k.as_str(), v.as_slice()))
+                .collect();
+            assert_eq!(got, c.want, "{}: {:?}", c.name, out.warnings);
         }
     }
 

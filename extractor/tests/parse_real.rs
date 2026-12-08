@@ -8,7 +8,7 @@ use std::sync::LazyLock;
 use std::time::Instant;
 
 use browser_flags::model::Format;
-use browser_flags::parse::parse;
+use browser_flags::parse::{parse, parse_with_lines};
 use regex::Regex;
 
 const PINNED: &str = "d1313403a14814ffd4a0b1625b65ab6abd27d558";
@@ -109,6 +109,70 @@ fn head_webgpu_has_conditional_variants() {
     assert_eq!(off.value, "@IS_NIGHTLY_BUILD@");
     assert_eq!(on.ty, "RelaxedAtomicBool");
     assert_eq!(on.mirror.as_deref(), Some("always"));
+}
+
+/// Whether the 1-based `line` of `src` is where `flag` is defined in a file of `format`.
+fn defines_at(format: Format, src: &[&str], line: usize, flag: &str) -> bool {
+    let at = src[line - 1];
+    let quoted = |l: &str| l.contains(&format!("\"{flag}\"")) || l.contains(&format!("'{flag}'"));
+    match format {
+        // Some entries have irregular spacing (`-   name:`).
+        Format::StaticYaml => {
+            at.split_whitespace().collect::<Vec<_>>().join(" ") == format!("- name: {flag}")
+        }
+        Format::PrefsJs => {
+            quoted(at) || (at.contains("pref(") && src.get(line).is_some_and(|n| quoted(n)))
+        }
+        Format::LookAndFeelCpp => at.contains(&format!("\"{flag}\"")),
+        Format::StaticH => unreachable!(),
+    }
+}
+
+#[test]
+fn definition_lines_point_at_the_pref() {
+    struct Case {
+        label: &'static str,
+        format: Format,
+        rev: &'static str,
+        path: &'static str,
+    }
+    let Some(repo) = repo() else { return };
+    let mut cases = Vec::new();
+    for rev in [PINNED, "origin/main"] {
+        for (label, format, path) in [
+            ("yaml", Format::StaticYaml, YAML),
+            ("all.js", Format::PrefsJs, ALL_JS),
+            ("firefox.js", Format::PrefsJs, FIREFOX_JS),
+            ("lookandfeel", Format::LookAndFeelCpp, LAF_PATHS[0]),
+        ] {
+            cases.push(Case {
+                label,
+                format,
+                rev,
+                path,
+            });
+        }
+    }
+    for c in cases {
+        let Some(text) = blob(&repo, c.rev, c.path) else {
+            continue;
+        };
+        let src: Vec<&str> = text.lines().collect();
+        let out = parse_with_lines(c.format, &text);
+        let what = format!("{} at {}", c.label, c.rev);
+        assert!(!out.prefs.is_empty(), "{what}");
+        assert_eq!(out.lines.len(), out.prefs.len(), "{what}");
+        for (name, lines) in &out.lines {
+            assert_eq!(lines.len(), out.prefs[name].len(), "{what}: {name}");
+            for &n in lines {
+                assert!(
+                    defines_at(c.format, &src, n as usize, name),
+                    "{what}:{n}: `{name}` is not defined on `{}`",
+                    src[n as usize - 1]
+                );
+            }
+        }
+    }
 }
 
 #[test]

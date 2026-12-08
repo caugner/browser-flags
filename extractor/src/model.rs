@@ -44,6 +44,9 @@ pub struct ParseOutput {
     /// Comment block above each pref (flag -> text). Kept apart from `prefs` so that editing a
     /// comment never produces events.
     pub docs: BTreeMap<String, String>,
+    /// 1-based definition line of each variant (flag -> lines, index for index with `prefs`).
+    /// Kept apart from `prefs` so that moving a pref never produces events.
+    pub lines: BTreeMap<String, Vec<u32>>,
     pub warnings: Vec<String>,
 }
 
@@ -241,6 +244,10 @@ pub struct FlagRecord {
     /// Source id -> comment above the pref at the ref. Only for active flags; omitted when empty.
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub doc: BTreeMap<String, String>,
+    /// Source id -> 1-based line of each variant's definition in `paths[0]` at the ref, index for
+    /// index with `defs`. Only for active flags; omitted when empty.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub lines: BTreeMap<String, Vec<u32>>,
 }
 
 /// `flags.json`.

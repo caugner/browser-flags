@@ -80,13 +80,26 @@
           "description": "Comment block above the pref, by source id (a subset of the keys of defs). Only for active flags; omitted when there is none.",
           "minProperties": 1,
           "additionalProperties": { "type": "string", "minLength": 1 }
+        },
+        "lines": {
+          "type": "object",
+          "description": "1-based line of each variant's definition in paths[0] at commit, by source id (a subset of the keys of defs), in the same order as defs[source]. Only for active flags; omitted when there is none.",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "integer", "minimum": 1 }
+          }
         }
       },
       "allOf": [
         {
           "if": { "properties": { "status": { "const": "active" } } },
           "then": { "properties": { "removed": { "type": "null" } } },
-          "else": { "properties": { "removed": { "type": "object" } } }
+          "else": {
+            "properties": { "removed": { "type": "object" } },
+            "not": { "required": ["lines"] }
+          }
         }
       ]
     }

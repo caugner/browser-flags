@@ -5,7 +5,7 @@ use std::collections::BTreeMap;
 
 use super::preprocessor::{Define, Dialect, PpLine, code_text, join_when, scan_full};
 use super::value::{Comment, Lit, classify, decode_string_literals, normalize_expr};
-use super::{finish, warn};
+use super::{Collect, finish, warn};
 use crate::model::{ParseOutput, Variant};
 
 pub(super) struct Scanner<'a> {
@@ -249,7 +249,7 @@ fn branches(
     Some(out)
 }
 
-pub fn parse(text: &str) -> ParseOutput {
+pub fn parse_with(text: &str, want_lines: bool) -> ParseOutput {
     let sc = scan_full(text, Dialect::C);
     let mut warnings = sc.warnings;
     let code = code_text(&sc.lines, Dialect::C);
@@ -259,7 +259,7 @@ pub fn parse(text: &str) -> ParseOutput {
         i: 0,
         line: 1,
     };
-    let mut prefs: BTreeMap<String, Vec<Variant>> = BTreeMap::new();
+    let mut collected = Collect::new();
 
     while p.i < p.b.len() {
         let c = p.b[p.i];
@@ -333,7 +333,7 @@ pub fn parse(text: &str) -> ParseOutput {
                 vec![(when, value)]
             };
             for (when, value) in values {
-                prefs.entry(name.clone()).or_default().push(Variant {
+                let variant = Variant {
                     when,
                     value,
                     ty: ty.clone(),
@@ -342,13 +342,18 @@ pub fn parse(text: &str) -> ParseOutput {
                     sticky: false,
                     mirror: mirror.clone(),
                     meta: meta.clone(),
-                });
+                };
+                collected
+                    .entry(name.clone())
+                    .or_default()
+                    .push((variant, line as u32));
             }
         }
     }
-    finish(&mut prefs);
+    let (prefs, lines) = finish(collected, want_lines);
     ParseOutput {
         prefs,
+        lines,
         warnings,
         ..Default::default()
     }
@@ -357,6 +362,10 @@ pub fn parse(text: &str) -> ParseOutput {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn parse(text: &str) -> ParseOutput {
+        parse_with(text, true)
+    }
 
     /// `(name, when, value, type, mirror)`.
     type Want = (
@@ -503,6 +512,46 @@ mod tests {
                 c.name,
                 out.warnings
             );
+        }
+    }
+
+    #[test]
+    fn definition_lines() {
+        struct Case {
+            name: &'static str,
+            input: &'static str,
+            want: &'static [(&'static str, &'static [u32])],
+        }
+        let cases = [
+            Case {
+                name: "multi-line VARCACHE_PREF reports the macro line",
+                input: "\nVARCACHE_PREF(\n  Live,\n  \"a.b\",\n   a_b,\n  bool, true\n)\nPREF(\"c\", bool, true)\n",
+                want: &[("a.b", &[2]), ("c", &[8])],
+            },
+            Case {
+                name: "PREF_VALUE expansion shares the macro line",
+                input: "#if !defined(X)\n# define PREF_VALUE true\n#else\n# define PREF_VALUE false\n#endif\nVARCACHE_PREF(\n  Live,\n  \"a.b\",\n   a_b,\n  bool, PREF_VALUE\n)\n#undef PREF_VALUE\n",
+                want: &[("a.b", &[6, 6])],
+            },
+            Case {
+                name: "#if inside parens",
+                input: "VARCACHE_PREF(\n  Live,\n  \"x\",\n   x,\n  bool,\n#ifdef ANDROID\n  true\n#else\n  false\n#endif\n)\n",
+                want: &[("x", &[1, 1])],
+            },
+            Case {
+                name: "#define with backslash continuation above",
+                input: "#define FOO \\\n  bar \\\n  baz\nPREF(\"a\", bool, true)\n",
+                want: &[("a", &[4])],
+            },
+        ];
+        for c in cases {
+            let out = parse(c.input);
+            let got: Vec<(&str, &[u32])> = out
+                .lines
+                .iter()
+                .map(|(k, v)| (k.as_str(), v.as_slice()))
+                .collect();
+            assert_eq!(got, c.want, "{}: {:?}", c.name, out.warnings);
         }
     }
 

@@ -85,6 +85,16 @@ impl std::error::Error for UpdateError {}
 pub type Definitions = BTreeMap<String, BTreeMap<String, Vec<Variant>>>;
 /// Comments by flag, then by source id.
 pub type Docs = BTreeMap<String, BTreeMap<String, String>>;
+/// Definition lines by flag, then by source id (index for index with `Definitions`).
+pub type Lines = BTreeMap<String, BTreeMap<String, Vec<u32>>>;
+
+/// What the sources define at one commit.
+#[derive(Clone, Debug, Default)]
+pub struct Heads {
+    pub defs: Definitions,
+    pub docs: Docs,
+    pub lines: Lines,
+}
 
 /// The events of one commit, with what is needed to store its record.
 #[derive(Clone, Debug)]
@@ -325,15 +335,15 @@ pub fn definitions_at(
     rev: &str,
     parse_fn: ParseFn,
 ) -> Result<Definitions> {
-    Ok(definitions_and_docs_at(git, spec, rev, parse_fn)?.0)
+    Ok(read_heads(git, spec, rev, parse_fn)?.defs)
 }
 
-pub fn definitions_and_docs_at(
-    git: &Git,
-    spec: &BrowserSpec,
-    rev: &str,
-    parse_fn: ParseFn,
-) -> Result<(Definitions, Docs)> {
+/// Definitions, comments and definition lines at `rev`. Only this path pays for lines.
+pub fn heads_at(git: &Git, spec: &BrowserSpec, rev: &str) -> Result<Heads> {
+    read_heads(git, spec, rev, parse::parse_with_lines)
+}
+
+fn read_heads(git: &Git, spec: &BrowserSpec, rev: &str, parse_fn: ParseFn) -> Result<Heads> {
     let parsed: Vec<(String, ParseOutput)> = spec
         .sources
         .par_iter()
@@ -343,23 +353,43 @@ pub fn definitions_and_docs_at(
                 return Ok((source.id.clone(), ParseOutput::default()));
             };
             let text = git.blob_reader()?.read(&eff.oid)?;
-            let out = parse_fn(source.format_for_path(&eff.path), &text);
+            let mut out = parse_fn(source.format_for_path(&eff.path), &text);
+            // The dashboard links `paths[0]`, so lines of a fallback path would point nowhere.
+            if !out.lines.is_empty() && source.paths.first() != Some(&eff.path) {
+                eprintln!(
+                    "warning: {} is read from `{}`, not `{}`: no definition lines",
+                    source.id, eff.path, source.paths[0]
+                );
+                out.lines.clear();
+            }
             Ok((source.id.clone(), out))
         })
         .collect::<Result<_>>()?;
-    let mut defs = Definitions::new();
-    let mut docs = Docs::new();
+    let mut heads = Heads::default();
     for (source, out) in parsed {
         for (flag, variants) in out.prefs {
-            defs.entry(flag)
+            heads
+                .defs
+                .entry(flag)
                 .or_default()
                 .insert(source.clone(), variants);
         }
         for (flag, doc) in out.docs {
-            docs.entry(flag).or_default().insert(source.clone(), doc);
+            heads
+                .docs
+                .entry(flag)
+                .or_default()
+                .insert(source.clone(), doc);
+        }
+        for (flag, lines) in out.lines {
+            heads
+                .lines
+                .entry(flag)
+                .or_default()
+                .insert(source.clone(), lines);
         }
     }
-    Ok((defs, docs))
+    Ok(heads)
 }
 
 fn version_at(git: &Git, spec: &BrowserSpec, rev: &str) -> Result<String> {
@@ -481,7 +511,7 @@ fn run_update(opts: &UpdateOptions, parse_fn: ParseFn) -> Result<UpdateSummary> 
         }
     }
 
-    let (defs, docs) = definitions_and_docs_at(&git, &spec, &head, parse_fn)?;
+    let heads = heads_at(&git, &spec, &head)?;
     let shards = store::read_shards(data, &spec.id)?;
     let graph_git = opts.graph_repo.as_deref().map(Git::new);
     let positions = replay_positions(graph_git.as_ref().unwrap_or(&git), &head, &shards)?;
@@ -489,11 +519,10 @@ fn run_update(opts: &UpdateOptions, parse_fn: ParseFn) -> Result<UpdateSummary> 
         &spec.id,
         &head,
         &shards,
-        &defs,
-        &docs,
+        &heads,
         &positions,
         &spec.source_ids(),
-    );
+    )?;
     store::write_flags(data, &flags)?;
     store::write_sources(data, &spec.id, &spec.sources_file())?;
 

@@ -83,6 +83,11 @@ export interface Flag {
   events: number;
   /** Comment block above the pref, by source id. Active flags only; absent when none. */
   doc?: Record<string, string>;
+  /**
+   * 1-based line of each variant's definition in `paths[0]` at `commit`, by source id, index for
+   * index with `defs[source]`. Active flags only; absent when none.
+   */
+  lines?: Record<string, number[]>;
 }
 
 /** `flags.json`, sorted by name. */

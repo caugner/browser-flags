@@ -5,7 +5,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 use browser_flags::browsers;
-use browser_flags::model::{FlagsFile, Meta, Shard, Sources};
+use browser_flags::model::{FlagsFile, Meta, Shard, Sources, Status};
 use jsonschema::Validator;
 use pretty_assertions::assert_eq;
 use serde::Serialize;
@@ -166,6 +166,96 @@ fn fixtures_are_internally_consistent() {
         4,
         "fixtures must cover every action: {actions:?}"
     );
+}
+
+#[test]
+fn fixture_lines_match_defs_of_active_flags() {
+    let flags: FlagsFile =
+        serde_json::from_value(read_json(&fixtures().join("flags.json"))).unwrap();
+    let mut seen = 0;
+    for flag in &flags.flags {
+        if flag.status == Status::Removed {
+            assert!(flag.lines.is_empty(), "{}", flag.name);
+        }
+        for (source, lines) in &flag.lines {
+            let defs = flag
+                .defs
+                .get(source)
+                .unwrap_or_else(|| panic!("{}: lines for {source} without defs", flag.name));
+            assert_eq!(lines.len(), defs.len(), "{} in {source}", flag.name);
+            seen += 1;
+        }
+    }
+    assert!(seen > 0, "fixtures must contain lines");
+}
+
+#[test]
+fn flag_schema_validates_lines() {
+    struct Case {
+        name: &'static str,
+        lines: Value,
+        removed_flag: bool,
+        valid: bool,
+    }
+    let cases = [
+        Case {
+            name: "one line per variant",
+            lines: json!({"all-js": [12]}),
+            removed_flag: false,
+            valid: true,
+        },
+        Case {
+            name: "lines on a removed flag",
+            lines: json!({"all-js": [12]}),
+            removed_flag: true,
+            valid: false,
+        },
+        Case {
+            name: "line zero",
+            lines: json!({"all-js": [0]}),
+            removed_flag: false,
+            valid: false,
+        },
+        Case {
+            name: "empty array",
+            lines: json!({"all-js": []}),
+            removed_flag: false,
+            valid: false,
+        },
+        Case {
+            name: "empty object",
+            lines: json!({}),
+            removed_flag: false,
+            valid: false,
+        },
+        Case {
+            name: "non-integer",
+            lines: json!({"all-js": [1.5]}),
+            removed_flag: false,
+            valid: false,
+        },
+    ];
+    let v = validator("flags");
+    for case in cases {
+        let (status, removed) = if case.removed_flag {
+            (
+                "removed",
+                json!({"commit": "a".repeat(40), "date": "2023-09-20T10:11:12Z"}),
+            )
+        } else {
+            ("active", Value::Null)
+        };
+        let flag = json!({
+            "name": "a.b", "status": status, "sources": ["all-js"],
+            "defs": {"all-js": [variant()]},
+            "first": null, "last": null, "removed": removed, "events": 0,
+            "lines": case.lines,
+        });
+        let doc =
+            json!({"schema": 1, "browser": "firefox", "commit": "a".repeat(40), "flags": [flag]});
+        let errs = errors(&v, &doc);
+        assert_eq!(errs.is_empty(), case.valid, "{}: {errs:#?}", case.name);
+    }
 }
 
 #[test]

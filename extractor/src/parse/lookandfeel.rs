@@ -7,7 +7,7 @@ use std::collections::BTreeMap;
 use super::preprocessor::{Dialect, code_text, scan_full};
 use super::static_h::{Scanner, when_of};
 use super::value::decode_string_literals;
-use super::{finish, warn};
+use super::{Collect, finish, warn};
 use crate::model::{ParseOutput, Variant};
 
 fn table_type(ident: &str) -> Option<&'static str> {
@@ -45,7 +45,7 @@ fn table_open(p: &mut Scanner<'_>) -> bool {
     }
 }
 
-pub fn parse(text: &str) -> ParseOutput {
+pub fn parse_with(text: &str, want_lines: bool) -> ParseOutput {
     let sc = scan_full(text, Dialect::C);
     let mut warnings = sc.warnings;
     let code = code_text(&sc.lines, Dialect::C);
@@ -55,7 +55,7 @@ pub fn parse(text: &str) -> ParseOutput {
         i: 0,
         line: 1,
     };
-    let mut prefs: BTreeMap<String, Vec<Variant>> = BTreeMap::new();
+    let mut collected = Collect::new();
     let mut tables = 0;
 
     'file: while p.i < p.b.len() {
@@ -115,7 +115,7 @@ pub fn parse(text: &str) -> ParseOutput {
                         );
                         continue;
                     };
-                    prefs.entry(name).or_default().push(Variant {
+                    let variant = Variant {
                         when: when_of(&sc.lines, line),
                         value: String::new(),
                         ty: ty.to_string(),
@@ -124,7 +124,11 @@ pub fn parse(text: &str) -> ParseOutput {
                         sticky: false,
                         mirror: None,
                         meta: BTreeMap::new(),
-                    });
+                    };
+                    collected
+                        .entry(name)
+                        .or_default()
+                        .push((variant, line as u32));
                 }
                 b'{' => {
                     depth += 1;
@@ -153,9 +157,10 @@ pub fn parse(text: &str) -> ParseOutput {
     if tables == 0 && !text.trim().is_empty() {
         warn(&mut warnings, "no pref tables found".to_string());
     }
-    finish(&mut prefs);
+    let (prefs, lines) = finish(collected, want_lines);
     ParseOutput {
         prefs,
+        lines,
         warnings,
         ..Default::default()
     }
@@ -164,6 +169,10 @@ pub fn parse(text: &str) -> ParseOutput {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn parse(text: &str) -> ParseOutput {
+        parse_with(text, true)
+    }
 
     /// `(name, type, when)`.
     type Want = (&'static str, &'static str, Option<&'static str>);
@@ -323,6 +332,41 @@ mod tests {
                 "{}",
                 c.name
             );
+        }
+    }
+
+    #[test]
+    fn definition_lines() {
+        struct Case {
+            name: &'static str,
+            input: &'static str,
+            want: &'static [(&'static str, &'static [u32])],
+        }
+        let cases = [
+            Case {
+                name: "flat table",
+                input: "static const char sIntPrefs[][45] = {\n  \"ui.a\",\n\n  \"ui.b\"};\n",
+                want: &[("ui.a", &[2]), ("ui.b", &[4])],
+            },
+            Case {
+                name: "multi-line struct entry reports the string literal line",
+                input: "nsLookAndFeelIntPref sIntPrefs[] = {\n  {\n    \"ui.a\",\n    eMetric_X, 0 },\n  { \"ui.b\", eMetric_Y, 0 }\n};\n",
+                want: &[("ui.a", &[3]), ("ui.b", &[5])],
+            },
+            Case {
+                name: "#ifdef in a table",
+                input: "static const char sIntPrefs[][45] = {\n  \"ui.a\",\n#ifdef X\n  \"ui.b\",\n#endif\n  \"ui.c\"};\n",
+                want: &[("ui.a", &[2]), ("ui.b", &[4]), ("ui.c", &[6])],
+            },
+        ];
+        for c in cases {
+            let out = parse(c.input);
+            let got: Vec<(&str, &[u32])> = out
+                .lines
+                .iter()
+                .map(|(k, v)| (k.as_str(), v.as_slice()))
+                .collect();
+            assert_eq!(got, c.want, "{}: {:?}", c.name, out.warnings);
         }
     }
 }

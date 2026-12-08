@@ -6,7 +6,7 @@ use std::collections::BTreeMap;
 
 use super::preprocessor::{Define, Dialect, PpLine, Scan, join_when, scan_with_closes};
 use super::value::{Comment, decode_escapes, normalize_expr, quote_string, string_end};
-use super::{finish, warn};
+use super::{Collect, finish, warn};
 use crate::model::{ParseOutput, Variant};
 
 enum Val {
@@ -208,7 +208,7 @@ fn pick<'a>(
 
 fn finalize(
     e: Entry,
-    prefs: &mut BTreeMap<String, Vec<Variant>>,
+    prefs: &mut Collect,
     docs: &mut BTreeMap<String, String>,
     warnings: &mut Vec<String>,
 ) {
@@ -259,7 +259,7 @@ fn finalize(
             }
             Val::Plain(s) => s.clone(),
         };
-        variants.push(Variant {
+        let variant = Variant {
             when: v.when.clone(),
             value,
             ty,
@@ -268,7 +268,8 @@ fn finalize(
             sticky: false,
             mirror,
             meta,
-        });
+        };
+        variants.push((variant, e.line as u32));
     }
 }
 
@@ -396,10 +397,10 @@ fn substitutions(
     )
 }
 
-pub fn parse(text: &str) -> ParseOutput {
+pub fn parse_with(text: &str, want_lines: bool) -> ParseOutput {
     let (sc, mut warnings) = scan_repaired(text);
     let lines = &sc.lines;
-    let mut prefs: BTreeMap<String, Vec<Variant>> = BTreeMap::new();
+    let mut collected = Collect::new();
     let mut docs: BTreeMap<String, String> = BTreeMap::new();
     let mut entry: Option<Entry> = None;
     let mut idx = 0;
@@ -418,7 +419,7 @@ pub fn parse(text: &str) -> ParseOutput {
         {
             if let Some((_, v)) = key_of(rest.trim_start()).filter(|(k, _)| *k == "name") {
                 if let Some(done) = entry.take() {
-                    finalize(done, &mut prefs, &mut docs, &mut warnings);
+                    finalize(done, &mut collected, &mut docs, &mut warnings);
                 }
                 let doc = doc_above(lines, idx);
                 let val = scalar(v, indent, lines, &mut idx, &mut warnings, no);
@@ -458,12 +459,13 @@ pub fn parse(text: &str) -> ParseOutput {
         idx += 1;
     }
     if let Some(done) = entry.take() {
-        finalize(done, &mut prefs, &mut docs, &mut warnings);
+        finalize(done, &mut collected, &mut docs, &mut warnings);
     }
-    finish(&mut prefs);
+    let (prefs, lines) = finish(collected, want_lines);
     ParseOutput {
         prefs,
         docs,
+        lines,
         warnings,
     }
 }
@@ -471,6 +473,10 @@ pub fn parse(text: &str) -> ParseOutput {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn parse(text: &str) -> ParseOutput {
+        parse_with(text, true)
+    }
 
     /// `(name, when, value, type, mirror, meta)`.
     type Want = (
@@ -838,6 +844,61 @@ mod tests {
                 c.name,
                 out.warnings
             );
+        }
+    }
+
+    #[test]
+    fn definition_lines() {
+        struct LineCase {
+            name: &'static str,
+            input: &'static str,
+            want: &'static [(&'static str, &'static [u32])],
+        }
+        let cases = [
+            LineCase {
+                name: "name line of each entry",
+                input: "# c\n- name: a\n  type: bool\n  value: true\n  mirror: always\n\n- name: b\n  type: bool\n  value: true\n  mirror: always\n",
+                want: &[("a", &[2]), ("b", &[7])],
+            },
+            LineCase {
+                name: "#if value in an entry shares the entry line",
+                input: "- name: a\n  type: bool\n#if defined(X)\n  value: true\n#else\n  value: false\n#endif\n  mirror: always\n",
+                want: &[("a", &[1, 1])],
+            },
+            LineCase {
+                name: "same name in #if/#else entries",
+                input: "#ifdef A\n- name: x\n  type: bool\n  value: true\n  mirror: always\n#else\n- name: x\n  type: bool\n  value: false\n  mirror: always\n#endif\n",
+                want: &[("x", &[7, 2])],
+            },
+            LineCase {
+                name: "folded scalar before the next entry",
+                input: "- name: a\n  type: String\n  value: >-\n    one\n    two\n  mirror: always\n\n- name: b\n  type: bool\n  value: true\n  mirror: always\n",
+                want: &[("a", &[1]), ("b", &[8])],
+            },
+            LineCase {
+                name: "substitution items share the entry line",
+                input: "#if !defined(X)\n#define V true\n#else\n#define V false\n#endif\n- name: a\n  type: bool\n  value: @V@\n  mirror: once\n#undef V\n",
+                want: &[("a", &[6, 6])],
+            },
+            LineCase {
+                name: "implicit close keeps later entry lines",
+                input: "- name: a\n  type: bool\n#if defined(A)\n  value: false\n#else\n  value: true\n  mirror: never\n\n- name: next\n  type: bool\n  value: true\n  mirror: never\n",
+                want: &[("a", &[1, 1]), ("next", &[9])],
+            },
+            LineCase {
+                name: "multi-line quoted name",
+                input: "- name: \"a.b\n    c\"\n  type: bool\n  value: true\n  mirror: always\n\n- name: z\n  type: bool\n  value: true\n  mirror: always\n",
+                want: &[("a.b c", &[1]), ("z", &[7])],
+            },
+        ];
+        for c in cases {
+            let out = parse(c.input);
+            let got: Vec<(&str, &[u32])> = out
+                .lines
+                .iter()
+                .map(|(k, v)| (k.as_str(), v.as_slice()))
+                .collect();
+            assert_eq!(got, c.want, "{}: {:?}", c.name, out.warnings);
         }
     }
 

@@ -10,7 +10,7 @@ use serde_json::Value;
 use crate::commit_meta::EMAIL;
 use crate::diff;
 use crate::git::Git;
-use crate::model::{Action, Event, FlagsFile, Meta, Shard, Sources, Variant};
+use crate::model::{Action, Event, FlagsFile, Meta, Shard, Sources, Status, Variant};
 use crate::pipeline::{self, ParseFn};
 use crate::{browsers, store, week};
 
@@ -289,6 +289,11 @@ fn check_flags(
                 f.name
             ));
         }
+        if f.status == Status::Removed && !f.lines.is_empty() {
+            bad(format!("{}: removed flag has lines", f.name));
+        } else if let Some(problem) = store::lines_problem(&f.defs, &f.lines) {
+            bad(format!("{}: {problem}", f.name));
+        }
         let n = events.get(f.name.as_str()).copied().unwrap_or(0);
         if f.events != n {
             bad(format!(
@@ -357,4 +362,100 @@ fn replay_check(
         }
     }
     *report.replay_mismatches.get_or_insert(0) += mismatches;
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::model::{FlagRecord, SCHEMA_VERSION};
+
+    fn variant() -> Variant {
+        Variant {
+            when: None,
+            value: "1".into(),
+            ty: "int".into(),
+            kind: None,
+            locked: false,
+            sticky: false,
+            mirror: None,
+            meta: BTreeMap::new(),
+        }
+    }
+
+    #[test]
+    fn check_flags_reports_misaligned_lines() {
+        struct Case {
+            name: &'static str,
+            status: Status,
+            lines: &'static [(&'static str, &'static [u32])],
+            want: Option<&'static str>,
+        }
+        let cases = [
+            Case {
+                name: "aligned",
+                status: Status::Active,
+                lines: &[("a", &[3])],
+                want: None,
+            },
+            Case {
+                name: "no lines",
+                status: Status::Active,
+                lines: &[],
+                want: None,
+            },
+            Case {
+                name: "length differs",
+                status: Status::Active,
+                lines: &[("a", &[3, 4])],
+                want: Some("2 lines for 1 variants"),
+            },
+            Case {
+                name: "source without defs",
+                status: Status::Active,
+                lines: &[("b", &[3])],
+                want: Some("which has no definitions"),
+            },
+            Case {
+                name: "removed flag with lines",
+                status: Status::Removed,
+                lines: &[("a", &[3])],
+                want: Some("removed flag has lines"),
+            },
+        ];
+        for c in cases {
+            let flag = FlagRecord {
+                name: "f".into(),
+                status: c.status,
+                sources: vec!["a".into()],
+                defs: BTreeMap::from([("a".to_string(), vec![variant()])]),
+                first: None,
+                last: None,
+                removed: None,
+                events: 0,
+                doc: BTreeMap::new(),
+                lines: c
+                    .lines
+                    .iter()
+                    .map(|(s, l)| ((*s).into(), l.to_vec()))
+                    .collect(),
+            };
+            let file = FlagsFile {
+                schema: SCHEMA_VERSION,
+                browser: "firefox".into(),
+                commit: "c".into(),
+                flags: vec![flag],
+            };
+            let mut report = Report::default();
+            check_flags(Path::new("d"), &file, None, &[], &mut report);
+            match c.want {
+                None => assert!(report.violations.is_empty(), "{}: {report:?}", c.name),
+                Some(w) => assert!(
+                    report.violations.iter().any(|v| v.contains(w)),
+                    "{}: {:?}",
+                    c.name,
+                    report.violations
+                ),
+            }
+        }
+    }
 }

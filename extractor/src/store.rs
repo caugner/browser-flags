@@ -4,13 +4,14 @@ use std::collections::{BTreeMap, HashMap, HashSet};
 use std::fs;
 use std::path::{Path, PathBuf};
 
-use anyhow::{Context, Result};
+use anyhow::{Context, Result, bail};
 
 use crate::jsonfmt;
 use crate::model::{
     Action, CommitRecord, Event, FlagRecord, FlagsFile, Meta, Ref, SCHEMA_VERSION, Shard, Sources,
     Status, Variant,
 };
+use crate::pipeline::Heads;
 
 pub fn browser_dir(data: &Path, browser: &str) -> PathBuf {
     data.join(browser)
@@ -234,21 +235,21 @@ struct Acc {
     last_before: Option<(String, Vec<Variant>)>,
 }
 
-/// Builds `flags.json`: `heads` are the definitions at the ref (flag -> source -> variants),
-/// `docs` the comments at the ref (flag -> source -> text, active flags only), the shards supply
+/// Builds `flags.json`: `heads` are the definitions, comments and definition lines at the ref
+/// (active flags only for the latter two), the shards supply
 /// history, and `order` is the registry order of source ids. Events are
 /// replayed by `positions` (topological index of each commit), as commit dates are not monotonic
 /// in old history. Commits without a position (beyond a shallow clone's boundary, so older than
 /// every positioned one) come first, in shard order; an empty map means shard order throughout.
+/// Fails when the lines of an active flag do not line up with its definitions.
 pub fn build_flags(
     browser: &str,
     commit: &str,
     shards: &[Shard],
-    heads: &BTreeMap<String, BTreeMap<String, Vec<Variant>>>,
-    docs: &BTreeMap<String, BTreeMap<String, String>>,
+    heads: &Heads,
     positions: &HashMap<String, usize>,
     order: &[&str],
-) -> FlagsFile {
+) -> Result<FlagsFile> {
     let commits: HashMap<&str, &CommitRecord> = shards
         .iter()
         .flat_map(|s| s.commits.iter())
@@ -306,6 +307,7 @@ pub fn build_flags(
     };
 
     let names: std::collections::BTreeSet<&str> = heads
+        .defs
         .keys()
         .map(String::as_str)
         .chain(accs.keys().copied())
@@ -313,7 +315,11 @@ pub fn build_flags(
     let mut flags = Vec::new();
     for name in names {
         let acc = accs.remove(name).unwrap_or_default();
-        if let Some(defs) = heads.get(name) {
+        if let Some(defs) = heads.defs.get(name) {
+            let lines = heads.lines.get(name).cloned().unwrap_or_default();
+            if let Some(problem) = lines_problem(defs, &lines) {
+                bail!("{name}: {problem}");
+            }
             let (sources, defs) = ordered(defs.clone());
             flags.push(FlagRecord {
                 name: name.to_string(),
@@ -324,7 +330,8 @@ pub fn build_flags(
                 last: acc.last,
                 removed: None,
                 events: acc.events,
-                doc: docs.get(name).cloned().unwrap_or_default(),
+                doc: heads.docs.get(name).cloned().unwrap_or_default(),
+                lines,
             });
         } else {
             // The removal that emptied the last source, not merely the last event.
@@ -355,15 +362,37 @@ pub fn build_flags(
                 last: acc.last,
                 events: acc.events,
                 doc: BTreeMap::new(),
+                lines: BTreeMap::new(),
             });
         }
     }
-    FlagsFile {
+    Ok(FlagsFile {
         schema: SCHEMA_VERSION,
         browser: browser.to_string(),
         commit: commit.to_string(),
         flags,
+    })
+}
+
+/// Why `lines` does not line up with `defs` (a source without definitions, or a different
+/// number of lines than variants).
+pub fn lines_problem(
+    defs: &BTreeMap<String, Vec<Variant>>,
+    lines: &BTreeMap<String, Vec<u32>>,
+) -> Option<String> {
+    for (source, ls) in lines {
+        let Some(variants) = defs.get(source) else {
+            return Some(format!("lines for `{source}`, which has no definitions"));
+        };
+        if ls.len() != variants.len() {
+            return Some(format!(
+                "{} lines for {} variants in `{source}`",
+                ls.len(),
+                variants.len()
+            ));
+        }
     }
+    None
 }
 
 #[cfg(test)]
@@ -525,29 +554,30 @@ mod tests {
         let data = fixtures();
         let want = read_flags(&data, "firefox").unwrap().unwrap();
         let shards = read_shards(&data, "firefox").unwrap();
-        let heads: BTreeMap<_, _> = want
-            .flags
-            .iter()
-            .filter(|f| f.status == Status::Active)
-            .map(|f| (f.name.clone(), f.defs.clone()))
-            .collect();
-        let docs: BTreeMap<_, _> = want
-            .flags
-            .iter()
-            .filter(|f| f.status == Status::Active && !f.doc.is_empty())
-            .map(|f| (f.name.clone(), f.doc.clone()))
-            .collect();
-        assert!(!docs.is_empty(), "fixtures should contain a doc");
+        let active = || want.flags.iter().filter(|f| f.status == Status::Active);
+        let heads = Heads {
+            defs: active().map(|f| (f.name.clone(), f.defs.clone())).collect(),
+            docs: active()
+                .filter(|f| !f.doc.is_empty())
+                .map(|f| (f.name.clone(), f.doc.clone()))
+                .collect(),
+            lines: active()
+                .filter(|f| !f.lines.is_empty())
+                .map(|f| (f.name.clone(), f.lines.clone()))
+                .collect(),
+        };
+        assert!(!heads.docs.is_empty(), "fixtures should contain a doc");
+        assert!(!heads.lines.is_empty(), "fixtures should contain lines");
         let spec = crate::browsers::get("firefox").unwrap();
         let got = build_flags(
             "firefox",
             &want.commit,
             &shards,
             &heads,
-            &docs,
             &HashMap::new(),
             &spec.source_ids(),
-        );
+        )
+        .unwrap();
         assert_eq!(
             jsonfmt::flags_to_string(&got).unwrap(),
             jsonfmt::flags_to_string(&want).unwrap()
@@ -574,13 +604,14 @@ mod tests {
             "firefox",
             "cc",
             &[shard],
-            &BTreeMap::new(),
-            &BTreeMap::new(),
+            &Heads::default(),
             &HashMap::new(),
             &["all-js"],
-        );
+        )
+        .unwrap();
         let f = &flags.flags[0];
         assert_eq!(f.status, Status::Removed);
+        assert!(f.lines.is_empty());
         assert_eq!(f.sources, vec!["all-js"]);
         assert_eq!(f.removed.as_ref().unwrap().commit, "bb");
         assert_eq!(f.first.as_ref().unwrap().commit, "aa");
@@ -652,11 +683,11 @@ mod tests {
                 "firefox",
                 "cc",
                 &[shard],
-                &BTreeMap::new(),
-                &BTreeMap::new(),
+                &Heads::default(),
                 &positions,
                 &["a", "b"],
-            );
+            )
+            .unwrap();
             let f = &flags.flags[0];
             assert_eq!(f.status, Status::Removed, "{}", c.name);
             assert_eq!(f.first.as_ref().unwrap().commit, c.first, "{}", c.name);
@@ -687,11 +718,11 @@ mod tests {
             "firefox",
             "cc",
             &[old, new],
-            &BTreeMap::new(),
-            &BTreeMap::new(),
+            &Heads::default(),
             &positions,
             &["a"],
-        );
+        )
+        .unwrap();
         let f = &flags.flags[0];
         assert_eq!(f.first.as_ref().unwrap().commit, "add");
         assert_eq!(f.last.as_ref().unwrap().commit, "rm");
@@ -710,23 +741,67 @@ mod tests {
             ],
             vec![added("add", "f", "a"), removed("rm", "f", "b")],
         );
-        let heads = BTreeMap::from([(
-            "f".to_string(),
-            BTreeMap::from([("a".to_string(), vec![variant("true")])]),
-        )]);
+        let heads = Heads {
+            defs: BTreeMap::from([(
+                "f".to_string(),
+                BTreeMap::from([("a".to_string(), vec![variant("true")])]),
+            )]),
+            ..Default::default()
+        };
         let positions = HashMap::from([("add".to_string(), 0), ("rm".to_string(), 1)]);
-        let flags = build_flags(
-            "firefox",
-            "cc",
-            &[shard],
-            &heads,
-            &BTreeMap::new(),
-            &positions,
-            &["a", "b"],
-        );
+        let flags =
+            build_flags("firefox", "cc", &[shard], &heads, &positions, &["a", "b"]).unwrap();
         let f = &flags.flags[0];
         assert_eq!(f.status, Status::Active);
         assert!(f.removed.is_none());
+        assert!(f.lines.is_empty());
+    }
+
+    #[test]
+    fn build_flags_rejects_misaligned_lines() {
+        struct Case {
+            name: &'static str,
+            lines: &'static [(&'static str, &'static [u32])],
+            ok: bool,
+        }
+        let cases = [
+            Case {
+                name: "aligned",
+                lines: &[("a", &[7])],
+                ok: true,
+            },
+            Case {
+                name: "length differs",
+                lines: &[("a", &[7, 8])],
+                ok: false,
+            },
+            Case {
+                name: "source without defs",
+                lines: &[("a", &[7]), ("b", &[9])],
+                ok: false,
+            },
+        ];
+        for c in cases {
+            let heads = Heads {
+                defs: BTreeMap::from([(
+                    "f".to_string(),
+                    BTreeMap::from([("a".to_string(), vec![variant("true")])]),
+                )]),
+                lines: BTreeMap::from([(
+                    "f".to_string(),
+                    c.lines
+                        .iter()
+                        .map(|(s, l)| ((*s).into(), l.to_vec()))
+                        .collect(),
+                )]),
+                ..Default::default()
+            };
+            let got = build_flags("firefox", "cc", &[], &heads, &HashMap::new(), &["a", "b"]);
+            assert_eq!(got.is_ok(), c.ok, "{}", c.name);
+            if let Ok(flags) = got {
+                assert_eq!(flags.flags[0].lines.len(), 1, "{}", c.name);
+            }
+        }
     }
 
     #[test]
