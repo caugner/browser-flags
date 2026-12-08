@@ -1,5 +1,6 @@
 import { css, html, LitElement, nothing } from "lit";
-import type { Change, FlagEvent, SourceSpec } from "../data/contract.ts";
+import type { Change, FlagEvent, SourceSpec, Variant } from "../data/contract.ts";
+import { isSimple } from "../lib/values.ts";
 import { flagHref } from "../lib/router.ts";
 import { sharedStyles } from "../styles/shared.ts";
 import "./bf-variants.ts";
@@ -110,12 +111,8 @@ export class BfEventRow extends LitElement {
     const detail = (e.changes ?? []).some((c) => DETAIL_CHANGES.includes(c));
     const showBefore =
       e.before && (e.action === "changed" || (e.action === "moved" && e.changes?.length));
-    const multi =
-      showBefore &&
-      ((e.before?.length ?? 0) > 1 ||
-        (e.after?.length ?? 0) > 1 ||
-        !!e.before?.[0]?.when ||
-        !!e.after?.[0]?.when);
+    const simple = (vs: readonly Variant[] | undefined) => !vs?.length || isSimple(vs);
+    const multi = showBefore && !(simple(e.before) && simple(e.after));
     return html`<div class="row">
       <span class="badge ${e.action}">${e.action}</span>
       <div>

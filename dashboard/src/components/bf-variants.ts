@@ -2,7 +2,12 @@ import { css, html, LitElement, nothing } from "lit";
 import type { TemplateResult } from "lit";
 import type { Variant } from "../data/contract.ts";
 import { sharedStyles } from "../styles/shared.ts";
-import { isUnconditionalSingle, substitutionLabel, variantAttrs } from "../lib/values.ts";
+import {
+  conditionLabel,
+  isUnconditionalSingle,
+  substitutionLabel,
+  variantAttrs,
+} from "../lib/values.ts";
 
 export function renderValue(raw: string): TemplateResult {
   const label = substitutionLabel(raw);
@@ -13,7 +18,7 @@ export function renderValue(raw: string): TemplateResult {
 
 const pairKey = (v: Variant) => `${v.when ?? ""}\u0000${v.value}`;
 
-/** Compact variant list: one unconditional value inline, otherwise `when: value` rows. */
+/** Compact variant list: one value or `conditionLabel` pair inline, otherwise `when: value` rows. */
 export class BfVariants extends LitElement {
   static override properties = {
     variants: { attribute: false },
@@ -80,6 +85,11 @@ export class BfVariants extends LitElement {
     if (!vs.length) return nothing;
     if (!this.list && isUnconditionalSingle(vs)) {
       return html`${renderValue(vs[0]!.value)}${this.extras(vs[0]!)}`;
+    }
+    const cond = this.list ? null : conditionLabel(vs);
+    if (cond) {
+      const raw = vs.map((v) => `${v.when}: ${v.value}`).join("\n");
+      return html`<code class="value" title=${raw}>${cond}</code>${this.extras(vs[0]!)}`;
     }
     const known = this.baseline && new Set(this.baseline.map(pairKey));
     return html`<ul>

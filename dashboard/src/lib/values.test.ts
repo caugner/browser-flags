@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Variant } from "../data/contract.ts";
 import {
+  conditionLabel,
   substitutionLabel,
   summarizeDefs,
   summarizeVariants,
@@ -11,13 +12,13 @@ import {
 
 describe("valueLabel", () => {
   it.each([
-    { name: "nightly", value: "@IS_NIGHTLY_BUILD@", want: "true on Nightly, else false" },
-    { name: "not nightly", value: "@IS_NOT_NIGHTLY_BUILD@", want: "false on Nightly, else true" },
-    { name: "android", value: "@IS_ANDROID@", want: "true on Android, else false" },
+    { name: "nightly", value: "@IS_NIGHTLY_BUILD@", want: "Nightly only" },
+    { name: "not nightly", value: "@IS_NOT_NIGHTLY_BUILD@", want: "all but Nightly" },
+    { name: "android", value: "@IS_ANDROID@", want: "Android only" },
     {
       name: "not release or beta",
       value: "@IS_NOT_RELEASE_OR_BETA@",
-      want: "false on Release or Beta, else true",
+      want: "all but Release or Beta",
     },
     {
       name: "unknown substitution stays raw",
@@ -58,8 +59,8 @@ describe("substitutionLabel coverage", () => {
     ["DEV_EDITION", "Developer Edition"],
   ] as const;
   const cases = names.flatMap(([name, label]) => [
-    { value: `@IS_${name}@`, want: `true on ${label}, else false` },
-    { value: `@IS_NOT_${name}@`, want: `false on ${label}, else true` },
+    { value: `@IS_${name}@`, want: `${label} only` },
+    { value: `@IS_NOT_${name}@`, want: `all but ${label}` },
   ]);
   it.each(cases)("$value", ({ value, want }) => {
     expect(substitutionLabel(value)).toBe(want);
@@ -86,16 +87,70 @@ describe("summarizeVariants", () => {
     },
     {
       name: "several",
-      variants: [v("true", { when: "defined(XP_WIN)" }), v("false", { when: "!defined(XP_WIN)" })],
-      want: "defined(XP_WIN): true | !defined(XP_WIN): false",
+      variants: [v("true", { when: "defined(XP_WIN)" }), v("1", { when: "defined(ANDROID)" })],
+      want: "defined(XP_WIN): true | defined(ANDROID): 1",
     },
     {
       name: "labelled substitution",
       variants: [v("@IS_NIGHTLY_BUILD@")],
-      want: "true on Nightly, else false",
+      want: "Nightly only",
+    },
+    {
+      name: "labelled defined pair",
+      variants: [v("true", { when: "defined(XP_WIN)" }), v("false", { when: "!defined(XP_WIN)" })],
+      want: "Windows only",
     },
   ])("$name", ({ variants, want }) => {
     expect(summarizeVariants(variants)).toBe(want);
+  });
+});
+
+describe("conditionLabel", () => {
+  const pair = (on: string, off: string, extra: Partial<Variant> = {}) => [
+    v(off, { when: "!defined(NIGHTLY_BUILD)" }),
+    v(on, { when: "defined(NIGHTLY_BUILD)", ...extra }),
+  ];
+  it.each<{ name: string; variants: Variant[]; want: string | null }>([
+    { name: "true only on the build", variants: pair("true", "false"), want: "Nightly only" },
+    { name: "false only on the build", variants: pair("false", "true"), want: "all but Nightly" },
+    { name: "other values", variants: pair("2", "0"), want: "2 on Nightly, else 0" },
+    {
+      name: "either order and spacing",
+      variants: [
+        v("true", { when: "defined( XP_MACOSX )" }),
+        v("false", { when: "! defined(XP_MACOSX)" }),
+      ],
+      want: "macOS only",
+    },
+    {
+      name: "unknown build define stays raw",
+      variants: [
+        v("true", { when: "defined(MOZ_WEBRTC)" }),
+        v("false", { when: "!defined(MOZ_WEBRTC)" }),
+      ],
+      want: null,
+    },
+    {
+      name: "different defines",
+      variants: [v("true", { when: "defined(XP_WIN)" }), v("false", { when: "!defined(ANDROID)" })],
+      want: null,
+    },
+    {
+      name: "both negated",
+      variants: [v("true", { when: "!defined(XP_WIN)" }), v("false", { when: "!defined(XP_WIN)" })],
+      want: null,
+    },
+    { name: "differing attributes", variants: pair("true", "false", { locked: true }), want: null },
+    {
+      name: "compound condition",
+      variants: [
+        v("true", { when: "defined(XP_WIN) && defined(MOZ_SANDBOX)" }),
+        v("false", { when: "!(defined(XP_WIN) && defined(MOZ_SANDBOX))" }),
+      ],
+      want: null,
+    },
+  ])("$name", ({ variants, want }) => {
+    expect(conditionLabel(variants)).toBe(want);
   });
 });
 

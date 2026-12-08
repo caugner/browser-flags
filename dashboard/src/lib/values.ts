@@ -8,6 +8,9 @@ const ENV_NAMES: Record<string, string> = {
   MOZILLA_OFFICIAL: "official builds",
   ANDROID: "Android",
   IOS: "iOS",
+  XP_IOS: "iOS",
+  MOZ_WIDGET_ANDROID: "Android",
+  DEBUG: "debug builds",
   MOBILE: "mobile",
   DESKTOP: "desktop",
   DEV_EDITION: "Developer Edition",
@@ -16,13 +19,43 @@ const ENV_NAMES: Record<string, string> = {
   XP_MACOSX: "macOS",
 };
 
+/** `Nightly only`, `all but Nightly`, or `2 on Nightly, else 0`. */
+function envLabel(name: string, on: string, off: string): string {
+  if (on === "true" && off === "false") return `${name} only`;
+  if (on === "false" && off === "true") return `all but ${name}`;
+  return `${on} on ${name}, else ${off}`;
+}
+
 /** Human label for a build-time substitution such as `@IS_NIGHTLY_BUILD@`, or null. */
 export function substitutionLabel(value: string): string | null {
   const m = /^@IS_(NOT_)?([A-Z0-9_]+)@$/.exec(value);
   if (!m) return null;
   const name = ENV_NAMES[m[2]!];
   if (!name) return null;
-  return m[1] ? `false on ${name}, else true` : `true on ${name}, else false`;
+  return m[1] ? envLabel(name, "false", "true") : envLabel(name, "true", "false");
+}
+
+/**
+ * Label for exactly two variants under `defined(X)` and `!defined(X)` that differ only in
+ * value, such as `Nightly only`; null for anything else.
+ */
+export function conditionLabel(variants: readonly Variant[]): string | null {
+  if (variants.length !== 2) return null;
+  const parsed = variants.map((v) => /^\s*(!)?\s*defined\(\s*(\w+)\s*\)\s*$/.exec(v.when ?? ""));
+  const [a, b] = parsed;
+  if (!a || !b || a[2] !== b[2] || !a[1] === !b[1]) return null;
+  const name = ENV_NAMES[a[2]!];
+  if (!name) return null;
+  const [va, vb] = variants as [Variant, Variant];
+  const rest = (v: Variant) => JSON.stringify([v.type, ...variantAttrs(v)]);
+  if (rest(va) !== rest(vb)) return null;
+  const [on, off] = a[1] ? [vb, va] : [va, vb];
+  return envLabel(name, valueLabel(on.value), valueLabel(off.value));
+}
+
+/** Whether variants read as one value: a single unconditional one or a `conditionLabel` pair. */
+export function isSimple(variants: readonly Variant[]): boolean {
+  return isUnconditionalSingle(variants) || conditionLabel(variants) !== null;
 }
 
 /** Label shown for a value: known substitutions are explained, everything else stays raw. */
@@ -41,6 +74,8 @@ export function isUnconditionalSingle(variants: readonly Variant[]): boolean {
 /** Plain-text compact form: `value`, or `when: value` rows joined by ` | `. */
 export function summarizeVariants(variants: readonly Variant[]): string {
   if (isUnconditionalSingle(variants)) return valueLabel(variants[0]!.value);
+  const cond = conditionLabel(variants);
+  if (cond) return cond;
   return variants
     .map((v) => (v.when ? `${v.when}: ${valueLabel(v.value)}` : valueLabel(v.value)))
     .join(" | ");
@@ -58,6 +93,8 @@ export function summarizeDefs(defs: Record<string, Variant[]>, sources: readonly
 
 function compactSummary(variants: readonly Variant[]): string {
   if (isUnconditionalSingle(variants)) return truncate(valueLabel(variants[0]!.value), 60);
+  const cond = conditionLabel(variants);
+  if (cond) return truncate(cond, 60);
   const values = [...new Set(variants.map((v) => valueLabel(v.value)))];
   const shown = truncate(values.slice(0, 2).join(" / "), 60);
   const extra = values.length > 2 ? ` +${values.length - 2}` : "";
