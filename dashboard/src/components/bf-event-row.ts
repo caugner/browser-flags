@@ -3,6 +3,7 @@ import type { Change, FlagEvent, SourceSpec, Variant } from "../data/contract.ts
 import { isSimple } from "../lib/values.ts";
 import { flagHref } from "../lib/router.ts";
 import { sharedStyles } from "../styles/shared.ts";
+import "./bf-copy-button.ts";
 import "./bf-variants.ts";
 
 export type RowEvent = Omit<FlagEvent, "commit" | "flag"> & { flag?: string };
@@ -120,7 +121,10 @@ export class BfEventRow extends LitElement {
         <div class="head">
           ${
             e.flag
-              ? html`<a class="flag" href=${flagHref(this.browser, e.flag)}>${e.flag}</a>`
+              ? html`<span
+                  ><a class="flag" href=${flagHref(this.browser, e.flag)}>${e.flag}</a
+                  ><bf-copy-button .text=${e.flag} label="Copy flag name"></bf-copy-button
+                ></span>`
               : nothing
           }
           <span class="src">

@@ -10,6 +10,7 @@ import { buildIndex, search } from "../lib/search.ts";
 import type { SearchIndex } from "../lib/search.ts";
 import { sharedStyles } from "../styles/shared.ts";
 import type { FilterPatch } from "./bf-filter-bar.ts";
+import "./bf-copy-button.ts";
 import "./bf-filter-bar.ts";
 
 const PAGE = 200;
@@ -206,7 +207,8 @@ export class BfFlagsView extends LitElement {
   private renderRow(r: FlagRow, sources: ReadonlyMap<string, SourceSpec>) {
     return html`<li>
       <span class="name"
-        ><a href=${flagHref(this.browser!.id, r.name)}>${r.name}</a>
+        ><a href=${flagHref(this.browser!.id, r.name)}>${r.name}</a
+        ><bf-copy-button .text=${r.name} label="Copy flag name"></bf-copy-button>
         <span class="badge ${r.status === "removed" ? "removed" : "added"}">${r.status}</span></span
       >
       <span class="display">${r.display}</span>

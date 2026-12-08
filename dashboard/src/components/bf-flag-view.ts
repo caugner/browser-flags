@@ -11,6 +11,7 @@ import { variantAttrs } from "../lib/values.ts";
 import { sharedStyles } from "../styles/shared.ts";
 import { renderValue } from "./bf-variants.ts";
 import "./bf-commit-card.ts";
+import "./bf-copy-button.ts";
 
 interface Group {
   commit: Commit;
@@ -304,7 +305,7 @@ export class BfFlagView extends LitElement {
     }
     return html`${back}
       <h1>
-        ${this.flag}
+        ${this.flag}<bf-copy-button .text=${this.flag} label="Copy flag name"></bf-copy-button>
         ${row ? html`<span class="badge ${row.status === "removed" ? "removed" : "added"}">${row.status}</span>` : nothing}
       </h1>
       ${body}`;

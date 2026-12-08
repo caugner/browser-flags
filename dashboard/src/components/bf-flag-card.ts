@@ -6,6 +6,7 @@ import { formatDate } from "../lib/format.ts";
 import { flagHref } from "../lib/router.ts";
 import { disclosureStyles, sharedStyles } from "../styles/shared.ts";
 import { renderCommitMeta } from "./bf-commit-card.ts";
+import "./bf-copy-button.ts";
 import "./bf-event-row.ts";
 
 /** One flag with the commits that touched it, oldest first; collapsed to a one-line summary by default. */
@@ -89,7 +90,10 @@ export class BfFlagCard extends LitElement {
     const last = g.changes[g.changes.length - 1]!.commit;
     return html`<details ?open=${this.open} @toggle=${this.onToggle}>
       <summary>
-        <h3><a href=${flagHref(this.browser, g.flag)}>${g.flag}</a></h3>
+        <h3>
+          <a href=${flagHref(this.browser, g.flag)}>${g.flag}</a
+          ><bf-copy-button .text=${g.flag} label="Copy flag name"></bf-copy-button>
+        </h3>
         <span class="actions">
           ${g.changes.map(
             (c) =>
