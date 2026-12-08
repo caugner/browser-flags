@@ -4,10 +4,16 @@
   "week": "2008-W28",
   "commits": [
     {"sha":"4455ff2ec55ab52dee9ed1ca58f9ed727e12085c","date":"2008-07-09T17:33:40Z","subject":"Enabling spatial navigation in Fennec. b=443009, r=mfinkle","bugs":[443009],"events":1},
+    {"sha":"2f58a7723719e5e0168fc07cba140684f71250c9","date":"2008-07-11T14:23:26Z","subject":"Bug 426732 - implement -moz-nativelinktext, r=dbaron, sr=roc","bugs":[426732],"version":"3.1a1pre","events":1},
+    {"sha":"0b7aca1115fab1cb8c07887df31e6963a162fbfe","date":"2008-07-11T14:30:30Z","subject":"Backed out changeset 9718a9421ee3","bugs":[],"version":"3.1a1pre","backout":true,"events":1},
+    {"sha":"f744ac8da3db8368752c8df1bdd8032687666a65","date":"2008-07-11T18:34:53Z","subject":"Bug 426732 - implement -moz-nativelinktext, r=dbaron, sr=roc","bugs":[426732],"version":"3.1a1pre","events":1},
     {"sha":"ed978320b424803471cf657d03d4092a057aa080","date":"2008-07-11T18:51:28Z","subject":"Add popup blocker UI.  b=436057 r=mfinkle","bugs":[436057],"events":3}
   ],
   "events": [
     {"commit":"4455ff2ec55ab52dee9ed1ca58f9ed727e12085c","flag":"snav.enabled","source":"xul-mobile-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"2f58a7723719e5e0168fc07cba140684f71250c9","flag":"ui.-moz-nativehyperlinktext","source":"lookandfeel","action":"added","after":[{"value":"","type":"color"}]},
+    {"commit":"0b7aca1115fab1cb8c07887df31e6963a162fbfe","flag":"ui.-moz-nativehyperlinktext","source":"lookandfeel","action":"removed","before":[{"value":"","type":"color"}]},
+    {"commit":"f744ac8da3db8368752c8df1bdd8032687666a65","flag":"ui.-moz-nativehyperlinktext","source":"lookandfeel","action":"added","after":[{"value":"","type":"color"}]},
     {"commit":"ed978320b424803471cf657d03d4092a057aa080","flag":"browser.chromeURL","source":"xul-mobile-js","action":"added","after":[{"value":"\"chrome://browser/content/\"","type":"string","kind":"pref"}]},
     {"commit":"ed978320b424803471cf657d03d4092a057aa080","flag":"dom.disable_open_during_load","source":"xul-mobile-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
     {"commit":"ed978320b424803471cf657d03d4092a057aa080","flag":"privacy.popups.showBrowserMessage","source":"xul-mobile-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]}

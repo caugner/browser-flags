@@ -8,6 +8,7 @@
     {"sha":"c5e598ac5925bbcab18b755d2397694c4e85ae0a","date":"2010-10-19T23:23:05Z","subject":"Bug 580468 - Use loop profiling to decide whether to use TM or JM (r=dmandelin)","bugs":[580468],"version":"4.0b8pre","events":2},
     {"sha":"8b72e3788a626bb8e47c98bdd6e5f9f7b2e5270b","date":"2010-10-20T00:40:53Z","subject":"Backed out changeset 55597c32701d","bugs":[],"version":"4.0b8pre","backout":true,"events":2},
     {"sha":"51f3898bbf9a8c5eed152d9717b226ecdddafa07","date":"2010-10-20T04:27:46Z","subject":"Bug 601830 - app.update.url.manual for nightly builds should point to the nightly builds. r=beltzner, ui-r=beltzner, a=approval2.0","bugs":[601830],"version":"4.0b8pre","events":1},
+    {"sha":"bde562840d05afffa7d55bf5790f4a931c2b7a3d","date":"2010-10-21T12:07:55Z","subject":"Bug 461843 - Show indication of where on the page you are when scrolling with Fennec. r=roc a=blocking-fennec","bugs":[461843],"version":"4.0b8pre","events":1},
     {"sha":"f89c45208d8ca887bf649eb4afd1903ca6f9e8dc","date":"2010-10-21T16:36:39Z","subject":"Bug 580468 - Use loop profiling to decide whether to use TM or JM (second try) (r=dmandelin)","bugs":[580468],"version":"4.0b8pre","events":2},
     {"sha":"e93e6bcda9d22571028bfbcdbc3a47f879e90912","date":"2010-10-23T15:49:26Z","subject":"bug 603298, add bing to the default en-US searchplugins, remove Answers.com and CC, r=stas, a=blocker","bugs":[603298],"version":"4.0b8pre","events":1}
   ],
@@ -20,6 +21,7 @@
     {"commit":"8b72e3788a626bb8e47c98bdd6e5f9f7b2e5270b","flag":"javascript.options.jitprofiling.chrome","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
     {"commit":"8b72e3788a626bb8e47c98bdd6e5f9f7b2e5270b","flag":"javascript.options.jitprofiling.content","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
     {"commit":"51f3898bbf9a8c5eed152d9717b226ecdddafa07","flag":"app.update.url.manual","source":"branding-nightly-js","action":"changed","before":[{"value":"\"http://www.mozilla.org/products/%APP%/\"","type":"string","kind":"pref"}],"after":[{"value":"\"http://nightly.mozilla.org/\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"bde562840d05afffa7d55bf5790f4a931c2b7a3d","flag":"ui.scrollbarsCanOverlapContent","source":"lookandfeel","action":"added","after":[{"value":"","type":"int"}]},
     {"commit":"f89c45208d8ca887bf649eb4afd1903ca6f9e8dc","flag":"javascript.options.jitprofiling.chrome","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
     {"commit":"f89c45208d8ca887bf649eb4afd1903ca6f9e8dc","flag":"javascript.options.jitprofiling.content","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
     {"commit":"e93e6bcda9d22571028bfbcdbc3a47f879e90912","flag":"browser.search.order.3","source":"firefox-js","action":"added","after":[{"value":"\"chrome://browser-region/locale/region.properties\"","type":"string","kind":"pref"}]}

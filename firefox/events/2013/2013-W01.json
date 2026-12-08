@@ -12,7 +12,8 @@
     {"sha":"d8257632c57ab5a39cc28ffcd9d46d8244261f31","date":"2013-01-04T23:13:12Z","subject":"Bug 825594: Pref on mozGetUserMedia by default rs=jlebar","bugs":[825594],"version":"20.0a1","events":1},
     {"sha":"f00ea236b31a956dd7e77f536750d75c07d7bdd6","date":"2013-01-05T05:03:51Z","subject":"Bug 793105 - Add a \"backgroundPerceivable\" class for audio-channel-content. r=jlebar,roc","bugs":[793105],"version":"20.0a1","events":2},
     {"sha":"dff90e050552c2c2c2d07711c27687432a2d1d8f","date":"2013-01-05T12:14:27Z","subject":"Bug 819252 WheelEvent along x-axis with a modifier key on Mac shouldn't cause zoom action for not preventing following horizontal swip event which will cause going back/forward in the history r=smaug+smichaud","bugs":[819252],"version":"20.0a1","events":2},
-    {"sha":"cf1c1b8b3faf662ec7f72305a945f3064e3a0414","date":"2013-01-05T14:53:16Z","subject":"Gecko work for bug 823619: Dispatch spec-compliant mouse events when touch events are available. r=cjones,jlebar,schien,vingtetun a=blocking-basecamp","bugs":[823619],"version":"20.0a1","events":4}
+    {"sha":"cf1c1b8b3faf662ec7f72305a945f3064e3a0414","date":"2013-01-05T14:53:16Z","subject":"Gecko work for bug 823619: Dispatch spec-compliant mouse events when touch events are available. r=cjones,jlebar,schien,vingtetun a=blocking-basecamp","bugs":[823619],"version":"20.0a1","events":4},
+    {"sha":"de91af2c100dbfa54213f50300d362b0298db174","date":"2013-01-06T04:07:27Z","subject":"Bug 827075 - Implement the -moz-menubar color and make it return the correct background color on gtk; r=roc","bugs":[827075],"version":"20.0a1","events":1}
   ],
   "events": [
     {"commit":"26165cee178bc8e61333cae89402b110e4a55172","flag":"ui.click_hold_context_menus.delay","source":"b2g-js","action":"changed","before":[{"value":"1000","type":"int","kind":"pref"}],"after":[{"value":"750","type":"int","kind":"pref"}],"changes":["value"]},
@@ -33,6 +34,7 @@
     {"commit":"cf1c1b8b3faf662ec7f72305a945f3064e3a0414","flag":"dom.w3c_touch_events.enabled","source":"b2g-js","action":"changed","before":[{"value":"1","type":"int","kind":"pref"}],"after":[{"when":"defined(MOZ_WIDGET_GONK)","value":"1","type":"int","kind":"pref"}],"changes":["condition"]},
     {"commit":"cf1c1b8b3faf662ec7f72305a945f3064e3a0414","flag":"dom.w3c_touch_events.safetyX","source":"b2g-js","action":"changed","before":[{"value":"0","type":"int","kind":"pref"}],"after":[{"when":"defined(MOZ_WIDGET_GONK)","value":"0","type":"int","kind":"pref"}],"changes":["condition"]},
     {"commit":"cf1c1b8b3faf662ec7f72305a945f3064e3a0414","flag":"dom.w3c_touch_events.safetyY","source":"b2g-js","action":"changed","before":[{"value":"120","type":"int","kind":"pref"}],"after":[{"when":"defined(MOZ_WIDGET_GONK)","value":"120","type":"int","kind":"pref"}],"changes":["condition"]},
-    {"commit":"cf1c1b8b3faf662ec7f72305a945f3064e3a0414","flag":"ui.touch_activation.delay_ms","source":"all-js","action":"added","after":[{"value":"50","type":"int","kind":"pref"}]}
+    {"commit":"cf1c1b8b3faf662ec7f72305a945f3064e3a0414","flag":"ui.touch_activation.delay_ms","source":"all-js","action":"added","after":[{"value":"50","type":"int","kind":"pref"}]},
+    {"commit":"de91af2c100dbfa54213f50300d362b0298db174","flag":"ui.-moz_menubar","source":"lookandfeel","action":"added","after":[{"value":"","type":"color"}]}
   ]
 }

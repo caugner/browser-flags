@@ -5,6 +5,7 @@
   "commits": [
     {"sha":"268ed280e334080b22481f1dfae804bee76b54f9","date":"2015-08-03T06:15:30Z","subject":"Bug 1050644 part.2 Hack ITextStoreACP::GetTextExt()'s offset for some Chinese TIPs of MS r=emk","bugs":[1050644],"version":"42.0a1","events":2},
     {"sha":"7699a3325222e4cd7b1c687f7a8fb3f997e807b2","date":"2015-08-04T02:00:43Z","subject":"Bug 1184005 - Remove readinglist. r=MattN,jaws,adw","bugs":[1184005],"version":"42.0a1","events":4},
+    {"sha":"6fdd25c684845cd409054e0b9e7ec32142a8b9d0","date":"2015-08-04T20:41:00Z","subject":"Bug 1075089 - Move popup menu frame offset to LookAndFeel and fix default offset for OS X. r=Enn","bugs":[1075089],"version":"43.0a1","events":2},
     {"sha":"578a14564945ddbc25e83412bd448bab79990e73","date":"2015-08-05T03:55:00Z","subject":"Bug 1173171 - Disable external jar: via preference. r=jduell","bugs":[1173171],"version":"42.0a1","events":1},
     {"sha":"a33800380c3985828c789c14c15e4745f1e1650f","date":"2015-08-05T13:32:50Z","subject":"Bug 1146312 - Display partner branding and ToS/PN links on the GetStarted only. r=Standard8","bugs":[1146312],"version":"42.0a1","events":2},
     {"sha":"1a30ef97fdee1f902df6b763285a445b0e691b75","date":"2015-08-05T14:38:51Z","subject":"Bug 1007063 - Show virtual (on-screen) keyboard in Windows 8 and higher when text fields are focused if physical keyboards are not present. r=jimm r=masayuki r=m_kato","bugs":[1007063],"version":"42.0a1","events":3},
@@ -35,6 +36,8 @@
     {"commit":"7699a3325222e4cd7b1c687f7a8fb3f997e807b2","flag":"browser.readinglist.sidebarEverOpened","source":"firefox-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
     {"commit":"7699a3325222e4cd7b1c687f7a8fb3f997e807b2","flag":"readinglist.scheduler.enabled","source":"firefox-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
     {"commit":"7699a3325222e4cd7b1c687f7a8fb3f997e807b2","flag":"readinglist.server","source":"firefox-js","action":"removed","before":[{"value":"\"https://readinglist.services.mozilla.com/v1\"","type":"string","kind":"pref"}]},
+    {"commit":"6fdd25c684845cd409054e0b9e7ec32142a8b9d0","flag":"ui.contextMenuOffsetHorizontal","source":"lookandfeel","action":"added","after":[{"value":"","type":"int"}]},
+    {"commit":"6fdd25c684845cd409054e0b9e7ec32142a8b9d0","flag":"ui.contextMenuOffsetVertical","source":"lookandfeel","action":"added","after":[{"value":"","type":"int"}]},
     {"commit":"578a14564945ddbc25e83412bd448bab79990e73","flag":"network.jar.block-remote-files","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
     {"commit":"a33800380c3985828c789c14c15e4745f1e1650f","flag":"loop.seenToS","source":"firefox-js","action":"removed","before":[{"value":"\"unseen\"","type":"string","kind":"pref"}]},
     {"commit":"a33800380c3985828c789c14c15e4745f1e1650f","flag":"loop.showPartnerLogo","source":"firefox-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},

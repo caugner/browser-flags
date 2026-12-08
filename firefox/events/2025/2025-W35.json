@@ -39,7 +39,8 @@
     {"sha":"0fb81ee4c6a523f558f77feb4251f2ee3e3d1330","date":"2025-08-29T09:28:37Z","subject":"Bug 1286945 - Enable the resizeMode constraint and make the default value \"crop-and-scale\". r=jib","bugs":[1286945],"revision":"D262105","version":"144.0a1","events":2},
     {"sha":"ed93b560b9a58f56a8342371644c7698d522f332","date":"2025-08-29T12:16:12Z","subject":"Bug 1985809 - Let view transitions ride the trains. r=view-transitions-reviewers,boris","bugs":[1985809],"revision":"D262970","version":"144.0a1","events":1},
     {"sha":"5f6ea417c7c5b7b9bb67ba3295d555d846ac936f","date":"2025-08-29T19:06:16Z","subject":"Bug 1881344 - Add pref to forward tracing events to the JS console, r=markh","bugs":[1881344],"revision":"D259451","version":"144.0a1","events":2},
-    {"sha":"1347d44c4dbb8c7e6b848a4a8aeaadca237bbdf2","date":"2025-08-29T21:26:59Z","subject":"Revert \"Bug 1881344 - Add pref to forward tracing events to the JS console, r=markh\" for causing bc failures on browser_all_files_referenced.js","bugs":[1881344],"version":"144.0a1","backout":true,"reverts":["5f6ea417c7c5b7b9bb67ba3295d555d846ac936f"],"events":2}
+    {"sha":"1347d44c4dbb8c7e6b848a4a8aeaadca237bbdf2","date":"2025-08-29T21:26:59Z","subject":"Revert \"Bug 1881344 - Add pref to forward tracing events to the JS console, r=markh\" for causing bc failures on browser_all_files_referenced.js","bugs":[1881344],"version":"144.0a1","backout":true,"reverts":["5f6ea417c7c5b7b9bb67ba3295d555d846ac936f"],"events":2},
+    {"sha":"55dc8c84fe992a092ac5a51f047450f33a4d58e0","date":"2025-08-31T16:58:10Z","subject":"Bug 1986208 - Avoid a bunch of work in macOS' nsLookAndFeel::EnsureInit(). r=mac-reviewers,desktop-theme-reviewers,places-reviewers,dao,mstange","bugs":[1986208],"revision":"D260561","version":"144.0a1","events":2}
   ],
   "events": [
     {"commit":"7a027fd825066580e6957378274fc4a03033754d","flag":"browser.ml.chat.page","source":"firefox-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]},
@@ -85,6 +86,8 @@
     {"commit":"5f6ea417c7c5b7b9bb67ba3295d555d846ac936f","flag":"toolkit.rust-components.logging.crates","source":"firefox-js","action":"added","after":[{"value":"\"\"","type":"string","kind":"pref"}]},
     {"commit":"5f6ea417c7c5b7b9bb67ba3295d555d846ac936f","flag":"toolkit.rust-components.logging.internal-level","source":"firefox-js","action":"added","after":[{"value":"\"Warn\"","type":"string","kind":"pref"}]},
     {"commit":"1347d44c4dbb8c7e6b848a4a8aeaadca237bbdf2","flag":"toolkit.rust-components.logging.crates","source":"firefox-js","action":"removed","before":[{"value":"\"\"","type":"string","kind":"pref"}]},
-    {"commit":"1347d44c4dbb8c7e6b848a4a8aeaadca237bbdf2","flag":"toolkit.rust-components.logging.internal-level","source":"firefox-js","action":"removed","before":[{"value":"\"Warn\"","type":"string","kind":"pref"}]}
+    {"commit":"1347d44c4dbb8c7e6b848a4a8aeaadca237bbdf2","flag":"toolkit.rust-components.logging.internal-level","source":"firefox-js","action":"removed","before":[{"value":"\"Warn\"","type":"string","kind":"pref"}]},
+    {"commit":"55dc8c84fe992a092ac5a51f047450f33a4d58e0","flag":"ui.macRTL","source":"lookandfeel","action":"removed","before":[{"value":"","type":"int"}]},
+    {"commit":"55dc8c84fe992a092ac5a51f047450f33a4d58e0","flag":"ui.macTitlebarHeight","source":"lookandfeel","action":"removed","before":[{"value":"","type":"int"}]}
   ]
 }

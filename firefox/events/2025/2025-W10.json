@@ -41,7 +41,8 @@
     {"sha":"38c9b66e7bbe55642f2c536db9453b32497fcc9e","date":"2025-03-06T19:09:19Z","subject":"Bug 1951999 - Turn view transition live capturing on. r=view-transitions-reviewers,boris","bugs":[1951999],"revision":"D240666","version":"138.0a1","events":1},
     {"sha":"8fa25b0313707411a09eb48fa37d21257cdc6e5e","date":"2025-03-07T00:16:49Z","subject":"Backed out changeset cb388934b14d (bug 1951999) for causing wr failures @css/css-view-transitions. CLOSED TREE","bugs":[1951999],"version":"138.0a1","backout":true,"events":1},
     {"sha":"45587eba3e27c9ed64a075bc85f865d4ff290741","date":"2025-03-07T03:40:46Z","subject":"Bug 1951946: Add ways to dismiss the opt-in result dependent on impressions r=adw","bugs":[1951946],"revision":"D240629","version":"138.0a1","events":3},
-    {"sha":"8b1371211e1e1cf96db59b79e9f1a02579b58f91","date":"2025-03-07T04:05:55Z","subject":"Backed out changeset 9d7cf2733400 (bug 1943391) for causing leaks on browser_tab_groups_closed.","bugs":[1943391],"version":"138.0a1","backout":true,"events":1}
+    {"sha":"8b1371211e1e1cf96db59b79e9f1a02579b58f91","date":"2025-03-07T04:05:55Z","subject":"Backed out changeset 9d7cf2733400 (bug 1943391) for causing leaks on browser_tab_groups_closed.","bugs":[1943391],"version":"138.0a1","backout":true,"events":1},
+    {"sha":"5566566dce3d08a8975f3500d803f3b8c83bfd4d","date":"2025-03-07T20:35:49Z","subject":"Bug 1952328 - Simplify native link color set-up. r=eeejay","bugs":[1952328],"revision":"D240726","version":"138.0a1","events":2}
   ],
   "events": [
     {"commit":"d6608bbc78ebac1081c4478146d443df1e0a04f0","flag":"javascript.options.experimental.import_attributes","source":"static-prefs","action":"changed","before":[{"value":"false","type":"bool","mirror":"always","meta":{"set_spidermonkey_pref":"always"}}],"after":[{"value":"true","type":"bool","mirror":"always","meta":{"set_spidermonkey_pref":"always"}}],"changes":["value"]},
@@ -87,6 +88,8 @@
     {"commit":"45587eba3e27c9ed64a075bc85f865d4ff290741","flag":"browser.urlbar.quicksuggest.contextualOptIn.impressionCount","source":"firefox-js","action":"added","after":[{"value":"0","type":"int","kind":"pref"}]},
     {"commit":"45587eba3e27c9ed64a075bc85f865d4ff290741","flag":"browser.urlbar.quicksuggest.contextualOptIn.impressionDaysLimit","source":"firefox-js","action":"added","after":[{"value":"5","type":"int","kind":"pref"}]},
     {"commit":"45587eba3e27c9ed64a075bc85f865d4ff290741","flag":"browser.urlbar.quicksuggest.contextualOptIn.impressionLimit","source":"firefox-js","action":"added","after":[{"value":"20","type":"int","kind":"pref"}]},
-    {"commit":"8b1371211e1e1cf96db59b79e9f1a02579b58f91","flag":"browser.ml.linkPreview.enabled","source":"firefox-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]}
+    {"commit":"8b1371211e1e1cf96db59b79e9f1a02579b58f91","flag":"browser.ml.linkPreview.enabled","source":"firefox-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"5566566dce3d08a8975f3500d803f3b8c83bfd4d","flag":"ui.-moz-nativehyperlinktext","source":"lookandfeel","action":"removed","before":[{"value":"","type":"color"}]},
+    {"commit":"5566566dce3d08a8975f3500d803f3b8c83bfd4d","flag":"ui.-moz-nativevisitedhyperlinktext","source":"lookandfeel","action":"removed","before":[{"value":"","type":"color"}]}
   ]
 }

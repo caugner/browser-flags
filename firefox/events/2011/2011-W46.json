@@ -12,6 +12,7 @@
     {"sha":"295dbc1d8f34c6e81c1e79b6e2f8b2411d294661","date":"2011-11-17T10:07:05Z","subject":"Bug 692879. Enable Azure canvas on OS X. r=mwoodrow","bugs":[692879],"version":"12.0a1","events":1},
     {"sha":"f20933284825de9d5bac275468dd478aa6638659","date":"2011-11-17T10:07:05Z","subject":"Bug 692879. Enable Azure canvas on OS X. r=mwoodrow","bugs":[692879],"version":"12.0a1","events":1},
     {"sha":"91813a81fd7e6b12dbc7476dc1e9f3cbb7d73c38","date":"2011-11-17T14:24:55Z","subject":"Bug 701833 - hg move /mobile to /mobile/android r=mfinkle CLOSED TREE","bugs":[701833],"version":"11.0a1","events":357},
+    {"sha":"c2efec82b147e899ec9410d4447c670a1ccf4432","date":"2011-11-17T23:41:35Z","subject":"Bug 159346 part.2 Repeat scroll even if mouse cursor is outside of the pressed scrollbar button on gtk2 and qt r=enndeakin+roc","bugs":[159346],"version":"11.0a1","events":1},
     {"sha":"a801adc8a9bea29beadb6d350f67121663ce62d2","date":"2011-11-18T18:24:04Z","subject":"Bug 622303 - Web Console should remember filter settings; r=msucan","bugs":[622303],"version":"11.0a1","events":10},
     {"sha":"6d19c260b5c02fd6b77cef26f7f720e73784ca67","date":"2011-11-20T02:31:56Z","subject":"Bug 703449 - Add 'browser.dom.window.dump.enabled' pref to profiles; r=bz","bugs":[703449],"version":"11.0a1","events":1}
   ],
@@ -383,6 +384,7 @@
     {"commit":"91813a81fd7e6b12dbc7476dc1e9f3cbb7d73c38","flag":"xpinstall.whitelist.add","source":"android-mobile-js","action":"moved","from":"xul-mobile-js","before":[{"value":"\"addons.mozilla.org\"","type":"string","kind":"pref"}],"after":[{"value":"\"addons.mozilla.org\"","type":"string","kind":"pref"}],"changes":[]},
     {"commit":"91813a81fd7e6b12dbc7476dc1e9f3cbb7d73c38","flag":"zoom.maxPercent","source":"android-mobile-js","action":"moved","from":"xul-mobile-js","before":[{"value":"400","type":"int","kind":"pref"}],"after":[{"value":"400","type":"int","kind":"pref"}],"changes":[]},
     {"commit":"91813a81fd7e6b12dbc7476dc1e9f3cbb7d73c38","flag":"zoom.minPercent","source":"android-mobile-js","action":"moved","from":"xul-mobile-js","before":[{"value":"20","type":"int","kind":"pref"}],"after":[{"value":"20","type":"int","kind":"pref"}],"changes":[]},
+    {"commit":"c2efec82b147e899ec9410d4447c670a1ccf4432","flag":"ui.scrollbarButtonAutoRepeatBehavior","source":"lookandfeel","action":"added","after":[{"value":"","type":"int"}]},
     {"commit":"a801adc8a9bea29beadb6d350f67121663ce62d2","flag":"devtools.webconsole.filter.csserror","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
     {"commit":"a801adc8a9bea29beadb6d350f67121663ce62d2","flag":"devtools.webconsole.filter.cssparser","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
     {"commit":"a801adc8a9bea29beadb6d350f67121663ce62d2","flag":"devtools.webconsole.filter.error","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},

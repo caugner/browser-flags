@@ -5,15 +5,20 @@
   "commits": [
     {"sha":"b8a4c0c56c6139bd18f7dcbe32fb69c47fe30803","date":"2009-03-30T00:31:51Z","subject":"Add Core Text backend, will eventually replace ATSUI. Turned off for 32-bit Mac OS X 10.4 SDK builds right now due to Mac OS X 10.4 not supporting Core Text. Try #2. b=389074 r=jdaggett","bugs":[389074],"version":"3.6a1pre","events":1},
     {"sha":"d5302016654874bb214f791749a9f631dfab4a52","date":"2009-03-30T14:45:15Z","subject":"Removing WINCE specific JIT option which is currently unused.  r=stuart","bugs":[],"events":1},
+    {"sha":"988433ed66a445de9244f70d10eca623884b61c7","date":"2009-03-31T20:02:55Z","subject":"Bug 483498 - Some nsILookAndFeel colors are not synchronized with nsXPLookAndFeel.cpp. r=roc.","bugs":[483498],"version":"3.6a1pre","events":3},
     {"sha":"005f68edd2a67d0d91afe4f23a1e4741cf4a762a","date":"2009-04-01T00:52:56Z","subject":"Bug 475441. Implement media data cache. r=doublec,kinetik","bugs":[475441],"version":"3.6a1pre","events":1},
     {"sha":"bc2b041efaf0b458d3b8d445cb2a7c6ba8730ffa","date":"2009-04-01T00:52:56Z","subject":"Bug 475441. Implement media data cache. r=doublec,kinetik","bugs":[475441],"version":"3.6a1pre","events":1},
     {"sha":"9a2ebdd2f99191d90e1f4189ff602d3c69b0eeb4","date":"2009-04-01T03:19:00Z","subject":"Backed out changeset b6a1093e5814","bugs":[],"version":"3.6a1pre","backout":true,"events":1},
     {"sha":"40de5e7d564442f777d33c537cf2b807b8fb6b96","date":"2009-04-01T21:52:59Z","subject":"Bug 172288 - stop distributing xbl form controls (forms.jar); (Cv1) all.js: Remove obsolete preference; r+sr=roc","bugs":[172288],"version":"3.6a1pre","events":1},
-    {"sha":"3a161ee73e21cfbcb4f162cb79ae1ffe6d9c9422","date":"2009-04-02T19:34:31Z","subject":"Bug 479901 - Add WM_GESTURE support for Windows 7. r=vlad+smaug.","bugs":[479901],"version":"3.6a1pre","events":4}
+    {"sha":"3a161ee73e21cfbcb4f162cb79ae1ffe6d9c9422","date":"2009-04-02T19:34:31Z","subject":"Bug 479901 - Add WM_GESTURE support for Windows 7. r=vlad+smaug.","bugs":[479901],"version":"3.6a1pre","events":4},
+    {"sha":"202351fbc89d75b3bdd7b505ce84a80fab321761","date":"2009-04-03T07:26:28Z","subject":"Bug 338209 Make spellchecker use thicker wavy underlines instead of dotted underlines r+sr=roc","bugs":[338209],"version":"3.6a1pre","events":3}
   ],
   "events": [
     {"commit":"b8a4c0c56c6139bd18f7dcbe32fb69c47fe30803","flag":"gfx.force_atsui_text","source":"all-js","action":"added","after":[{"when":"defined(XP_MACOSX) && !defined(__LP64__)","value":"false","type":"bool","kind":"pref"}]},
     {"commit":"d5302016654874bb214f791749a9f631dfab4a52","flag":"javascript.options.jit.content","source":"xul-mobile-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"},{"when":"defined(WINCE)","value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"988433ed66a445de9244f70d10eca623884b61c7","flag":"ui.-moz_mac_chrome_active","source":"lookandfeel","action":"added","after":[{"value":"","type":"color"}]},
+    {"commit":"988433ed66a445de9244f70d10eca623884b61c7","flag":"ui.-moz_mac_chrome_inactive","source":"lookandfeel","action":"added","after":[{"value":"","type":"color"}]},
+    {"commit":"988433ed66a445de9244f70d10eca623884b61c7","flag":"ui.-moz_mac_disabledtoolbartext","source":"lookandfeel","action":"added","after":[{"value":"","type":"color"}]},
     {"commit":"005f68edd2a67d0d91afe4f23a1e4741cf4a762a","flag":"media.cache_size","source":"all-js","action":"added","after":[{"value":"51200","type":"int","kind":"pref"}]},
     {"commit":"bc2b041efaf0b458d3b8d445cb2a7c6ba8730ffa","flag":"media.cache_size","source":"all-js","action":"added","after":[{"value":"51200","type":"int","kind":"pref"}]},
     {"commit":"9a2ebdd2f99191d90e1f4189ff602d3c69b0eeb4","flag":"media.cache_size","source":"all-js","action":"removed","before":[{"value":"51200","type":"int","kind":"pref"}]},
@@ -21,6 +26,9 @@
     {"commit":"3a161ee73e21cfbcb4f162cb79ae1ffe6d9c9422","flag":"browser.gesture.pinch.latched","source":"firefox-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"when":"!defined(XP_MACOSX)","value":"false","type":"bool","kind":"pref"},{"when":"defined(XP_MACOSX)","value":"true","type":"bool","kind":"pref"}],"changes":["condition","value"]},
     {"commit":"3a161ee73e21cfbcb4f162cb79ae1ffe6d9c9422","flag":"browser.gesture.pinch.threshold","source":"firefox-js","action":"changed","before":[{"value":"150","type":"int","kind":"pref"}],"after":[{"when":"!defined(XP_MACOSX)","value":"25","type":"int","kind":"pref"},{"when":"defined(XP_MACOSX)","value":"150","type":"int","kind":"pref"}],"changes":["condition","value"]},
     {"commit":"3a161ee73e21cfbcb4f162cb79ae1ffe6d9c9422","flag":"browser.gesture.tap","source":"firefox-js","action":"added","after":[{"value":"\"cmd_fullZoomReset\"","type":"string","kind":"pref"}]},
-    {"commit":"3a161ee73e21cfbcb4f162cb79ae1ffe6d9c9422","flag":"gestures.enable_single_finger_input","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]}
+    {"commit":"3a161ee73e21cfbcb4f162cb79ae1ffe6d9c9422","flag":"gestures.enable_single_finger_input","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"202351fbc89d75b3bdd7b505ce84a80fab321761","flag":"ui.SpellCheckerUnderline","source":"lookandfeel","action":"added","after":[{"value":"","type":"color"}]},
+    {"commit":"202351fbc89d75b3bdd7b505ce84a80fab321761","flag":"ui.SpellCheckerUnderlineRelativeSize","source":"lookandfeel","action":"added","after":[{"value":"","type":"float"}]},
+    {"commit":"202351fbc89d75b3bdd7b505ce84a80fab321761","flag":"ui.SpellCheckerUnderlineStyle","source":"lookandfeel","action":"added","after":[{"value":"","type":"int"}]}
   ]
 }

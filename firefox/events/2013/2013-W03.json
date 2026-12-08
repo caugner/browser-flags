@@ -5,6 +5,7 @@
   "commits": [
     {"sha":"1b1cac9438696352c9b2c7f2887e228dd814abb3","date":"2013-01-14T06:43:25Z","subject":"Bug 809949 - Dump memory reports when 'memory report' is written to a special fifo on disk. r=glandium,njn","bugs":[809949],"version":"21.0a1","events":3},
     {"sha":"bc6ad2b22659d7b0e0fe852d2c298b214d3a3c6a","date":"2013-01-14T19:16:38Z","subject":"Backout ff82d1a3955e (Bug 830308).","bugs":[830308],"version":"21.0a1","backout":true,"events":2},
+    {"sha":"6aa893f5b6c7708be7dfaa8c82987d88f0669e32","date":"2013-01-14T21:21:54Z","subject":"Backed out changeset 5af4c6bd5104 (bug 827075) because it is no longer necessary","bugs":[827075],"version":"21.0a1","backout":true,"events":1},
     {"sha":"71b47f9fb88f4132cd89b5cab513da6b3596f2eb","date":"2013-01-14T23:10:19Z","subject":"Bug 825598 - Add a watchdog timer on downloads and automatically restart if timer expires. r=marshall_law","bugs":[825598],"version":"21.0a1","events":2},
     {"sha":"9434a1c6e6967d54611b8f1a4b8bfd6291b5f59c","date":"2013-01-15T04:21:02Z","subject":"Bug 824428 - Add Environment option which would allow to use Tiled Thebes Layers. r=bgirard","bugs":[824428],"version":"21.0a1","events":1},
     {"sha":"12cbe2ac002e27dbc7a7b605f029b69109dfc920","date":"2013-01-16T19:19:10Z","subject":"bug 831354 - Ship fonts for content in Firefox for Android r=mfinkle","bugs":[831354],"version":"21.0a1","events":3},
@@ -23,6 +24,7 @@
     {"commit":"1b1cac9438696352c9b2c7f2887e228dd814abb3","flag":"memory_info_dumper.watch_fifo.enabled","source":"b2g-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
     {"commit":"bc6ad2b22659d7b0e0fe852d2c298b214d3a3c6a","flag":"browser.safebrowsing.id","source":"android-mobile-js","action":"removed","before":[{"when":"defined(MOZ_SAFE_BROWSING)","value":"\"@MOZ_APP_UA_NAME@\"","type":"string","kind":"pref"}]},
     {"commit":"bc6ad2b22659d7b0e0fe852d2c298b214d3a3c6a","flag":"browser.safebrowsing.id","source":"firefox-js","action":"removed","before":[{"when":"defined(MOZ_SAFE_BROWSING) && defined(MOZILLA_OFFICIAL)","value":"\"navclient-auto-ffox\"","type":"string","kind":"pref"}]},
+    {"commit":"6aa893f5b6c7708be7dfaa8c82987d88f0669e32","flag":"ui.-moz_menubar","source":"lookandfeel","action":"removed","before":[{"value":"","type":"color"}]},
     {"commit":"71b47f9fb88f4132cd89b5cab513da6b3596f2eb","flag":"b2g.update.download-watchdog-max-retries","source":"b2g-js","action":"added","after":[{"when":"defined(MOZ_UPDATER)","value":"5","type":"int","kind":"pref"}]},
     {"commit":"71b47f9fb88f4132cd89b5cab513da6b3596f2eb","flag":"b2g.update.download-watchdog-timeout","source":"b2g-js","action":"added","after":[{"when":"defined(MOZ_UPDATER)","value":"120000","type":"int","kind":"pref"}]},
     {"commit":"9434a1c6e6967d54611b8f1a4b8bfd6291b5f59c","flag":"gfx.use_tiled_thebes","source":"android-mobile-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},

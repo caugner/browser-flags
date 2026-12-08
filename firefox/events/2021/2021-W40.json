@@ -4,7 +4,7 @@
   "week": "2021-W40",
   "commits": [
     {"sha":"0caff0c42f7d59d430a32894a69d62372e5f1918","date":"2021-10-05T00:00:02Z","subject":"Bug 1722171 - use time threshold to determine if we need to skip to next key frame. r=bryce","bugs":[1722171],"revision":"D126858","version":"95.0a1","events":1},
-    {"sha":"bade865adb3631af98d4251bf29f1bf4a15f5283","date":"2021-10-05T14:40:52Z","subject":"Bug 1734115 - Add basic support for dark form controls to nsNativeBasicTheme. r=mstange","bugs":[1734115],"revision":"D127533","version":"95.0a1","events":2},
+    {"sha":"bade865adb3631af98d4251bf29f1bf4a15f5283","date":"2021-10-05T14:40:52Z","subject":"Bug 1734115 - Add basic support for dark form controls to nsNativeBasicTheme. r=mstange","bugs":[1734115],"revision":"D127533","version":"95.0a1","events":4},
     {"sha":"25789b63b28ae34fa3dd078d08bebdb78ff0abd4","date":"2021-10-05T15:00:30Z","subject":"Bug 1670058 - support Global Privacy Control signal; r=smaug,necko-reviewers","bugs":[1670058],"revision":"D126966","version":"95.0a1","events":2},
     {"sha":"5f57fcc285ab2de0ad89f2e6779d5562c6ab325b","date":"2021-10-05T16:49:52Z","subject":"Backed out changeset b61b692cfbce (bug 1670058) for causing bustages in nsHttpChannel.cpp","bugs":[1670058],"version":"95.0a1","backout":true,"events":2},
     {"sha":"8e250ee9e5eadbf00d139b74f7f9fa59421be021","date":"2021-10-06T01:07:37Z","subject":"Bug 1730998 - Remove apz peek messages stuff. r=botond","bugs":[1730998],"revision":"D127593","version":"95.0a1","events":1},
@@ -25,6 +25,8 @@
   ],
   "events": [
     {"commit":"0caff0c42f7d59d430a32894a69d62372e5f1918","flag":"media.decoder.skip_when_video_too_slow_ms","source":"static-prefs","action":"added","after":[{"value":"2500","type":"RelaxedAtomicInt32","mirror":"always"}]},
+    {"commit":"bade865adb3631af98d4251bf29f1bf4a15f5283","flag":"ui.-moz-buttondisabledface","source":"lookandfeel","action":"added","after":[{"value":"","type":"color"}]},
+    {"commit":"bade865adb3631af98d4251bf29f1bf4a15f5283","flag":"ui.-moz-disabledfield","source":"lookandfeel","action":"added","after":[{"value":"","type":"color"}]},
     {"commit":"bade865adb3631af98d4251bf29f1bf4a15f5283","flag":"widget.non-native-theme.always-high-contrast","source":"static-prefs","action":"added","after":[{"value":"false","type":"RelaxedAtomicBool","mirror":"always"}]},
     {"commit":"bade865adb3631af98d4251bf29f1bf4a15f5283","flag":"widget.non-native-theme.always-use-system-colors","source":"static-prefs","action":"removed","before":[{"value":"false","type":"RelaxedAtomicBool","mirror":"always"}]},
     {"commit":"25789b63b28ae34fa3dd078d08bebdb78ff0abd4","flag":"privacy.globalprivacycontrol.enabled","source":"static-prefs","action":"added","after":[{"value":"false","type":"bool","mirror":"always"}]},

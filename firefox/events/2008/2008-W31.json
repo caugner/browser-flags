@@ -3,9 +3,11 @@
   "browser": "firefox",
   "week": "2008-W31",
   "commits": [
+    {"sha":"95767c850bb5c00434581833984071d237a24330","date":"2008-07-30T20:48:56Z","subject":"Bug 263683 - Findbar's Highlight feature should not manipulate the DOM. Patch by Graeme McCutcheon <[email]>, r=me,roc. sr=roc.","bugs":[263683],"version":"3.1a2pre","events":1},
     {"sha":"72d9734e9d33dccce2951f10954a67088fdc96ef","date":"2008-08-01T21:20:56Z","subject":"change default http settings to concurrency of 4 per server (leaving","bugs":[],"events":5}
   ],
   "events": [
+    {"commit":"95767c850bb5c00434581833984071d237a24330","flag":"ui.textHighlightBackground","source":"lookandfeel","action":"added","after":[{"value":"","type":"color"}]},
     {"commit":"72d9734e9d33dccce2951f10954a67088fdc96ef","flag":"network.http.max-connections","source":"xul-mobile-js","action":"changed","before":[{"value":"4","type":"int","kind":"pref"}],"after":[{"value":"6","type":"int","kind":"pref"}],"changes":["value"]},
     {"commit":"72d9734e9d33dccce2951f10954a67088fdc96ef","flag":"network.http.max-connections-per-server","source":"xul-mobile-js","action":"changed","before":[{"value":"1","type":"int","kind":"pref"}],"after":[{"value":"4","type":"int","kind":"pref"}],"changes":["value"]},
     {"commit":"72d9734e9d33dccce2951f10954a67088fdc96ef","flag":"network.http.max-persistent-connections-per-proxy","source":"xul-mobile-js","action":"changed","before":[{"value":"1","type":"int","kind":"pref"}],"after":[{"value":"4","type":"int","kind":"pref"}],"changes":["value"]},

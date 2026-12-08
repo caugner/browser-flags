@@ -3,12 +3,22 @@
   "browser": "firefox",
   "week": "2001-W03",
   "commits": [
+    {"sha":"00738744d79e6f9b9173cc8b88bb6a956d7101f8","date":"2001-01-16T01:27:20Z","subject":"Fix 65025: scrollbars in Mac Classic are wrong color. patch by lordpixel. r=blake sr=blizzard","bugs":[],"events":9},
     {"sha":"ef617fd8167b5569ca09d4ab7524e8a12fd0a722","date":"2001-01-17T00:13:37Z","subject":"Fix 33115: attempt to shave milliseconds off of startup time by removing obsolete/unused prefs. more to come. r=dveditz sr=alecf","bugs":[],"events":40},
     {"sha":"56625bc89ae429e0861efaeb2003c4da4bc5775a","date":"2001-01-18T00:53:48Z","subject":"Fix 33115: attempt to shave milliseconds off of startup time by removing obsolete/unused prefs. more to come. r=valeski sr=alecf","bugs":[],"events":30},
     {"sha":"2f945834480a7feb7a7e327f4da39392b819ebae","date":"2001-01-19T21:12:14Z","subject":"Fix for Session History growth bug 62651 r=law and several other people, sr=waterson","bugs":[62651],"events":1},
     {"sha":"746f4d2e0e00e40531722ece0f69d1f225306567","date":"2001-01-21T03:44:15Z","subject":"Fix 33115: attempt to shave milliseconds off of startup time by removing obsolete/unused prefs. more to come. r=timeless sr=alecf","bugs":[],"events":84}
   ],
   "events": [
+    {"commit":"00738744d79e6f9b9173cc8b88bb6a956d7101f8","flag":"ui.-moz-mac-accentdarkestshadow","source":"lookandfeel","action":"added","after":[{"value":"","type":"color"}]},
+    {"commit":"00738744d79e6f9b9173cc8b88bb6a956d7101f8","flag":"ui.-moz-mac-accentdarkshadow","source":"lookandfeel","action":"added","after":[{"value":"","type":"color"}]},
+    {"commit":"00738744d79e6f9b9173cc8b88bb6a956d7101f8","flag":"ui.-moz-mac-accentface","source":"lookandfeel","action":"added","after":[{"value":"","type":"color"}]},
+    {"commit":"00738744d79e6f9b9173cc8b88bb6a956d7101f8","flag":"ui.-moz-mac-accentlightesthighlight","source":"lookandfeel","action":"added","after":[{"value":"","type":"color"}]},
+    {"commit":"00738744d79e6f9b9173cc8b88bb6a956d7101f8","flag":"ui.-moz-mac-accentlightshadow","source":"lookandfeel","action":"added","after":[{"value":"","type":"color"}]},
+    {"commit":"00738744d79e6f9b9173cc8b88bb6a956d7101f8","flag":"ui.-moz-mac-accentregularhighlight","source":"lookandfeel","action":"added","after":[{"value":"","type":"color"}]},
+    {"commit":"00738744d79e6f9b9173cc8b88bb6a956d7101f8","flag":"ui.-moz-mac-accentregularshadow","source":"lookandfeel","action":"added","after":[{"value":"","type":"color"}]},
+    {"commit":"00738744d79e6f9b9173cc8b88bb6a956d7101f8","flag":"ui.-moz-mac-menushadow","source":"lookandfeel","action":"added","after":[{"value":"","type":"color"}]},
+    {"commit":"00738744d79e6f9b9173cc8b88bb6a956d7101f8","flag":"ui.-moz-mac-menutextshadow","source":"lookandfeel","action":"removed","before":[{"value":"","type":"color"}]},
     {"commit":"ef617fd8167b5569ca09d4ab7524e8a12fd0a722","flag":"custtoolbar.Address_Book.Address_Book_Toolbar.open","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
     {"commit":"ef617fd8167b5569ca09d4ab7524e8a12fd0a722","flag":"custtoolbar.Address_Book.Address_Book_Toolbar.position","source":"all-js","action":"removed","before":[{"value":"0","type":"int","kind":"pref"}]},
     {"commit":"ef617fd8167b5569ca09d4ab7524e8a12fd0a722","flag":"custtoolbar.Address_Book.Address_Book_Toolbar.showing","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},

@@ -23,7 +23,9 @@
     {"sha":"85de7e9c6055b0fb1994f4085e8c79ff54144494","date":"2021-10-27T17:51:28Z","subject":"Bug 1714621 - Add functionality to verify GMP's update xml content signatures. r=Gijs,robwu","bugs":[1714621],"revision":"D127566","version":"95.0a1","events":1},
     {"sha":"fbe6ade4c6ffd3ff8e6e05aa316be9d1708db5e9","date":"2021-10-27T19:37:07Z","subject":"Backed out 3 changesets (bug 1732792, bug 1733481) for causing talos crashes in ConditionVariableImpl and xpcshell failures in test_remote_settings_utils.js.","bugs":[1732792,1733481],"version":"95.0a1","backout":true,"events":1},
     {"sha":"6467bc00538414b9b275dfcbe1b0dc5eee8c8790","date":"2021-10-28T02:37:02Z","subject":"Bug 1737860 - Make the minimum inactive duration configurable through pref.  r=haik","bugs":[1737860],"revision":"D129731","version":"95.0a1","events":1},
+    {"sha":"d4748d26bb85a257e5483bd08ea20b3259a80544","date":"2021-10-28T10:52:31Z","subject":"Bug 1737676 - Use GTK menu radius on native context menus and panels. r=stransky","bugs":[1737676],"revision":"D129439","version":"95.0a1","events":1},
     {"sha":"d260fb0038707c807ab5f528ad27cff3f6924669","date":"2021-10-28T12:23:59Z","subject":"Bug 1737565 - Added UI for toggling Total Cookie Protection in ETP standard in about:preferences. r=johannh,fluent-reviewers,preferences-reviewers,flod,Gijs","bugs":[1737565],"revision":"D129408","version":"95.0a1","events":2},
+    {"sha":"69b36445ccab64d5034054451918135aa60e1822","date":"2021-10-28T12:25:23Z","subject":"Bug 1737751 - Account for macOS cursor scaling. r=emilio","bugs":[1737751],"revision":"D129521","version":"95.0a1","events":1},
     {"sha":"61bb9f9e5868861bc8b5707cace7f86813c570b5","date":"2021-10-28T16:11:56Z","subject":"Bug 1468476 - Make soft reload only force validates top level document r=necko-reviewers,nika,dragana,asuth","bugs":[1468476],"revision":"D122270","version":"95.0a1","events":1},
     {"sha":"6e7f7841141890a5a6c97a46c30e3cfd8cf0ca40","date":"2021-10-28T17:30:42Z","subject":"Bug 1736066 - Add prefs for `gl.khr-debug`. r=gfx-reviewers,bradwerth","bugs":[1736066],"revision":"D129739","version":"95.0a1","events":5},
     {"sha":"fbc82199a9ab46b2bdde9168bf37dae34c8d01da","date":"2021-10-28T19:10:39Z","subject":"Backed out 3 changesets (bug 1736066) for causing webgl failures in gfx/2d/Logging. CLOSED TREE","bugs":[1736066],"version":"95.0a1","backout":true,"events":5},
@@ -31,7 +33,7 @@
     {"sha":"e2a2472d0c14f78cf5016e790f8966efeb1e4d4c","date":"2021-10-28T22:45:18Z","subject":"Bug 1738358 - Pref on layout.css.page-size.enabled r=dholbert","bugs":[1738358],"revision":"D129873","version":"95.0a1","events":1},
     {"sha":"1166c6bf8a9bf0a0f2d3c8b7fed15ebaafe3b0c4","date":"2021-10-29T01:19:27Z","subject":"Backed out changeset b70cded0d229 (bug 1738358) for causing wpt failures in /css/css-values/viewport-units-css2-001. CLOSED TREE","bugs":[1738358],"version":"95.0a1","backout":true,"events":1},
     {"sha":"ad6ebc7f23c1bf957b3f6ce64d0987f5a284cb83","date":"2021-10-29T19:58:25Z","subject":"Bug 1525107 - Make Canvas/CanvasText and Link colors color-scheme-aware. r=dholbert","bugs":[1525107],"revision":"D129746","version":"95.0a1","events":5},
-    {"sha":"8e14a051a8eddf9dbca3901b70fd5493da54f5f0","date":"2021-10-31T21:28:58Z","subject":"Bug 1738608 - Make autofill background configurable via system color prefs. r=mstange","bugs":[1738608],"revision":"D129988","version":"95.0a1","events":2}
+    {"sha":"8e14a051a8eddf9dbca3901b70fd5493da54f5f0","date":"2021-10-31T21:28:58Z","subject":"Bug 1738608 - Make autofill background configurable via system color prefs. r=mstange","bugs":[1738608],"revision":"D129988","version":"95.0a1","events":3}
   ],
   "events": [
     {"commit":"42f004d3a4ca29873b0e276af757e1b54de67adf","flag":"network.cookie.move.interval_sec","source":"all-js","action":"changed","before":[{"value":"10","type":"int","kind":"pref"}],"after":[{"value":"0","type":"int","kind":"pref"}],"changes":["value"]},
@@ -56,8 +58,10 @@
     {"commit":"85de7e9c6055b0fb1994f4085e8c79ff54144494","flag":"media.gmp-manager.checkContentSignature","source":"all-js","action":"added","after":[{"when":"defined(EARLY_BETA_OR_EARLIER)","value":"true","type":"bool","kind":"pref"}]},
     {"commit":"fbe6ade4c6ffd3ff8e6e05aa316be9d1708db5e9","flag":"network.proxy.allow_bypass","source":"static-prefs","action":"removed","before":[{"value":"true","type":"bool","mirror":"always"}]},
     {"commit":"6467bc00538414b9b275dfcbe1b0dc5eee8c8790","flag":"browser.tabs.min_inactive_duration_before_unload","source":"firefox-js","action":"added","after":[{"value":"600000","type":"int","kind":"pref"}]},
+    {"commit":"d4748d26bb85a257e5483bd08ea20b3259a80544","flag":"ui.GtkMenuRadius","source":"lookandfeel","action":"added","after":[{"value":"","type":"int"}]},
     {"commit":"d260fb0038707c807ab5f528ad27cff3f6924669","flag":"privacy.restrict3rdpartystorage.rollout.preferences.TCPToggleInStandard","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
     {"commit":"d260fb0038707c807ab5f528ad27cff3f6924669","flag":"privacy.restrict3rdpartystorage.rollout.preferences.learnMoreURLSuffix","source":"firefox-js","action":"added","after":[{"value":"\"total-cookie-protection\"","type":"string","kind":"pref"}]},
+    {"commit":"69b36445ccab64d5034054451918135aa60e1822","flag":"ui.cursorScale","source":"lookandfeel","action":"added","after":[{"value":"","type":"float"}]},
     {"commit":"61bb9f9e5868861bc8b5707cace7f86813c570b5","flag":"browser.soft_reload.only_force_validate_top_level_document","source":"static-prefs","action":"added","after":[{"value":"@IS_NIGHTLY_BUILD@","type":"bool","mirror":"always"}]},
     {"commit":"6e7f7841141890a5a6c97a46c30e3cfd8cf0ca40","flag":"gl.khr-debug","source":"static-prefs","action":"added","after":[{"value":"false","type":"RelaxedAtomicBool","mirror":"always"}]},
     {"commit":"6e7f7841141890a5a6c97a46c30e3cfd8cf0ca40","flag":"gl.khr-debug.all","source":"static-prefs","action":"added","after":[{"value":"false","type":"RelaxedAtomicBool","mirror":"always"}]},
@@ -78,6 +82,7 @@
     {"commit":"ad6ebc7f23c1bf957b3f6ce64d0987f5a284cb83","flag":"browser.display.foreground_color.dark","source":"static-prefs","action":"added","after":[{"value":"\"#FBFBFE\"","type":"String","mirror":"never"}]},
     {"commit":"ad6ebc7f23c1bf957b3f6ce64d0987f5a284cb83","flag":"browser.visited_color.dark","source":"static-prefs","action":"added","after":[{"value":"\"#D0ADF0\"","type":"String","mirror":"never"}]},
     {"commit":"8e14a051a8eddf9dbca3901b70fd5493da54f5f0","flag":"layout.css.autofill.background","source":"static-prefs","action":"removed","before":[{"value":"true","type":"bool","mirror":"always"}]},
-    {"commit":"8e14a051a8eddf9dbca3901b70fd5493da54f5f0","flag":"ui.-moz-autofill-background","source":"all-js","action":"added","after":[{"value":"\"rgba(255, 249, 145, .5)\"","type":"string","kind":"pref"}]}
+    {"commit":"8e14a051a8eddf9dbca3901b70fd5493da54f5f0","flag":"ui.-moz-autofill-background","source":"all-js","action":"added","after":[{"value":"\"rgba(255, 249, 145, .5)\"","type":"string","kind":"pref"}]},
+    {"commit":"8e14a051a8eddf9dbca3901b70fd5493da54f5f0","flag":"ui.-moz-autofill-background","source":"lookandfeel","action":"added","after":[{"value":"","type":"color"}]}
   ]
 }

@@ -3,6 +3,7 @@
   "browser": "firefox",
   "week": "2009-W39",
   "commits": [
+    {"sha":"8b4a3eba7eee876cd50c0c943899a3667807250e","date":"2009-09-22T08:03:17Z","subject":"Bug 517412 - 64 Bit fixes for nsLookAndFeel.mm. Also removes some unused colors. r=josh, r=dbaron","bugs":[517412],"version":"3.7a1pre","events":7},
     {"sha":"33a642f2b4dc688ab426f074d332e81ad69c12c2","date":"2009-09-22T08:40:12Z","subject":"Bug 511771 - Provide a way for Web content to preview and install lightweight themes. r=mconnor, sr=vlad","bugs":[511771],"version":"3.7a1pre","events":3},
     {"sha":"4732cca6847fe0196e506ba2de9372ba6f0e6ac7","date":"2009-09-22T14:21:15Z","subject":"[mq]: locales","bugs":[],"events":1},
     {"sha":"29080a5d22fa526a9b3c76b4b9eb8d7333c7879b","date":"2009-09-23T06:53:35Z","subject":"Bug 449283: DPI on n810 is incorrect (Fennec CSS part), r=stuart","bugs":[449283],"events":1},
@@ -12,6 +13,13 @@
     {"sha":"87b1f6516dbfdc3f5faac2c3d97a2d618d4e581a","date":"2009-09-25T17:11:02Z","subject":"Bug 482918 - Move HTML5 parsing off the main thread. r=bnewman.","bugs":[482918],"version":"3.7a1pre","events":1}
   ],
   "events": [
+    {"commit":"8b4a3eba7eee876cd50c0c943899a3667807250e","flag":"ui.-moz-mac-accentdarkestshadow","source":"lookandfeel","action":"removed","before":[{"value":"","type":"color"}]},
+    {"commit":"8b4a3eba7eee876cd50c0c943899a3667807250e","flag":"ui.-moz-mac-accentdarkshadow","source":"lookandfeel","action":"removed","before":[{"value":"","type":"color"}]},
+    {"commit":"8b4a3eba7eee876cd50c0c943899a3667807250e","flag":"ui.-moz-mac-accentface","source":"lookandfeel","action":"removed","before":[{"value":"","type":"color"}]},
+    {"commit":"8b4a3eba7eee876cd50c0c943899a3667807250e","flag":"ui.-moz-mac-accentlightesthighlight","source":"lookandfeel","action":"removed","before":[{"value":"","type":"color"}]},
+    {"commit":"8b4a3eba7eee876cd50c0c943899a3667807250e","flag":"ui.-moz-mac-accentlightshadow","source":"lookandfeel","action":"removed","before":[{"value":"","type":"color"}]},
+    {"commit":"8b4a3eba7eee876cd50c0c943899a3667807250e","flag":"ui.-moz-mac-accentregularhighlight","source":"lookandfeel","action":"removed","before":[{"value":"","type":"color"}]},
+    {"commit":"8b4a3eba7eee876cd50c0c943899a3667807250e","flag":"ui.-moz-mac-accentregularshadow","source":"lookandfeel","action":"removed","before":[{"value":"","type":"color"}]},
     {"commit":"33a642f2b4dc688ab426f074d332e81ad69c12c2","flag":"xpinstall.whitelist.add","source":"firefox-js","action":"changed","before":[{"value":"\"update.mozilla.org\"","type":"string","kind":"pref"}],"after":[{"value":"\"addons.mozilla.org\"","type":"string","kind":"pref"}],"changes":["value"]},
     {"commit":"33a642f2b4dc688ab426f074d332e81ad69c12c2","flag":"xpinstall.whitelist.add.103","source":"firefox-js","action":"removed","before":[{"value":"\"addons.mozilla.org\"","type":"string","kind":"pref"}]},
     {"commit":"33a642f2b4dc688ab426f074d332e81ad69c12c2","flag":"xpinstall.whitelist.add.36","source":"firefox-js","action":"added","after":[{"value":"\"getpersonas.com\"","type":"string","kind":"pref"}]},

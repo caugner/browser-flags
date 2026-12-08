@@ -26,6 +26,7 @@
     {"sha":"93a19f385691970bea326eafe0d3eb4b5688e4b5","date":"2021-09-30T11:07:11Z","subject":"Bug 1733340 - Disable backdrop-filter for now. r=jnicol","bugs":[1733340],"revision":"D127085","version":"94.0a1","events":1},
     {"sha":"41347a05d0fd5c9ccfcd73b5bb3b4721a15d342b","date":"2021-10-01T09:13:32Z","subject":"Bug 1733520. Remove apz.nonwr.activate_all_scroll_frames* prefs. r=hiro","bugs":[1733520],"revision":"D127219","version":"94.0a1","events":2},
     {"sha":"bab53e9151df5b500b101e8acc3684fbe21af89c","date":"2021-10-01T12:14:21Z","subject":"Bug 1718520 - Disable early-data if a SSL_ERROR_PROTOCOL_VERSION_ALERT is received r=mt","bugs":[1718520],"revision":"D126555","version":"94.0a1","events":2},
+    {"sha":"4ef91ac4e9c2818eee205a57ac48b4f9be76d8f2","date":"2021-10-01T19:42:16Z","subject":"Bug 1733565 - Clean up button active system colors. r=mstange,desktop-theme-reviewers,dao","bugs":[1733565],"revision":"D127259","version":"94.0a1","events":4},
     {"sha":"1b88faf5b78e75e227dfe1e9edc76393da878d3c","date":"2021-10-02T16:40:36Z","subject":"Bug 1030660 - Disable ClearBogusContentEncodingIfNeeded. r=necko-reviewers,valentin","bugs":[1030660],"revision":"D127255","version":"94.0a1","events":1}
   ],
   "events": [
@@ -54,6 +55,10 @@
     {"commit":"41347a05d0fd5c9ccfcd73b5bb3b4721a15d342b","flag":"apz.nonwr.activate_all_scroll_frames_when_fission","source":"static-prefs","action":"removed","before":[{"value":"false","type":"RelaxedAtomicBool","mirror":"always"}]},
     {"commit":"bab53e9151df5b500b101e8acc3684fbe21af89c","flag":"network.http.early_data_disable_on_error","source":"static-prefs","action":"added","after":[{"value":"true","type":"RelaxedAtomicBool","mirror":"always"}]},
     {"commit":"bab53e9151df5b500b101e8acc3684fbe21af89c","flag":"network.http.early_data_max_error","source":"static-prefs","action":"added","after":[{"value":"5","type":"RelaxedAtomicUint32","mirror":"always"}]},
+    {"commit":"4ef91ac4e9c2818eee205a57ac48b4f9be76d8f2","flag":"ui.-moz-buttonactiveface","source":"lookandfeel","action":"added","after":[{"value":"","type":"color"}]},
+    {"commit":"4ef91ac4e9c2818eee205a57ac48b4f9be76d8f2","flag":"ui.-moz-buttonactivetext","source":"lookandfeel","action":"added","after":[{"value":"","type":"color"}]},
+    {"commit":"4ef91ac4e9c2818eee205a57ac48b4f9be76d8f2","flag":"ui.-moz-gtk-buttonactivetext","source":"lookandfeel","action":"removed","before":[{"value":"","type":"color"}]},
+    {"commit":"4ef91ac4e9c2818eee205a57ac48b4f9be76d8f2","flag":"ui.-moz-mac-buttonactivetext","source":"lookandfeel","action":"removed","before":[{"value":"","type":"color"}]},
     {"commit":"1b88faf5b78e75e227dfe1e9edc76393da878d3c","flag":"network.http.clear_bogus_content_encoding","source":"static-prefs","action":"added","after":[{"value":"false","type":"RelaxedAtomicBool","mirror":"always"}]}
   ]
 }

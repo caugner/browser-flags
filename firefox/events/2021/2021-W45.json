@@ -26,7 +26,7 @@
     {"sha":"dc003fbcb478fb82b542c5163736a6d1b4354515","date":"2021-11-11T04:33:50Z","subject":"Bug 1739448 - Implement a prototype WebGL-backed Canvas2D. r=gfx-reviewers,nical,jrmuizel","bugs":[1739448],"revision":"D130388","version":"96.0a1","events":7},
     {"sha":"49fcf0cdbba112235fa3b1791ebc4a5dc57e6c58","date":"2021-11-11T05:39:10Z","subject":"Backed out 2 changesets (bug 1739448) for causing geckoview failures on 1246775-1.html. CLOSED TREE","bugs":[1739448],"version":"96.0a1","backout":true,"events":7},
     {"sha":"6421f4ca8a6680f5b4f413c77b4ed9c22fc743d8","date":"2021-11-11T07:16:58Z","subject":"Bug 1739448 - Implement a prototype WebGL-backed Canvas2D. r=gfx-reviewers,nical,jrmuizel","bugs":[1739448],"revision":"D130388","version":"96.0a1","events":7},
-    {"sha":"c98f60ad6a202aa40e16b88e7521ed4e65b89337","date":"2021-11-11T11:14:13Z","subject":"Bug 1739925 - Add a foreground color to attention selection. r=jfkthame","bugs":[1739925],"revision":"D130617","version":"96.0a1","events":5},
+    {"sha":"c98f60ad6a202aa40e16b88e7521ed4e65b89337","date":"2021-11-11T11:14:13Z","subject":"Bug 1739925 - Add a foreground color to attention selection. r=jfkthame","bugs":[1739925],"revision":"D130617","version":"96.0a1","events":10},
     {"sha":"49ea3357f455acc6cf6052673fae9ceb2513ebd7","date":"2021-11-12T04:59:07Z","subject":"Bug 1740819 - Turn off MR2 onboarding in Fx95 r=pdahiya","bugs":[1740819],"revision":"D131023","version":"96.0a1","events":1}
   ],
   "events": [
@@ -84,10 +84,15 @@
     {"commit":"6421f4ca8a6680f5b4f413c77b4ed9c22fc743d8","flag":"gfx.canvas.accelerated.min-size","source":"static-prefs","action":"added","after":[{"value":"128","type":"RelaxedAtomicInt32","mirror":"always"}]},
     {"commit":"6421f4ca8a6680f5b4f413c77b4ed9c22fc743d8","flag":"gfx.canvas.accelerated.shared-page-size","source":"static-prefs","action":"added","after":[{"value":"1024","type":"RelaxedAtomicUint32","mirror":"always"}]},
     {"commit":"c98f60ad6a202aa40e16b88e7521ed4e65b89337","flag":"ui.textSelectAttentionBackground","source":"all-js","action":"added","after":[{"value":"\"#38d878\"","type":"string","kind":"pref"}]},
+    {"commit":"c98f60ad6a202aa40e16b88e7521ed4e65b89337","flag":"ui.textSelectAttentionBackground","source":"lookandfeel","action":"added","after":[{"value":"","type":"color"}]},
     {"commit":"c98f60ad6a202aa40e16b88e7521ed4e65b89337","flag":"ui.textSelectAttentionForeground","source":"all-js","action":"added","after":[{"value":"\"#ffffff\"","type":"string","kind":"pref"}]},
+    {"commit":"c98f60ad6a202aa40e16b88e7521ed4e65b89337","flag":"ui.textSelectAttentionForeground","source":"lookandfeel","action":"added","after":[{"value":"","type":"color"}]},
     {"commit":"c98f60ad6a202aa40e16b88e7521ed4e65b89337","flag":"ui.textSelectBackgroundAttention","source":"all-js","action":"removed","before":[{"value":"\"#38d878\"","type":"string","kind":"pref"}]},
+    {"commit":"c98f60ad6a202aa40e16b88e7521ed4e65b89337","flag":"ui.textSelectBackgroundAttention","source":"lookandfeel","action":"removed","before":[{"value":"","type":"color"}]},
     {"commit":"c98f60ad6a202aa40e16b88e7521ed4e65b89337","flag":"ui.textSelectBackgroundDisabled","source":"all-js","action":"removed","before":[{"when":"!defined(XP_MACOSX)","value":"\"#b0b0b0\"","type":"string","kind":"pref"}]},
+    {"commit":"c98f60ad6a202aa40e16b88e7521ed4e65b89337","flag":"ui.textSelectBackgroundDisabled","source":"lookandfeel","action":"removed","before":[{"value":"","type":"color"}]},
     {"commit":"c98f60ad6a202aa40e16b88e7521ed4e65b89337","flag":"ui.textSelectDisabledBackground","source":"all-js","action":"added","after":[{"when":"!defined(XP_MACOSX)","value":"\"#b0b0b0\"","type":"string","kind":"pref"}]},
+    {"commit":"c98f60ad6a202aa40e16b88e7521ed4e65b89337","flag":"ui.textSelectDisabledBackground","source":"lookandfeel","action":"added","after":[{"value":"","type":"color"}]},
     {"commit":"49ea3357f455acc6cf6052673fae9ceb2513ebd7","flag":"browser.startup.upgradeDialog.enabled","source":"firefox-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["value"]}
   ]
 }

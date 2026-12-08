@@ -3,9 +3,13 @@
   "browser": "firefox",
   "week": "2008-W35",
   "commits": [
+    {"sha":"bcab7ee824a0cc79749025b510667f9863896719","date":"2008-08-28T09:55:43Z","subject":"Bug 449027: Support specifying application range for plugins in blocklist.xml. r=robstrong","bugs":[449027],"version":"3.1a2pre","events":1},
+    {"sha":"840405b0a454281cceb09aa64180c282bf1832a6","date":"2008-08-28T09:58:17Z","subject":"Backed out changeset 47db77d641d4 from bug 449027","bugs":[449027],"version":"3.1a2pre","backout":true,"events":1},
     {"sha":"850e6902e060c0d9737c4b129eb403f017d5a051","date":"2008-08-28T21:45:58Z","subject":"Bug 437954: change default downlaod directory to ~/Downloads, r=mfinkle","bugs":[437954],"events":1}
   ],
   "events": [
+    {"commit":"bcab7ee824a0cc79749025b510667f9863896719","flag":"extensions.blocklist.url","source":"firefox-js","action":"changed","before":[{"value":"\"https://addons.mozilla.org/blocklist/2/%APP_ID%/%APP_VERSION%/%PRODUCT%/%BUILD_ID%/%BUILD_TARGET%/%LOCALE%/%CHANNEL%/%OS_VERSION%/%DISTRIBUTION%/%DISTRIBUTION_VERSION%/\"","type":"string","kind":"pref"}],"after":[{"value":"\"https://addons.mozilla.org/blocklist/3/%APP_ID%/%APP_VERSION%/%PRODUCT%/%BUILD_ID%/%BUILD_TARGET%/%LOCALE%/%CHANNEL%/%OS_VERSION%/%DISTRIBUTION%/%DISTRIBUTION_VERSION%/\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"840405b0a454281cceb09aa64180c282bf1832a6","flag":"extensions.blocklist.url","source":"firefox-js","action":"changed","before":[{"value":"\"https://addons.mozilla.org/blocklist/3/%APP_ID%/%APP_VERSION%/%PRODUCT%/%BUILD_ID%/%BUILD_TARGET%/%LOCALE%/%CHANNEL%/%OS_VERSION%/%DISTRIBUTION%/%DISTRIBUTION_VERSION%/\"","type":"string","kind":"pref"}],"after":[{"value":"\"https://addons.mozilla.org/blocklist/2/%APP_ID%/%APP_VERSION%/%PRODUCT%/%BUILD_ID%/%BUILD_TARGET%/%LOCALE%/%CHANNEL%/%OS_VERSION%/%DISTRIBUTION%/%DISTRIBUTION_VERSION%/\"","type":"string","kind":"pref"}],"changes":["value"]},
     {"commit":"850e6902e060c0d9737c4b129eb403f017d5a051","flag":"browser.download.folderList","source":"xul-mobile-js","action":"changed","before":[{"value":"0","type":"int","kind":"pref"}],"after":[{"value":"1","type":"int","kind":"pref"}],"changes":["value"]}
   ]
 }

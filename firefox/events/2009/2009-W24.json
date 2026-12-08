@@ -5,11 +5,13 @@
   "commits": [
     {"sha":"8b2c1de05b79365e02a3cc76a793fba954325b79","date":"2009-06-09T17:55:14Z","subject":"Bug 492883: Add JavaScript error console to Fennec, r=mfinkle","bugs":[492883],"events":1},
     {"sha":"0369351097226ef2a43ad89ed842f74b266da5b2","date":"2009-06-09T17:59:02Z","subject":"Bug 492883: (default preference to false)","bugs":[492883],"events":1},
-    {"sha":"c5c2f8c75b0acd0c1f430a04abb13ec42036a574","date":"2009-06-11T17:08:56Z","subject":"Bug 491541 - changes default value of http.keep-alive.timeout from 300 to 115.  r=jduell, sr=bzbarsky","bugs":[491541],"version":"3.6a1pre","events":1}
+    {"sha":"c5c2f8c75b0acd0c1f430a04abb13ec42036a574","date":"2009-06-11T17:08:56Z","subject":"Bug 491541 - changes default value of http.keep-alive.timeout from 300 to 115.  r=jduell, sr=bzbarsky","bugs":[491541],"version":"3.6a1pre","events":1},
+    {"sha":"023b1ebe4175b22de9b85217c831b7da45fcc060","date":"2009-06-14T21:58:14Z","subject":"Bug 496454. Introduce menubar text system color, and use it with GTK. r=roc","bugs":[496454],"version":"3.6a1pre","events":1}
   ],
   "events": [
     {"commit":"8b2c1de05b79365e02a3cc76a793fba954325b79","flag":"browser.console.showInPanel","source":"xul-mobile-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
     {"commit":"0369351097226ef2a43ad89ed842f74b266da5b2","flag":"browser.console.showInPanel","source":"xul-mobile-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["value"]},
-    {"commit":"c5c2f8c75b0acd0c1f430a04abb13ec42036a574","flag":"network.http.keep-alive.timeout","source":"all-js","action":"changed","before":[{"value":"300","type":"int","kind":"pref"}],"after":[{"value":"115","type":"int","kind":"pref"}],"changes":["value"]}
+    {"commit":"c5c2f8c75b0acd0c1f430a04abb13ec42036a574","flag":"network.http.keep-alive.timeout","source":"all-js","action":"changed","before":[{"value":"300","type":"int","kind":"pref"}],"after":[{"value":"115","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"023b1ebe4175b22de9b85217c831b7da45fcc060","flag":"ui.-moz_menubartext","source":"lookandfeel","action":"added","after":[{"value":"","type":"color"}]}
   ]
 }

@@ -3,10 +3,13 @@
   "browser": "firefox",
   "week": "2002-W32",
   "commits": [
-    {"sha":"4f2dfbaedc4b6b1aff51334a7932a7d25938e82b","date":"2002-08-07T09:16:39Z","subject":"Bug 160806.  Removing Netscape only prefs from Mozilla.","bugs":[160806],"events":2}
+    {"sha":"4f2dfbaedc4b6b1aff51334a7932a7d25938e82b","date":"2002-08-07T09:16:39Z","subject":"Bug 160806.  Removing Netscape only prefs from Mozilla.","bugs":[160806],"events":2},
+    {"sha":"9d3a8c6114d423078914c9da7c528f2c5fa15e3a","date":"2002-08-10T08:15:30Z","subject":"Bug 158754. Allow type ahead find to change selection color, and show caret with selection. r=akkana, sr=jst","bugs":[158754],"events":2}
   ],
   "events": [
     {"commit":"4f2dfbaedc4b6b1aff51334a7932a7d25938e82b","flag":"browser.toolbars.showbutton.mynetscape","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
-    {"commit":"4f2dfbaedc4b6b1aff51334a7932a7d25938e82b","flag":"browser.toolbars.showbutton.net2phone","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]}
+    {"commit":"4f2dfbaedc4b6b1aff51334a7932a7d25938e82b","flag":"browser.toolbars.showbutton.net2phone","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"9d3a8c6114d423078914c9da7c528f2c5fa15e3a","flag":"ui.textSelectBackgroundAttention","source":"lookandfeel","action":"added","after":[{"value":"","type":"color"}]},
+    {"commit":"9d3a8c6114d423078914c9da7c528f2c5fa15e3a","flag":"ui.textSelectBackgroundDisabled","source":"lookandfeel","action":"added","after":[{"value":"","type":"color"}]}
   ]
 }

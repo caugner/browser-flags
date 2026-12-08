@@ -28,7 +28,8 @@
     {"sha":"b50133b751ad443266de4b5a5f7cae45e9e831d4","date":"2021-04-01T18:01:47Z","subject":"Bug 1701232 - Enable HTTP/3 on Android r=preferences-reviewers,necko-reviewers,kershaw","bugs":[1701232],"revision":"D109891","version":"89.0a1","events":1},
     {"sha":"787f35839aff46a0824b73a41859a577d7a3b4cb","date":"2021-04-01T18:16:25Z","subject":"Bug 740148 - Allow toolbar autohide in fullscreen on macOS, but disable it by default. r=mac-reviewers,mstange,bradwerth","bugs":[740148],"revision":"D110573","version":"89.0a1","events":1},
     {"sha":"20d6d4223e35ac0497e76afaf83eb76122081aa3","date":"2021-04-01T22:11:25Z","subject":"Bug 1644397 - [devtools] Create tab targets on process change via the Watcher Actor. r=nchevobbe","bugs":[1644397],"revision":"D105544","version":"89.0a1","events":1},
-    {"sha":"9f247b6c16a7505819fad91c85bd539210f89893","date":"2021-04-02T16:34:34Z","subject":"Bug 1702756 - Move some hardcoded colors out of native code. r=mstange","bugs":[1702756],"revision":"D110674","version":"89.0a1","events":4}
+    {"sha":"9f247b6c16a7505819fad91c85bd539210f89893","date":"2021-04-02T16:34:34Z","subject":"Bug 1702756 - Move some hardcoded colors out of native code. r=mstange","bugs":[1702756],"revision":"D110674","version":"89.0a1","events":4},
+    {"sha":"2bda7e9bd095a35efeb8f372f6851de76993c462","date":"2021-04-02T16:34:35Z","subject":"Bug 1702756 - Refactor nsXPLookAndFeel's caching setup to be more consistent. r=mstange","bugs":[1702756],"revision":"D110675","version":"89.0a1","events":25}
   ],
   "events": [
     {"commit":"d35501b81c77365756e2a81840a0cd0ed9aae561","flag":"network.cookie.cookieBehavior.pbmode","source":"android-mobile-js","action":"added","after":[{"value":"4","type":"int","kind":"pref"}]},
@@ -72,6 +73,31 @@
     {"commit":"9f247b6c16a7505819fad91c85bd539210f89893","flag":"ui.textHighlightBackground","source":"all-js","action":"added","after":[{"value":"\"#ef0fff\"","type":"string","kind":"pref"}]},
     {"commit":"9f247b6c16a7505819fad91c85bd539210f89893","flag":"ui.textHighlightForeground","source":"all-js","action":"added","after":[{"value":"\"#ffffff\"","type":"string","kind":"pref"}]},
     {"commit":"9f247b6c16a7505819fad91c85bd539210f89893","flag":"ui.textSelectBackgroundAttention","source":"all-js","action":"added","after":[{"value":"\"#38d878\"","type":"string","kind":"pref"}]},
-    {"commit":"9f247b6c16a7505819fad91c85bd539210f89893","flag":"ui.textSelectBackgroundDisabled","source":"all-js","action":"added","after":[{"when":"!defined(XP_MACOSX)","value":"\"#b0b0b0\"","type":"string","kind":"pref"}]}
+    {"commit":"9f247b6c16a7505819fad91c85bd539210f89893","flag":"ui.textSelectBackgroundDisabled","source":"all-js","action":"added","after":[{"when":"!defined(XP_MACOSX)","value":"\"#b0b0b0\"","type":"string","kind":"pref"}]},
+    {"commit":"2bda7e9bd095a35efeb8f372f6851de76993c462","flag":"ui.GtkCSDCloseButtonPosition","source":"lookandfeel","action":"added","after":[{"value":"","type":"int"}]},
+    {"commit":"2bda7e9bd095a35efeb8f372f6851de76993c462","flag":"ui.GtkCSDMaximizeButtonPosition","source":"lookandfeel","action":"added","after":[{"value":"","type":"int"}]},
+    {"commit":"2bda7e9bd095a35efeb8f372f6851de76993c462","flag":"ui.GtkCSDMinimizeButtonPosition","source":"lookandfeel","action":"added","after":[{"value":"","type":"int"}]},
+    {"commit":"2bda7e9bd095a35efeb8f372f6851de76993c462","flag":"ui.GtkCSDReversedPlacement","source":"lookandfeel","action":"added","after":[{"value":"","type":"int"}]},
+    {"commit":"2bda7e9bd095a35efeb8f372f6851de76993c462","flag":"ui.allowOverlayScrollbarsOverlap","source":"lookandfeel","action":"added","after":[{"value":"","type":"int"}]},
+    {"commit":"2bda7e9bd095a35efeb8f372f6851de76993c462","flag":"ui.chosenMenuItemsShouldBlink","source":"lookandfeel","action":"added","after":[{"value":"","type":"int"}]},
+    {"commit":"2bda7e9bd095a35efeb8f372f6851de76993c462","flag":"ui.dwmCompositor","source":"lookandfeel","action":"added","after":[{"value":"","type":"int"}]},
+    {"commit":"2bda7e9bd095a35efeb8f372f6851de76993c462","flag":"ui.macBigSurTheme","source":"lookandfeel","action":"added","after":[{"value":"","type":"int"}]},
+    {"commit":"2bda7e9bd095a35efeb8f372f6851de76993c462","flag":"ui.macGraphiteTheme","source":"lookandfeel","action":"added","after":[{"value":"","type":"int"}]},
+    {"commit":"2bda7e9bd095a35efeb8f372f6851de76993c462","flag":"ui.menuBarDrag","source":"lookandfeel","action":"added","after":[{"value":"","type":"int"}]},
+    {"commit":"2bda7e9bd095a35efeb8f372f6851de76993c462","flag":"ui.operatingSystemVersionIdentifier","source":"lookandfeel","action":"added","after":[{"value":"","type":"int"}]},
+    {"commit":"2bda7e9bd095a35efeb8f372f6851de76993c462","flag":"ui.scrollButtonLeftMouseButtonAction","source":"lookandfeel","action":"added","after":[{"value":"","type":"int"}]},
+    {"commit":"2bda7e9bd095a35efeb8f372f6851de76993c462","flag":"ui.scrollButtonMiddleMouseButtonAction","source":"lookandfeel","action":"added","after":[{"value":"","type":"int"}]},
+    {"commit":"2bda7e9bd095a35efeb8f372f6851de76993c462","flag":"ui.scrollButtonRightMouseButtonAction","source":"lookandfeel","action":"added","after":[{"value":"","type":"int"}]},
+    {"commit":"2bda7e9bd095a35efeb8f372f6851de76993c462","flag":"ui.scrollSliderStyle","source":"lookandfeel","action":"added","after":[{"value":"","type":"int"}]},
+    {"commit":"2bda7e9bd095a35efeb8f372f6851de76993c462","flag":"ui.selectTextfieldsOnKeyFocus","source":"lookandfeel","action":"added","after":[{"value":"","type":"int"}]},
+    {"commit":"2bda7e9bd095a35efeb8f372f6851de76993c462","flag":"ui.swipeAnimationEnabled","source":"lookandfeel","action":"added","after":[{"value":"","type":"int"}]},
+    {"commit":"2bda7e9bd095a35efeb8f372f6851de76993c462","flag":"ui.systemHorizontalScrollbarHeight","source":"lookandfeel","action":"added","after":[{"value":"","type":"int"}]},
+    {"commit":"2bda7e9bd095a35efeb8f372f6851de76993c462","flag":"ui.systemVerticalScrollbarWidth","source":"lookandfeel","action":"added","after":[{"value":"","type":"int"}]},
+    {"commit":"2bda7e9bd095a35efeb8f372f6851de76993c462","flag":"ui.textScaleFactor","source":"lookandfeel","action":"added","after":[{"value":"","type":"float"}]},
+    {"commit":"2bda7e9bd095a35efeb8f372f6851de76993c462","flag":"ui.windowsAccentColorInTitlebar","source":"lookandfeel","action":"added","after":[{"value":"","type":"int"}]},
+    {"commit":"2bda7e9bd095a35efeb8f372f6851de76993c462","flag":"ui.windowsClassic","source":"lookandfeel","action":"added","after":[{"value":"","type":"int"}]},
+    {"commit":"2bda7e9bd095a35efeb8f372f6851de76993c462","flag":"ui.windowsDefaultTheme","source":"lookandfeel","action":"added","after":[{"value":"","type":"int"}]},
+    {"commit":"2bda7e9bd095a35efeb8f372f6851de76993c462","flag":"ui.windowsGlass","source":"lookandfeel","action":"added","after":[{"value":"","type":"int"}]},
+    {"commit":"2bda7e9bd095a35efeb8f372f6851de76993c462","flag":"ui.windowsThemeIdentifier","source":"lookandfeel","action":"added","after":[{"value":"","type":"int"}]}
   ]
 }

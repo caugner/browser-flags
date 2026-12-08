@@ -21,7 +21,7 @@
     {"sha":"d7239986b00cfb8423a3301682f13f8824f6ab0a","date":"2024-08-16T09:13:25Z","subject":"Bug 1768724 - Part 2: Add MS SSO Authority List and Initialize MicrosoftEntraSSOUtils r=necko-reviewers,kershaw","bugs":[1768724],"revision":"D216560","version":"131.0a1","events":3},
     {"sha":"d80357e6a845814c2a227f7f8dc39ba4d7ed54cd","date":"2024-08-16T10:08:16Z","subject":"Backed out changeset 2822f96450d4 (bug 1913104) for causing dt failures @ browser_rules_container-queries.js CLOSED TREE","bugs":[1913104],"version":"131.0a1","backout":true,"events":1},
     {"sha":"ff976fb221cb17c7bec216b8ca2cfa3d913a19a1","date":"2024-08-16T12:16:27Z","subject":"Bug 1851024 - stop syncing the general.smoothScroll pref. r=skhamis,sync-reviewers","bugs":[1851024],"revision":"D219246","version":"131.0a1","events":1},
-    {"sha":"b0608ef1b9f28da51a80ef01dc8bd70c405619ed","date":"2024-08-16T12:48:28Z","subject":"Bug 1913104 - Remove X11 mask code. r=stransky,desktop-theme-reviewers,dao","bugs":[1913104],"revision":"D219141","version":"131.0a1","events":1},
+    {"sha":"b0608ef1b9f28da51a80ef01dc8bd70c405619ed","date":"2024-08-16T12:48:28Z","subject":"Bug 1913104 - Remove X11 mask code. r=stransky,desktop-theme-reviewers,dao","bugs":[1913104],"revision":"D219141","version":"131.0a1","events":2},
     {"sha":"ab5daa32cb7a3c2d72211e74c0c7cb20e0edc015","date":"2024-08-16T16:32:31Z","subject":"Bug 1906318 - Change the idle timeout for evaluating backup creation to 15 seconds. r=backup-reviewers,kpatenio","bugs":[1906318],"revision":"D218998","version":"131.0a1","events":1}
   ],
   "events": [
@@ -54,6 +54,7 @@
     {"commit":"d7239986b00cfb8423a3301682f13f8824f6ab0a","flag":"network.microsoft-sso-authority-list","source":"static-prefs","action":"added","after":[{"value":"\"login.microsoft.com, login.microsoftonline.com, sts.windows.net, login.partner.microsoftonline.cn, login.chinacloudapi.cn, login.microsoftonline.us, login-us.microsoftonline.com\"","type":"String","mirror":"never"}]},
     {"commit":"d80357e6a845814c2a227f7f8dc39ba4d7ed54cd","flag":"widget.titlebar-x11-use-shape-mask","source":"all-js","action":"added","after":[{"when":"defined(MOZ_WIDGET_GTK)","value":"false","type":"bool","kind":"pref"}]},
     {"commit":"ff976fb221cb17c7bec216b8ca2cfa3d913a19a1","flag":"services.sync.prefs.sync.general.smoothScroll","source":"firefox-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"b0608ef1b9f28da51a80ef01dc8bd70c405619ed","flag":"ui.GtkCSDTransparencyAvailable","source":"lookandfeel","action":"added","after":[{"value":"","type":"int"}]},
     {"commit":"b0608ef1b9f28da51a80ef01dc8bd70c405619ed","flag":"widget.titlebar-x11-use-shape-mask","source":"all-js","action":"removed","before":[{"when":"defined(MOZ_WIDGET_GTK)","value":"false","type":"bool","kind":"pref"}]},
     {"commit":"ab5daa32cb7a3c2d72211e74c0c7cb20e0edc015","flag":"browser.backup.scheduled.idle-threshold-seconds","source":"firefox-js","action":"changed","before":[{"value":"300","type":"int","kind":"pref"}],"after":[{"value":"15","type":"int","kind":"pref"}],"changes":["value"]}
   ]

@@ -3,13 +3,19 @@
   "browser": "firefox",
   "week": "2003-W11",
   "commits": [
-    {"sha":"1903b611bdee7af970379037fa0a1a6954257068","date":"2003-03-13T08:11:20Z","subject":"update some prefs from mozilla all.js","bugs":[],"events":5}
+    {"sha":"1903b611bdee7af970379037fa0a1a6954257068","date":"2003-03-13T08:11:20Z","subject":"update some prefs from mozilla all.js","bugs":[],"events":5},
+    {"sha":"215328091882275162a34475ead6db6649ef3453","date":"2003-03-16T23:26:31Z","subject":"Fix for bug 117954. Auto-close springloaded folders except the destination","bugs":[117954],"events":5}
   ],
   "events": [
     {"commit":"1903b611bdee7af970379037fa0a1a6954257068","flag":"accessibility.typeaheadfind.autostart","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
     {"commit":"1903b611bdee7af970379037fa0a1a6954257068","flag":"accessibility.typeaheadfind.enablesound","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
     {"commit":"1903b611bdee7af970379037fa0a1a6954257068","flag":"accessibility.typeaheadfind.enabletimeout","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
     {"commit":"1903b611bdee7af970379037fa0a1a6954257068","flag":"general.useragent.misc","source":"firefox-js","action":"changed","before":[{"value":"\"rv:1.3b\"","type":"string","kind":"pref"}],"after":[{"value":"\"rv:1.4a\"","type":"string","kind":"pref"}],"changes":["value"]},
-    {"commit":"1903b611bdee7af970379037fa0a1a6954257068","flag":"network.http.redirection-limit","source":"firefox-js","action":"changed","before":[{"value":"10","type":"int","kind":"pref"}],"after":[{"value":"20","type":"int","kind":"pref"}],"changes":["value"]}
+    {"commit":"1903b611bdee7af970379037fa0a1a6954257068","flag":"network.http.redirection-limit","source":"firefox-js","action":"changed","before":[{"value":"10","type":"int","kind":"pref"}],"after":[{"value":"20","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"215328091882275162a34475ead6db6649ef3453","flag":"ui.treeCloseDelay","source":"lookandfeel","action":"added","after":[{"value":"","type":"int"}]},
+    {"commit":"215328091882275162a34475ead6db6649ef3453","flag":"ui.treeLazyScrollDelay","source":"lookandfeel","action":"added","after":[{"value":"","type":"int"}]},
+    {"commit":"215328091882275162a34475ead6db6649ef3453","flag":"ui.treeOpenDelay","source":"lookandfeel","action":"added","after":[{"value":"","type":"int"}]},
+    {"commit":"215328091882275162a34475ead6db6649ef3453","flag":"ui.treeScrollDelay","source":"lookandfeel","action":"added","after":[{"value":"","type":"int"}]},
+    {"commit":"215328091882275162a34475ead6db6649ef3453","flag":"ui.treeScrollLinesMax","source":"lookandfeel","action":"added","after":[{"value":"","type":"int"}]}
   ]
 }

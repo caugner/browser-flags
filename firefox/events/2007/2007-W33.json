@@ -5,12 +5,17 @@
   "commits": [
     {"sha":"c99ea940d9a7115469a0e3cbaa5b70b6ace2b88b","date":"2007-08-15T06:52:00Z","subject":"Bug 347363 - Implement smooth scroll for the tab bar. Patch by Michael Ventnor <[email]> and Dao Gottwald <[email]>, r=enndeakin ui-r=beltzner","bugs":[347363],"version":"3.0a8pre","events":1},
     {"sha":"5ff172683908268ff777ed3db3d4f9f8a15f9efa","date":"2007-08-15T18:24:33Z","subject":"Bug 341341 - automatically update installed microsummary generators. r=myk","bugs":[341341],"version":"3.0a8pre","events":2},
+    {"sha":"0379dfac7f51eef6624a4194bcff2f080737f8ae","date":"2007-08-16T20:35:18Z","subject":"Bug 367614 [Win Only] The composition string for IME should have dashed underline r+sr+a=roc","bugs":[367614],"version":"3.0a8pre","events":4},
     {"sha":"a9d0fad5981ef85ea2604360aa9a1cda8497a0c1","date":"2007-08-17T22:19:08Z","subject":"Bug 392362 - Make a pref to control the number of days for which we display download history.  Patch by Edward Lee <[email]>.  r=sdwilsh","bugs":[392362],"version":"3.0a8pre","events":1}
   ],
   "events": [
     {"commit":"c99ea940d9a7115469a0e3cbaa5b70b6ace2b88b","flag":"toolkit.scrollbox.smoothScroll","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
     {"commit":"5ff172683908268ff777ed3db3d4f9f8a15f9efa","flag":"browser.microsummary.enabled","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
     {"commit":"5ff172683908268ff777ed3db3d4f9f8a15f9efa","flag":"browser.microsummary.updateGenerators","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"0379dfac7f51eef6624a4194bcff2f080737f8ae","flag":"ui.IMEConvertedTextUnderlineStyle","source":"lookandfeel","action":"added","after":[{"value":"","type":"int"}]},
+    {"commit":"0379dfac7f51eef6624a4194bcff2f080737f8ae","flag":"ui.IMERawInputUnderlineStyle","source":"lookandfeel","action":"added","after":[{"value":"","type":"int"}]},
+    {"commit":"0379dfac7f51eef6624a4194bcff2f080737f8ae","flag":"ui.IMESelectedConvertedTextUnderlineStyle","source":"lookandfeel","action":"added","after":[{"value":"","type":"int"}]},
+    {"commit":"0379dfac7f51eef6624a4194bcff2f080737f8ae","flag":"ui.IMESelectedRawTextUnderlineStyle","source":"lookandfeel","action":"added","after":[{"value":"","type":"int"}]},
     {"commit":"a9d0fad5981ef85ea2604360aa9a1cda8497a0c1","flag":"browser.download.manager.displayedHistoryDays","source":"firefox-js","action":"added","after":[{"value":"7","type":"int","kind":"pref"}]}
   ]
 }

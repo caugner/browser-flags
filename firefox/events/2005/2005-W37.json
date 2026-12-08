@@ -6,6 +6,7 @@
     {"sha":"50db1f94568db717655237a0af2f20500ae39057","date":"2005-09-14T03:38:40Z","subject":"Add a global limit to the number of cached content viewers that scales with the amount of physical memory.  Patch by Marria Nazif <[email]>.  Bug 292965, r=biesi, sr=me.","bugs":[292965],"version":"1.6a1","events":2},
     {"sha":"b9d5a8d626a7244323d05f0e2a4ac12c539c5690","date":"2005-09-14T07:28:05Z","subject":"Backing out 292965 until Tp regression is understood.","bugs":[],"version":"1.6a1","backout":true,"events":2},
     {"sha":"8e172f8e765092e66223c0eab4ccc10542b7e45c","date":"2005-09-16T11:52:56Z","subject":"Build alerts service on non-Win32 platforms (gtk1/2). Bug 305375, r=bsmedberg, patch by Jens Bannmann","bugs":[305375],"version":"1.6a1","events":1},
+    {"sha":"849831092455f2ebd7377ce282ab6d2934c3cf2e","date":"2005-09-17T11:34:27Z","subject":"Bug 307396 Add IME selection colors and Underline height (nsILookAndFeel) r+sr=roc","bugs":[307396],"version":"1.6a1","events":13},
     {"sha":"368baa0693523c5fed3f603ed61b558afe825d55","date":"2005-09-17T19:51:21Z","subject":"Bug 219532: Add pref to make search bar results always open in a new tab, patch by Chris Butcher <[email]>, r=mconnor","bugs":[219532],"version":"1.6a1","events":1}
   ],
   "events": [
@@ -14,6 +15,19 @@
     {"commit":"b9d5a8d626a7244323d05f0e2a4ac12c539c5690","flag":"browser.sessionhistory.max_total_viewers","source":"all-js","action":"removed","before":[{"value":"-1","type":"int","kind":"pref"}]},
     {"commit":"b9d5a8d626a7244323d05f0e2a4ac12c539c5690","flag":"browser.sessionhistory.max_viewers","source":"firefox-js","action":"added","after":[{"value":"3","type":"int","kind":"pref"}]},
     {"commit":"8e172f8e765092e66223c0eab4ccc10542b7e45c","flag":"browser.download.manager.showAlertOnComplete","source":"firefox-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"when":"!defined(XP_WIN)","value":"false","type":"bool","kind":"pref"},{"when":"defined(XP_WIN)","value":"true","type":"bool","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"849831092455f2ebd7377ce282ab6d2934c3cf2e","flag":"ui.IMEConvertedTextBackground","source":"lookandfeel","action":"added","after":[{"value":"","type":"color"}]},
+    {"commit":"849831092455f2ebd7377ce282ab6d2934c3cf2e","flag":"ui.IMEConvertedTextForeground","source":"lookandfeel","action":"added","after":[{"value":"","type":"color"}]},
+    {"commit":"849831092455f2ebd7377ce282ab6d2934c3cf2e","flag":"ui.IMEConvertedTextUnderline","source":"lookandfeel","action":"added","after":[{"value":"","type":"color"}]},
+    {"commit":"849831092455f2ebd7377ce282ab6d2934c3cf2e","flag":"ui.IMERawInputBackground","source":"lookandfeel","action":"added","after":[{"value":"","type":"color"}]},
+    {"commit":"849831092455f2ebd7377ce282ab6d2934c3cf2e","flag":"ui.IMERawInputForeground","source":"lookandfeel","action":"added","after":[{"value":"","type":"color"}]},
+    {"commit":"849831092455f2ebd7377ce282ab6d2934c3cf2e","flag":"ui.IMERawInputUnderline","source":"lookandfeel","action":"added","after":[{"value":"","type":"color"}]},
+    {"commit":"849831092455f2ebd7377ce282ab6d2934c3cf2e","flag":"ui.IMESelectedConvertedTextBackground","source":"lookandfeel","action":"added","after":[{"value":"","type":"color"}]},
+    {"commit":"849831092455f2ebd7377ce282ab6d2934c3cf2e","flag":"ui.IMESelectedConvertedTextForeground","source":"lookandfeel","action":"added","after":[{"value":"","type":"color"}]},
+    {"commit":"849831092455f2ebd7377ce282ab6d2934c3cf2e","flag":"ui.IMESelectedConvertedTextUnderline","source":"lookandfeel","action":"added","after":[{"value":"","type":"color"}]},
+    {"commit":"849831092455f2ebd7377ce282ab6d2934c3cf2e","flag":"ui.IMESelectedRawTextBackground","source":"lookandfeel","action":"added","after":[{"value":"","type":"color"}]},
+    {"commit":"849831092455f2ebd7377ce282ab6d2934c3cf2e","flag":"ui.IMESelectedRawTextForeground","source":"lookandfeel","action":"added","after":[{"value":"","type":"color"}]},
+    {"commit":"849831092455f2ebd7377ce282ab6d2934c3cf2e","flag":"ui.IMESelectedRawTextUnderline","source":"lookandfeel","action":"added","after":[{"value":"","type":"color"}]},
+    {"commit":"849831092455f2ebd7377ce282ab6d2934c3cf2e","flag":"ui.IMEUnderlineRelativeSize","source":"lookandfeel","action":"added","after":[{"value":"","type":"float"}]},
     {"commit":"368baa0693523c5fed3f603ed61b558afe825d55","flag":"browser.search.openintab","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]}
   ]
 }

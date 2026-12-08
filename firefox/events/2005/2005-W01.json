@@ -3,9 +3,10 @@
   "browser": "firefox",
   "week": "2005-W01",
   "commits": [
-    {"sha":"4020935f5a77eb153bf1818b4e277c6eec87e8d6","date":"2005-01-06T23:41:52Z","subject":"Bug 187508 Follow \"full keyboard access\" setting in System Preferences for tabbing navigation","bugs":[187508],"version":"1.0+","events":1}
+    {"sha":"4020935f5a77eb153bf1818b4e277c6eec87e8d6","date":"2005-01-06T23:41:52Z","subject":"Bug 187508 Follow \"full keyboard access\" setting in System Preferences for tabbing navigation","bugs":[187508],"version":"1.0+","events":2}
   ],
   "events": [
-    {"commit":"4020935f5a77eb153bf1818b4e277c6eec87e8d6","flag":"accessibility.tabfocus","source":"all-js","action":"changed","before":[{"value":"7","type":"int","kind":"pref"},{"when":"defined(XP_MACOSX)","value":"1","type":"int","kind":"pref"}],"after":[{"when":"!defined(XP_MACOSX)","value":"7","type":"int","kind":"pref"}],"changes":["condition","value"]}
+    {"commit":"4020935f5a77eb153bf1818b4e277c6eec87e8d6","flag":"accessibility.tabfocus","source":"all-js","action":"changed","before":[{"value":"7","type":"int","kind":"pref"},{"when":"defined(XP_MACOSX)","value":"1","type":"int","kind":"pref"}],"after":[{"when":"!defined(XP_MACOSX)","value":"7","type":"int","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"4020935f5a77eb153bf1818b4e277c6eec87e8d6","flag":"accessibility.tabfocus","source":"lookandfeel","action":"added","after":[{"value":"","type":"int"}]}
   ]
 }

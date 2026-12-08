@@ -22,6 +22,7 @@
     {"id":"branding-nightly-js","label":"firefox-branding.js (nightly)","format":"prefs-js","tier":"extra","paths":["browser/branding/nightly/pref/firefox-branding.js"]},
     {"id":"branding-unofficial-js","label":"firefox-branding.js (unofficial)","format":"prefs-js","tier":"extra","paths":["browser/branding/unofficial/pref/firefox-branding.js"]},
     {"id":"backgroundtasks-js","label":"backgroundtasks.js","format":"prefs-js","tier":"extra","paths":["toolkit/components/backgroundtasks/defaults/backgroundtasks.js"]},
-    {"id":"backgroundtasks-browser-js","label":"backgroundtasks_browser.js","format":"prefs-js","tier":"extra","paths":["toolkit/components/backgroundtasks/defaults/backgroundtasks_browser.js"]}
+    {"id":"backgroundtasks-browser-js","label":"backgroundtasks_browser.js","format":"prefs-js","tier":"extra","paths":["toolkit/components/backgroundtasks/defaults/backgroundtasks_browser.js"]},
+    {"id":"lookandfeel","label":"nsXPLookAndFeel.cpp","format":"lookandfeel-cpp","tier":"extra","paths":["widget/nsXPLookAndFeel.cpp","widget/xpwidgets/nsXPLookAndFeel.cpp","widget/src/xpwidgets/nsXPLookAndFeel.cpp"]}
   ]
 }

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2000-W49",
+  "commits": [
+    {"sha":"0928ca8d63675b1da90e0458fa76645a532849ec","date":"2000-12-05T21:48:00Z","subject":"Fix 46174: widgets don't use Appearance Manager variation color in mac classic theme.  r=ben sr=blizzard","bugs":[],"events":5}
+  ],
+  "events": [
+    {"commit":"0928ca8d63675b1da90e0458fa76645a532849ec","flag":"ui.-moz-dragtargetzone","source":"lookandfeel","action":"added","after":[{"value":"","type":"color"}]},
+    {"commit":"0928ca8d63675b1da90e0458fa76645a532849ec","flag":"ui.-moz-mac-focusring","source":"lookandfeel","action":"added","after":[{"value":"","type":"color"}]},
+    {"commit":"0928ca8d63675b1da90e0458fa76645a532849ec","flag":"ui.-moz-mac-menuselect","source":"lookandfeel","action":"added","after":[{"value":"","type":"color"}]},
+    {"commit":"0928ca8d63675b1da90e0458fa76645a532849ec","flag":"ui.-moz-mac-menutextselect","source":"lookandfeel","action":"added","after":[{"value":"","type":"color"}]},
+    {"commit":"0928ca8d63675b1da90e0458fa76645a532849ec","flag":"ui.-moz-mac-menutextshadow","source":"lookandfeel","action":"added","after":[{"value":"","type":"color"}]}
+  ]
+}

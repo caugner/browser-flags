@@ -3,6 +3,9 @@
   "browser": "firefox",
   "week": "2025-W32",
   "commits": [
+    {"sha":"6bddb1feb8028ce6e08eddeab18b05bbb3ab0756","date":"2025-08-04T09:39:09Z","subject":"Bug 1980822 - Don't load gsettings in the content process. r=stransky,jfkthame","bugs":[1980822],"revision":"D259724","version":"143.0a1","events":1},
+    {"sha":"604dcd011346ac5c2777b624fc96dc76f926e25f","date":"2025-08-04T13:15:11Z","subject":"Revert \"Bug 1980822 - Modernize GSettings interface. r=stransky\" for causing xpcshell failures at test_ext_native_messaging_portal.js","bugs":[1980822],"version":"143.0a1","backout":true,"reverts":["5cac513efe8747db661e2a6e741d316a2bb334ff","6bddb1feb8028ce6e08eddeab18b05bbb3ab0756"],"events":1},
+    {"sha":"934c99be982ec9b781fd056118c175ed70f4984c","date":"2025-08-04T15:45:19Z","subject":"Bug 1980822 - Don't load gsettings in the content process. r=stransky,jfkthame","bugs":[1980822],"revision":"D259724","version":"143.0a1","events":1},
     {"sha":"9ec36eb17f60fd3103cd45eb0417b58ba8ab7bda","date":"2025-08-05T10:55:52Z","subject":"Bug 1935314 - Remove -moz-user-input CSS property r=emilio,devtools-reviewers,firefox-style-system-reviewers,nchevobbe","bugs":[1935314],"revision":"D259749","version":"143.0a1","events":1},
     {"sha":"987f3da17f64ad61c550804b1468c675c87b9684","date":"2025-08-05T13:10:02Z","subject":"Bug 1979415 - disable predictor on nightly and early beta r=acreskey,jesup,necko-reviewers","bugs":[1979415],"revision":"D258746","version":"143.0a1","events":2},
     {"sha":"b2dfdf0c8da2ba42ec60982ffe2bf5ce4f6bc48f","date":"2025-08-05T13:10:30Z","subject":"Bug 1981108 - enable dom.workers.throttling.enabled for Beta, r=smaug","bugs":[1981108],"revision":"D259932","version":"143.0a1","events":1},
@@ -32,6 +35,9 @@
     {"sha":"089bbc67db3c0efbfac137f7c458752306ab07ef","date":"2025-08-08T22:16:39Z","subject":"Bug 1980018 – Add promo card styles for sections layout. r=home-newtab-reviewers,fluent-reviewers,bolsson,nbarrett","bugs":[1980018],"revision":"D260347","version":"143.0a1","events":1}
   ],
   "events": [
+    {"commit":"6bddb1feb8028ce6e08eddeab18b05bbb3ab0756","flag":"ui.hourCycle","source":"lookandfeel","action":"added","after":[{"value":"","type":"int"}]},
+    {"commit":"604dcd011346ac5c2777b624fc96dc76f926e25f","flag":"ui.hourCycle","source":"lookandfeel","action":"removed","before":[{"value":"","type":"int"}]},
+    {"commit":"934c99be982ec9b781fd056118c175ed70f4984c","flag":"ui.hourCycle","source":"lookandfeel","action":"added","after":[{"value":"","type":"int"}]},
     {"commit":"9ec36eb17f60fd3103cd45eb0417b58ba8ab7bda","flag":"layout.css.moz-user-input.enabled","source":"static-prefs","action":"removed","before":[{"value":"false","type":"RelaxedAtomicBool","mirror":"always","meta":{"rust":"true"}}]},
     {"commit":"987f3da17f64ad61c550804b1468c675c87b9684","flag":"network.predictor.enable-prefetch","source":"static-prefs","action":"changed","before":[{"value":"@IS_EARLY_BETA_OR_EARLIER@","type":"bool","mirror":"always"}],"after":[{"value":"false","type":"bool","mirror":"always"}],"changes":["value"]},
     {"commit":"987f3da17f64ad61c550804b1468c675c87b9684","flag":"network.predictor.enabled","source":"static-prefs","action":"changed","before":[{"value":"true","type":"bool","mirror":"always"}],"after":[{"value":"false","type":"bool","mirror":"always"}],"changes":["value"]},

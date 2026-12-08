@@ -4,10 +4,12 @@
   "week": "2000-W40",
   "commits": [
     {"sha":"8b89cdd25bddb106d78f508dd77625e8dd4325fc","date":"2000-10-03T22:38:31Z","subject":"55030: By default, do not send user's email address as anon. FTP password. r=mstoltz, a=brendan","bugs":[],"events":1},
+    {"sha":"3a5f234b9b5aa109efc210794a39db87fddc6170","date":"2000-10-04T00:38:03Z","subject":"Fix for bug 53723 (gray form control on Linux).  r=pierre, ianh,","bugs":[53723],"events":1},
     {"sha":"22fcde476500e40d4feae734925d8f03a4b33bf6","date":"2000-10-04T02:57:25Z","subject":"bug 52674, changing url for privacy tutorial, r=dveditz,ben, a=verah,ben,dveditz,mcarlson,matt","bugs":[52674],"events":2}
   ],
   "events": [
     {"commit":"8b89cdd25bddb106d78f508dd77625e8dd4325fc","flag":"advanced.mailftp","source":"all-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"3a5f234b9b5aa109efc210794a39db87fddc6170","flag":"ui.-moz-field","source":"lookandfeel","action":"added","after":[{"value":"","type":"color"}]},
     {"commit":"22fcde476500e40d4feae734925d8f03a4b33bf6","flag":"wallet.TutorialFromMenu","source":"all-js","action":"added","after":[{"value":"\"chrome://navigator/locale/navigator.properties\"","type":"string","kind":"pref"}]},
     {"commit":"22fcde476500e40d4feae734925d8f03a4b33bf6","flag":"wallet.TutorialFromPrefs","source":"all-js","action":"added","after":[{"value":"\"chrome://navigator/locale/navigator.properties\"","type":"string","kind":"pref"}]}
   ]

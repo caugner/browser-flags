@@ -3,6 +3,7 @@
   "browser": "firefox",
   "week": "2017-W42",
   "commits": [
+    {"sha":"c19a40c1636a9133f2fa016bbb1966ded6bdf36f","date":"2017-10-16T06:57:59Z","subject":"Bug 1408838: Remove -moz-physical-home-button system metric. r=xidorn","bugs":[1408838],"version":"58.0a1","events":1},
     {"sha":"00449e43bdc90fb5dd3811219021bdecbb08b255","date":"2017-10-16T09:23:12Z","subject":"Bug 1408562 - Update Debugger frontend (10-13). r=jdescottes","bugs":[1408562],"version":"58.0a1","events":3},
     {"sha":"1b5503bd8a5e79711536b8d09d7f4b9d69c78140","date":"2017-10-16T14:58:09Z","subject":"Bug 1354730.  Disable named property object (aka global scope polluter) behavior for all Xrays.  r=kmag","bugs":[1354730],"version":"58.0a1","events":1},
     {"sha":"8710ee90fff33a72096267c1e0fd95dd10a34f09","date":"2017-10-16T14:58:09Z","subject":"Bug 1354730.  Disable named property object (aka global scope polluter) behavior for all Xrays.  r=kmag","bugs":[1354730],"version":"58.0a1","events":1},
@@ -15,6 +16,7 @@
     {"sha":"c81733beb1a1f3da7b43db4b94c94dde8c5c9d3c","date":"2017-10-17T08:40:55Z","subject":"Bug 1406962 - Remove GC config for unsupported ARMv6 mobuile devices r=snorp","bugs":[1406962],"version":"58.0a1","events":11},
     {"sha":"8fb809bc581ff6c92a96b6e964df26dd42b6c042","date":"2017-10-17T09:59:33Z","subject":"Bug 1402267 - Restart the SessionWorker each time there are failures reported as much as defined in the 'browser.sessionstore.max_write_failures' pref. r=ttaubert","bugs":[1402267],"version":"58.0a1","events":1},
     {"sha":"767337f7e0828cbbe84a0b987ebf46e7838078c8","date":"2017-10-17T12:06:45Z","subject":"Bug 1393691 - timeout connection if tls takes too long. r=mcmanus","bugs":[1393691],"version":"58.0a1","events":1},
+    {"sha":"dfdd4e8c66fc56caf3a5ce8e00ae3c12351f5a34","date":"2017-10-17T19:12:21Z","subject":"Bug 1409493 - Add CSD entries to LookAndFeel, r=jhorak","bugs":[1409493],"version":"58.0a1","events":4},
     {"sha":"7a18e99c7b841466d1ca6da4ff34d835c536a7e6","date":"2017-10-18T02:49:43Z","subject":"Backed out 2 changesets (bug 1407487) for Android and hazard build bustage and Linux webspeech test timeouts","bugs":[1407487],"version":"58.0a1","backout":true,"events":1},
     {"sha":"88545c059e5a103eeef58fc3e45cc3756a32893a","date":"2017-10-18T17:28:37Z","subject":"Bug 1410988 - Add a debug mode pref to emulate odd touchpad utils which give focus to window under mouse cursor when user tries to scroll the content r=jimm","bugs":[1410988],"version":"58.0a1","events":1},
     {"sha":"baab5402b4a371f7c2f67b95cb26538295cc3c51","date":"2017-10-18T20:12:48Z","subject":"Bug 1348087 Part 1 - Stop using nsIIncrementalDownload for application update. r=rstrong","bugs":[1348087],"version":"58.0a1","events":4},
@@ -29,6 +31,7 @@
     {"sha":"000fe4fb01dc5ba939c743ae13e0de8fdcf4b3e8","date":"2017-10-21T16:38:17Z","subject":"Bug 1406193 - Remove last remaining SocialAPI bits. r=dao","bugs":[1406193],"version":"58.0a1","events":4}
   ],
   "events": [
+    {"commit":"c19a40c1636a9133f2fa016bbb1966ded6bdf36f","flag":"ui.physicalHomeButton","source":"lookandfeel","action":"removed","before":[{"value":"","type":"int"}]},
     {"commit":"00449e43bdc90fb5dd3811219021bdecbb08b255","flag":"devtools.debugger.features.column-breakpoints","source":"devtools-debugger-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
     {"commit":"00449e43bdc90fb5dd3811219021bdecbb08b255","flag":"devtools.debugger.features.root","source":"devtools-debugger-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
     {"commit":"00449e43bdc90fb5dd3811219021bdecbb08b255","flag":"devtools.debugger.project-directory-root","source":"devtools-debugger-js","action":"added","after":[{"value":"\"\"","type":"string","kind":"pref"}]},
@@ -56,6 +59,10 @@
     {"commit":"c81733beb1a1f3da7b43db4b94c94dde8c5c9d3c","flag":"webgl.disabled","source":"android-mobile-js","action":"removed","before":[{"when":"defined(MOZ_PKG_SPECIAL)","value":"true","type":"bool","kind":"pref"}]},
     {"commit":"8fb809bc581ff6c92a96b6e964df26dd42b6c042","flag":"browser.sessionstore.max_write_failures","source":"firefox-js","action":"added","after":[{"value":"5","type":"int","kind":"pref"}]},
     {"commit":"767337f7e0828cbbe84a0b987ebf46e7838078c8","flag":"network.http.tls-handshake-timeout","source":"all-js","action":"added","after":[{"value":"30","type":"int","kind":"pref"}]},
+    {"commit":"dfdd4e8c66fc56caf3a5ce8e00ae3c12351f5a34","flag":"ui.GtkCSDAvailable","source":"lookandfeel","action":"added","after":[{"value":"","type":"int"}]},
+    {"commit":"dfdd4e8c66fc56caf3a5ce8e00ae3c12351f5a34","flag":"ui.GtkCSDCloseButton","source":"lookandfeel","action":"added","after":[{"value":"","type":"int"}]},
+    {"commit":"dfdd4e8c66fc56caf3a5ce8e00ae3c12351f5a34","flag":"ui.GtkCSDMaximizeButton","source":"lookandfeel","action":"added","after":[{"value":"","type":"int"}]},
+    {"commit":"dfdd4e8c66fc56caf3a5ce8e00ae3c12351f5a34","flag":"ui.GtkCSDMinimizeButton","source":"lookandfeel","action":"added","after":[{"value":"","type":"int"}]},
     {"commit":"7a18e99c7b841466d1ca6da4ff34d835c536a7e6","flag":"media.cubeb.sandbox","source":"all-js","action":"removed","before":[{"when":"defined(NIGHTLY_BUILD)","value":"true","type":"bool","kind":"pref"}]},
     {"commit":"88545c059e5a103eeef58fc3e45cc3756a32893a","flag":"mousewheel.debug.make_window_under_cursor_foreground","source":"all-js","action":"added","after":[{"when":"defined(XP_WIN)","value":"false","type":"bool","kind":"pref"}]},
     {"commit":"baab5402b4a371f7c2f67b95cb26538295cc3c51","flag":"app.update.download.backgroundInterval","source":"branding-aurora-js","action":"removed","before":[{"value":"0","type":"int","kind":"pref"}]},

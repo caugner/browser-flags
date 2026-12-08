@@ -39,6 +39,7 @@
     {"sha":"4fc600c49147f49c10010d0475e08af102185e01","date":"2013-09-14T01:14:42Z","subject":"Bug 914479 - Pref on AudioToolbox MP3 backend on OSX r=cpearce","bugs":[914479],"version":"26.0a1","events":1},
     {"sha":"918896345eb88a79dbad2733e172649907ccb6b0","date":"2013-09-14T02:49:00Z","subject":"Bug 912887 - [app manager] first run experience. r=ochameau","bugs":[912887],"version":"26.0a1","events":1},
     {"sha":"6cfb702817de1976fa63c05577e8e7bfc467784d","date":"2013-09-14T19:46:35Z","subject":"Bug 914182 - Hide Telephony API behind a pref except on B2G. r=vyang,khuey","bugs":[914182],"version":"26.0a1","events":2},
+    {"sha":"94b4ee0dc048e1b556a12a4dc0c1468e4b814136","date":"2013-09-14T22:44:50Z","subject":"Bug 916491 - Remove -moz-mac-alternateprimaryhighlight. r=mstange.","bugs":[916491],"version":"26.0a1","events":1},
     {"sha":"b9a0a25c4ee2153de0d8712f0c71e91d53af9075","date":"2013-09-15T06:26:18Z","subject":"Bug 892268 - Zoom devtools with Ctrl/Cmd +/-/0; r=dcamp","bugs":[892268],"version":"26.0a1","events":1},
     {"sha":"6e26b08f6daedfe08555cb29a6dc67466c454e4e","date":"2013-09-15T18:51:35Z","subject":"Bug 915526. Take into account display port and scroll port clamping in image visibility. r=roc f=kats","bugs":[915526],"version":"26.0a1","events":7}
   ],
@@ -136,6 +137,7 @@
     {"commit":"918896345eb88a79dbad2733e172649907ccb6b0","flag":"devtools.appmanager.firstrun","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
     {"commit":"6cfb702817de1976fa63c05577e8e7bfc467784d","flag":"dom.telephony.enabled","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
     {"commit":"6cfb702817de1976fa63c05577e8e7bfc467784d","flag":"dom.telephony.enabled","source":"b2g-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"94b4ee0dc048e1b556a12a4dc0c1468e4b814136","flag":"ui.-moz-mac-alternateprimaryhighlight","source":"lookandfeel","action":"removed","before":[{"value":"","type":"color"}]},
     {"commit":"b9a0a25c4ee2153de0d8712f0c71e91d53af9075","flag":"devtools.toolbox.zoomValue","source":"firefox-js","action":"added","after":[{"value":"\"1\"","type":"string","kind":"pref"}]},
     {"commit":"6e26b08f6daedfe08555cb29a6dc67466c454e4e","flag":"layout.imagevisibility.enabled","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
     {"commit":"6e26b08f6daedfe08555cb29a6dc67466c454e4e","flag":"layout.imagevisibility.numscrollportheights","source":"all-js","action":"added","after":[{"value":"1","type":"int","kind":"pref"}]},

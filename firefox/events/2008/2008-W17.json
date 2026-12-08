@@ -5,12 +5,24 @@
   "commits": [
     {"sha":"685fe527843a836bfab3ddf02991ed9265ec6119","date":"2008-04-22T20:00:19Z","subject":"Change \"Why was this site blocked?\" to use more detailed report page.  b=429697 r=gavin a=beltzner","bugs":[429697],"version":"3.0pre","events":1},
     {"sha":"ff67406e1d0e30d3d195d7706f36e9f79fe7775d","date":"2008-04-24T04:20:05Z","subject":"Bug 429531 - Location bar should show non-word-boundary matches below word-boundary matches. r=dietrich, ui-r=beltzner, b-ff3=beltzner, a1.9=beltzner","bugs":[429531],"version":"3.0pre","events":2},
+    {"sha":"5284136ad840a7bc693224338db1fb4e49049843","date":"2008-04-24T08:08:33Z","subject":"Bug 429188. Support CSS colors for 'odd tree row' and 'even tree row' on all platforms. patch by [email], r+sr=roc,r=gavin,a=beltzner","bugs":[429188],"version":"3.0pre","events":11},
     {"sha":"3463a993765ee4151351eaffdb83771561dd894a","date":"2008-04-25T17:10:02Z","subject":"Bug 430120: Update blocklist URL to include same info as update URL. r=robstrong, a=beltzner","bugs":[430120],"version":"3.0pre","events":1}
   ],
   "events": [
     {"commit":"685fe527843a836bfab3ddf02991ed9265ec6119","flag":"browser.safebrowsing.malware.reportURL","source":"firefox-js","action":"changed","before":[{"when":"defined(MOZ_SAFE_BROWSING)","value":"\"http://www.stopbadware.org/reports/container?source=@APP_UA_NAME@&version=@APP_VERSION@&reportname=\"","type":"string","kind":"pref"}],"after":[{"when":"defined(MOZ_SAFE_BROWSING)","value":"\"http://safebrowsing.clients.google.com/safebrowsing/diagnostic?client=%NAME%&hl=%LOCALE%&site=\"","type":"string","kind":"pref"}],"changes":["value"]},
     {"commit":"ff67406e1d0e30d3d195d7706f36e9f79fe7775d","flag":"browser.urlbar.matchBehavior","source":"firefox-js","action":"added","after":[{"value":"1","type":"int","kind":"pref"}]},
     {"commit":"ff67406e1d0e30d3d195d7706f36e9f79fe7775d","flag":"browser.urlbar.matchOnWordBoundary","source":"firefox-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"5284136ad840a7bc693224338db1fb4e49049843","flag":"ui.-moz-buttonhoverface","source":"lookandfeel","action":"added","after":[{"value":"","type":"color"}]},
+    {"commit":"5284136ad840a7bc693224338db1fb4e49049843","flag":"ui.-moz-cellhighlight","source":"lookandfeel","action":"added","after":[{"value":"","type":"color"}]},
+    {"commit":"5284136ad840a7bc693224338db1fb4e49049843","flag":"ui.-moz-mac-alternateprimaryhighlight","source":"lookandfeel","action":"added","after":[{"value":"","type":"color"}]},
+    {"commit":"5284136ad840a7bc693224338db1fb4e49049843","flag":"ui.-moz-mac-secondaryhighlight","source":"lookandfeel","action":"added","after":[{"value":"","type":"color"}]},
+    {"commit":"5284136ad840a7bc693224338db1fb4e49049843","flag":"ui.-moz_buttonhovertext","source":"lookandfeel","action":"added","after":[{"value":"","type":"color"}]},
+    {"commit":"5284136ad840a7bc693224338db1fb4e49049843","flag":"ui.-moz_cellhighlighttext","source":"lookandfeel","action":"added","after":[{"value":"","type":"color"}]},
+    {"commit":"5284136ad840a7bc693224338db1fb4e49049843","flag":"ui.-moz_eventreerow","source":"lookandfeel","action":"added","after":[{"value":"","type":"color"}]},
+    {"commit":"5284136ad840a7bc693224338db1fb4e49049843","flag":"ui.-moz_menubarhovertext","source":"lookandfeel","action":"added","after":[{"value":"","type":"color"}]},
+    {"commit":"5284136ad840a7bc693224338db1fb4e49049843","flag":"ui.-moz_menuhover","source":"lookandfeel","action":"added","after":[{"value":"","type":"color"}]},
+    {"commit":"5284136ad840a7bc693224338db1fb4e49049843","flag":"ui.-moz_menuhovertext","source":"lookandfeel","action":"added","after":[{"value":"","type":"color"}]},
+    {"commit":"5284136ad840a7bc693224338db1fb4e49049843","flag":"ui.-moz_oddtreerow","source":"lookandfeel","action":"added","after":[{"value":"","type":"color"}]},
     {"commit":"3463a993765ee4151351eaffdb83771561dd894a","flag":"extensions.blocklist.url","source":"firefox-js","action":"changed","before":[{"value":"\"https://addons.mozilla.org/blocklist/1/%APP_ID%/%APP_VERSION%/\"","type":"string","kind":"pref"}],"after":[{"value":"\"https://addons.mozilla.org/blocklist/2/%APP_ID%/%APP_VERSION%/%PRODUCT%/%BUILD_ID%/%BUILD_TARGET%/%LOCALE%/%CHANNEL%/%OS_VERSION%/%DISTRIBUTION%/%DISTRIBUTION_VERSION%/\"","type":"string","kind":"pref"}],"changes":["value"]}
   ]
 }

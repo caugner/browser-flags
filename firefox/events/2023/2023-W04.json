@@ -40,6 +40,7 @@
     {"sha":"2b3dab2017c846fb940f8ceb52248f301688c8bf","date":"2023-01-27T21:25:50Z","subject":"Bug 1788119 - Part 3 - Add initial support for animated AVIF sequences. r=tnikkel","bugs":[1788119],"revision":"D156652","version":"111.0a1","events":2},
     {"sha":"8e6f5e5b31111b307a1b227132de73a6680e2e86","date":"2023-01-27T21:35:26Z","subject":"Bug 1810097 - Support AHardwareBuffer of out-of-process WebGL on Android r=lsalzman,gfx-reviewers","bugs":[1810097],"revision":"D167911","version":"111.0a1","events":3},
     {"sha":"c549adc38a08978f5c7ad5af4fb2dff4e30fb339","date":"2023-01-28T14:22:46Z","subject":"Bug 1811870 - Enable urlbar result menu in Nightly. r=mak","bugs":[1811870],"revision":"D167693","version":"111.0a1","events":1},
+    {"sha":"13b01ff69ffe49234ba7aaeb9d5e71f5f24d39f2","date":"2023-01-28T21:35:51Z","subject":"Bug 1813046 - Simplify scrollbar sizing code. r=spohl","bugs":[1813046],"revision":"D168080","version":"111.0a1","events":3},
     {"sha":"0438990a0656ba921857cd3dc113cb169a4b9296","date":"2023-01-28T23:12:43Z","subject":"Bug 1812152 - Add pref to control minimum chars needed to match quickaction. r=daisuke","bugs":[1812152],"revision":"D167713","version":"111.0a1","events":1}
   ],
   "events": [
@@ -97,6 +98,9 @@
     {"commit":"8e6f5e5b31111b307a1b227132de73a6680e2e86","flag":"webgl.enable-ahardwarebuffer","source":"static-prefs","action":"removed","before":[{"value":"false","type":"RelaxedAtomicBool","mirror":"always"}]},
     {"commit":"8e6f5e5b31111b307a1b227132de73a6680e2e86","flag":"webgl.out-of-process.enable-ahardwarebuffer","source":"static-prefs","action":"added","after":[{"when":"defined(MOZ_WIDGET_ANDROID)","value":"false","type":"bool","mirror":"once"}]},
     {"commit":"c549adc38a08978f5c7ad5af4fb2dff4e30fb339","flag":"browser.urlbar.resultMenu","source":"firefox-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"when":"!defined(NIGHTLY_BUILD)","value":"false","type":"bool","kind":"pref"},{"when":"defined(NIGHTLY_BUILD)","value":"true","type":"bool","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"13b01ff69ffe49234ba7aaeb9d5e71f5f24d39f2","flag":"ui.systemHorizontalScrollbarHeight","source":"lookandfeel","action":"removed","before":[{"value":"","type":"int"}]},
+    {"commit":"13b01ff69ffe49234ba7aaeb9d5e71f5f24d39f2","flag":"ui.systemScrollbarSize","source":"lookandfeel","action":"added","after":[{"value":"","type":"int"}]},
+    {"commit":"13b01ff69ffe49234ba7aaeb9d5e71f5f24d39f2","flag":"ui.systemVerticalScrollbarWidth","source":"lookandfeel","action":"removed","before":[{"value":"","type":"int"}]},
     {"commit":"0438990a0656ba921857cd3dc113cb169a4b9296","flag":"browser.urlbar.quickactions.showInZeroPrefix","source":"firefox-js","action":"removed","before":[{"when":"defined(EARLY_BETA_OR_EARLIER)","value":"false","type":"bool","kind":"pref"}]}
   ]
 }

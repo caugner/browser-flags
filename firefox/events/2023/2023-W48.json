@@ -49,6 +49,7 @@
     {"sha":"d7a479200d41ebe213d1a0b4ae9da56c46364a00","date":"2023-12-01T23:09:51Z","subject":"Bug 1867853 - Remove pref gfx.video.convert-i420-to-nv12.force-enabled r=gfx-reviewers,bradwerth","bugs":[1867853],"revision":"D195285","version":"122.0a1","events":1},
     {"sha":"2ad6684e46f2a345a79cb7a2205e9aff3203dc2f","date":"2023-12-01T23:56:47Z","subject":"Bug 1838932 - implement WebAuthn conditional mediation. r=keeler","bugs":[1838932],"revision":"D192764","version":"122.0a1","events":1},
     {"sha":"fb35af44ff1e0a3027644551f05c93d113cb14ec","date":"2023-12-01T23:56:47Z","subject":"Bug 1853951 - integrate WebAuthn autocomplete item into LoginManager. r=jneuberger,fluent-reviewers,sgalich,bolsson,flod","bugs":[1853951],"revision":"D188604","version":"122.0a1","events":1},
+    {"sha":"a50a8fa50f4b7343330f66e31e64a84e9586902c","date":"2023-12-03T10:43:14Z","subject":"Bug 1867854 - Improve background color for library window sidebar. r=desktop-theme-reviewers,dao","bugs":[1867854],"revision":"D195294","version":"122.0a1","events":1},
     {"sha":"d932b26c6d105c3b5d4f1f926013519838ee8864","date":"2023-12-03T21:19:56Z","subject":"Bug 1867425 - Add a pref to disable our layer pixel alignment stuff. r=botond","bugs":[1867425],"revision":"D195067","version":"122.0a1","events":1}
   ],
   "events": [
@@ -104,6 +105,7 @@
     {"commit":"d7a479200d41ebe213d1a0b4ae9da56c46364a00","flag":"gfx.video.convert-i420-to-nv12.force-enabled","source":"static-prefs","action":"removed","before":[{"when":"defined(XP_WIN)","value":"false","type":"bool","mirror":"once"}]},
     {"commit":"2ad6684e46f2a345a79cb7a2205e9aff3203dc2f","flag":"security.webauthn.enable_conditional_mediation","source":"static-prefs","action":"added","after":[{"value":"false","type":"RelaxedAtomicBool","mirror":"always"}]},
     {"commit":"fb35af44ff1e0a3027644551f05c93d113cb14ec","flag":"security.webauthn.enable_conditional_mediation","source":"static-prefs","action":"changed","before":[{"value":"false","type":"RelaxedAtomicBool","mirror":"always"}],"after":[{"when":"!defined(XP_MACOSX)","value":"@IS_EARLY_BETA_OR_EARLIER@","type":"RelaxedAtomicBool","mirror":"always"},{"when":"defined(XP_MACOSX)","value":"false","type":"RelaxedAtomicBool","mirror":"always"}],"changes":["condition","value"]},
+    {"commit":"a50a8fa50f4b7343330f66e31e64a84e9586902c","flag":"ui.-moz-mac-sidebar","source":"lookandfeel","action":"added","after":[{"value":"","type":"color"}]},
     {"commit":"d932b26c6d105c3b5d4f1f926013519838ee8864","flag":"layout.scroll.disable-pixel-alignment","source":"static-prefs","action":"added","after":[{"value":"false","type":"bool","mirror":"always"}]}
   ]
 }

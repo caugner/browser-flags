@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2000-W46",
+  "commits": [
+    {"sha":"5fe0fe56210c3c2a642fac0d31d988ae68faa569","date":"2000-11-16T22:25:45Z","subject":"Fix 59867: sidebar dragging needs to respect user settings. r=evaughan a=hyatt","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"5fe0fe56210c3c2a642fac0d31d988ae68faa569","flag":"ui.dragFullWindow","source":"lookandfeel","action":"added","after":[{"value":"","type":"int"}]}
+  ]
+}

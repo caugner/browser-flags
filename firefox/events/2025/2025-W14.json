@@ -39,6 +39,7 @@
     {"sha":"b0162ee29380b3eeaa4b15f672c206b56129622a","date":"2025-04-03T17:30:18Z","subject":"Bug 1954188: bFPP Part 1 - Implement globally enabled base and aggressive fingerprinting protections. r=tjr","bugs":[1954188],"revision":"D241850","version":"139.0a1","events":3},
     {"sha":"37ad815c087b3d5a29e733709cfe9dcc5bb8d79e","date":"2025-04-03T19:20:51Z","subject":"Bug 1949912 - Add a sidebar.revamp.defaultLauncherVisible pref for the initial launcher visibility with sidebar.revamp + horizontal tabs. r=sidebar-reviewers,sclements,kcochrane","bugs":[1949912],"revision":"D242609","version":"139.0a1","events":1},
     {"sha":"4d2227d6e5a2d9976f4c909aed2be2de1e04ac86","date":"2025-04-04T00:05:32Z","subject":"Bug 1947061 - change commitStyles default behavior. r=birtles,hiro","bugs":[1947061],"revision":"D237510","version":"139.0a1","events":1},
+    {"sha":"c5bf0c134a197542b696889df36770f4efcd9677","date":"2025-04-04T09:16:33Z","subject":"Bug 1956758 - Expose whether we use a \"native\" menubar at runtime. r=stransky,desktop-theme-reviewers,dao","bugs":[1956758],"revision":"D243431","version":"139.0a1","events":1},
     {"sha":"3b5803abaf9b14628608cccd92cda297bf7263aa","date":"2025-04-04T14:01:09Z","subject":"Bug 1958287 - Enable hidden=until-found on Nightly. r=dom-core,webidl,edgar","bugs":[1958287],"revision":"D244376","version":"139.0a1","events":1},
     {"sha":"608f7250766215de3b996dc4c1efad4709edec6d","date":"2025-04-05T19:03:15Z","subject":"Bug 1958018 - Always set AI_CANONNAME flag when making DNS requests r=necko-reviewers,kershaw","bugs":[1958018],"revision":"D244328","version":"139.0a1","events":1}
   ],
@@ -91,6 +92,7 @@
     {"commit":"b0162ee29380b3eeaa4b15f672c206b56129622a","flag":"privacy.baselineFingerprintingProtection.overrides","source":"all-js","action":"added","after":[{"value":"\"\"","type":"string","kind":"pref"}]},
     {"commit":"37ad815c087b3d5a29e733709cfe9dcc5bb8d79e","flag":"sidebar.revamp.defaultLauncherVisible","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
     {"commit":"4d2227d6e5a2d9976f4c909aed2be2de1e04ac86","flag":"dom.animations.commit-styles-endpoint-inclusive","source":"static-prefs","action":"added","after":[{"value":"false","type":"bool","mirror":"always"}]},
+    {"commit":"c5bf0c134a197542b696889df36770f4efcd9677","flag":"ui.nativeMenubar","source":"lookandfeel","action":"added","after":[{"value":"","type":"int"}]},
     {"commit":"3b5803abaf9b14628608cccd92cda297bf7263aa","flag":"dom.hidden_until_found.enabled","source":"static-prefs","action":"changed","before":[{"value":"false","type":"bool","mirror":"always"}],"after":[{"value":"@IS_NIGHTLY_BUILD@","type":"bool","mirror":"always"}],"changes":["value"]},
     {"commit":"608f7250766215de3b996dc4c1efad4709edec6d","flag":"network.dns.always_ai_canonname","source":"static-prefs","action":"added","after":[{"value":"true","type":"RelaxedAtomicBool","mirror":"always"}]}
   ]

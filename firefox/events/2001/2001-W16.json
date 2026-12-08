@@ -3,12 +3,16 @@
   "browser": "firefox",
   "week": "2001-W16",
   "commits": [
+    {"sha":"7198835a66dc465b27e9722f78bfdca58643fe6d","date":"2001-04-17T00:46:07Z","subject":"Add 3 proposed CSS3 system colors as -moz-FieldText, -moz-Dialog, and -moz-DialogText, which are needed to accurately represent system colors on GTK.","bugs":[],"events":3},
     {"sha":"287ea9ffe17a5a7032428b3deaa3d279b150c7b1","date":"2001-04-17T02:16:51Z","subject":"bug 54285, r=nhotta, jag, pink, sr=brendan","bugs":[54285],"events":1},
     {"sha":"755d81105ea4359556691f447b8588bba77cd300","date":"2001-04-17T05:22:55Z","subject":"Temporary fix for 66938 (wiretap exploit), previously reviewed for checkin on NS6.01 branch.","bugs":[],"events":33},
     {"sha":"c3ef489dc6c12b307f2e99f60b7fc61603bb6480","date":"2001-04-17T07:33:26Z","subject":"Make bookmarks checkbox reflect that the bookmarks folder is","bugs":[],"events":1},
     {"sha":"0a46875075eced751c0058bc53b145331bf073e6","date":"2001-04-21T22:22:15Z","subject":"69455 - enable noframes content when frames are disabled","bugs":[],"events":1}
   ],
   "events": [
+    {"commit":"7198835a66dc465b27e9722f78bfdca58643fe6d","flag":"ui.-moz-dialog","source":"lookandfeel","action":"added","after":[{"value":"","type":"color"}]},
+    {"commit":"7198835a66dc465b27e9722f78bfdca58643fe6d","flag":"ui.-moz-dialogtext","source":"lookandfeel","action":"added","after":[{"value":"","type":"color"}]},
+    {"commit":"7198835a66dc465b27e9722f78bfdca58643fe6d","flag":"ui.-moz-fieldtext","source":"lookandfeel","action":"added","after":[{"value":"","type":"color"}]},
     {"commit":"287ea9ffe17a5a7032428b3deaa3d279b150c7b1","flag":"intl.menuitems.alwaysappendacceskeys","source":"all-js","action":"added","after":[{"value":"\"chrome://navigator/locale/navigator.properties\"","type":"string","kind":"pref"}]},
     {"commit":"755d81105ea4359556691f447b8588bba77cd300","flag":"capability.policy.default.windowinternal.blur","source":"all-js","action":"added","after":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
     {"commit":"755d81105ea4359556691f447b8588bba77cd300","flag":"capability.policy.default.windowinternal.focus","source":"all-js","action":"added","after":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},

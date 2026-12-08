@@ -3,6 +3,7 @@
   "browser": "firefox",
   "week": "2014-W31",
   "commits": [
+    {"sha":"0cb3894f29c0b3f0a18a5c0e2652aa1362579d5d","date":"2014-07-28T00:13:00Z","subject":"Bug 1024930 - Change text highlighting color. r=roc","bugs":[1024930],"version":"34.0a1","events":1},
     {"sha":"5ea678ebc0b0e6beff41a08ebd373444e13adf10","date":"2014-07-28T19:28:20Z","subject":"Bug 1029620 P5 Create dom.fetch.enabled pref, defaulted to false. r=ehsan","bugs":[1029620],"version":"34.0a1","events":1},
     {"sha":"93a9e6fb96660eabef83a2214c860bfe65c70b99","date":"2014-07-28T20:54:41Z","subject":"Bug 974550 - Add a preference to optionally persist split console state;r=msucan,jwalker","bugs":[974550],"version":"34.0a1","events":1},
     {"sha":"4707f71dceac0e45fea06dd5d6262b6ab13e79c8","date":"2014-07-29T14:26:37Z","subject":"Bug 1035586 - allow snippets in about:home to highlight sync in the firefox menu. r=Unfocused","bugs":[1035586],"version":"34.0a1","events":1},
@@ -15,6 +16,7 @@
     {"sha":"550b44efdcca9763e5485fe507368905903370e1","date":"2014-08-03T15:30:06Z","subject":"Bug 1048017: pref on WebRTC screensharing - whitelist blocks access by default rs=jesup","bugs":[1048017],"version":"34.0a1","events":1}
   ],
   "events": [
+    {"commit":"0cb3894f29c0b3f0a18a5c0e2652aa1362579d5d","flag":"ui.textSelectForegroundCustom","source":"lookandfeel","action":"added","after":[{"value":"","type":"color"}]},
     {"commit":"5ea678ebc0b0e6beff41a08ebd373444e13adf10","flag":"dom.fetch.enabled","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
     {"commit":"93a9e6fb96660eabef83a2214c860bfe65c70b99","flag":"devtools.toolbox.splitconsoleEnabled","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
     {"commit":"4707f71dceac0e45fea06dd5d6262b6ab13e79c8","flag":"browser.uitour.whitelist.add.340","source":"firefox-js","action":"added","after":[{"value":"\"about:home\"","type":"string","kind":"pref"}]},
