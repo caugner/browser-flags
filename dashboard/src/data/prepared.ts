@@ -30,6 +30,7 @@ export const FLAG_COLS = [
   "removed",
   "bucket",
   "types",
+  "doc",
 ] as const;
 
 export type FlagRowTuple = [
@@ -42,6 +43,7 @@ export type FlagRowTuple = [
   removed: CompactRef | null,
   bucket: string,
   types: ValueType[],
+  doc: string,
 ];
 
 /** `<browser>/flags.json`, columnar and sorted by name. */
@@ -64,6 +66,8 @@ export interface FlagRow {
   bucket: string;
   /** Value types across the current (or, once removed, last) definitions. */
   types: ValueType[];
+  /** Descriptions of all sources, in source order; empty when there is none. */
+  doc: string;
 }
 
 /** An event with its commit inlined; the flag is the key of the enclosing entry. */

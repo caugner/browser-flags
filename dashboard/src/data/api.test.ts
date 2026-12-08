@@ -56,6 +56,7 @@ describe("createApi", () => {
           null,
           "0a",
           ["boolean"],
+          "",
         ],
       ],
     };

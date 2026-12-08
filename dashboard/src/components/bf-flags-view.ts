@@ -11,6 +11,7 @@ import type { SearchIndex } from "../lib/search.ts";
 import { sharedStyles } from "../styles/shared.ts";
 import type { FilterPatch } from "./bf-filter-bar.ts";
 import "./bf-copy-button.ts";
+import "./bf-doc-button.ts";
 import "./bf-filter-bar.ts";
 
 const PAGE = 200;
@@ -99,6 +100,15 @@ export class BfFlagsView extends LitElement {
         font-family: var(--font-mono);
         font-size: 0.85rem;
         overflow-wrap: anywhere;
+      }
+      .doc {
+        grid-column: 1 / -1;
+        color: var(--muted);
+        font-style: italic;
+        font-size: 0.85rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
       .meta {
         grid-column: 1 / -1;
@@ -208,10 +218,12 @@ export class BfFlagsView extends LitElement {
     return html`<li>
       <span class="name"
         ><a href=${flagHref(this.browser!.id, r.name)}>${r.name}</a
-        ><bf-copy-button .text=${r.name} label="Copy flag name"></bf-copy-button>
+        ><bf-copy-button .text=${r.name} label="Copy flag name"></bf-copy-button
+        ><bf-doc-button .flag=${r.name} .text=${r.doc}></bf-doc-button>
         <span class="badge ${r.status === "removed" ? "removed" : "added"}">${r.status}</span></span
       >
       <span class="display">${r.display}</span>
+      ${r.doc ? html`<span class="doc">${r.doc.replace(/\s+/g, " ")}</span>` : nothing}
       <span class="meta">
         <span class="srcs">
           ${r.sources.map((s) => html`<span class="badge plain" title=${s}>${sources.get(s)?.label ?? s}</span>`)}

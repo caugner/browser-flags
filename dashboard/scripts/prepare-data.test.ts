@@ -81,6 +81,7 @@ describe("prepareData on fixtures", () => {
       "removed",
       "bucket",
       "types",
+      "doc",
     ]);
     expect(table.rows.map((r) => r[0])).toEqual(source.flags.map((f) => f.name));
     for (const row of table.rows) {
@@ -91,6 +92,10 @@ describe("prepareData on fixtures", () => {
     expect(types["dom.webgpu.enabled"]).toEqual(["boolean"]);
     expect(types["devtools.theme"]).toEqual(["string"]);
     expect(types["network.buffer.cache.size"]).toEqual([]);
+    const docs = Object.fromEntries(table.rows.map((r) => [r[0], r[9]]));
+    const docSource = source.flags.find((f) => f.name === "dom.webgpu.enabled")!.doc!;
+    expect(docs["dom.webgpu.enabled"]).toBe(Object.values(docSource).join("\n\n"));
+    expect(docs["devtools.theme"]).toBe("");
     const removed = table.rows.filter((r) => r[1] === "removed");
     expect(removed.length).toBeGreaterThan(0);
     expect(removed.every((r) => r[6] !== null)).toBe(true);
@@ -139,11 +144,6 @@ describe("prepareData on fixtures", () => {
     const bucket = await readJson<HistoryFile>("firefox", "history", `${bucketOf(flag)}.json`);
     expect(bucket[flag]!.doc).toEqual(doc);
     expect("doc" in bucket[flag]!).toBe(doc !== undefined);
-  });
-
-  it("keeps docs out of the flags table", async () => {
-    const table = await readJson<FlagsTableFile>("firefox", "flags.json");
-    expect(JSON.stringify(table)).not.toContain("relational pseudo-class");
   });
 
   it("keeps history chronological", async () => {

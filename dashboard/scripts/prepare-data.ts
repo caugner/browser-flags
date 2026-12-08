@@ -199,6 +199,10 @@ async function prepareBrowser(
       compactRef(flag.removed),
       bucket,
       valueTypes(Object.values(flag.defs).flat()),
+      ordered
+        .map((s) => flag.doc?.[s])
+        .filter(Boolean)
+        .join("\n\n"),
     ]);
     const events = history.get(flag.name) ?? [];
     consumed += events.length;
