@@ -119,6 +119,7 @@ export class BfEventRow extends LitElement {
     return html`<div class="row">
       <span class="badge ${e.action}">${e.action}</span>
       <div>
+        <slot></slot>
         <div class="head">
           ${
             e.flag

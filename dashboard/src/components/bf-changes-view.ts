@@ -7,7 +7,7 @@ import { groupWeeks } from "../lib/changes.ts";
 import type { WeekGroup } from "../lib/changes.ts";
 import { plural } from "../lib/format.ts";
 import { ACTIONS, navigate, WEEKS_PAGE } from "../lib/router.ts";
-import type { ChangesParams } from "../lib/router.ts";
+import type { ChangeGrouping, ChangeSort, ChangesParams } from "../lib/router.ts";
 import { sharedStyles } from "../styles/shared.ts";
 import type { FilterPatch } from "./bf-filter-bar.ts";
 import "./bf-filter-bar.ts";
@@ -113,7 +113,7 @@ export class BfChangesView extends LitElement {
     const b = this.browser!;
     const p = this.params;
     const shards = b.weeks.map((w) => this.shards.get(w.week)).filter((s): s is Shard => !!s);
-    const key = [shards.length, this.shards, p.source, p.tier, p.action, p.backouts, p.q];
+    const key = [shards.length, this.shards, p.source, p.tier, p.action, p.backouts, p.q, p.sort];
     if (key.every((v, i) => v === this.groupsKey[i])) return this.groupsValue;
     this.groupsKey = key;
     this.groupsValue = groupWeeks(shards, b.sources, p);
@@ -146,6 +146,7 @@ export class BfChangesView extends LitElement {
     const groups = hasWeeks ? this.groups() : [];
     const totalEvents = groups.reduce((n, g) => n + g.total, 0);
     const commits = groups.reduce((n, g) => n + g.commits.length, 0);
+    const flags = groups.reduce((n, g) => n + g.flags.length, 0);
     const more = b.weeks.length > p.weeks;
     return html`<h1>Recent changes</h1>
       <bf-filter-bar
@@ -177,6 +178,28 @@ export class BfChangesView extends LitElement {
             Show backouts
           </label>
         </fieldset>
+        <div class="field">
+          <label for="group">Group by</label>
+          <select
+            id="group"
+            .value=${p.group}
+            @change=${(e: Event) => this.setParams({ group: (e.target as HTMLSelectElement).value as ChangeGrouping })}
+          >
+            <option value="flag">Flag</option>
+            <option value="bug">Bug</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="sort">Sort by</label>
+          <select
+            id="sort"
+            .value=${p.sort}
+            @change=${(e: Event) => this.setParams({ sort: (e.target as HTMLSelectElement).value as ChangeSort })}
+          >
+            <option value="name">${p.group === "bug" ? "Bug number" : "Name"}</option>
+            <option value="date">Date</option>
+          </select>
+        </div>
       </bf-filter-bar>
       <p class="summary" aria-live="polite">
         ${
@@ -184,7 +207,7 @@ export class BfChangesView extends LitElement {
             ? "No changes recorded yet."
             : this.loading && !this.shards.size
               ? "Loading changes..."
-              : `${plural(totalEvents, "event")} in ${plural(commits, "commit")} across ${plural(groups.length, "week")} (of ${b.weeks.length.toLocaleString("en-US")}).`
+              : `${plural(totalEvents, "event")} on ${plural(flags, "flag")} in ${plural(commits, "commit")} across ${plural(groups.length, "week")} (of ${b.weeks.length.toLocaleString("en-US")}).`
         }
       </p>
       ${
@@ -210,6 +233,7 @@ export class BfChangesView extends LitElement {
             .urls=${b.meta.urls}
             .browser=${b.id}
             .sources=${sourceMap}
+            .mode=${p.group}
           ></bf-week-group>`,
       )}
       ${

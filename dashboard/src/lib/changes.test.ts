@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import type { Commit, FlagEvent, Shard, SourceSpec } from "../data/contract.ts";
-import { groupWeeks, hiddenBackoutCommits } from "./changes.ts";
+import type { FlagGroup, PrefixGroup } from "./changes.ts";
+import type { ChangeSort } from "./router.ts";
+import { groupByBug, groupByPrefix, groupWeeks, hiddenBackoutCommits } from "./changes.ts";
 
 const sha = (n: number) => String(n).padStart(40, "0");
 const commit = (n: number, extra: Partial<Commit> = {}): Commit => ({
@@ -33,7 +35,7 @@ const shard = (week: string, commits: Commit[], events: FlagEvent[]): Shard => (
   commits,
   events,
 });
-const base = { source: [], tier: [], action: [], backouts: true, q: "" } as const;
+const base = { source: [], tier: [], action: [], backouts: true, q: "", sort: "date" } as const;
 
 const newer = shard(
   "2023-W39",
@@ -96,9 +98,109 @@ describe("groupWeeks", () => {
     expect(got).toEqual(weeks);
   });
 
+  it("groups by flag, newest flag first, changes oldest first", () => {
+    const week = shard(
+      "2023-W40",
+      [commit(5), commit(6), commit(7)],
+      [ev(5, "x"), ev(6, "y"), ev(7, "x", "all-js", "changed")],
+    );
+    const [w40] = groupWeeks([week], sources, base);
+    expect(w40!.flags.map((f) => [f.flag, f.changes.map((c) => Number(c.commit.sha))])).toEqual([
+      ["x", [5, 7]],
+      ["y", [6]],
+    ]);
+  });
+
   it("counts events by action after filtering", () => {
     const [w39] = groupWeeks([newer, older], sources, base);
     expect(w39!.counts).toEqual({ added: 1, removed: 0, changed: 1, moved: 0 });
     expect(w39!.total).toBe(2);
+  });
+});
+
+describe("groupByPrefix", () => {
+  const flag = (name: string): FlagGroup => ({ flag: name, changes: [] });
+  const shape = (groups: PrefixGroup[]) =>
+    groups.map((g) => [g.prefix ?? "Other", g.flags.map((f) => f.flag)]);
+  interface Case {
+    name: string;
+    flags: string[];
+    sort?: ChangeSort;
+    want: [string, string[]][];
+  }
+
+  it.each<Case>([
+    {
+      name: "groups three flags sharing two segments, newest group first",
+      flags: ["c.d.e", "a.b.x", "a.b.y", "a.b.z"],
+      want: [
+        ["a.b", ["a.b.x", "a.b.y", "a.b.z"]],
+        ["Other", ["c.d.e"]],
+      ],
+    },
+    {
+      name: "labels a group with the members' longest common prefix",
+      flags: ["a.b.c.x", "a.b.c.y", "a.b.c.z"],
+      want: [["a.b.c", ["a.b.c.x", "a.b.c.y", "a.b.c.z"]]],
+    },
+    {
+      name: "puts smaller sets into Other, in original order",
+      flags: ["a.b.x", "c", "c.d.x", "a.b.y"],
+      want: [["Other", ["a.b.x", "c", "c.d.x", "a.b.y"]]],
+    },
+    {
+      name: "lets a parent group take the flags its subgroups left over",
+      flags: ["m.x.a", "m.y", "m.w.b", "m.x.b", "n.p", "m.x.c", "m.z.c"],
+      want: [
+        ["m.x", ["m.x.a", "m.x.b", "m.x.c"]],
+        ["m", ["m.y", "m.w.b", "m.z.c"]],
+        ["Other", ["n.p"]],
+      ],
+    },
+    {
+      name: "sort by name orders groups by prefix and flags by name, Other last",
+      flags: ["c.d.y", "z", "c.d.x", "a.b.z", "a.b.x", "c.d.z", "a.b.y"],
+      sort: "name",
+      want: [
+        ["a.b", ["a.b.x", "a.b.y", "a.b.z"]],
+        ["c.d", ["c.d.x", "c.d.y", "c.d.z"]],
+        ["Other", ["z"]],
+      ],
+    },
+  ])("$name", ({ flags, sort = "date", want }) => {
+    expect(shape(groupByPrefix(flags.map(flag), sort))).toEqual(want);
+  });
+});
+
+describe("groupByBug", () => {
+  // Newest first, as `groupWeeks` passes them.
+  const commits = [
+    commit(4, { bugs: [20] }),
+    commit(3),
+    commit(2, { bugs: [10] }),
+    commit(1, { bugs: [20, 30] }),
+  ].map((c) => ({ commit: c, events: [] }));
+  const shape = (sort: "date" | "name") =>
+    groupByBug(commits, sort).map((g) => [g.bug, g.commits.map((c) => Number(c.commit.sha))]);
+
+  it.each([
+    {
+      sort: "date",
+      want: [
+        [20, [1, 4]],
+        [null, [3]],
+        [10, [2]],
+      ],
+    },
+    {
+      sort: "name",
+      want: [
+        [10, [2]],
+        [20, [1, 4]],
+        [null, [3]],
+      ],
+    },
+  ] as const)("groups by first bug, sorted by $sort", ({ sort, want }) => {
+    expect(shape(sort)).toEqual(want);
   });
 });

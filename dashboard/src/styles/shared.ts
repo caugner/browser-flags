@@ -127,3 +127,38 @@ export const sharedStyles = css`
     padding: 0;
   }
 `;
+
+/** Collapsible box: a `details` whose `summary` is a one-line flex row with a triangle marker. */
+export const disclosureStyles = css`
+  details {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg);
+  }
+  summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.1rem 0.6rem;
+    align-items: baseline;
+    padding: 0.4rem 0.75rem;
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::before {
+    content: "▸";
+    color: var(--muted);
+    width: 1em;
+    margin-right: -0.3rem;
+    font-size: 1.1rem;
+    line-height: 1;
+  }
+  details[open] > summary::before {
+    content: "▾";
+  }
+  summary:hover {
+    background: var(--surface);
+  }
+`;

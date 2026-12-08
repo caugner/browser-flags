@@ -7,6 +7,24 @@ import { bugUrl, commitUrl, revisionUrl } from "../lib/links.ts";
 import { sharedStyles } from "../styles/shared.ts";
 import "./bf-event-row.ts";
 
+/** Short SHA, bugs, revision, version, date and backout badge, as inline siblings. */
+export function renderCommitMeta(c: Commit, u: Meta["urls"] | undefined) {
+  return html`${
+      u
+        ? html`<a class="mono" href=${commitUrl(u, c.sha)}>${c.sha.slice(0, 12)}</a>`
+        : html`<span class="mono">${c.sha.slice(0, 12)}</span>`
+    }
+    ${
+      u
+        ? c.bugs.map((b) => html`<a href=${bugUrl(u, b)}>Bug ${b}</a>`)
+        : c.bugs.map((b) => html`<span>Bug ${b}</span>`)
+    }
+    ${u && c.revision ? html`<a href=${revisionUrl(u, c.revision)}>${c.revision}</a>` : nothing}
+    ${c.version ? html`<span>v${c.version}</span>` : nothing}
+    <time datetime=${c.date}>${formatDateTime(c.date)}</time>
+    ${c.backout ? html`<span class="badge backout">backout</span>` : nothing}`;
+}
+
 export const COLLAPSE_AT = 25;
 const PAGE = 100;
 
@@ -82,23 +100,7 @@ export class BfCommitCard extends LitElement {
   ];
 
   private renderMeta(c: Commit) {
-    const u = this.urls;
-    return html`<div class="meta">
-      ${
-        u
-          ? html`<a class="mono" href=${commitUrl(u, c.sha)}>${c.sha.slice(0, 12)}</a>`
-          : html`<span class="mono">${c.sha.slice(0, 12)}</span>`
-      }
-      ${
-        u
-          ? c.bugs.map((b) => html`<a href=${bugUrl(u, b)}>Bug ${b}</a>`)
-          : c.bugs.map((b) => html`<span>Bug ${b}</span>`)
-      }
-      ${u && c.revision ? html`<a href=${revisionUrl(u, c.revision)}>${c.revision}</a>` : nothing}
-      ${c.version ? html`<span>v${c.version}</span>` : nothing}
-      <time datetime=${c.date}>${formatDateTime(c.date)}</time>
-      ${c.backout ? html`<span class="badge backout">backout</span>` : nothing}
-    </div>`;
+    return html`<div class="meta">${renderCommitMeta(c, this.urls)}</div>`;
   }
 
   private renderEvents() {

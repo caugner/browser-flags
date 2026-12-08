@@ -25,7 +25,7 @@ describe("parseHash", () => {
     },
     {
       name: "changes with all filters",
-      hash: "#/firefox/changes?weeks=16&source=all-js,static-prefs&tier=core&action=added,changed&backouts=1&q=web%20gpu",
+      hash: "#/firefox/changes?weeks=16&source=all-js,static-prefs&tier=core&action=added,changed&backouts=1&q=web%20gpu&group=bug&sort=date",
       want: {
         name: "changes",
         browser: "firefox",
@@ -36,6 +36,8 @@ describe("parseHash", () => {
           action: ["added", "changed"],
           backouts: true,
           q: "web gpu",
+          group: "bug",
+          sort: "date",
         },
       },
     },
@@ -133,6 +135,8 @@ describe("round trips", () => {
           action: ["removed", "moved"],
           backouts: true,
           q: "a&b=c, d",
+          group: "bug",
+          sort: "date",
         },
       } as Route,
     },

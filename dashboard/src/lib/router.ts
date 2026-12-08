@@ -4,6 +4,9 @@ export const WEEKS_PAGE = 8;
 export const ACTIONS: readonly Action[] = ["added", "removed", "changed", "moved"];
 export const TIERS: readonly Tier[] = ["core", "extra", "legacy"];
 
+export type ChangeGrouping = "flag" | "bug";
+export type ChangeSort = "date" | "name";
+
 export interface ChangesParams {
   /** Number of newest weeks shown. */
   weeks: number;
@@ -13,6 +16,9 @@ export interface ChangesParams {
   /** True shows backouts and the commits they revert, which are hidden by default. */
   backouts: boolean;
   q: string;
+  group: ChangeGrouping;
+  /** `name` sorts by flag name prefix and name, or by bug number. */
+  sort: ChangeSort;
 }
 
 export type FlagStatusFilter = "active" | "removed" | "all";
@@ -40,6 +46,8 @@ export const defaultChangesParams = (): ChangesParams => ({
   action: [],
   backouts: false,
   q: "",
+  group: "flag",
+  sort: "name",
 });
 
 export const defaultFlagsParams = (): FlagsParams => ({
@@ -64,6 +72,8 @@ function parseChanges(q: URLSearchParams): ChangesParams {
     action: pick(list(q.get("action")), ACTIONS),
     backouts: q.get("backouts") === "1",
     q: q.get("q") ?? "",
+    group: q.get("group") === "bug" ? "bug" : "flag",
+    sort: q.get("sort") === "date" ? "date" : "name",
   };
 }
 
@@ -126,6 +136,8 @@ export function formatRoute(route: Route): string {
         ["action", p.action.join(",")],
         ["backouts", p.backouts ? "1" : undefined],
         ["q", p.q],
+        ["group", p.group !== "flag" ? p.group : undefined],
+        ["sort", p.sort !== "name" ? p.sort : undefined],
       ])}`;
     }
     case "flags": {
