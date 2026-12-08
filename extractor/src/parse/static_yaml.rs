@@ -33,6 +33,7 @@ struct Item {
 struct Entry {
     name: String,
     line: usize,
+    doc: Option<String>,
     items: Vec<Item>,
 }
 
@@ -205,7 +206,12 @@ fn pick<'a>(
         .map(|i| &i.val)
 }
 
-fn finalize(e: Entry, prefs: &mut BTreeMap<String, Vec<Variant>>, warnings: &mut Vec<String>) {
+fn finalize(
+    e: Entry,
+    prefs: &mut BTreeMap<String, Vec<Variant>>,
+    docs: &mut BTreeMap<String, String>,
+    warnings: &mut Vec<String>,
+) {
     let values: Vec<&Item> = e.items.iter().filter(|i| i.key == "value").collect();
     if values.is_empty() {
         warn(
@@ -222,6 +228,9 @@ fn finalize(e: Entry, prefs: &mut BTreeMap<String, Vec<Variant>>, warnings: &mut
         .collect();
     meta_keys.sort_unstable();
     meta_keys.dedup();
+    if let Some(doc) = e.doc {
+        docs.entry(e.name.clone()).or_insert(doc);
+    }
     let variants = prefs.entry(e.name.clone()).or_default();
     for v in values {
         let ty = match pick(&e.items, "type", &v.when, true) {
@@ -270,6 +279,30 @@ fn is_name_line(l: &PpLine<'_>) -> bool {
             .filter(|r| r.starts_with(char::is_whitespace))
             .and_then(|r| key_of(r.trim_start()))
             .is_some_and(|(k, _)| k == "name")
+}
+
+/// The `#` comment block directly above the entry starting at line index `at`: no blank line in
+/// between, though directive lines may sit between the block and the entry (or inside it).
+fn doc_above(lines: &[PpLine<'_>], at: usize) -> Option<String> {
+    let mut block: Vec<&str> = Vec::new();
+    for l in lines[..at].iter().rev() {
+        if l.is_directive {
+            continue;
+        }
+        let Some(c) = l.text.trim_start().strip_prefix('#') else {
+            break;
+        };
+        let c = c.strip_prefix(' ').unwrap_or(c).trim_end();
+        // A section banner (`#-----`, title, `#-----`) not followed by a blank line.
+        if c.len() >= 10 && c.bytes().all(|b| matches!(b, b'-' | b'=')) {
+            break;
+        }
+        block.push(c);
+    }
+    block.reverse();
+    let start = block.iter().position(|l| !l.is_empty())?;
+    let doc = block[start..].join("\n");
+    Some(doc.trim_end().to_string())
 }
 
 fn is_blank_or_comment(l: &PpLine<'_>) -> bool {
@@ -367,6 +400,7 @@ pub fn parse(text: &str) -> ParseOutput {
     let (sc, mut warnings) = scan_repaired(text);
     let lines = &sc.lines;
     let mut prefs: BTreeMap<String, Vec<Variant>> = BTreeMap::new();
+    let mut docs: BTreeMap<String, String> = BTreeMap::new();
     let mut entry: Option<Entry> = None;
     let mut idx = 0;
     while idx < lines.len() {
@@ -384,8 +418,9 @@ pub fn parse(text: &str) -> ParseOutput {
         {
             if let Some((_, v)) = key_of(rest.trim_start()).filter(|(k, _)| *k == "name") {
                 if let Some(done) = entry.take() {
-                    finalize(done, &mut prefs, &mut warnings);
+                    finalize(done, &mut prefs, &mut docs, &mut warnings);
                 }
+                let doc = doc_above(lines, idx);
                 let val = scalar(v, indent, lines, &mut idx, &mut warnings, no);
                 let name = val.text().to_string();
                 if name.is_empty() {
@@ -394,6 +429,7 @@ pub fn parse(text: &str) -> ParseOutput {
                     entry = Some(Entry {
                         name,
                         line: no,
+                        doc,
                         items: Vec::new(),
                     });
                 }
@@ -422,10 +458,14 @@ pub fn parse(text: &str) -> ParseOutput {
         idx += 1;
     }
     if let Some(done) = entry.take() {
-        finalize(done, &mut prefs, &mut warnings);
+        finalize(done, &mut prefs, &mut docs, &mut warnings);
     }
     finish(&mut prefs);
-    ParseOutput { prefs, warnings }
+    ParseOutput {
+        prefs,
+        docs,
+        warnings,
+    }
 }
 
 #[cfg(test)]
@@ -799,5 +839,108 @@ mod tests {
                 out.warnings
             );
         }
+    }
+
+    #[test]
+    fn docs() {
+        struct DocCase {
+            name: &'static str,
+            input: &'static str,
+            /// `(flag, comment)`.
+            want: &'static [(&'static str, &'static str)],
+        }
+        let cases = [
+            DocCase {
+                name: "comment directly above",
+                input: "# Enables a.\n- name: a\n  type: bool\n  value: true\n  mirror: always\n",
+                want: &[("a", "Enables a.")],
+            },
+            DocCase {
+                name: "blank line separates the comment from the entry",
+                input: "# Not about a.\n\n- name: a\n  type: bool\n  value: true\n  mirror: always\n",
+                want: &[],
+            },
+            DocCase {
+                name: "section header is separated by a blank line",
+                input: "#------\n# Prefs starting with \"dom.\"\n#------\n\n# About a.\n- name: a\n  type: bool\n  value: true\n  mirror: always\n",
+                want: &[("a", "About a.")],
+            },
+            DocCase {
+                name: "section banner directly above the comment is cut off",
+                input: "#--------------\n# Prefs starting with \"a.\"\n#--------------\n# About a.\n- name: a\n  type: bool\n  value: true\n  mirror: always\n",
+                want: &[("a", "About a.")],
+            },
+            DocCase {
+                name: "multi-line keeps blank comment lines and relative indentation",
+                input: "# W3C touch events\n#\n# 0 - disabled\n#   nested\n#\n- name: a\n  type: bool\n  value: true\n  mirror: always\n",
+                want: &[("a", "W3C touch events\n\n0 - disabled\n  nested")],
+            },
+            DocCase {
+                name: "leading blank comment lines and trailing spaces are trimmed",
+                input: "#\n#  \n# one  \n#two\n- name: a\n  type: bool\n  value: true\n  mirror: always\n",
+                want: &[("a", "one\ntwo")],
+            },
+            DocCase {
+                name: "comment above an entry-level directive still attaches",
+                input: "# About a.\n#if defined(XP_WIN)\n- name: a\n  type: bool\n  value: true\n  mirror: always\n#endif\n",
+                want: &[("a", "About a.")],
+            },
+            DocCase {
+                name: "directive between comment and entry is not part of the text",
+                input: "# Before.\n#ifdef X\n# After.\n- name: a\n  type: bool\n  value: true\n  mirror: always\n#endif\n",
+                want: &[("a", "Before.\nAfter.")],
+            },
+            DocCase {
+                name: "comment after a directive and a blank line does not attach",
+                input: "# Stray.\n#ifdef X\n\n- name: a\n  type: bool\n  value: true\n  mirror: always\n#endif\n",
+                want: &[],
+            },
+            DocCase {
+                name: "indented comment inside an #if wrapper attaches",
+                input: "#if defined(XP_WIN)\n # On Windows only.\n- name: a\n  type: bool\n  value: true\n  mirror: always\n#endif\n",
+                want: &[("a", "On Windows only.")],
+            },
+            DocCase {
+                name: "comment inside an entry is ignored",
+                input: "- name: a\n  # inner\n  type: bool\n  value: true # trailing\n  mirror: always\n",
+                want: &[],
+            },
+            DocCase {
+                name: "comment after the last key does not attach to the next entry across a blank line",
+                input: "- name: a\n  type: bool\n  value: true\n  mirror: always\n  # trailing\n\n- name: b\n  type: bool\n  value: true\n  mirror: always\n",
+                want: &[],
+            },
+            DocCase {
+                name: "license header does not attach to the first entry",
+                input: "# This Source Code Form is subject to the terms of the Mozilla Public\n# file, You can obtain one at http://mozilla.org/MPL/2.0/. */\n\n- name: a\n  type: bool\n  value: true\n  mirror: always\n",
+                want: &[],
+            },
+            DocCase {
+                name: "each entry gets its own comment",
+                input: "# A.\n- name: a\n  type: bool\n  value: true\n  mirror: always\n# B.\n- name: b\n  type: bool\n  value: true\n  mirror: always\n- name: c\n  type: bool\n  value: true\n  mirror: always\n",
+                want: &[("a", "A."), ("b", "B.")],
+            },
+            DocCase {
+                name: "first comment wins for a pref defined twice",
+                input: "# One.\n#ifdef X\n- name: a\n  type: bool\n  value: true\n  mirror: always\n#else\n# Two.\n- name: a\n  type: bool\n  value: false\n  mirror: always\n#endif\n",
+                want: &[("a", "One.")],
+            },
+        ];
+        for c in cases {
+            let out = parse(c.input);
+            let got: Vec<(&str, &str)> = out
+                .docs
+                .iter()
+                .map(|(k, v)| (k.as_str(), v.as_str()))
+                .collect();
+            assert_eq!(got, c.want, "{}: {:?}", c.name, out.warnings);
+        }
+    }
+
+    #[test]
+    fn comments_do_not_change_prefs() {
+        let with = parse("# Doc.\n- name: a\n  type: bool\n  value: true\n  mirror: always\n");
+        let without = parse("- name: a\n  type: bool\n  value: true\n  mirror: always\n");
+        assert_eq!(with.prefs, without.prefs);
     }
 }

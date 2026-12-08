@@ -80,6 +80,8 @@ impl std::error::Error for UpdateError {}
 
 /// Definitions by flag, then by source id.
 pub type Definitions = BTreeMap<String, BTreeMap<String, Vec<Variant>>>;
+/// Comments by flag, then by source id.
+pub type Docs = BTreeMap<String, BTreeMap<String, String>>;
 
 /// The events of one commit, with what is needed to store its record.
 #[derive(Clone, Debug)]
@@ -319,28 +321,41 @@ pub fn definitions_at(
     rev: &str,
     parse_fn: ParseFn,
 ) -> Result<Definitions> {
-    let parsed: Vec<(String, ParsedFile)> = spec
+    Ok(definitions_and_docs_at(git, spec, rev, parse_fn)?.0)
+}
+
+pub fn definitions_and_docs_at(
+    git: &Git,
+    spec: &BrowserSpec,
+    rev: &str,
+    parse_fn: ParseFn,
+) -> Result<(Definitions, Docs)> {
+    let parsed: Vec<(String, ParseOutput)> = spec
         .sources
         .par_iter()
-        .map(|source| -> Result<(String, ParsedFile)> {
+        .map(|source| -> Result<(String, ParseOutput)> {
             let mut resolver = git.path_resolver()?;
             let Some(eff) = effective(&mut resolver, source, rev)? else {
-                return Ok((source.id.clone(), ParsedFile::new()));
+                return Ok((source.id.clone(), ParseOutput::default()));
             };
             let text = git.blob_reader()?.read(&eff.oid)?;
             let out = parse_fn(source.format_for_path(&eff.path), &text);
-            Ok((source.id.clone(), out.prefs))
+            Ok((source.id.clone(), out))
         })
         .collect::<Result<_>>()?;
     let mut defs = Definitions::new();
-    for (source, prefs) in parsed {
-        for (flag, variants) in prefs {
+    let mut docs = Docs::new();
+    for (source, out) in parsed {
+        for (flag, variants) in out.prefs {
             defs.entry(flag)
                 .or_default()
                 .insert(source.clone(), variants);
         }
+        for (flag, doc) in out.docs {
+            docs.entry(flag).or_default().insert(source.clone(), doc);
+        }
     }
-    Ok(defs)
+    Ok((defs, docs))
 }
 
 fn version_at(git: &Git, spec: &BrowserSpec, rev: &str) -> Result<String> {
@@ -431,7 +446,7 @@ fn run_update(opts: &UpdateOptions, parse_fn: ParseFn) -> Result<UpdateSummary> 
         }
     }
 
-    let defs = definitions_at(&git, &spec, &head, parse_fn)?;
+    let (defs, docs) = definitions_and_docs_at(&git, &spec, &head, parse_fn)?;
     let shards = store::read_shards(data, &spec.id)?;
     let positions = git.topo_index(&head, &spec.all_paths())?;
     let flags = store::build_flags(
@@ -439,6 +454,7 @@ fn run_update(opts: &UpdateOptions, parse_fn: ParseFn) -> Result<UpdateSummary> 
         &head,
         &shards,
         &defs,
+        &docs,
         &positions,
         &spec.source_ids(),
     );

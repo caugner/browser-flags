@@ -81,6 +81,8 @@ export interface Flag {
   /** Non-null exactly when `status` is `removed`. */
   removed: Ref | null;
   events: number;
+  /** Comment block above the pref, by source id. Active flags only; absent when none. */
+  doc?: Record<string, string>;
 }
 
 /** `flags.json`, sorted by name. */

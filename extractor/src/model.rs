@@ -41,6 +41,9 @@ pub type ParsedFile = BTreeMap<String, Vec<Variant>>;
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct ParseOutput {
     pub prefs: ParsedFile,
+    /// Comment block above each pref (flag -> text). Kept apart from `prefs` so that editing a
+    /// comment never produces events.
+    pub docs: BTreeMap<String, String>,
     pub warnings: Vec<String>,
 }
 
@@ -225,6 +228,9 @@ pub struct FlagRecord {
     pub last: Option<Ref>,
     pub removed: Option<Ref>,
     pub events: u32,
+    /// Source id -> comment above the pref at the ref. Only for active flags; omitted when empty.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub doc: BTreeMap<String, String>,
 }
 
 /// `flags.json`.

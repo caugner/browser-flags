@@ -112,6 +112,7 @@ describe("prepareData on fixtures", () => {
       const entry = bucket[flag.name];
       expect(entry, flag.name).toBeDefined();
       expect(entry!.defs).toEqual(flag.defs);
+      expect(entry!.doc, flag.name).toEqual(flag.doc);
       expect(entry!.events.length, flag.name).toBe(flag.events);
       for (const e of entry!.events) {
         expect(e.commit.sha).toMatch(/^[0-9a-f]{40}$/);
@@ -120,6 +121,29 @@ describe("prepareData on fixtures", () => {
       total += entry!.events.length;
     }
     expect(total).toBe(25);
+  });
+
+  it.each([
+    {
+      name: "a single-line comment",
+      flag: "layout.css.has-selector.enabled",
+      doc: { "static-prefs": "Enable support for the :has() relational pseudo-class." },
+    },
+    {
+      name: "a multi-line comment keeps its line breaks",
+      flag: "dom.webgpu.enabled",
+      doc: { "static-prefs": "Enable WebGPU.\nOn by default on Windows only." },
+    },
+    { name: "no key without a comment", flag: "app.update.auto", doc: undefined },
+  ])("carries the doc into the history bucket: $name", async ({ flag, doc }) => {
+    const bucket = await readJson<HistoryFile>("firefox", "history", `${bucketOf(flag)}.json`);
+    expect(bucket[flag]!.doc).toEqual(doc);
+    expect("doc" in bucket[flag]!).toBe(doc !== undefined);
+  });
+
+  it("keeps docs out of the flags table", async () => {
+    const table = await readJson<FlagsTableFile>("firefox", "flags.json");
+    expect(JSON.stringify(table)).not.toContain("relational pseudo-class");
   });
 
   it("keeps history chronological", async () => {

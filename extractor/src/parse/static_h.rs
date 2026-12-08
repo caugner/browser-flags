@@ -347,7 +347,11 @@ pub fn parse(text: &str) -> ParseOutput {
         }
     }
     finish(&mut prefs);
-    ParseOutput { prefs, warnings }
+    ParseOutput {
+        prefs,
+        warnings,
+        ..Default::default()
+    }
 }
 
 #[cfg(test)]

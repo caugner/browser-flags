@@ -71,6 +71,8 @@ export type HistoryEvent = Omit<FlagEvent, "commit" | "flag"> & { commit: Commit
 
 export interface HistoryEntry {
   defs: Record<string, Variant[]>;
+  /** Comment above the pref, by source id; absent when none. */
+  doc?: Record<string, string>;
   /** Chronological (oldest first). */
   events: HistoryEvent[];
 }

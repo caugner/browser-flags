@@ -204,7 +204,9 @@ async function prepareBrowser(
     consumed += events.length;
     let file = buckets.get(bucket);
     if (!file) buckets.set(bucket, (file = {}));
-    file[flag.name] = { defs: flag.defs, events };
+    file[flag.name] = flag.doc
+      ? { defs: flag.defs, doc: flag.doc, events }
+      : { defs: flag.defs, events };
   }
   const table: FlagsTableFile = {
     schema: 1,

@@ -74,7 +74,13 @@
         "first": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/ref" }] },
         "last": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/ref" }] },
         "removed": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/ref" }] },
-        "events": { "type": "integer", "minimum": 0 }
+        "events": { "type": "integer", "minimum": 0 },
+        "doc": {
+          "type": "object",
+          "description": "Comment block above the pref, by source id (a subset of the keys of defs). Only for active flags; omitted when there is none.",
+          "minProperties": 1,
+          "additionalProperties": { "type": "string", "minLength": 1 }
+        }
       },
       "allOf": [
         {

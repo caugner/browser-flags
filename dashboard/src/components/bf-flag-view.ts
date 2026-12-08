@@ -88,6 +88,17 @@ export class BfFlagView extends LitElement {
       dd {
         margin: 0;
       }
+      .doc {
+        margin: 0 0 0.75rem;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        max-width: 80ch;
+      }
+      .doc-source {
+        margin: 0.5rem 0 0.15rem;
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
       .table-wrap {
         overflow-x: auto;
         margin-bottom: 1rem;
@@ -186,6 +197,20 @@ export class BfFlagView extends LitElement {
     return undefined;
   }
 
+  /** The comment above the pref in the source, per source that has one. */
+  private renderDoc(row: FlagRow, entry: HistoryEntry, sources: ReadonlyMap<string, SourceSpec>) {
+    const doc = entry.doc ?? {};
+    const ids = row.sources.filter((id) => doc[id]);
+    if (!ids.length) return nothing;
+    const labelled = ids.length > 1;
+    return html`<h2>Description</h2>
+      ${ids.map(
+        (id) =>
+          html`${labelled ? html`<p class="doc-source">${sources.get(id)?.label ?? id}</p>` : nothing}
+            <p class="doc">${doc[id]}</p>`,
+      )}`;
+  }
+
   private renderDefs(row: FlagRow, entry: HistoryEntry, sources: ReadonlyMap<string, SourceSpec>) {
     const b = this.browser!;
     const ids = row.sources.length ? row.sources : Object.keys(entry.defs);
@@ -278,6 +303,7 @@ export class BfFlagView extends LitElement {
           <dt>Events</dt>
           <dd>${entry.events.length.toLocaleString("en-US")}</dd>
         </dl>
+        ${this.renderDoc(row, entry, sources)}
         <h2>${row.status === "removed" ? "Last known definitions" : "Current definitions"}</h2>
         ${this.renderDefs(row, entry, sources)}
         <h2>History (${plural(groups.length, "commit")})</h2>

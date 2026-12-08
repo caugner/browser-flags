@@ -235,7 +235,8 @@ struct Acc {
 }
 
 /// Builds `flags.json`: `heads` are the definitions at the ref (flag -> source -> variants),
-/// the shards supply history, and `order` is the registry order of source ids. Events are
+/// `docs` the comments at the ref (flag -> source -> text, active flags only), the shards supply
+/// history, and `order` is the registry order of source ids. Events are
 /// replayed by `positions` (topological index of each commit), as commit dates are not monotonic
 /// in old history; commits without a position, or an empty map, fall back to shard order.
 pub fn build_flags(
@@ -243,6 +244,7 @@ pub fn build_flags(
     commit: &str,
     shards: &[Shard],
     heads: &BTreeMap<String, BTreeMap<String, Vec<Variant>>>,
+    docs: &BTreeMap<String, BTreeMap<String, String>>,
     positions: &HashMap<String, usize>,
     order: &[&str],
 ) -> FlagsFile {
@@ -321,6 +323,7 @@ pub fn build_flags(
                 last: acc.last,
                 removed: None,
                 events: acc.events,
+                doc: docs.get(name).cloned().unwrap_or_default(),
             });
         } else {
             // The removal that emptied the last source, not merely the last event.
@@ -350,6 +353,7 @@ pub fn build_flags(
                 removed,
                 last: acc.last,
                 events: acc.events,
+                doc: BTreeMap::new(),
             });
         }
     }
@@ -526,12 +530,20 @@ mod tests {
             .filter(|f| f.status == Status::Active)
             .map(|f| (f.name.clone(), f.defs.clone()))
             .collect();
+        let docs: BTreeMap<_, _> = want
+            .flags
+            .iter()
+            .filter(|f| f.status == Status::Active && !f.doc.is_empty())
+            .map(|f| (f.name.clone(), f.doc.clone()))
+            .collect();
+        assert!(!docs.is_empty(), "fixtures should contain a doc");
         let spec = crate::browsers::get("firefox").unwrap();
         let got = build_flags(
             "firefox",
             &want.commit,
             &shards,
             &heads,
+            &docs,
             &HashMap::new(),
             &spec.source_ids(),
         );
@@ -561,6 +573,7 @@ mod tests {
             "firefox",
             "cc",
             &[shard],
+            &BTreeMap::new(),
             &BTreeMap::new(),
             &HashMap::new(),
             &["all-js"],
@@ -639,6 +652,7 @@ mod tests {
                 "cc",
                 &[shard],
                 &BTreeMap::new(),
+                &BTreeMap::new(),
                 &positions,
                 &["a", "b"],
             );
@@ -667,7 +681,15 @@ mod tests {
             BTreeMap::from([("a".to_string(), vec![variant("true")])]),
         )]);
         let positions = HashMap::from([("add".to_string(), 0), ("rm".to_string(), 1)]);
-        let flags = build_flags("firefox", "cc", &[shard], &heads, &positions, &["a", "b"]);
+        let flags = build_flags(
+            "firefox",
+            "cc",
+            &[shard],
+            &heads,
+            &BTreeMap::new(),
+            &positions,
+            &["a", "b"],
+        );
         let f = &flags.flags[0];
         assert_eq!(f.status, Status::Active);
         assert!(f.removed.is_none());
