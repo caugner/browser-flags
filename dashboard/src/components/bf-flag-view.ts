@@ -229,6 +229,11 @@ export class BfFlagView extends LitElement {
                 ? html`<a class="muted" href=${fileUrl(b.meta.urls, sha, path)}>(view file)</a>`
                 : nothing
             }
+            ${
+              spec?.format === "lookandfeel-cpp"
+                ? html`<span class="muted">(override prefs, no default value)</span>`
+                : nothing
+            }
           </caption>
           <thead>
             <tr>

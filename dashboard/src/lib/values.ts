@@ -3,11 +3,11 @@ import type { Variant } from "../data/contract.ts";
 export type ValueType = "boolean" | "number" | "string";
 export const VALUE_TYPES: readonly ValueType[] = ["boolean", "number", "string"];
 
-/** `bool`, `RelaxedAtomicBool` -> boolean; `int32_t`, `AtomicFloat` -> number; `String` -> string. */
+/** `bool`, `RelaxedAtomicBool` -> boolean; `int32_t`, `AtomicFloat` -> number; `String`, `color`, `font` -> string. */
 export function valueType(type: string): ValueType | null {
   if (/bool$/i.test(type)) return "boolean";
   if (/(int\d*(_t)?|float)$/i.test(type)) return "number";
-  if (/string$/i.test(type)) return "string";
+  if (/string$|^(color|font)$/i.test(type)) return "string";
   return null;
 }
 
@@ -81,6 +81,8 @@ export function isSimple(variants: readonly Variant[]): boolean {
 
 /** Label shown for a value: known substitutions are explained, everything else stays raw. */
 export function valueLabel(value: string): string {
+  // Override prefs read by LookAndFeel (lookandfeel-cpp) have no default, stored as "".
+  if (value === "") return "no default";
   return substitutionLabel(value) ?? value;
 }
 
@@ -104,7 +106,10 @@ export function summarizeVariants(variants: readonly Variant[]): string {
 
 /** Short summary for list rows, across sources: the first source decides when they disagree. */
 export function summarizeDefs(defs: Record<string, Variant[]>, sources: readonly string[]): string {
-  const summaries = sources.map((s) => defs[s]).filter((v): v is Variant[] => !!v);
+  const all = sources.map((s) => defs[s]).filter((v): v is Variant[] => !!v);
+  // Else a name also in a pref file would read as differing from its override entry.
+  const withValue = all.filter((vs) => !vs.every((v) => v.value === ""));
+  const summaries = withValue.length ? withValue : all;
   if (!summaries.length) return "";
   const first = summaries[0]!;
   const text = compactSummary(first);

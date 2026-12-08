@@ -6,10 +6,16 @@ import {
   conditionLabel,
   isUnconditionalSingle,
   substitutionLabel,
+  valueLabel,
   variantAttrs,
 } from "../lib/values.ts";
 
 export function renderValue(raw: string): TemplateResult {
+  if (raw === "") {
+    return html`<span class="muted" title="Override pref read by LookAndFeel; no default value"
+      >${valueLabel(raw)}</span
+    >`;
+  }
   const label = substitutionLabel(raw);
   return label
     ? html`<code class="value" title=${raw}>${label}</code>`
@@ -88,7 +94,7 @@ export class BfVariants extends LitElement {
     }
     const cond = this.list ? null : conditionLabel(vs);
     if (cond) {
-      const raw = vs.map((v) => `${v.when}: ${v.value}`).join("\n");
+      const raw = vs.map((v) => `${v.when}: ${valueLabel(v.value)}`).join("\n");
       return html`<code class="value" title=${raw}>${cond}</code>${this.extras(vs[0]!)}`;
     }
     const known = this.baseline && new Set(this.baseline.map(pairKey));
