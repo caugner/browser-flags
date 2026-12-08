@@ -33,7 +33,15 @@ jobs:
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       - run: cargo build --release
       - run: scripts/fetch-firefox.sh firefox-src
-      - run: scripts/update.sh firefox-src
+      # Saved under a new key each run, so the next run only fetches new commits.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: firefox-graph
+          key: firefox-graph-${{ github.run_id }}
+          restore-keys: firefox-graph-
+      # After the shallow clone, so the graph contains its head.
+      - run: scripts/fetch-firefox-graph.sh firefox-graph
+      - run: scripts/update.sh firefox-src firefox-graph
       - id: commit
         run: |
           git -C data add -A
