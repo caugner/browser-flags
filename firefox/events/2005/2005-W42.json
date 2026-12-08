@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2005-W42",
+  "commits": [
+    {"sha":"698f01e0b1a5f1dfb5665cb43ca75794d9aaaa6d","date":"2005-10-17T00:51:46Z","subject":"Restore Mac-specific caret movement when there is a selection. b=299417 r=uriber sr=roc","bugs":[299417],"version":"1.6a1","events":1},
+    {"sha":"f876eee3d50cced11cd7f740c91a350ae114cc81","date":"2005-10-20T15:16:27Z","subject":"Bug 262905 - Add a preference to control backspace/shift+backspace behavior (options: back/forward, PgUp/Down, Nothing), keeping the current default for now. r=mconnor.","bugs":[262905],"version":"1.6a1","events":1},
+    {"sha":"a00de929fe33220e05c28f824c032a55d7abb90d","date":"2005-10-21T19:07:22Z","subject":"fixes bug 309311 \"Add yet more characters to the IDN blacklist\" patch by Neil Harris ([email]), r=gerv, sr=dveditz","bugs":[309311],"version":"1.6a1","events":1},
+    {"sha":"e45f176809d2434df32c2b2a803d73c77615282a","date":"2005-10-21T23:33:53Z","subject":"Bug 313300: change default for browser.link.open_newwindow.restriction to \"2\" (don't divert window.open w/features), patch by Adam Guthrie <[email]>, r=beltzner","bugs":[313300],"version":"1.6a1","events":1}
+  ],
+  "events": [
+    {"commit":"698f01e0b1a5f1dfb5665cb43ca75794d9aaaa6d","flag":"layout.selection.caret_style","source":"all-js","action":"added","after":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"f876eee3d50cced11cd7f740c91a350ae114cc81","flag":"browser.backspace_action","source":"firefox-js","action":"added","after":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"a00de929fe33220e05c28f824c032a55d7abb90d","flag":"network.IDN.blacklist_chars","source":"all-js","action":"changed","before":[{"value":"\"⁄∕\"","type":"string","kind":"pref"}],"after":[{"value":"\"  ¼½ǃ̷̸׃״۔܂ᅟᅠ           ​․‧   ‹›⁄ ⅔⅕⅖⅙⅚⅛⅟∕⎮⧶⧸⫻⫽⿰⿱⿲⿳⿴⿵⿶⿷⿸⿹⿺⿻　。〔〕〳ㅤ㈝㈞㎮㎯㏆㏟︔︕︿﹝﹞﻿．／｡ﾠ￹￺￻￼�\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"e45f176809d2434df32c2b2a803d73c77615282a","flag":"browser.link.open_newwindow.restriction","source":"firefox-js","action":"changed","before":[{"value":"0","type":"int","kind":"pref"}],"after":[{"value":"2","type":"int","kind":"pref"}],"changes":["value"]}
+  ]
+}

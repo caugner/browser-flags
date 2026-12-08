@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2012-W16",
+  "commits": [
+    {"sha":"47e7778e467322f731ca329fc5b5df05852f9146","date":"2012-04-16T22:32:11Z","subject":"Add a preference for the threshold at which we have enough text within a BFC to use font size inflation.  (Bug 706193, patch 1)  r=roc","bugs":[706193],"version":"14.0a1","events":1},
+    {"sha":"6c2516758f7f47b102e3892e898968278f31c7e4","date":"2012-04-17T11:35:09Z","subject":"Bug 726444 - Implement the Downloads Panel. r=mak ui-r=limi","bugs":[726444],"version":"14.0a1","events":2},
+    {"sha":"c6916e859653a346e10018d2f497db229535cc20","date":"2012-04-17T15:33:19Z","subject":"Bug 741693 - Make the zoom animation frames preffable. r=Cwiiis","bugs":[741693],"version":"14.0a1","events":1},
+    {"sha":"cb832063e61ae8fc6434a74902678c10edb6505e","date":"2012-04-18T14:27:32Z","subject":"Bug 743830 - Added 'gfx.xrender.enabled' pref (true by default). The pref is fetched in gfPlatformGtk.cpp and can be accessed through gfxPlatformGtk::UseXRender(). UseXRender is used in GLContextProviderGLX to set mUseTextureFromPixmap. r=jmuizelaar","bugs":[743830],"version":"15.0a1","events":1},
+    {"sha":"e6d1e72f446d18054a2318306aa3a94513644f38","date":"2012-04-18T16:02:04Z","subject":"Bug 742168.  Refer to experimental bindings, not Paris bindings, in the pref code, since it will only control a subset of the Paris bindings.  r=peterv","bugs":[742168],"version":"14.0a1","events":2},
+    {"sha":"e89653a186cdf8c11d6b4cdc9f5ab5d533b90f29","date":"2012-04-18T22:33:13Z","subject":"Bug 422540 - GStreamer backend for audio/video decoding. r=cdouble, a=npotb","bugs":[422540],"version":"14.0a1","events":1},
+    {"sha":"7de2eb9aad6194cd990eec32e30eeaeebef0cae1","date":"2012-04-19T21:33:25Z","subject":"Bug 729173 - Part 6: Permission whitelist for B2G. r=mounir","bugs":[729173],"version":"14.0a1","events":1},
+    {"sha":"cdd0ae6dfc63031baff770c23c634533f62d1f02","date":"2012-04-19T23:54:43Z","subject":"Bug 714861 - Run <iframe mozbrowser> in a separate process (disabled by default). r=cjones,bz,tn,smaug","bugs":[714861],"version":"14.0a1","events":1},
+    {"sha":"f48ed0dbc96052f201f31fb6b10b1a63821be37a","date":"2012-04-20T00:58:20Z","subject":"Bug 747264: don't sync some prefs that are currently changing on different channels because Sync might cause trouble with them, r=mak, a=desktop-only","bugs":[747264],"version":"14.0a1","events":3},
+    {"sha":"0ef0fa94997bb8f08408dab0071a6a441d9d61f0","date":"2012-04-20T03:06:34Z","subject":"Back out dd82458147fd (bug 714861) for mochitest-3 failures and Linux mochitest-chrome leaks","bugs":[714861],"version":"14.0a1","backout":true,"events":1},
+    {"sha":"2a344d895054ec0e4d552f7aa3f586ae0f6a8fa1","date":"2012-04-20T05:46:45Z","subject":"Backout 1a6d008acb4f (Bug 729928). rs=dcamp a=mfinkle","bugs":[729928],"version":"14.0a1","backout":true,"events":5},
+    {"sha":"3728c80b6841e6b0f7eb07f08905ed7103badf83","date":"2012-04-21T07:03:31Z","subject":"Bug 742419 - Implement new identity block design (browser/base, browser/app, and Windows). r=dao","bugs":[742419],"version":"14.0a1","events":1}
+  ],
+  "events": [
+    {"commit":"47e7778e467322f731ca329fc5b5df05852f9146","flag":"font.size.inflation.lineThreshold","source":"all-js","action":"added","after":[{"value":"400","type":"int","kind":"pref"}]},
+    {"commit":"6c2516758f7f47b102e3892e898968278f31c7e4","flag":"browser.download.panel.removeFinishedDownloads","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"6c2516758f7f47b102e3892e898968278f31c7e4","flag":"browser.download.useToolkitUI","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"c6916e859653a346e10018d2f497db229535cc20","flag":"ui.zooming.animation_frames","source":"android-mobile-js","action":"added","after":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"cb832063e61ae8fc6434a74902678c10edb6505e","flag":"gfx.xrender.enabled","source":"all-js","action":"added","after":[{"when":"defined(MOZ_X11) && defined(MOZ_WIDGET_GTK2)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"e6d1e72f446d18054a2318306aa3a94513644f38","flag":"dom.experimental_bindings","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"e6d1e72f446d18054a2318306aa3a94513644f38","flag":"dom.paris_bindings","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"e89653a186cdf8c11d6b4cdc9f5ab5d533b90f29","flag":"media.h264.enabled","source":"all-js","action":"added","after":[{"when":"defined(MOZ_GSTREAMER)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"7de2eb9aad6194cd990eec32e30eeaeebef0cae1","flag":"dom.mobileconnection.whitelist","source":"b2g-js","action":"added","after":[{"value":"\"http://homescreen.gaiamobile.org\"","type":"string","kind":"pref"}]},
+    {"commit":"cdd0ae6dfc63031baff770c23c634533f62d1f02","flag":"dom.ipc.tabs.disabled","source":"b2g-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"f48ed0dbc96052f201f31fb6b10b1a63821be37a","flag":"services.sync.prefs.sync.browser.newtabpage.enabled","source":"firefox-js","action":"removed","before":[{"when":"defined(MOZ_SERVICES_SYNC)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"f48ed0dbc96052f201f31fb6b10b1a63821be37a","flag":"services.sync.prefs.sync.browser.urlbar.autoFill","source":"firefox-js","action":"removed","before":[{"when":"defined(MOZ_SERVICES_SYNC)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"f48ed0dbc96052f201f31fb6b10b1a63821be37a","flag":"services.sync.prefs.sync.general.smoothScroll","source":"firefox-js","action":"removed","before":[{"when":"defined(MOZ_SERVICES_SYNC)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"0ef0fa94997bb8f08408dab0071a6a441d9d61f0","flag":"dom.ipc.tabs.disabled","source":"b2g-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"2a344d895054ec0e4d552f7aa3f586ae0f6a8fa1","flag":"urlclassifier.lookupcachemax","source":"firefox-js","action":"added","after":[{"when":"defined(MOZ_SAFE_BROWSING)","value":"1048576","type":"int","kind":"pref"}]},
+    {"commit":"2a344d895054ec0e4d552f7aa3f586ae0f6a8fa1","flag":"urlclassifier.updatecachemax","source":"android-mobile-js","action":"added","after":[{"when":"defined(MOZ_SAFE_BROWSING)","value":"4194304","type":"int","kind":"pref"}]},
+    {"commit":"2a344d895054ec0e4d552f7aa3f586ae0f6a8fa1","flag":"urlclassifier.updatecachemax","source":"b2g-js","action":"added","after":[{"when":"defined(MOZ_SAFE_BROWSING)","value":"4194304","type":"int","kind":"pref"}]},
+    {"commit":"2a344d895054ec0e4d552f7aa3f586ae0f6a8fa1","flag":"urlclassifier.updatecachemax","source":"firefox-js","action":"added","after":[{"when":"defined(MOZ_SAFE_BROWSING)","value":"41943040","type":"int","kind":"pref"}]},
+    {"commit":"2a344d895054ec0e4d552f7aa3f586ae0f6a8fa1","flag":"urlclassifier.updatecachemax","source":"xul-mobile-js","action":"added","after":[{"when":"defined(MOZ_SAFE_BROWSING)","value":"4194304","type":"int","kind":"pref"}]},
+    {"commit":"3728c80b6841e6b0f7eb07f08905ed7103badf83","flag":"browser.identity.ssl_domain_display","source":"firefox-js","action":"changed","before":[{"value":"1","type":"int","kind":"pref"}],"after":[{"value":"0","type":"int","kind":"pref"}],"changes":["value"]}
+  ]
+}

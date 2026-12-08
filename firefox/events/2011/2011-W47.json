@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2011-W47",
+  "commits": [
+    {"sha":"1092a7d910a3c7f399a6c09c44401364233f01ab","date":"2011-11-22T22:41:43Z","subject":"Remove browser prefs for the tracer (bug 698201 part 7, r+sr=gal).","bugs":[698201],"version":"11.0a1","events":2},
+    {"sha":"3235995ea2cf29ab5432483dd173560e712207cf","date":"2011-11-24T02:48:23Z","subject":"Implement computation of font size inflation for improved readibility of text on mobile devices.  (Bug 627842, patch 4)  r=roc","bugs":[627842],"version":"11.0a1","events":3},
+    {"sha":"1e551dea15212d7ada81f0927de7eff3b6a1009a","date":"2011-11-24T04:53:50Z","subject":"no bug - revert content sink perfs back. r=mfinkle","bugs":[],"version":"11.0a1","events":4},
+    {"sha":"16baa451cbeb30b8256d2dd028bd891df63e3418","date":"2011-11-24T23:40:14Z","subject":"Enable font size inflation for Android native mobile browser.  (Bug 627842, patch 18)","bugs":[627842],"version":"11.0a1","events":1},
+    {"sha":"67451d00834910736cd482b77672ff03d296ef5d","date":"2011-11-25T00:37:40Z","subject":"Bug 674725 - Part D - Temporary security model for WebSms. r=smaug","bugs":[674725],"version":"11.0a1","events":2},
+    {"sha":"65b2eb3f9c02e9f9864601bb11ec3d9f5a00fab0","date":"2011-11-26T03:48:46Z","subject":"Temporarily disable the hang monitor on Mac because it is probably triggering false positives, bug 705154, r=gavin","bugs":[705154],"version":"11.0a1","events":1},
+    {"sha":"cd64560405b20e6bb2ec7c0a46756678e6cdf58f","date":"2011-11-26T03:48:53Z","subject":"Bug 705365 - shorten the plugin hang timeout so that it is shorter than the main process hang timeout, presumptive-r=jimm feedback=asa","bugs":[705365],"version":"11.0a1","events":2},
+    {"sha":"1981ce3ffe7aa668d52de3ad072e30f840ad44d2","date":"2011-11-27T19:42:19Z","subject":"Turn down the sizing for font inflation a bit (bug 627842), at least until we sort out Android dpi issues.  (Bug 705278)","bugs":[627842,705278],"version":"11.0a1","events":1},
+    {"sha":"4d5cba96d25a184b8d4ac0d1d5ea34968e9aa4bb","date":"2011-11-27T19:42:19Z","subject":"Turn down the sizing for font inflation a bit (bug 627842), at least until we sort out Android dpi issues.  (Bug 705278)","bugs":[627842,705278],"version":"11.0a1","events":1}
+  ],
+  "events": [
+    {"commit":"1092a7d910a3c7f399a6c09c44401364233f01ab","flag":"javascript.options.tracejit.chrome","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"1092a7d910a3c7f399a6c09c44401364233f01ab","flag":"javascript.options.tracejit.content","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"3235995ea2cf29ab5432483dd173560e712207cf","flag":"font.size.inflation.emPerLine","source":"all-js","action":"added","after":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"3235995ea2cf29ab5432483dd173560e712207cf","flag":"font.size.inflation.minTwips","source":"all-js","action":"added","after":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"3235995ea2cf29ab5432483dd173560e712207cf","flag":"font.size.inflation.minTwips","source":"xul-mobile-js","action":"added","after":[{"value":"160","type":"int","kind":"pref"}]},
+    {"commit":"1e551dea15212d7ada81f0927de7eff3b6a1009a","flag":"content.sink.enable_perf_mode","source":"android-mobile-js","action":"added","after":[{"value":"2","type":"int","kind":"pref"}]},
+    {"commit":"1e551dea15212d7ada81f0927de7eff3b6a1009a","flag":"content.sink.pending_event_mode","source":"android-mobile-js","action":"added","after":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"1e551dea15212d7ada81f0927de7eff3b6a1009a","flag":"content.sink.perf_deflect_count","source":"android-mobile-js","action":"added","after":[{"value":"1000000","type":"int","kind":"pref"}]},
+    {"commit":"1e551dea15212d7ada81f0927de7eff3b6a1009a","flag":"content.sink.perf_parse_time","source":"android-mobile-js","action":"added","after":[{"value":"50000000","type":"int","kind":"pref"}]},
+    {"commit":"16baa451cbeb30b8256d2dd028bd891df63e3418","flag":"font.size.inflation.minTwips","source":"android-mobile-js","action":"added","after":[{"value":"160","type":"int","kind":"pref"}]},
+    {"commit":"67451d00834910736cd482b77672ff03d296ef5d","flag":"dom.sms.enabled","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"67451d00834910736cd482b77672ff03d296ef5d","flag":"dom.sms.whitelist","source":"all-js","action":"added","after":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"65b2eb3f9c02e9f9864601bb11ec3d9f5a00fab0","flag":"hangmonitor.timeout","source":"all-js","action":"changed","before":[{"when":"!defined(DEBUG)","value":"30","type":"int","kind":"pref"},{"when":"defined(DEBUG)","value":"0","type":"int","kind":"pref"}],"after":[{"when":"!defined(XP_MACOSX) && !defined(DEBUG)","value":"30","type":"int","kind":"pref"},{"when":"!defined(XP_MACOSX) && defined(DEBUG)","value":"0","type":"int","kind":"pref"},{"when":"defined(XP_MACOSX)","value":"0","type":"int","kind":"pref"}],"changes":["condition"]},
+    {"commit":"cd64560405b20e6bb2ec7c0a46756678e6cdf58f","flag":"dom.ipc.plugins.processLaunchTimeoutSecs","source":"all-js","action":"changed","before":[{"when":"!defined(DEBUG)","value":"45","type":"int","kind":"pref"},{"when":"defined(DEBUG)","value":"0","type":"int","kind":"pref"}],"after":[{"when":"!defined(DEBUG)","value":"25","type":"int","kind":"pref"},{"when":"defined(DEBUG)","value":"0","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"cd64560405b20e6bb2ec7c0a46756678e6cdf58f","flag":"dom.ipc.plugins.timeoutSecs","source":"all-js","action":"changed","before":[{"when":"!defined(DEBUG)","value":"45","type":"int","kind":"pref"},{"when":"defined(DEBUG)","value":"0","type":"int","kind":"pref"}],"after":[{"when":"!defined(DEBUG)","value":"25","type":"int","kind":"pref"},{"when":"defined(DEBUG)","value":"0","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"1981ce3ffe7aa668d52de3ad072e30f840ad44d2","flag":"font.size.inflation.minTwips","source":"android-mobile-js","action":"changed","before":[{"value":"160","type":"int","kind":"pref"}],"after":[{"value":"120","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"4d5cba96d25a184b8d4ac0d1d5ea34968e9aa4bb","flag":"font.size.inflation.minTwips","source":"xul-mobile-js","action":"changed","before":[{"value":"160","type":"int","kind":"pref"}],"after":[{"value":"120","type":"int","kind":"pref"}],"changes":["value"]}
+  ]
+}

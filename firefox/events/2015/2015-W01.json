@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2015-W01",
+  "commits": [
+    {"sha":"4c7294112e5e6faa00e2c4ead61249584a0b242f","date":"2014-12-29T11:43:40Z","subject":"Bug 792831 - WebSocket permessage compression extension, r=jduell","bugs":[792831],"version":"37.0a1","events":2},
+    {"sha":"bd4d5cafe94f9922af02f8f19c62837676188959","date":"2014-12-29T23:13:54Z","subject":"Bug 998863: Asynchronous Plugin Initialization, Part 9: PluginModuleParent changes; r=jimm","bugs":[998863],"version":"37.0a1","events":1},
+    {"sha":"80dc8f2bcd3bb6e5a75112235f572a0614eb8d37","date":"2014-12-30T15:44:34Z","subject":"Bug 795981 - (Part 1) Hook up reader mode for desktop. r=jaws","bugs":[795981],"version":"38.0a1","events":6},
+    {"sha":"2dd292c6c0ab2b76739d3b03fca23ebfe43177dd","date":"2014-12-31T20:17:39Z","subject":"Bug 1113837 - Build display-list dumping without MOZ_DUMP_PAINTING. r=mstange","bugs":[1113837],"version":"37.0a1","events":1},
+    {"sha":"ba89045129cea922881d49379ac1738c8af9cd56","date":"2015-01-02T11:17:00Z","subject":"Bug 1117010 - Add missing prefs to Fennec's prefs file. r=rnewman","bugs":[1117010],"version":"37.0a1","events":3},
+    {"sha":"7f10e3446690c5f9f192e97160d6ce7742077895","date":"2015-01-02T22:07:27Z","subject":"Bug 928833 - Turn on event-regions based hit-testing in APZ. r=botond","bugs":[928833],"version":"37.0a1","events":1}
+  ],
+  "events": [
+    {"commit":"4c7294112e5e6faa00e2c4ead61249584a0b242f","flag":"network.websocket.extensions.permessage-deflate","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"4c7294112e5e6faa00e2c4ead61249584a0b242f","flag":"network.websocket.extensions.stream-deflate","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"bd4d5cafe94f9922af02f8f19c62837676188959","flag":"dom.ipc.plugins.asyncInit","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"80dc8f2bcd3bb6e5a75112235f572a0614eb8d37","flag":"reader.color_scheme","source":"all-js","action":"moved","from":"android-mobile-js","before":[{"value":"\"auto\"","type":"string","kind":"pref"}],"after":[{"value":"\"auto\"","type":"string","kind":"pref"}],"changes":[]},
+    {"commit":"80dc8f2bcd3bb6e5a75112235f572a0614eb8d37","flag":"reader.font_size","source":"all-js","action":"moved","from":"android-mobile-js","before":[{"value":"3","type":"int","kind":"pref"}],"after":[{"value":"3","type":"int","kind":"pref"}],"changes":[]},
+    {"commit":"80dc8f2bcd3bb6e5a75112235f572a0614eb8d37","flag":"reader.font_type","source":"all-js","action":"moved","from":"android-mobile-js","before":[{"value":"\"sans-serif\"","type":"string","kind":"pref"}],"after":[{"value":"\"sans-serif\"","type":"string","kind":"pref"}],"changes":[]},
+    {"commit":"80dc8f2bcd3bb6e5a75112235f572a0614eb8d37","flag":"reader.has_used_toolbar","source":"all-js","action":"moved","from":"android-mobile-js","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":[]},
+    {"commit":"80dc8f2bcd3bb6e5a75112235f572a0614eb8d37","flag":"reader.parse-on-load.enabled","source":"all-js","action":"moved","from":"android-mobile-js","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":[]},
+    {"commit":"80dc8f2bcd3bb6e5a75112235f572a0614eb8d37","flag":"reader.parse-on-load.force-enabled","source":"all-js","action":"moved","from":"android-mobile-js","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":[]},
+    {"commit":"2dd292c6c0ab2b76739d3b03fca23ebfe43177dd","flag":"layout.display-list.dump","source":"all-js","action":"changed","before":[{"when":"defined(MOZ_DUMP_PAINTING)","value":"false","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["condition"]},
+    {"commit":"ba89045129cea922881d49379ac1738c8af9cd56","flag":"ui.scrolling.fling_accel_base_multiplier","source":"android-mobile-js","action":"added","after":[{"value":"\"1.0\"","type":"string","kind":"pref"}]},
+    {"commit":"ba89045129cea922881d49379ac1738c8af9cd56","flag":"ui.scrolling.fling_accel_interval","source":"android-mobile-js","action":"added","after":[{"value":"500","type":"int","kind":"pref"}]},
+    {"commit":"ba89045129cea922881d49379ac1738c8af9cd56","flag":"ui.scrolling.fling_accel_supplemental_multiplier","source":"android-mobile-js","action":"added","after":[{"value":"\"1.0\"","type":"string","kind":"pref"}]},
+    {"commit":"7f10e3446690c5f9f192e97160d6ce7742077895","flag":"layout.event-regions.enabled","source":"b2g-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

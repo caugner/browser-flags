@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2008-W46",
+  "commits": [
+    {"sha":"9e2a943e886f7b5c9ec7ef4e6f728cd8dbfaea96","date":"2008-11-10T16:04:36Z","subject":"Bug 463661 - Create a pref to control the location bar search sources (history, bookmark, both, none). r=dietrich, a1.9.1b2=beltzner","bugs":[463661],"version":"3.1b2pre","events":1}
+  ],
+  "events": [
+    {"commit":"9e2a943e886f7b5c9ec7ef4e6f728cd8dbfaea96","flag":"browser.urlbar.search.sources","source":"firefox-js","action":"added","after":[{"value":"3","type":"int","kind":"pref"}]}
+  ]
+}

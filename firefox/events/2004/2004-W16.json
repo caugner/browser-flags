@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2004-W16",
+  "commits": [
+    {"sha":"097d9cc72c589238157ef3a2d1428cc4eb31e421","date":"2004-04-16T04:48:02Z","subject":"patch for bug 232567 \"Warn when HTTP URL auth information isn't necessary or when it's provided\" r=dougt sr=dveditz","bugs":[232567],"version":"0.8.0+","events":1},
+    {"sha":"855e65f55bd77afdd629ab8f439fb467c8c0abc3","date":"2004-04-16T06:45:05Z","subject":"Bug 205140 Prefs: remove \"network.http.*.timeout\"","bugs":[205140],"version":"0.8.0+","events":2}
+  ],
+  "events": [
+    {"commit":"097d9cc72c589238157ef3a2d1428cc4eb31e421","flag":"network.http.confirm_superfluous_auth","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"855e65f55bd77afdd629ab8f439fb467c8c0abc3","flag":"network.http.connect.timeout","source":"all-js","action":"removed","before":[{"value":"30","type":"int","kind":"pref"}]},
+    {"commit":"855e65f55bd77afdd629ab8f439fb467c8c0abc3","flag":"network.http.request.timeout","source":"all-js","action":"removed","before":[{"value":"120","type":"int","kind":"pref"}]}
+  ]
+}

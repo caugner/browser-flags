@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2000-W16",
+  "commits": [
+    {"sha":"2c8af3e7b9c1b8249a608fc770404d3aa67b1b93","date":"2000-04-19T04:41:57Z","subject":"21100  Implement file cache","bugs":[],"events":1},
+    {"sha":"24fa1329571a2a53f6708510144cebb145653ca1","date":"2000-04-20T22:42:23Z","subject":"change default user agent string milestone from m14 to m16.","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"2c8af3e7b9c1b8249a608fc770404d3aa67b1b93","flag":"browser.cache.disk.enable","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"24fa1329571a2a53f6708510144cebb145653ca1","flag":"general.useragent.misc","source":"all-js","action":"changed","before":[{"value":"\"m14\"","type":"string","kind":"pref"}],"after":[{"value":"\"m16\"","type":"string","kind":"pref"}],"changes":["value"]}
+  ]
+}

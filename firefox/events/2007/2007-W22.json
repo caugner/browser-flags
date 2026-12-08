@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2007-W22",
+  "commits": [
+    {"sha":"618b3646edd6175b7c176c3fdd3a819bcaf79908","date":"2007-05-30T03:32:45Z","subject":"Bustage fix from bug 380931, forgot to land the changes to this file","bugs":[380931],"version":"3.0a5pre","events":1}
+  ],
+  "events": [
+    {"commit":"618b3646edd6175b7c176c3fdd3a819bcaf79908","flag":"signon.debug","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

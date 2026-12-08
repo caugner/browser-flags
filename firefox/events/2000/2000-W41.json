@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2000-W41",
+  "commits": [
+    {"sha":"d8d16b13dc79a1a6127366abd06e15737f638b57","date":"2000-10-13T13:36:22Z","subject":"Fix for bugscape bug #2698 (Need to wire up Spellchecker language prefs)","bugs":[2698],"events":3},
+    {"sha":"a538cf55868e0f65d31def2e036f080bf82fa12a","date":"2000-10-13T22:59:47Z","subject":"Fixing 56009, exploit allowing XPConnect access. r,a=hyatt, sr=scc","bugs":[],"events":9}
+  ],
+  "events": [
+    {"commit":"d8d16b13dc79a1a6127366abd06e15737f638b57","flag":"SpellChecker.DefaultDialect","source":"all-js","action":"removed","before":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"d8d16b13dc79a1a6127366abd06e15737f638b57","flag":"SpellChecker.DefaultLanguage","source":"all-js","action":"removed","before":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"d8d16b13dc79a1a6127366abd06e15737f638b57","flag":"spellchecker.dictionary","source":"all-js","action":"added","after":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"a538cf55868e0f65d31def2e036f080bf82fa12a","flag":"capability.policy.default.location.hash.write","source":"all-js","action":"added","after":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"a538cf55868e0f65d31def2e036f080bf82fa12a","flag":"capability.policy.default.location.host.write","source":"all-js","action":"added","after":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"a538cf55868e0f65d31def2e036f080bf82fa12a","flag":"capability.policy.default.location.hostname.write","source":"all-js","action":"added","after":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"a538cf55868e0f65d31def2e036f080bf82fa12a","flag":"capability.policy.default.location.href.write","source":"all-js","action":"added","after":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"a538cf55868e0f65d31def2e036f080bf82fa12a","flag":"capability.policy.default.location.pathname.write","source":"all-js","action":"added","after":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"a538cf55868e0f65d31def2e036f080bf82fa12a","flag":"capability.policy.default.location.port.write","source":"all-js","action":"added","after":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"a538cf55868e0f65d31def2e036f080bf82fa12a","flag":"capability.policy.default.location.protocol.write","source":"all-js","action":"added","after":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"a538cf55868e0f65d31def2e036f080bf82fa12a","flag":"capability.policy.default.location.search.write","source":"all-js","action":"added","after":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"a538cf55868e0f65d31def2e036f080bf82fa12a","flag":"capability.policy.default.windowinternal.opendialog","source":"all-js","action":"added","after":[{"value":"\"noAccess\"","type":"string","kind":"pref"}]}
+  ]
+}

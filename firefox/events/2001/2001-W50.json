@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2001-W50",
+  "commits": [
+    {"sha":"43a2dbc289b933bdc3ddeffefd1f5d9d5b2dd0e8","date":"2001-12-11T21:07:36Z","subject":"Bug 52920 - allow cross-origin access to the frames array and the top, parent,","bugs":[52920],"events":5}
+  ],
+  "events": [
+    {"commit":"43a2dbc289b933bdc3ddeffefd1f5d9d5b2dd0e8","flag":"capability.policy.default.Window.frames","source":"all-js","action":"added","after":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"43a2dbc289b933bdc3ddeffefd1f5d9d5b2dd0e8","flag":"capability.policy.default.Window.length","source":"all-js","action":"added","after":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"43a2dbc289b933bdc3ddeffefd1f5d9d5b2dd0e8","flag":"capability.policy.default.Window.opener","source":"all-js","action":"added","after":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"43a2dbc289b933bdc3ddeffefd1f5d9d5b2dd0e8","flag":"capability.policy.default.Window.parent","source":"all-js","action":"added","after":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"43a2dbc289b933bdc3ddeffefd1f5d9d5b2dd0e8","flag":"capability.policy.default.Window.top","source":"all-js","action":"added","after":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]}
+  ]
+}

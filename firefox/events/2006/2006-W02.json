@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2006-W02",
+  "commits": [
+    {"sha":"c93eb2eef813bc4209fa03bbcda8f6033fdb9428","date":"2006-01-11T01:50:15Z","subject":"fixes bug 319368 \"Implement <a ping>\" r=jst sr=bzbarsky","bugs":[319368],"version":"1.6a1","events":1},
+    {"sha":"88e75d7f5bb7d3e28411b7e818017c2f9f01e8bc","date":"2006-01-11T03:02:18Z","subject":"Bug 322996: Enable IDN for .is domain, r=Gerv","bugs":[322996],"version":"1.6a1","events":1}
+  ],
+  "events": [
+    {"commit":"c93eb2eef813bc4209fa03bbcda8f6033fdb9428","flag":"browser.send_pings","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"88e75d7f5bb7d3e28411b7e818017c2f9f01e8bc","flag":"network.IDN.whitelist.is","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

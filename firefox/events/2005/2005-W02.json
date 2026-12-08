@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2005-W02",
+  "commits": [
+    {"sha":"c8137d42f142b4d1f7578ac63d2b5240412f5014","date":"2005-01-12T04:07:22Z","subject":"Remove old nav4rounding pref.  Patch by Daniel Kraft <[email]>,","bugs":[],"version":"1.0+","events":1},
+    {"sha":"edc5baf6165013e0a49ce9cd068a816d2d67ded6","date":"2005-01-12T21:45:42Z","subject":"fixes bug 261929 \"Consider sending urls in UTF-8 by default (images/links with non-ASCII chacters not displayed)\" r=jshin sr=bzbarsky","bugs":[261929],"version":"1.0+","events":2},
+    {"sha":"21b5b07d9fa063afdb00780bd9bbabf29ce4e146","date":"2005-01-14T03:24:13Z","subject":"revert default cookie pref from 'use p3p' to 'accept all'.","bugs":[],"version":"1.0+","backout":true,"events":1}
+  ],
+  "events": [
+    {"commit":"c8137d42f142b4d1f7578ac63d2b5240412f5014","flag":"font.size.nav4rounding","source":"all-js","action":"removed","before":[{"when":"XP_OS2","value":"false","type":"bool","kind":"pref"},{"when":"defined(XP_WIN)","value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"edc5baf6165013e0a49ce9cd068a816d2d67ded6","flag":"network.automatic-ntlm-auth.allow-proxies","source":"all-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"edc5baf6165013e0a49ce9cd068a816d2d67ded6","flag":"network.standard-url.encode-utf8","source":"all-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"21b5b07d9fa063afdb00780bd9bbabf29ce4e146","flag":"network.cookie.cookieBehavior","source":"all-js","action":"changed","before":[{"value":"3","type":"int","kind":"pref"}],"after":[{"value":"0","type":"int","kind":"pref"}],"changes":["value"]}
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2006-W47",
+  "commits": [
+    {"sha":"fab80a01d0e9d3c7710e049125a43544823b0a99","date":"2006-11-21T06:31:04Z","subject":"Bug 352174 need font-family resolver (cannot resolve alias of font family / is not checking whether the specified font family is installed the system) r=pavlov+vlad","bugs":[352174],"version":"3.0a1","events":1},
+    {"sha":"899218aae3d98abc843e9cb94c4f8b4a4b166d59","date":"2006-11-22T02:21:20Z","subject":"adding Gran Paradiso branding directory, NPOTB and non-working for now","bugs":[],"version":"3.0a1","events":8},
+    {"sha":"546f59948eed1673c3886976b98745fe6187a034","date":"2006-11-26T20:38:09Z","subject":"bug 309438 Shorten the Accept: header to:","bugs":[309438],"version":"3.0a1","events":1}
+  ],
+  "events": [
+    {"commit":"fab80a01d0e9d3c7710e049125a43544823b0a99","flag":"font.alias-list","source":"all-js","action":"added","after":[{"when":"!defined(XP_MACOSX) && defined(XP_UNIX)","value":"\"sans,sans-serif,serif,monospace\"","type":"string","kind":"pref"},{"when":"XP_BEOS","value":"\"sans,sans-serif,serif,monospace\"","type":"string","kind":"pref"}]},
+    {"commit":"899218aae3d98abc843e9cb94c4f8b4a4b166d59","flag":"app.releaseNotesURL","source":"branding-unofficial-js","action":"added","after":[{"value":"\"http://www.mozilla.org/projects/%APP%/%VERSION%/releasenotes/\"","type":"string","kind":"pref"}]},
+    {"commit":"899218aae3d98abc843e9cb94c4f8b4a4b166d59","flag":"app.update.url.details","source":"branding-unofficial-js","action":"added","after":[{"value":"\"http://www.mozilla.org/projects/%APP%/\"","type":"string","kind":"pref"}]},
+    {"commit":"899218aae3d98abc843e9cb94c4f8b4a4b166d59","flag":"app.update.url.manual","source":"branding-unofficial-js","action":"added","after":[{"value":"\"http://www.mozilla.org/products/%APP%/\"","type":"string","kind":"pref"}]},
+    {"commit":"899218aae3d98abc843e9cb94c4f8b4a4b166d59","flag":"browser.search.param.yahoo-f-CN","source":"branding-unofficial-js","action":"added","after":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"899218aae3d98abc843e9cb94c4f8b4a4b166d59","flag":"browser.search.param.yahoo-fr","source":"branding-unofficial-js","action":"added","after":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"899218aae3d98abc843e9cb94c4f8b4a4b166d59","flag":"browser.search.param.yahoo-fr-cjkt","source":"branding-unofficial-js","action":"added","after":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"899218aae3d98abc843e9cb94c4f8b4a4b166d59","flag":"startup.homepage_override_url","source":"branding-unofficial-js","action":"added","after":[{"value":"\"http://www.mozilla.org/projects/%APP%/%VERSION%/whatsnew/\"","type":"string","kind":"pref"}]},
+    {"commit":"899218aae3d98abc843e9cb94c4f8b4a4b166d59","flag":"startup.homepage_welcome_url","source":"branding-unofficial-js","action":"added","after":[{"value":"\"http://www.mozilla.org/projects/%APP%/%VERSION%/firstrun/\"","type":"string","kind":"pref"}]},
+    {"commit":"546f59948eed1673c3886976b98745fe6187a034","flag":"network.http.accept.default","source":"all-js","action":"changed","before":[{"value":"\"text/xml,application/xml,application/xhtml+xml,text/html;q=0.9,text/plain;q=0.8,image/png,*/*;q=0.5\"","type":"string","kind":"pref"}],"after":[{"value":"\"text/html,application/xhtml+xml;q=0.9,application/xml;q=0.8,*/*;q=0.7\"","type":"string","kind":"pref"}],"changes":["value"]}
+  ]
+}

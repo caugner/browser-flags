@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2003-W26",
+  "commits": [
+    {"sha":"c93ad761532ff348dcaf4af1d32142c30f319b01","date":"2003-06-25T02:13:35Z","subject":"Bug 108973 Multi-tabbed windows should confirm close","bugs":[108973],"events":1},
+    {"sha":"47859842368193861cdaed4b7556288047e37765","date":"2003-06-26T15:39:32Z","subject":"210752 - remove unused preference","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"c93ad761532ff348dcaf4af1d32142c30f319b01","flag":"browser.tabs.warnOnClose","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"47859842368193861cdaed4b7556288047e37765","flag":"browser.history.last_page_visited","source":"firefox-js","action":"removed","before":[{"value":"\"\"","type":"string","kind":"pref"}]}
+  ]
+}

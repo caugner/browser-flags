@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2005-W38",
+  "commits": [
+    {"sha":"4d23e7b3e2c562a4706f08e8a39109262f62fd96","date":"2005-09-20T09:10:23Z","subject":"Bug 308344: add .vn to list of IDN TLDs. Patch by gerv; a=asa.","bugs":[308344],"version":"1.6a1","events":1},
+    {"sha":"f78018ca5b259b7e1a300da5f8900f2fbb766e3b","date":"2005-09-23T01:13:21Z","subject":"Bug #309228 --> Default prefs in mailnews have a typo.","bugs":[309228],"version":"1.6a1","events":4},
+    {"sha":"744c4462e52c6cb20040fd3b30138b30bb17f574","date":"2005-09-23T18:16:40Z","subject":"Add a global limit to the number of cached content viewers that scales with the amount of physical memory.  Patch by Marria Nazif <[email]>.  Bug 292965, r=biesi, sr=me.","bugs":[292965],"version":"1.6a1","events":2}
+  ],
+  "events": [
+    {"commit":"4d23e7b3e2c562a4706f08e8a39109262f62fd96","flag":"network.IDN.whitelist.vn","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"f78018ca5b259b7e1a300da5f8900f2fbb766e3b","flag":"capability.policy.mailnews.DOMParser,parseFromStream","source":"all-js","action":"removed","before":[{"value":"\"noAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"f78018ca5b259b7e1a300da5f8900f2fbb766e3b","flag":"capability.policy.mailnews.DOMParser,parseFromString","source":"all-js","action":"removed","before":[{"value":"\"noAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"f78018ca5b259b7e1a300da5f8900f2fbb766e3b","flag":"capability.policy.mailnews.DOMParser.parseFromStream","source":"all-js","action":"added","after":[{"value":"\"noAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"f78018ca5b259b7e1a300da5f8900f2fbb766e3b","flag":"capability.policy.mailnews.DOMParser.parseFromString","source":"all-js","action":"added","after":[{"value":"\"noAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"744c4462e52c6cb20040fd3b30138b30bb17f574","flag":"browser.sessionhistory.max_total_viewers","source":"all-js","action":"added","after":[{"value":"-1","type":"int","kind":"pref"}]},
+    {"commit":"744c4462e52c6cb20040fd3b30138b30bb17f574","flag":"browser.sessionhistory.max_viewers","source":"firefox-js","action":"removed","before":[{"value":"3","type":"int","kind":"pref"}]}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2008-W01",
+  "commits": [
+    {"sha":"8d3b8e32cb38075d8ca1fc2b1a99acf11dcde3a7","date":"2008-01-04T00:10:41Z","subject":"Bug 337232 - Remove unused preference network.cookie.enableForCurrentSessionOnly. r=gavin, a=schrep","bugs":[337232],"version":"3.0b3pre","events":1},
+    {"sha":"662e1fffec1ae4a54392b4cf671ce5e4c56ac94a","date":"2008-01-05T07:12:36Z","subject":"Bug 408881 - \"Re-enable IPv6 on Mac OS\" [p=[email] (David Luyer) r=biesi a=blocking1.9+]","bugs":[408881],"version":"3.0b3pre","events":1}
+  ],
+  "events": [
+    {"commit":"8d3b8e32cb38075d8ca1fc2b1a99acf11dcde3a7","flag":"network.cookie.enableForCurrentSessionOnly","source":"firefox-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"662e1fffec1ae4a54392b4cf671ce5e4c56ac94a","flag":"network.dns.disableIPv6","source":"all-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"},{"when":"defined(XP_MACOSX)","value":"true","type":"bool","kind":"pref"},{"when":"defined(XP_OS2)","value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"},{"when":"defined(XP_OS2)","value":"true","type":"bool","kind":"pref"}],"changes":["condition"]}
+  ]
+}

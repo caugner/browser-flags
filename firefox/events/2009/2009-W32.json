@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2009-W32",
+  "commits": [
+    {"sha":"4639ea04a23ac1e318f31cbc64ec1e9329a8ddcb","date":"2009-08-04T21:28:17Z","subject":"Bug 462809 - Interpretation of scroll events on Windows and OS X, r=vladimir, ui-r=beltzner","bugs":[462809],"version":"3.6a1pre","events":3},
+    {"sha":"76141ffd9816b598634e2c855651622daa5cebd1","date":"2009-08-05T13:33:00Z","subject":"bug 500983 - \"Use System Proxy Settings\" should be default for new profiles. r=bzbarsky","bugs":[500983],"version":"3.7a1pre","events":1},
+    {"sha":"e8c1f7d8f95bee94c168fd6515b5b7e547ce7e71","date":"2009-08-05T20:21:09Z","subject":"Bug 508344 - Remove unused location bar preferences","bugs":[508344],"version":"3.6a1pre","events":2},
+    {"sha":"45b4932b0261e7348cd216a5c24e77bd04a471c3","date":"2009-08-07T11:00:04Z","subject":"Bug 436668: Localize name and description for the default theme. r=dtownsend","bugs":[436668],"version":"3.6a1pre","events":2},
+    {"sha":"17018c8d5ccd44eaa474f46bc30bdaa42969ec37","date":"2009-08-07T13:27:43Z","subject":"Backed out bug 436668: Localize name and description for the default theme","bugs":[436668],"version":"3.6a1pre","backout":true,"events":2}
+  ],
+  "events": [
+    {"commit":"4639ea04a23ac1e318f31cbc64ec1e9329a8ddcb","flag":"mousewheel.acceleration.factor","source":"all-js","action":"added","after":[{"value":"10","type":"int","kind":"pref"}]},
+    {"commit":"4639ea04a23ac1e318f31cbc64ec1e9329a8ddcb","flag":"mousewheel.acceleration.start","source":"all-js","action":"added","after":[{"value":"3","type":"int","kind":"pref"}]},
+    {"commit":"4639ea04a23ac1e318f31cbc64ec1e9329a8ddcb","flag":"mousewheel.withnokey.numlines","source":"all-js","action":"changed","before":[{"value":"1","type":"int","kind":"pref"}],"after":[{"value":"6","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"76141ffd9816b598634e2c855651622daa5cebd1","flag":"network.proxy.type","source":"all-js","action":"changed","before":[{"when":"!defined(XP_MACOSX) && !defined(XP_UNIX)","value":"0","type":"int","kind":"pref"},{"when":"!defined(XP_MACOSX) && defined(XP_UNIX)","value":"5","type":"int","kind":"pref"},{"when":"defined(XP_MACOSX)","value":"0","type":"int","kind":"pref"}],"after":[{"value":"5","type":"int","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"e8c1f7d8f95bee94c168fd6515b5b7e547ce7e71","flag":"browser.urlbar.search.chunkSize","source":"firefox-js","action":"removed","before":[{"value":"1000","type":"int","kind":"pref"},{"when":"defined(WINCE)","value":"100","type":"int","kind":"pref"}]},
+    {"commit":"e8c1f7d8f95bee94c168fd6515b5b7e547ce7e71","flag":"browser.urlbar.search.timeout","source":"firefox-js","action":"removed","before":[{"value":"100","type":"int","kind":"pref"},{"when":"defined(WINCE)","value":"500","type":"int","kind":"pref"}]},
+    {"commit":"45b4932b0261e7348cd216a5c24e77bd04a471c3","flag":"extensions.{972ce4c6-7e08-4474-a285-3208198ce6fd}.description","source":"firefox-js","action":"added","after":[{"value":"\"chrome://mozapps/locale/extensions/extensions.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"45b4932b0261e7348cd216a5c24e77bd04a471c3","flag":"extensions.{972ce4c6-7e08-4474-a285-3208198ce6fd}.name","source":"firefox-js","action":"added","after":[{"value":"\"chrome://mozapps/locale/extensions/extensions.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"17018c8d5ccd44eaa474f46bc30bdaa42969ec37","flag":"extensions.{972ce4c6-7e08-4474-a285-3208198ce6fd}.description","source":"firefox-js","action":"removed","before":[{"value":"\"chrome://mozapps/locale/extensions/extensions.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"17018c8d5ccd44eaa474f46bc30bdaa42969ec37","flag":"extensions.{972ce4c6-7e08-4474-a285-3208198ce6fd}.name","source":"firefox-js","action":"removed","before":[{"value":"\"chrome://mozapps/locale/extensions/extensions.properties\"","type":"string","kind":"pref"}]}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2000-W26",
+  "commits": [
+    {"sha":"c114eac4cd59e8612bca1f273caef45462a3d96e","date":"2000-06-27T22:13:23Z","subject":"39790: [L12y] Move all localizable prefs into chrome://.r=alecf.","bugs":[],"events":2},
+    {"sha":"719b36dcbf9e0adcca1ef150253e63b63a19ae16","date":"2000-07-01T10:25:25Z","subject":"a=[email]","bugs":[],"events":2}
+  ],
+  "events": [
+    {"commit":"c114eac4cd59e8612bca1f273caef45462a3d96e","flag":"browser.startup.homepage","source":"all-js","action":"changed","before":[{"value":"\"http://www.mozilla.org/\"","type":"string","kind":"pref"}],"after":[{"value":"\"chrome://navigator/locale/navigator.properties\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"c114eac4cd59e8612bca1f273caef45462a3d96e","flag":"browser.throbber.url","source":"all-js","action":"changed","before":[{"value":"\"http://www.mozilla.org/\"","type":"string","kind":"pref"}],"after":[{"value":"\"chrome://navigator/locale/navigator.properties\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"719b36dcbf9e0adcca1ef150253e63b63a19ae16","flag":"network.proxy.socks","source":"all-js","action":"added","after":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"719b36dcbf9e0adcca1ef150253e63b63a19ae16","flag":"network.proxy.socks_port","source":"all-js","action":"added","after":[{"value":"0","type":"int","kind":"pref"}]}
+  ]
+}

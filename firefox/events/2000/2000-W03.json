@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2000-W03",
+  "commits": [
+    {"sha":"e44ebc82d50925b018d4d26b795303495d84d827","date":"2000-01-19T01:14:53Z","subject":"speed up download of wallet tables, r=dp","bugs":[],"events":3},
+    {"sha":"aff32ff13b31cb7679a7fc0b0140c9c25e628b31","date":"2000-01-23T04:23:14Z","subject":"","bugs":[],"events":3}
+  ],
+  "events": [
+    {"commit":"e44ebc82d50925b018d4d26b795303495d84d827","flag":"wallet.Server","source":"all-js","action":"changed","before":[{"value":"\"http://people.netscape.com/morse/wallet/\"","type":"string","kind":"pref"}],"after":[{"value":"\"http://people.netscape.com/morse/wallet/tables/\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"e44ebc82d50925b018d4d26b795303495d84d827","flag":"wallet.fetchPatches","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"e44ebc82d50925b018d4d26b795303495d84d827","flag":"wallet.version","source":"all-js","action":"added","after":[{"value":"\"1\"","type":"string","kind":"pref"}]},
+    {"commit":"aff32ff13b31cb7679a7fc0b0140c9c25e628b31","flag":"security.checkdomprops","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"aff32ff13b31cb7679a7fc0b0140c9c25e628b31","flag":"security.checkuri","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"aff32ff13b31cb7679a7fc0b0140c9c25e628b31","flag":"security.checkxpconnect","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

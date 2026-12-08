@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2002-W01",
+  "commits": [
+    {"sha":"1c6b4a35eedc4b259ba20b58f08890bc82fc1a7a","date":"2002-01-01T12:58:53Z","subject":"Switch public interfaces from nsIPrintOptions to nsIPrintSettings","bugs":[],"events":3},
+    {"sha":"4864fa52a3779187aad1739bbed60bb16496ba7b","date":"2002-01-02T11:09:05Z","subject":"Bug 117663: dir viewer defaults to XUL. Revert to generated html since XUL version is too buggy. Patch by stephend, r=bbaetz, sr=jag","bugs":[117663],"events":1}
+  ],
+  "events": [
+    {"commit":"1c6b4a35eedc4b259ba20b58f08890bc82fc1a7a","flag":"print.show_print_progress","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"1c6b4a35eedc4b259ba20b58f08890bc82fc1a7a","flag":"print.use_global_printsettings","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"1c6b4a35eedc4b259ba20b58f08890bc82fc1a7a","flag":"print.use_native_print_dialog","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"4864fa52a3779187aad1739bbed60bb16496ba7b","flag":"network.dir.generate_html","source":"all-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]}
+  ]
+}

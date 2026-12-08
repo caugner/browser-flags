@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2004-W40",
+  "commits": [
+    {"sha":"f3d4371621f0ddad04f38a8da18f5750164dbfdf","date":"2004-09-28T20:21:04Z","subject":"259828 remove unused browser.turbo.enabled pref","bugs":[],"version":"0.9.1+","events":1},
+    {"sha":"1f2f8a8bcfe5fd013e57f430654afc1db3a4f3a5","date":"2004-09-29T08:12:52Z","subject":"261840 - download manager should stay open after dl completes...","bugs":[],"version":"0.9.1+","events":1}
+  ],
+  "events": [
+    {"commit":"f3d4371621f0ddad04f38a8da18f5750164dbfdf","flag":"browser.turbo.enabled","source":"firefox-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"1f2f8a8bcfe5fd013e57f430654afc1db3a4f3a5","flag":"browser.download.manager.closeWhenDone","source":"firefox-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["value"]}
+  ]
+}

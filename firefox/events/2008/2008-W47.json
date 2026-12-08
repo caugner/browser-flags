@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2008-W47",
+  "commits": [
+    {"sha":"0b3da586cbcdaeb904e9ae545a122c03c9801435","date":"2008-11-19T01:08:39Z","subject":"Bug 451958. Implement access checks for media elements. r+sr=roc,a=beltzner","bugs":[451958],"version":"3.1b2pre","events":1},
+    {"sha":"3db1f9dd2255ae5d76f954e0b4fc807ef75c0048","date":"2008-11-19T03:21:08Z","subject":"Backed out changeset ab6c0cda36b2 to fix test failures","bugs":[],"version":"3.1b2pre","backout":true,"events":1},
+    {"sha":"92ca7a8c0bc0d0b11fc9040cc857866fa005f4da","date":"2008-11-20T21:57:47Z","subject":"Change default Clear Recent History time span. b=464208 r=mconnor","bugs":[464208],"version":"3.2a1pre","events":1}
+  ],
+  "events": [
+    {"commit":"0b3da586cbcdaeb904e9ae545a122c03c9801435","flag":"browser.media.enforce_same_site_origin","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"3db1f9dd2255ae5d76f954e0b4fc807ef75c0048","flag":"browser.media.enforce_same_site_origin","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"92ca7a8c0bc0d0b11fc9040cc857866fa005f4da","flag":"privacy.sanitize.timeSpan","source":"firefox-js","action":"changed","before":[{"value":"0","type":"int","kind":"pref"}],"after":[{"value":"1","type":"int","kind":"pref"}],"changes":["value"]}
+  ]
+}

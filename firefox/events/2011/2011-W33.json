@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2011-W33",
+  "commits": [
+    {"sha":"b1f185d5738c215c692d4993fae11a3d301bdcfc","date":"2011-08-16T06:24:25Z","subject":"Bug 648683 - Expose tabs on-demand preference [r=dietrich, r=gavin, ui-r=boriss]","bugs":[648683],"version":"8.0a1","events":2},
+    {"sha":"47c220915d983af67a206ea9402b966183ed821d","date":"2011-08-16T10:25:34Z","subject":"Bug 677711 - Kill plugin processes when the child detects the browser is hung. r=bsmedberg","bugs":[677711],"version":"8.0a1","events":1},
+    {"sha":"0b409a4bb601c37c3f45f61d663266107ede18d1","date":"2011-08-16T17:12:03Z","subject":"Bug 596370 - Don't delete files opened with helper apps on Fennec exit [r=mbrubeck]","bugs":[596370],"version":"8.0a1","events":1},
+    {"sha":"cb44ff2a09471c1d249011ee9ff2fb8accbb33eb","date":"2011-08-17T16:41:41Z","subject":"Bug 679475 - Turn on Orion by default in Scratchpad post-merge in fx9; r=rcampbell; DONTBUILD","bugs":[679475],"version":"9.0a1","events":1},
+    {"sha":"2da3ae5c52e717609797a8f2b55e53e018471d88","date":"2011-08-20T13:53:34Z","subject":"Bug 648801 (new DOM list bindings) - Turn on new DOM bindings. r=bz/jst/mrbkap.","bugs":[648801],"version":"10.0a1","events":1}
+  ],
+  "events": [
+    {"commit":"b1f185d5738c215c692d4993fae11a3d301bdcfc","flag":"browser.sessionstore.max_concurrent_tabs","source":"firefox-js","action":"removed","before":[{"value":"3","type":"int","kind":"pref"}]},
+    {"commit":"b1f185d5738c215c692d4993fae11a3d301bdcfc","flag":"browser.sessionstore.restore_on_demand","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"47c220915d983af67a206ea9402b966183ed821d","flag":"dom.ipc.plugins.parentTimeoutSecs","source":"all-js","action":"added","after":[{"when":"!defined(DEBUG)","value":"15","type":"int","kind":"pref"},{"when":"defined(DEBUG)","value":"0","type":"int","kind":"pref"}]},
+    {"commit":"0b409a4bb601c37c3f45f61d663266107ede18d1","flag":"browser.helperApps.deleteTempFileOnExit","source":"xul-mobile-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"cb44ff2a09471c1d249011ee9ff2fb8accbb33eb","flag":"devtools.editor.component","source":"firefox-js","action":"changed","before":[{"value":"\"textarea\"","type":"string","kind":"pref"}],"after":[{"value":"\"orion\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"2da3ae5c52e717609797a8f2b55e53e018471d88","flag":"dom.new_bindings","source":"all-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]}
+  ]
+}

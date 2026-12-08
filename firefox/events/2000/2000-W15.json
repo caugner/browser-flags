@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2000-W15",
+  "commits": [
+    {"sha":"9602f49c43702b238beec269fa1707f40486b260","date":"2000-04-13T05:16:10Z","subject":"remove image blocking","bugs":[],"events":1},
+    {"sha":"e31fb820dae6920fd507fe20d0fb8a9290ebbe79","date":"2000-04-14T23:02:50Z","subject":"Remove unused pref.","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"9602f49c43702b238beec269fa1707f40486b260","flag":"imageblocker.enabled","source":"all-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"e31fb820dae6920fd507fe20d0fb8a9290ebbe79","flag":"javascript.error.alerts","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

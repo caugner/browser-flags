@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2016-W14",
+  "commits": [
+    {"sha":"d0aa19d58fd3915f49046567286396a5b82e567f","date":"2016-04-04T21:15:00Z","subject":"Bug 1259466. Rename layers.offmainthreadcomposition.enabled. r=milan","bugs":[1259466],"version":"48.0a1","events":3},
+    {"sha":"56a10504076ba777a0f1a139e15d7f87f830de99","date":"2016-04-05T06:54:01Z","subject":"Backed out changeset 864320b75e76 (bug 1259466) for suspicion this caused bc 7 test failures on m-c","bugs":[1259466],"version":"48.0a1","backout":true,"events":3},
+    {"sha":"a39964307e444eafa0de4be9137e6b36f9813121","date":"2016-04-05T14:16:48Z","subject":"Bug 1258985 - Remove menuitem and pref related to the \"Error Console\". r=jryans","bugs":[1258985],"version":"48.0a1","events":2},
+    {"sha":"29cc1ffe97c58af5e9799bc444b00a5a094aa5fc","date":"2016-04-05T14:55:17Z","subject":"Bug 1259466. Rename layers.offmainthreadcomposition.enabled. r=milan","bugs":[1259466],"version":"48.0a1","events":3},
+    {"sha":"55e0fa85b749707dbe6e7807e38bf57952953421","date":"2016-04-06T03:29:57Z","subject":"Bug 1262304 - Add a pref to dump display lists for the content process. r=BenWa","bugs":[1262304],"version":"48.0a1","events":1},
+    {"sha":"a76ed88a657470b2511cf2217a7923dcde52035d","date":"2016-04-07T08:47:09Z","subject":"Backed out changeset 2da4c57f4595 (bug 1198518) for bustage","bugs":[1198518],"version":"48.0a1","backout":true,"events":5},
+    {"sha":"93d01e1881b56438f576a7143e1e216ec9f742d6","date":"2016-04-07T13:47:35Z","subject":"Bug 1215265 - Put shutting down gfx ipdl protocols for child processes behind a pref. r=sotaro","bugs":[1215265],"version":"48.0a1","events":1},
+    {"sha":"795052faf924802d3ac10e24884f9e1f2084bb40","date":"2016-04-07T23:20:27Z","subject":"Bug 1195054 - The location bar should display 10 autocomplete suggestions without scrollbar instead of 6. r=mak","bugs":[1195054],"version":"48.0a1","events":1},
+    {"sha":"aa31b913b52c0aece80ea6db6f5a00842b3accab","date":"2016-04-08T02:57:15Z","subject":"Back out changeset 5815d4fc3043 (bug 1195054) for failures in browser_urlbarEnterAfterMouseOver.js","bugs":[1195054],"version":"48.0a1","backout":true,"events":1},
+    {"sha":"18cd07a42f8b91090f8bd73d56c62c33af7f6e17","date":"2016-04-08T05:03:45Z","subject":"Bug 1195054 - The location bar should display 10 autocomplete suggestions without scrollbar instead of 6. r=mak","bugs":[1195054],"version":"48.0a1","events":1},
+    {"sha":"5837d874bad6d657de805648bb42c0de717211a0","date":"2016-04-09T15:51:57Z","subject":"Bug 1263110 - Part 3 - Remove the remains of the old crash loop detection. r=mfinkle r=sebastian","bugs":[1263110],"version":"49.0a1","events":1}
+  ],
+  "events": [
+    {"commit":"d0aa19d58fd3915f49046567286396a5b82e567f","flag":"layers.offmainthreadcomposition.enabled","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"d0aa19d58fd3915f49046567286396a5b82e567f","flag":"layers.offmainthreadcomposition.enabled","source":"android-mobile-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"d0aa19d58fd3915f49046567286396a5b82e567f","flag":"layers.offmainthreadcomposition.enabled","source":"b2g-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"56a10504076ba777a0f1a139e15d7f87f830de99","flag":"layers.offmainthreadcomposition.enabled","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"56a10504076ba777a0f1a139e15d7f87f830de99","flag":"layers.offmainthreadcomposition.enabled","source":"android-mobile-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"56a10504076ba777a0f1a139e15d7f87f830de99","flag":"layers.offmainthreadcomposition.enabled","source":"b2g-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"a39964307e444eafa0de4be9137e6b36f9813121","flag":"devtools.errorconsole.enabled","source":"android-mobile-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"a39964307e444eafa0de4be9137e6b36f9813121","flag":"devtools.errorconsole.enabled","source":"devtools-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"29cc1ffe97c58af5e9799bc444b00a5a094aa5fc","flag":"layers.offmainthreadcomposition.enabled","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"29cc1ffe97c58af5e9799bc444b00a5a094aa5fc","flag":"layers.offmainthreadcomposition.enabled","source":"android-mobile-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"29cc1ffe97c58af5e9799bc444b00a5a094aa5fc","flag":"layers.offmainthreadcomposition.enabled","source":"b2g-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"55e0fa85b749707dbe6e7807e38bf57952953421","flag":"layout.display-list.dump-content","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"a76ed88a657470b2511cf2217a7923dcde52035d","flag":"dom.vr.osvr.enabled","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"a76ed88a657470b2511cf2217a7923dcde52035d","flag":"gfx.vr.osvr.clientKitLibPath","source":"all-js","action":"removed","before":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"a76ed88a657470b2511cf2217a7923dcde52035d","flag":"gfx.vr.osvr.clientLibPath","source":"all-js","action":"removed","before":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"a76ed88a657470b2511cf2217a7923dcde52035d","flag":"gfx.vr.osvr.commonLibPath","source":"all-js","action":"removed","before":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"a76ed88a657470b2511cf2217a7923dcde52035d","flag":"gfx.vr.osvr.utilLibPath","source":"all-js","action":"removed","before":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"93d01e1881b56438f576a7143e1e216ec9f742d6","flag":"layers.child-process-shutdown","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"},{"when":"defined(XP_WIN)","value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"795052faf924802d3ac10e24884f9e1f2084bb40","flag":"browser.urlbar.maxRichResults","source":"firefox-js","action":"changed","before":[{"value":"12","type":"int","kind":"pref"}],"after":[{"value":"10","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"aa31b913b52c0aece80ea6db6f5a00842b3accab","flag":"browser.urlbar.maxRichResults","source":"firefox-js","action":"changed","before":[{"value":"10","type":"int","kind":"pref"}],"after":[{"value":"12","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"18cd07a42f8b91090f8bd73d56c62c33af7f6e17","flag":"browser.urlbar.maxRichResults","source":"firefox-js","action":"changed","before":[{"value":"12","type":"int","kind":"pref"}],"after":[{"value":"10","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"5837d874bad6d657de805648bb42c0de717211a0","flag":"browser.sessionstore.recent_crashes","source":"android-mobile-js","action":"removed","before":[{"value":"0","type":"int","kind":"pref"}]}
+  ]
+}

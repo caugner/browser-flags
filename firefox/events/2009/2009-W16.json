@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2009-W16",
+  "commits": [
+    {"sha":"603989f84106cc840125d3d77ed11bd6dacafc5a","date":"2009-04-14T14:11:47Z","subject":"Bug 486654 - implement localStorage for 1.9.1, security review comments addressing, r=jst, sr=dveditz","bugs":[486654],"version":"3.6a1pre","events":1},
+    {"sha":"f5a817fd9f17901c2f78ecc37338912a061b460a","date":"2009-04-14T18:24:13Z","subject":"Bug 487467 - sets google gls as the network geolocation provider r=gavin/beltzner","bugs":[487467],"version":"3.6a1pre","events":1},
+    {"sha":"9d4a19ac8e1794b80cc4979d89e0e8db8e92ff80","date":"2009-04-15T17:59:07Z","subject":"Bug 480169 - Clear recent history refresh (sprint)","bugs":[480169],"version":"3.6a1pre","events":1},
+    {"sha":"5188dd45d47500c7484d2200a6a51b5fe5d24ef5","date":"2009-04-15T21:49:11Z","subject":"Bug 488218 - Updating geolocation notification prompt. r=gavin, ui=beltzner","bugs":[488218],"version":"3.6a1pre","events":1},
+    {"sha":"7b7e6e8508bc3010cd264cafc52c0de9b7182f30","date":"2009-04-17T01:27:23Z","subject":"Bug 466086 - Remove unused safebrowsing phishing EULA. r=gavin","bugs":[466086],"version":"3.6a1pre","events":2},
+    {"sha":"224522764ae2aebd049218cfa7bd59dab31a9877","date":"2009-04-17T21:02:24Z","subject":"Bug 487686: Get rid of pref for turning kinetic on/off, r=stuart, mfinkle","bugs":[487686],"events":1},
+    {"sha":"42369935f2b48222046ed8fea969c25a176025e4","date":"2009-04-17T21:08:53Z","subject":"Bug 488204: Add pref to control mousemove fixups, r= mfinkle","bugs":[488204],"events":1}
+  ],
+  "events": [
+    {"commit":"603989f84106cc840125d3d77ed11bd6dacafc5a","flag":"dom.storage.default_quota","source":"all-js","action":"added","after":[{"value":"5120","type":"int","kind":"pref"}]},
+    {"commit":"f5a817fd9f17901c2f78ecc37338912a061b460a","flag":"geo.wifi.uri","source":"firefox-js","action":"added","after":[{"value":"\"https://www.google.com/loc/json\"","type":"string","kind":"pref"}]},
+    {"commit":"9d4a19ac8e1794b80cc4979d89e0e8db8e92ff80","flag":"privacy.item.cookies","source":"firefox-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"5188dd45d47500c7484d2200a6a51b5fe5d24ef5","flag":"browser.geolocation.warning.infoURL","source":"firefox-js","action":"added","after":[{"when":"defined(MOZ_SAFE_BROWSING)","value":"\"http://%LOCALE%.www.mozilla.com/%LOCALE%/firefox/geolocation/\"","type":"string","kind":"pref"}]},
+    {"commit":"7b7e6e8508bc3010cd264cafc52c0de9b7182f30","flag":"browser.safebrowsing.provider.0.privacy.fallbackurl","source":"firefox-js","action":"removed","before":[{"when":"defined(MOZ_SAFE_BROWSING)","value":"\"chrome://browser/content/preferences/phishEULA.xhtml\"","type":"string","kind":"pref"}]},
+    {"commit":"7b7e6e8508bc3010cd264cafc52c0de9b7182f30","flag":"browser.safebrowsing.provider.0.privacy.url","source":"firefox-js","action":"removed","before":[{"when":"defined(MOZ_SAFE_BROWSING)","value":"\"http://www.google.com/tools/firefox/firefox_privacy.html?hl=%LOCALE%\"","type":"string","kind":"pref"}]},
+    {"commit":"224522764ae2aebd049218cfa7bd59dab31a9877","flag":"browser.ui.panning.kinetic","source":"xul-mobile-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"42369935f2b48222046ed8fea969c25a176025e4","flag":"browser.ui.panning.fixup.mousemove","source":"xul-mobile-js","action":"added","after":[{"when":"!defined(MOZ_PLATFORM_HILDON)","value":"false","type":"bool","kind":"pref"},{"when":"defined(MOZ_PLATFORM_HILDON)","value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

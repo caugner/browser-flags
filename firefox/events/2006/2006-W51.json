@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2006-W51",
+  "commits": [
+    {"sha":"0f2ed4900712dd50de6e8339c20ebfb7089f94d3","date":"2006-12-20T22:49:59Z","subject":"Bug 356536 - [Mac] XUL Scroll bar slider jumps back up when mouse cursor strays from near scroll bar. patch from Stefan <[email]>, r=me, sr=roc.","bugs":[356536],"version":"3.0a2pre","events":1}
+  ],
+  "events": [
+    {"commit":"0f2ed4900712dd50de6e8339c20ebfb7089f94d3","flag":"slider.snapMultiplier","source":"all-js","action":"changed","before":[{"value":"6","type":"int","kind":"pref"},{"when":"!defined(XP_MACOSX) && defined(XP_UNIX)","value":"0","type":"int","kind":"pref"},{"when":"XP_OS2","value":"0","type":"int","kind":"pref"}],"after":[{"value":"0","type":"int","kind":"pref"},{"when":"defined(XP_WIN)","value":"6","type":"int","kind":"pref"}],"changes":["condition"]}
+  ]
+}

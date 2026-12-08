@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2011-W26",
+  "commits": [
+    {"sha":"b0695bf0dbc3f8f104af460b1020fed3d1d13297","date":"2011-06-27T12:21:15Z","subject":"Bug 650995 - Support max_entry_size prefs for disk & memory cache,   r=michal.novotny","bugs":[650995],"version":"7.0a1","events":2},
+    {"sha":"9a084fd30a2fef7b34e7906c03b9a493bff9d145","date":"2011-06-29T13:16:12Z","subject":"bug 663688 - back out changeset c4b84b05c46c to revert the workaround that disabled downloadable fonts on Lion. r=jdaggett","bugs":[663688],"version":"7.0a1","events":1},
+    {"sha":"f45aee9055b0949e3085dd146d845b50fef1dd05","date":"2011-06-29T17:17:37Z","subject":"Bug 648801 (new DOM list bindings) - Add a pref (dom.new_bindings) to enable/disable new bindings. r=bz/jst/mrbkap.","bugs":[648801],"version":"10.0a1","events":1},
+    {"sha":"925749d746c342211f27104dbfcbca9524ab2a7d","date":"2011-06-29T23:20:22Z","subject":"Bug 668380 - browser.sessionstore.max_tabs_undo should default to 1 on mobile [r=wesj]","bugs":[668380],"version":"7.0a1","events":1},
+    {"sha":"9179915df64e4986732930caf57b1b0368fbf575","date":"2011-06-30T16:46:26Z","subject":"Bug 663259 - Part 2: Restore Synchronous plugin rendering, with preference for async rendering. r=smichaud","bugs":[663259],"version":"7.0a1","events":1}
+  ],
+  "events": [
+    {"commit":"b0695bf0dbc3f8f104af460b1020fed3d1d13297","flag":"browser.cache.disk.max_entry_size","source":"all-js","action":"added","after":[{"value":"5120","type":"int","kind":"pref"}]},
+    {"commit":"b0695bf0dbc3f8f104af460b1020fed3d1d13297","flag":"browser.cache.memory.max_entry_size","source":"all-js","action":"added","after":[{"value":"5120","type":"int","kind":"pref"}]},
+    {"commit":"9a084fd30a2fef7b34e7906c03b9a493bff9d145","flag":"gfx.downloadable_fonts.enabled.lion","source":"all-js","action":"removed","before":[{"when":"defined(XP_MACOSX)","value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"f45aee9055b0949e3085dd146d845b50fef1dd05","flag":"dom.new_bindings","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"925749d746c342211f27104dbfcbca9524ab2a7d","flag":"browser.sessionstore.max_tabs_undo","source":"xul-mobile-js","action":"changed","before":[{"value":"5","type":"int","kind":"pref"}],"after":[{"value":"1","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"9179915df64e4986732930caf57b1b0368fbf575","flag":"plugins.use_layers","source":"firefox-js","action":"added","after":[{"when":"defined(XP_MACOSX)","value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

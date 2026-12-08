@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2009-W15",
+  "commits": [
+    {"sha":"6a26ffa77ab5658e94058f1e3adb046b74d336d6","date":"2009-04-10T15:24:10Z","subject":"Bug 476298 - Switch RecalculateFrecencies to just fix invalid frecencies. r=dietrich","bugs":[476298],"version":"3.6a1pre","events":3}
+  ],
+  "events": [
+    {"commit":"6a26ffa77ab5658e94058f1e3adb046b74d336d6","flag":"places.frecency.numCalcOnIdle","source":"firefox-js","action":"removed","before":[{"value":"50","type":"int","kind":"pref"}]},
+    {"commit":"6a26ffa77ab5658e94058f1e3adb046b74d336d6","flag":"places.frecency.numCalcOnMigrate","source":"firefox-js","action":"removed","before":[{"value":"50","type":"int","kind":"pref"}]},
+    {"commit":"6a26ffa77ab5658e94058f1e3adb046b74d336d6","flag":"places.frecency.updateIdleTime","source":"firefox-js","action":"removed","before":[{"value":"60000","type":"int","kind":"pref"}]}
+  ]
+}

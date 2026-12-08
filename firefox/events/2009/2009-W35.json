@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2009-W35",
+  "commits": [
+    {"sha":"3432b5523f4c7029f34eb4c26879bae7e94ec738","date":"2009-08-24T16:50:52Z","subject":"Bug 455866: disable default plugin so that plugin finding stuff at least partially works, r=gavin","bugs":[455866],"events":1},
+    {"sha":"8246311a8a0a5d177af66c90c1d2c2c8d67a51d8","date":"2009-08-24T18:12:22Z","subject":"Bug 248280: pref \"javascript.allow.mailnews\" is obsolete and should be removed. r=dmose","bugs":[248280],"version":"3.7a1pre","events":1},
+    {"sha":"9fc38183bf413a529de8bd8195bb5748b1f19b47","date":"2009-08-24T22:56:43Z","subject":"Remove java-specific preferences from Firefox UI, hidden prefs. Java should be managed via the addons manager. Also improves accuracy of \"window.navigator.javaEnabled()\". b=506985 r/sr=jst uireview=faaborg","bugs":[506985],"version":"3.7a1pre","events":1},
+    {"sha":"b15e2f58bd1fcd690ea30ba948fcb43491ab04fc","date":"2009-08-25T19:13:42Z","subject":"Bug 509179. Disable compilation of TSF when not available in the SDK. r=ted","bugs":[509179],"version":"3.7a1pre","events":2},
+    {"sha":"a4d415ea85bae950f383f9fc082761d050c21c41","date":"2009-08-29T10:19:36Z","subject":"Bug 513439. Parse layout.css.devPixelsPerCSSPx as a string float. r=roc","bugs":[513439],"version":"3.7a1pre","events":1}
+  ],
+  "events": [
+    {"commit":"3432b5523f4c7029f34eb4c26879bae7e94ec738","flag":"plugin.default_plugin_disabled","source":"xul-mobile-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"8246311a8a0a5d177af66c90c1d2c2c8d67a51d8","flag":"javascript.allow.mailnews","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"9fc38183bf413a529de8bd8195bb5748b1f19b47","flag":"security.enable_java","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"b15e2f58bd1fcd690ea30ba948fcb43491ab04fc","flag":"intl.enable_tsf_support","source":"all-js","action":"changed","before":[{"when":"defined(XP_WIN)","value":"false","type":"bool","kind":"pref"}],"after":[{"when":"defined(XP_WIN) && defined(NS_ENABLE_TSF)","value":"false","type":"bool","kind":"pref"}],"changes":["condition"]},
+    {"commit":"b15e2f58bd1fcd690ea30ba948fcb43491ab04fc","flag":"intl.tsf.on_layout_change_interval","source":"all-js","action":"changed","before":[{"when":"defined(XP_WIN)","value":"100","type":"int","kind":"pref"}],"after":[{"when":"defined(XP_WIN) && defined(NS_ENABLE_TSF)","value":"100","type":"int","kind":"pref"}],"changes":["condition"]},
+    {"commit":"a4d415ea85bae950f383f9fc082761d050c21c41","flag":"layout.css.devPixelsPerPx","source":"all-js","action":"changed","before":[{"value":"-1","type":"int","kind":"pref"}],"after":[{"value":"\"-1\"","type":"string","kind":"pref"}],"changes":["value","type"]}
+  ]
+}

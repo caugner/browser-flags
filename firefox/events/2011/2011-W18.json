@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2011-W18",
+  "commits": [
+    {"sha":"82668c76ead36175098480d193c5c716d33bc56d","date":"2011-05-02T17:50:18Z","subject":"Bug 451833 - Highlight the domain name in the address bar. r=roc,sdwilsh ui-r=faaborg","bugs":[451833],"version":"6.0a1","events":1},
+    {"sha":"75fe689975605a67066a4f7dfbd9245cd1a34765","date":"2011-05-04T11:29:45Z","subject":"bug 253317 - part 4 - implement nsHyphenationManager and nsHyphenator classes. r=smontagu sr=roc","bugs":[253317],"version":"6.0a1","events":2},
+    {"sha":"4f4aa2b09e154072701d45d3a1bc715953170e8c","date":"2011-05-08T08:33:18Z","subject":"Bug 572652 - Remove the Accept-Charset header from HTTP requests. r=bz","bugs":[572652],"version":"6.0a1","events":1}
+  ],
+  "events": [
+    {"commit":"82668c76ead36175098480d193c5c716d33bc56d","flag":"browser.urlbar.formatting.enabled","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"75fe689975605a67066a4f7dfbd9245cd1a34765","flag":"intl.hyphenation-alias.en","source":"all-js","action":"added","after":[{"value":"\"en-us\"","type":"string","kind":"pref"}]},
+    {"commit":"75fe689975605a67066a4f7dfbd9245cd1a34765","flag":"intl.hyphenation-alias.en-*","source":"all-js","action":"added","after":[{"value":"\"en-us\"","type":"string","kind":"pref"}]},
+    {"commit":"4f4aa2b09e154072701d45d3a1bc715953170e8c","flag":"intl.accept_charsets","source":"all-js","action":"removed","before":[{"value":"\"iso-8859-1,*,utf-8\"","type":"string","kind":"pref"}]}
+  ]
+}

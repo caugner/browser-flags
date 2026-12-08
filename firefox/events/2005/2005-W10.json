@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2005-W10",
+  "commits": [
+    {"sha":"e5d41e59789fe6363879e83e571c68334ba920e8","date":"2005-03-10T04:38:35Z","subject":"Bug 282057 - brand.dtd/properties live in the wrong chrome package... xulrunner apps cannot provide these files, which means they can't use various toolkit features r=darin moa=Neil (seamonkey)","bugs":[282057],"version":"1.0+","events":5},
+    {"sha":"4b798df2262f94f83d729666696f46a3bd964ef5","date":"2005-03-10T22:26:47Z","subject":"bug 283103 disable accept button in security dialogs when not focused","bugs":[283103],"version":"1.0+","events":1}
+  ],
+  "events": [
+    {"commit":"e5d41e59789fe6363879e83e571c68334ba920e8","flag":"browser.search.order.Yahoo","source":"firefox-js","action":"changed","before":[{"value":"\"chrome://browser/content/searchconfig.properties\"","type":"string","kind":"pref"}],"after":[{"value":"\"chrome://branding/content/searchconfig.properties\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"e5d41e59789fe6363879e83e571c68334ba920e8","flag":"browser.search.order.Yahoo.1","source":"firefox-js","action":"changed","before":[{"value":"\"chrome://browser/content/searchconfig.properties\"","type":"string","kind":"pref"}],"after":[{"value":"\"chrome://branding/content/searchconfig.properties\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"e5d41e59789fe6363879e83e571c68334ba920e8","flag":"browser.search.order.Yahoo.2","source":"firefox-js","action":"changed","before":[{"value":"\"chrome://browser/content/searchconfig.properties\"","type":"string","kind":"pref"}],"after":[{"value":"\"chrome://branding/content/searchconfig.properties\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"e5d41e59789fe6363879e83e571c68334ba920e8","flag":"browser.search.param.Google.1.custom","source":"firefox-js","action":"changed","before":[{"value":"\"chrome://browser/content/searchconfig.properties\"","type":"string","kind":"pref"}],"after":[{"value":"\"chrome://branding/content/searchconfig.properties\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"e5d41e59789fe6363879e83e571c68334ba920e8","flag":"browser.search.param.Google.1.default","source":"firefox-js","action":"changed","before":[{"value":"\"chrome://browser/content/searchconfig.properties\"","type":"string","kind":"pref"}],"after":[{"value":"\"chrome://branding/content/searchconfig.properties\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"4b798df2262f94f83d729666696f46a3bd964ef5","flag":"dom.disable_window_open_feature.status","source":"all-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]}
+  ]
+}

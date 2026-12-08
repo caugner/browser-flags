@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2005-W34",
+  "commits": [
+    {"sha":"601f509792b581356b871d85c68059660eafa13f","date":"2005-08-25T00:59:09Z","subject":"Add --enable-update-channel for browser+mail.  Bug 302721, attachment","bugs":[302721],"version":"1.6a1","events":1},
+    {"sha":"c3989616c4e3dad6a453cca9921b29b13c70b17c","date":"2005-08-25T02:16:35Z","subject":"Implement update service channels.  Bug 302721, attachment 192129.  Patch","bugs":[302721],"version":"1.6a1","events":3},
+    {"sha":"9362a8fb406025eb78ef77cf4527201bc6c1d993","date":"2005-08-25T03:49:07Z","subject":"Use simpler form of AUS2 update URL.  Bug 302721, attachment 193786.","bugs":[302721],"version":"1.6a1","events":1},
+    {"sha":"60c2a5da6c35802ad7b81a26c9df35d7d42780b5","date":"2005-08-25T20:05:24Z","subject":"b=304561, firefox unsuitable for browsing high-res image galleries due to preview on tab icon, r=mconnor,sr=bzbarsky,a=asa","bugs":[304561],"version":"1.6a1","events":1},
+    {"sha":"7bc098078b1cff2928a03ed271cb519e4080eee4","date":"2005-08-26T19:40:55Z","subject":"305843 - update timer should not fire every 5 seconds - fire every 10 minutes instead. r=[email], a=chase","bugs":[],"version":"1.6a1","events":1}
+  ],
+  "events": [
+    {"commit":"601f509792b581356b871d85c68059660eafa13f","flag":"app.update.channel","source":"channel-prefs-js","action":"added","after":[{"value":"\"@MOZ_UPDATE_CHANNEL@\"","type":"string","kind":"pref"}]},
+    {"commit":"c3989616c4e3dad6a453cca9921b29b13c70b17c","flag":"app.update.url","source":"firefox-js","action":"changed","before":[{"value":"\"chrome://mozapps/locale/update/updates.properties\"","type":"string","kind":"pref"}],"after":[{"value":"\"https://aus2.mozilla.org/update2/1/%PRODUCT%/%VERSION%/%BUILD_ID%/%BUILD_TARGET%/%LOCALE%/%CHANNEL%/update.xml\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"c3989616c4e3dad6a453cca9921b29b13c70b17c","flag":"app.update.url.manual","source":"firefox-js","action":"changed","before":[{"value":"\"chrome://mozapps/locale/update/updates.properties\"","type":"string","kind":"pref"}],"after":[{"value":"\"http://www.mozilla.org/update\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"c3989616c4e3dad6a453cca9921b29b13c70b17c","flag":"app.update.url.override","source":"firefox-js","action":"removed","before":[{"value":"\"chrome://mozapps/locale/update/updates.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"9362a8fb406025eb78ef77cf4527201bc6c1d993","flag":"app.update.url","source":"firefox-js","action":"changed","before":[{"value":"\"https://aus2.mozilla.org/update2/1/%PRODUCT%/%VERSION%/%BUILD_ID%/%BUILD_TARGET%/%LOCALE%/%CHANNEL%/update.xml\"","type":"string","kind":"pref"}],"after":[{"value":"\"https://aus2.mozilla.org/update/1/%PRODUCT%/%VERSION%/%BUILD_ID%/%BUILD_TARGET%/%LOCALE%/%CHANNEL%/update.xml\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"60c2a5da6c35802ad7b81a26c9df35d7d42780b5","flag":"browser.chrome.image_icons.max_size","source":"all-js","action":"added","after":[{"value":"1024","type":"int","kind":"pref"}]},
+    {"commit":"7bc098078b1cff2928a03ed271cb519e4080eee4","flag":"app.update.timer","source":"firefox-js","action":"changed","before":[{"value":"5000","type":"int","kind":"pref"}],"after":[{"value":"600000","type":"int","kind":"pref"}],"changes":["value"]}
+  ]
+}

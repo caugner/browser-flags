@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2003-W48",
+  "commits": [
+    {"sha":"aa0e37b3d9efd9389a3d03a54984acca106e94cb","date":"2003-11-27T00:54:33Z","subject":"215467, Part I. New Download Manager.","bugs":[],"events":6},
+    {"sha":"838eb6c9fe9af3a88f05bbf5b75b08ef7b4414ff","date":"2003-11-29T23:57:52Z","subject":"Shorten delay before dlmgr window opens.","bugs":[],"events":8}
+  ],
+  "events": [
+    {"commit":"aa0e37b3d9efd9389a3d03a54984acca106e94cb","flag":"browser.download.closeWhenDone","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"aa0e37b3d9efd9389a3d03a54984acca106e94cb","flag":"browser.download.progressDnldDialog.enable_launch_reveal_buttons","source":"firefox-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"aa0e37b3d9efd9389a3d03a54984acca106e94cb","flag":"browser.download.progressDnldDialog.keepAlive","source":"firefox-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"aa0e37b3d9efd9389a3d03a54984acca106e94cb","flag":"browser.download.retention","source":"firefox-js","action":"added","after":[{"value":"2","type":"int","kind":"pref"}]},
+    {"commit":"aa0e37b3d9efd9389a3d03a54984acca106e94cb","flag":"browser.download.showWhenStarting","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"aa0e37b3d9efd9389a3d03a54984acca106e94cb","flag":"browser.download.useProgressDialogs","source":"firefox-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"838eb6c9fe9af3a88f05bbf5b75b08ef7b4414ff","flag":"browser.download.closeWhenDone","source":"firefox-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"838eb6c9fe9af3a88f05bbf5b75b08ef7b4414ff","flag":"browser.download.manager.closeWhenDone","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"838eb6c9fe9af3a88f05bbf5b75b08ef7b4414ff","flag":"browser.download.manager.openDelay","source":"firefox-js","action":"added","after":[{"value":"500","type":"int","kind":"pref"}]},
+    {"commit":"838eb6c9fe9af3a88f05bbf5b75b08ef7b4414ff","flag":"browser.download.manager.retention","source":"firefox-js","action":"added","after":[{"value":"2","type":"int","kind":"pref"}]},
+    {"commit":"838eb6c9fe9af3a88f05bbf5b75b08ef7b4414ff","flag":"browser.download.manager.showWhenStarting","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"838eb6c9fe9af3a88f05bbf5b75b08ef7b4414ff","flag":"browser.download.openSidebar","source":"firefox-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"838eb6c9fe9af3a88f05bbf5b75b08ef7b4414ff","flag":"browser.download.retention","source":"firefox-js","action":"removed","before":[{"value":"2","type":"int","kind":"pref"}]},
+    {"commit":"838eb6c9fe9af3a88f05bbf5b75b08ef7b4414ff","flag":"browser.download.showWhenStarting","source":"firefox-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

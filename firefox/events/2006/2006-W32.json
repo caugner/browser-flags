@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2006-W32",
+  "commits": [
+    {"sha":"c18dc6ff8e1cc29edaaca64cf35dc970dc818981","date":"2006-08-07T06:33:46Z","subject":"Bug 312831 scroll wheel scrolls page after reaching end of a <select> box #2 for better default settings and for better mechanism r+sr=roc","bugs":[312831],"version":"3.0a1","events":2},
+    {"sha":"d6abd53107ac9149f2b18baa78d110fc8a254f8f","date":"2006-08-07T20:49:47Z","subject":"Bug 347321 - add .biz to IDN TLD whitelist. Patch by gerv; a=dbaron.","bugs":[347321],"version":"3.0a1","events":1},
+    {"sha":"a9a009fe01fb67c1e6506b9feb5f42354f4958db","date":"2006-08-11T20:26:14Z","subject":"Bug 347146: Feed Reader options are limited to 3, increase limit to 6, patch by Kohei Yoshino <[email]>, r=mconnor","bugs":[347146],"version":"3.0a1","events":9},
+    {"sha":"092c023d6c9172f15c273f80afd59d2e754301a4","date":"2006-08-13T15:06:40Z","subject":"Bug 345072. pop-up window closes if using ssl ( opener.top.location.reload() should not be reachable from other domain). Patch by Martijn Wargers <[email]>. r=jst, sr=bz","bugs":[345072],"version":"3.0a1","events":1}
+  ],
+  "events": [
+    {"commit":"c18dc6ff8e1cc29edaaca64cf35dc970dc818981","flag":"mousewheel.transaction.ignoremovedelay","source":"all-js","action":"changed","before":[{"value":"500","type":"int","kind":"pref"}],"after":[{"value":"100","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"c18dc6ff8e1cc29edaaca64cf35dc970dc818981","flag":"mousewheel.transaction.timeout","source":"all-js","action":"changed","before":[{"value":"3000","type":"int","kind":"pref"}],"after":[{"value":"1500","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"d6abd53107ac9149f2b18baa78d110fc8a254f8f","flag":"network.IDN.whitelist.biz","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"a9a009fe01fb67c1e6506b9feb5f42354f4958db","flag":"browser.contentHandlers.types.3.title","source":"firefox-js","action":"added","after":[{"when":"defined(MOZ_FEEDS)","value":"\"chrome://browser-region/locale/region.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"a9a009fe01fb67c1e6506b9feb5f42354f4958db","flag":"browser.contentHandlers.types.3.type","source":"firefox-js","action":"added","after":[{"when":"defined(MOZ_FEEDS)","value":"\"application/vnd.mozilla.maybe.feed\"","type":"string","kind":"pref"}]},
+    {"commit":"a9a009fe01fb67c1e6506b9feb5f42354f4958db","flag":"browser.contentHandlers.types.3.uri","source":"firefox-js","action":"added","after":[{"when":"defined(MOZ_FEEDS)","value":"\"chrome://browser-region/locale/region.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"a9a009fe01fb67c1e6506b9feb5f42354f4958db","flag":"browser.contentHandlers.types.4.title","source":"firefox-js","action":"added","after":[{"when":"defined(MOZ_FEEDS)","value":"\"chrome://browser-region/locale/region.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"a9a009fe01fb67c1e6506b9feb5f42354f4958db","flag":"browser.contentHandlers.types.4.type","source":"firefox-js","action":"added","after":[{"when":"defined(MOZ_FEEDS)","value":"\"application/vnd.mozilla.maybe.feed\"","type":"string","kind":"pref"}]},
+    {"commit":"a9a009fe01fb67c1e6506b9feb5f42354f4958db","flag":"browser.contentHandlers.types.4.uri","source":"firefox-js","action":"added","after":[{"when":"defined(MOZ_FEEDS)","value":"\"chrome://browser-region/locale/region.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"a9a009fe01fb67c1e6506b9feb5f42354f4958db","flag":"browser.contentHandlers.types.5.title","source":"firefox-js","action":"added","after":[{"when":"defined(MOZ_FEEDS)","value":"\"chrome://browser-region/locale/region.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"a9a009fe01fb67c1e6506b9feb5f42354f4958db","flag":"browser.contentHandlers.types.5.type","source":"firefox-js","action":"added","after":[{"when":"defined(MOZ_FEEDS)","value":"\"application/vnd.mozilla.maybe.feed\"","type":"string","kind":"pref"}]},
+    {"commit":"a9a009fe01fb67c1e6506b9feb5f42354f4958db","flag":"browser.contentHandlers.types.5.uri","source":"firefox-js","action":"added","after":[{"when":"defined(MOZ_FEEDS)","value":"\"chrome://browser-region/locale/region.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"092c023d6c9172f15c273f80afd59d2e754301a4","flag":"capability.policy.default.Location.reload.get","source":"all-js","action":"removed","before":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]}
+  ]
+}

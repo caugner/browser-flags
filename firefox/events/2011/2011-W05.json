@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2011-W05",
+  "commits": [
+    {"sha":"c545818ae0b389f8cd2a4c4b434b7f997f7c0362","date":"2011-02-01T01:05:31Z","subject":"Bug 627472 - Change values for sessionstore.privacy_level_deferred to not save secure session cookies [r=zpao, a=blocking2.0:final+]","bugs":[627472],"version":"4.0b11pre","events":1},
+    {"sha":"647da9d4f7501a837b41f418ec4763b675021abe","date":"2011-02-02T14:44:18Z","subject":"Bug 630795 - Updated blocklist URL [r=dtownsend]","bugs":[630795],"events":1},
+    {"sha":"ad7aa35dfb249518a92c876c29fb697244e84041","date":"2011-02-04T16:38:41Z","subject":"Bug 627596 - Move about:home snippets url to https r=mak a=beltzner","bugs":[627596],"version":"4.0b12pre","events":1},
+    {"sha":"c4c6233412029581554c4c6e56efd98937fbc4a5","date":"2011-02-04T19:19:27Z","subject":"Bug 631300: Synchronize the \"do not track\" pref w/ Firefox Sync. r=philikon a=jst","bugs":[631300],"version":"4.0b12pre","events":1},
+    {"sha":"85cfdc6820a22bd2dc97b856cef18e57ff3057bb","date":"2011-02-04T19:59:14Z","subject":"Bug 628651 - [OSX] show notification bar offering to restart in 32-bit mode when content tries to use a 32-bit plugin using carbon based NPAPI a=hardblocker r=gavin, mossop","bugs":[628651],"version":"4.0b12pre","events":1}
+  ],
+  "events": [
+    {"commit":"c545818ae0b389f8cd2a4c4b434b7f997f7c0362","flag":"browser.sessionstore.privacy_level_deferred","source":"firefox-js","action":"changed","before":[{"value":"0","type":"int","kind":"pref"}],"after":[{"value":"1","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"647da9d4f7501a837b41f418ec4763b675021abe","flag":"extensions.blocklist.url","source":"xul-mobile-js","action":"changed","before":[{"value":"\"https://addons.mozilla.org/blocklist/3/%APP_ID%/%APP_VERSION%/%PRODUCT%/%BUILD_ID%/%BUILD_TARGET%/%LOCALE%/%CHANNEL%/%OS_VERSION%/%DISTRIBUTION%/%DISTRIBUTION_VERSION%/%PING_COUNT%/\"","type":"string","kind":"pref"}],"after":[{"value":"\"https://addons.mozilla.org/blocklist/3/%APP_ID%/%APP_VERSION%/%PRODUCT%/%BUILD_ID%/%BUILD_TARGET%/%LOCALE%/%CHANNEL%/%OS_VERSION%/%DISTRIBUTION%/%DISTRIBUTION_VERSION%/%PING_COUNT%/%TOTAL_PING_COUNT%/%DAYS_SINCE_LAST_PING%/\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"ad7aa35dfb249518a92c876c29fb697244e84041","flag":"browser.aboutHomeSnippets.updateUrl","source":"firefox-js","action":"changed","before":[{"value":"\"http://snippets.mozilla.com/%STARTPAGE_VERSION%/%NAME%/%VERSION%/%APPBUILDID%/%BUILD_TARGET%/%LOCALE%/%CHANNEL%/%OS_VERSION%/%DISTRIBUTION%/%DISTRIBUTION_VERSION%/\"","type":"string","kind":"pref"}],"after":[{"value":"\"https://snippets.mozilla.com/%STARTPAGE_VERSION%/%NAME%/%VERSION%/%APPBUILDID%/%BUILD_TARGET%/%LOCALE%/%CHANNEL%/%OS_VERSION%/%DISTRIBUTION%/%DISTRIBUTION_VERSION%/\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"c4c6233412029581554c4c6e56efd98937fbc4a5","flag":"services.sync.prefs.sync.privacy.donottrackheader.enabled","source":"firefox-js","action":"added","after":[{"when":"defined(MOZ_SERVICES_SYNC)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"85cfdc6820a22bd2dc97b856cef18e57ff3057bb","flag":"plugins.hide_infobar_for_carbon_failure_plugin","source":"firefox-js","action":"added","after":[{"when":"defined(XP_MACOSX)","value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

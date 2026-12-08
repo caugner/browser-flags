@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2000-W36",
+  "commits": [
+    {"sha":"eb48accdf75221bbd3ba67638ac1327c0a66e0a7","date":"2000-09-05T23:54:59Z","subject":"Fix for bug #47341 r=ftang a=ftang.","bugs":[47341],"events":5},
+    {"sha":"bb98d92b265699aefde7a6c7978327e82079a97f","date":"2000-09-07T21:19:36Z","subject":"Fix for bug # 43871. Pref to disable/enable autocomplete.  r=ducarroz.","bugs":[43871],"events":1}
+  ],
+  "events": [
+    {"commit":"eb48accdf75221bbd3ba67638ac1327c0a66e0a7","flag":"intl.charsetmenu.browser.more1","source":"all-js","action":"added","after":[{"value":"\"chrome://navigator/locale/navigator.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"eb48accdf75221bbd3ba67638ac1327c0a66e0a7","flag":"intl.charsetmenu.browser.more2","source":"all-js","action":"added","after":[{"value":"\"chrome://navigator/locale/navigator.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"eb48accdf75221bbd3ba67638ac1327c0a66e0a7","flag":"intl.charsetmenu.browser.more3","source":"all-js","action":"added","after":[{"value":"\"chrome://navigator/locale/navigator.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"eb48accdf75221bbd3ba67638ac1327c0a66e0a7","flag":"intl.charsetmenu.browser.more4","source":"all-js","action":"added","after":[{"value":"\"chrome://navigator/locale/navigator.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"eb48accdf75221bbd3ba67638ac1327c0a66e0a7","flag":"intl.charsetmenu.browser.more5","source":"all-js","action":"added","after":[{"value":"\"chrome://navigator/locale/navigator.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"bb98d92b265699aefde7a6c7978327e82079a97f","flag":"browser.urlbar.autocomplete.enabled","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

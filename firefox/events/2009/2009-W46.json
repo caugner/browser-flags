@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2009-W46",
+  "commits": [
+    {"sha":"1dffadfcbefdecda961296c7c2a5d57f74762c9b","date":"2009-11-10T21:03:49Z","subject":"Bug 527761: Remove unused browser.ui.panning.fixup.mousemove pref [r=mark.finkle r=webapps]","bugs":[527761],"events":1},
+    {"sha":"399fc095807c735f16a037bca5c1c9f24c0f42c1","date":"2009-11-13T21:32:29Z","subject":"Bug 528588: add-on update dialog coming up [r=gavin.sharp]","bugs":[528588],"events":1},
+    {"sha":"04dcbdee2a16d7968413e9f024ea7ca870d7cd5e","date":"2009-11-14T05:18:25Z","subject":"Bug 528430: Add a directory provider so we can customize the cache folder at runtime [r=blassey]","bugs":[528430],"events":2}
+  ],
+  "events": [
+    {"commit":"1dffadfcbefdecda961296c7c2a5d57f74762c9b","flag":"browser.ui.panning.fixup.mousemove","source":"xul-mobile-js","action":"removed","before":[{"when":"!defined(MOZ_PLATFORM_HILDON)","value":"false","type":"bool","kind":"pref"},{"when":"defined(MOZ_PLATFORM_HILDON)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"399fc095807c735f16a037bca5c1c9f24c0f42c1","flag":"extensions.update.enabled","source":"xul-mobile-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"04dcbdee2a16d7968413e9f024ea7ca870d7cd5e","flag":"browser.cache.disk.parent_directory","source":"xul-mobile-js","action":"removed","before":[{"when":"defined(MOZ_PLATFORM_HILDON)","value":"\"/media/mmc2/.mozilla/@APP_NAME@\"","type":"string","kind":"pref"}]},
+    {"commit":"04dcbdee2a16d7968413e9f024ea7ca870d7cd5e","flag":"browser.cache.offline.parent_directory","source":"xul-mobile-js","action":"removed","before":[{"when":"defined(MOZ_PLATFORM_HILDON)","value":"\"/media/mmc2/.mozilla/@APP_NAME@\"","type":"string","kind":"pref"}]}
+  ]
+}

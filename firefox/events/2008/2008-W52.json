@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2008-W52",
+  "commits": [
+    {"sha":"dcac855c8359d0bb653dce8144088f455ec71ce1","date":"2008-12-24T23:47:51Z","subject":"Bug 470209 - intl.charsetmenu.browser.unicode should not be included in localizable file; r=smontagu sr=dbaron","bugs":[470209],"version":"3.2a1pre","events":2}
+  ],
+  "events": [
+    {"commit":"dcac855c8359d0bb653dce8144088f455ec71ce1","flag":"intl.charsetmenu.browser.unicode","source":"all-js","action":"changed","before":[{"value":"\"chrome://global/locale/intl.properties\"","type":"string","kind":"pref"}],"after":[{"value":"\"UTF-8, UTF-16LE, UTF-16BE, UTF-32, UTF-32LE, UTF-32BE\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"dcac855c8359d0bb653dce8144088f455ec71ce1","flag":"intl.charsetmenu.browser.unicode","source":"firefox-js","action":"changed","before":[{"value":"\"chrome://global/locale/intl.properties\"","type":"string","kind":"pref"}],"after":[{"value":"\"UTF-8, UTF-16LE, UTF-16BE, UTF-32, UTF-32LE, UTF-32BE\"","type":"string","kind":"pref"}],"changes":["value"]}
+  ]
+}

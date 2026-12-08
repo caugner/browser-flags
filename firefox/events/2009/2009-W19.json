@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2009-W19",
+  "commits": [
+    {"sha":"e86926f5ef16e6e16a8abfa131a2a5f61fc5dfc4","date":"2009-05-06T21:16:39Z","subject":"Bug 491653 - Pref to disable geolocation should be included in all.js, not be hidden. r=gavin","bugs":[491653],"version":"3.6a1pre","events":1}
+  ],
+  "events": [
+    {"commit":"e86926f5ef16e6e16a8abfa131a2a5f61fc5dfc4","flag":"geo.enabled","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

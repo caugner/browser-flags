@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2007-W30",
+  "commits": [
+    {"sha":"b1286f2a591c1ce3d3fe7d7f2a85bb3d28c07f51","date":"2007-07-23T22:02:17Z","subject":"adding color management capabilities -- preffed off.  bug 16769. patch from tor. r=bsmedberg, sr=me","bugs":[16769],"version":"3.0a7pre","events":2},
+    {"sha":"0871232a2b620578fbb47efe7ccd715240b9ae94","date":"2007-07-25T19:18:41Z","subject":"partial fix for bug #332748:","bugs":[332748],"version":"3.0a7pre","events":1},
+    {"sha":"0854abd5433103104b1936ca1e62c5dc5e26758b","date":"2007-07-26T01:49:20Z","subject":"implement the new google safebrowsing protocol.  b=387196, r=tony","bugs":[387196],"version":"3.0a7pre","events":1},
+    {"sha":"6cd8a99bd10d852419e63ff5656a1677ceb42a58","date":"2007-07-26T03:11:43Z","subject":"backout patch for 387196","bugs":[],"version":"3.0a7pre","backout":true,"events":1},
+    {"sha":"44a6eb2bd4c0e784bb411ef4376af76fed75ed3a","date":"2007-07-26T06:38:43Z","subject":"try landing new safebrowsing protocol again.  b=387196, r=tony, r=vlad (for new fixes)","bugs":[387196],"version":"3.0a7pre","events":1},
+    {"sha":"6323a1270c090cb5f915dd1dc0ab3d03c2697780","date":"2007-07-26T09:47:43Z","subject":"Bug 387969. Use CSS 'text-rendering' property to control text quality. r=pavlov,r+sr=bzbarsky","bugs":[387969],"version":"3.0a7pre","events":1},
+    {"sha":"2a87c316108c7eaae6d7c9e1eb404dad9d6f3431","date":"2007-07-26T22:20:29Z","subject":"Bug 389508: Implement Cross site XMLHttpRequest. r=jst sr=dveditz,biesi","bugs":[389508],"version":"3.0a7pre","events":1},
+    {"sha":"37f1910e41f7936b1e8bf8be844adae4086349f4","date":"2007-07-26T23:34:22Z","subject":"backout due to orange","bugs":[],"version":"3.0a7pre","backout":true,"events":1},
+    {"sha":"a8d82214f07d3cc55d539a4d56066a403bdc6233","date":"2007-07-27T02:49:18Z","subject":"Bug 389508: Cross site XMLHttpRequest. r=jst/biesi sr/dveditz/biesi","bugs":[389508],"version":"3.0a7pre","events":1},
+    {"sha":"723ce9b2a864a4dd2fe8f69dd9cabf8bae7a8205","date":"2007-07-29T03:19:33Z","subject":"fix for bug #384897:  in-product links to AMO should be https:// (and not http://)","bugs":[384897],"version":"3.0a7pre","events":2}
+  ],
+  "events": [
+    {"commit":"b1286f2a591c1ce3d3fe7d7f2a85bb3d28c07f51","flag":"gfx.color_management.display_profile","source":"all-js","action":"added","after":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"b1286f2a591c1ce3d3fe7d7f2a85bb3d28c07f51","flag":"gfx.color_management.enabled","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"0871232a2b620578fbb47efe7ccd715240b9ae94","flag":"browser.history_expire_days","source":"firefox-js","action":"added","after":[{"value":"180","type":"int","kind":"pref"}]},
+    {"commit":"0854abd5433103104b1936ca1e62c5dc5e26758b","flag":"browser.safebrowsing.provider.0.updateURL","source":"firefox-js","action":"changed","before":[{"when":"defined(MOZ_SAFE_BROWSING)","value":"\"http://sb.google.com/safebrowsing/update?client={moz:client}&appver={moz:version}&\"","type":"string","kind":"pref"}],"after":[{"when":"defined(MOZ_SAFE_BROWSING)","value":"\"http://sb.google.com/safebrowsing/downloads?client={moz:client}&appver={moz:version}&pver=2.0\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"6cd8a99bd10d852419e63ff5656a1677ceb42a58","flag":"browser.safebrowsing.provider.0.updateURL","source":"firefox-js","action":"changed","before":[{"when":"defined(MOZ_SAFE_BROWSING)","value":"\"http://sb.google.com/safebrowsing/downloads?client={moz:client}&appver={moz:version}&pver=2.0\"","type":"string","kind":"pref"}],"after":[{"when":"defined(MOZ_SAFE_BROWSING)","value":"\"http://sb.google.com/safebrowsing/update?client={moz:client}&appver={moz:version}&\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"44a6eb2bd4c0e784bb411ef4376af76fed75ed3a","flag":"browser.safebrowsing.provider.0.updateURL","source":"firefox-js","action":"changed","before":[{"when":"defined(MOZ_SAFE_BROWSING)","value":"\"http://sb.google.com/safebrowsing/update?client={moz:client}&appver={moz:version}&\"","type":"string","kind":"pref"}],"after":[{"when":"defined(MOZ_SAFE_BROWSING)","value":"\"http://sb.google.com/safebrowsing/downloads?client={moz:client}&appver={moz:version}&pver=2.0\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"6323a1270c090cb5f915dd1dc0ab3d03c2697780","flag":"browser.display.auto_quality_min_font_size","source":"all-js","action":"added","after":[{"value":"60","type":"int","kind":"pref"}]},
+    {"commit":"2a87c316108c7eaae6d7c9e1eb404dad9d6f3431","flag":"capability.policy.default.XMLHttpRequest.open-uri","source":"all-js","action":"added","after":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"37f1910e41f7936b1e8bf8be844adae4086349f4","flag":"capability.policy.default.XMLHttpRequest.open-uri","source":"all-js","action":"removed","before":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"a8d82214f07d3cc55d539a4d56066a403bdc6233","flag":"capability.policy.default.XMLHttpRequest.open-uri","source":"all-js","action":"added","after":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"723ce9b2a864a4dd2fe8f69dd9cabf8bae7a8205","flag":"extensions.getMoreExtensionsURL","source":"firefox-js","action":"changed","before":[{"value":"\"http://%LOCALE%.add-ons.mozilla.com/%LOCALE%/%APP%/%VERSION%/extensions/\"","type":"string","kind":"pref"}],"after":[{"value":"\"https://%LOCALE%.add-ons.mozilla.com/%LOCALE%/%APP%/%VERSION%/extensions/\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"723ce9b2a864a4dd2fe8f69dd9cabf8bae7a8205","flag":"extensions.getMoreThemesURL","source":"firefox-js","action":"changed","before":[{"value":"\"http://%LOCALE%.add-ons.mozilla.com/%LOCALE%/%APP%/%VERSION%/themes/\"","type":"string","kind":"pref"}],"after":[{"value":"\"https://%LOCALE%.add-ons.mozilla.com/%LOCALE%/%APP%/%VERSION%/themes/\"","type":"string","kind":"pref"}],"changes":["value"]}
+  ]
+}

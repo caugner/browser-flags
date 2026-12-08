@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "1999-W24",
+  "commits": [
+    {"sha":"5e195ecb3a7528649ae63cf355309485fe31d376","date":"1999-06-19T21:08:02Z","subject":"make the default of of the \"browser.startup.page\" be 3, so that we use","bugs":[],"events":2}
+  ],
+  "events": [
+    {"commit":"5e195ecb3a7528649ae63cf355309485fe31d376","flag":"browser.startup.page","source":"all-js","action":"changed","before":[{"value":"1","type":"int","kind":"pref"}],"after":[{"value":"3","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"5e195ecb3a7528649ae63cf355309485fe31d376","flag":"browser.startup.splash","source":"all-js","action":"added","after":[{"value":"\"http://www.mozillazine.org/\"","type":"string","kind":"pref"}]}
+  ]
+}

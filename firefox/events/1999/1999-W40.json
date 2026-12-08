@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "1999-W40",
+  "commits": [
+    {"sha":"abf5e690ba6aee80a6b3ca6b86e1270b6509e3b3","date":"1999-10-07T20:56:49Z","subject":"Enable URI checks for web JavaScript.","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"abf5e690ba6aee80a6b3ca6b86e1270b6509e3b3","flag":"security.checkuri","source":"all-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]}
+  ]
+}

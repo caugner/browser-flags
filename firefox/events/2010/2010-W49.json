@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2010-W49",
+  "commits": [
+    {"sha":"e0ef10b3a7b27e81d9e4ccb2d2efda3c5c692f0a","date":"2010-12-08T21:25:06Z","subject":"Bug 617448  - remove svg.enabled as the browser now uses SVG and fails to start if it's disabled r+a=roc","bugs":[617448],"version":"4.0b8pre","events":1},
+    {"sha":"7aa74471e10e8cf6409882b8014ef5f3d3eb8c5c","date":"2010-12-08T21:49:01Z","subject":"Bug 616712 - Disable broken mixed-mode security warning for Fennec [r=dougt]","bugs":[616712],"events":1},
+    {"sha":"1fadc8df58a3f05c0e9133849d9799db27aa2e23","date":"2010-12-08T22:12:51Z","subject":"Bug 616733: Disable websockets by default. r=peterv,jst a=beta8","bugs":[616733],"version":"4.0b8pre","events":1},
+    {"sha":"01c6539e60f64be2a3e7dfa9c29dfcbe50f20566","date":"2010-12-09T21:28:22Z","subject":"Bug 617977 - Use mobile Google search for keyword.URL [uir=madhava, r=mfinkle]","bugs":[617977],"events":1},
+    {"sha":"0d6a7ee5b4fd3a765abc0a7372e389604c04339d","date":"2010-12-09T23:19:28Z","subject":"workaround for bugs 614677 and 613977: Disable accelerated SYN retry for FF 4.0 Beta 8. r=jduell, a=shaver","bugs":[],"version":"4.0b8pre","events":1}
+  ],
+  "events": [
+    {"commit":"e0ef10b3a7b27e81d9e4ccb2d2efda3c5c692f0a","flag":"svg.enabled","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"7aa74471e10e8cf6409882b8014ef5f3d3eb8c5c","flag":"security.warn_viewing_mixed","source":"xul-mobile-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"1fadc8df58a3f05c0e9133849d9799db27aa2e23","flag":"network.websocket.override-security-block","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"01c6539e60f64be2a3e7dfa9c29dfcbe50f20566","flag":"keyword.URL","source":"xul-mobile-js","action":"changed","before":[{"value":"\"http://www.google.com/search?ie=UTF-8&oe=UTF-8&sourceid=navclient&gfns=1&q=\"","type":"string","kind":"pref"}],"after":[{"value":"\"http://www.google.com/m?ie=UTF-8&oe=UTF-8&sourceid=navclient&gfns=1&q=\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"0d6a7ee5b4fd3a765abc0a7372e389604c04339d","flag":"network.http.connection-retry-timeout","source":"all-js","action":"changed","before":[{"value":"250","type":"int","kind":"pref"}],"after":[{"value":"0","type":"int","kind":"pref"}],"changes":["value"]}
+  ]
+}

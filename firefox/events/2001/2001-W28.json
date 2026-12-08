@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2001-W28",
+  "commits": [
+    {"sha":"fd3293654d1c1037f25347035e9e7ab72c5d81e8","date":"2001-07-10T23:24:12Z","subject":"Checking in two fixes on behalf of [email]:","bugs":[],"events":8}
+  ],
+  "events": [
+    {"commit":"fd3293654d1c1037f25347035e9e7ab72c5d81e8","flag":"capability.policy.default.Location.host.set","source":"all-js","action":"removed","before":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"fd3293654d1c1037f25347035e9e7ab72c5d81e8","flag":"capability.policy.default.Location.hostname.set","source":"all-js","action":"removed","before":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"fd3293654d1c1037f25347035e9e7ab72c5d81e8","flag":"capability.policy.default.Location.pathname.set","source":"all-js","action":"removed","before":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"fd3293654d1c1037f25347035e9e7ab72c5d81e8","flag":"capability.policy.default.Location.port.set","source":"all-js","action":"removed","before":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"fd3293654d1c1037f25347035e9e7ab72c5d81e8","flag":"capability.policy.default.Location.protocol.set","source":"all-js","action":"removed","before":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"fd3293654d1c1037f25347035e9e7ab72c5d81e8","flag":"capability.policy.default.Location.search.set","source":"all-js","action":"removed","before":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"fd3293654d1c1037f25347035e9e7ab72c5d81e8","flag":"capability.principal.codebase.foo.granted","source":"all-js","action":"added","after":[{"value":"\"UniversalFoo\"","type":"string","kind":"pref"}]},
+    {"commit":"fd3293654d1c1037f25347035e9e7ab72c5d81e8","flag":"capability.principal.codebase.foo.id","source":"all-js","action":"added","after":[{"value":"\"http://www.netscape.com\"","type":"string","kind":"pref"}]}
+  ]
+}

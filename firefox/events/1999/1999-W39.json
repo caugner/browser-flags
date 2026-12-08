@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "1999-W39",
+  "commits": [
+    {"sha":"625d1fde9c49527d3d554ecdb7df546278ee51ff","date":"1999-09-28T01:27:32Z","subject":"Default for network.proxy.type=3 is undefined, using 1, direct internet connection.  r=akkana","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"625d1fde9c49527d3d554ecdb7df546278ee51ff","flag":"network.proxy.type","source":"all-js","action":"changed","before":[{"value":"3","type":"int","kind":"pref"}],"after":[{"value":"0","type":"int","kind":"pref"}],"changes":["value"]}
+  ]
+}

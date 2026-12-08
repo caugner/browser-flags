@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2009-W02",
+  "commits": [
+    {"sha":"f7551f71b12b9420ca6474bdd18c24efc24e84ca","date":"2009-01-05T00:50:33Z","subject":"Bug 451958. Implement load policy for media elements. r+sr=roc","bugs":[451958],"version":"3.2a1pre","events":1},
+    {"sha":"9dd7d27c17a1ad1a2ed6fbb2bbf93e90f4a29fc3","date":"2009-01-05T03:33:01Z","subject":"Backed out changeset a5587354082a","bugs":[],"version":"3.2a1pre","backout":true,"events":1},
+    {"sha":"b76e9f70bb6af3666a283ae8ff81c458fa030adf","date":"2009-01-05T19:59:56Z","subject":"Bug 468526: Use https for blocklist information url. r=robstrong","bugs":[468526],"version":"3.2a1pre","events":1},
+    {"sha":"64b25c6a44abc6026330de95d7b3f3e33fe61e75","date":"2009-01-07T23:47:56Z","subject":"Bug 463483 - matchOnlyTyped no longer honored with special filters. r=dietrich","bugs":[463483],"version":"3.2a1pre","events":2}
+  ],
+  "events": [
+    {"commit":"f7551f71b12b9420ca6474bdd18c24efc24e84ca","flag":"media.enforce_same_site_origin","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"9dd7d27c17a1ad1a2ed6fbb2bbf93e90f4a29fc3","flag":"media.enforce_same_site_origin","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"b76e9f70bb6af3666a283ae8ff81c458fa030adf","flag":"extensions.blocklist.detailsURL","source":"firefox-js","action":"changed","before":[{"value":"\"http://%LOCALE%.www.mozilla.com/%LOCALE%/blocklist/\"","type":"string","kind":"pref"}],"after":[{"value":"\"https://www.mozilla.com/%LOCALE%/blocklist/\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"64b25c6a44abc6026330de95d7b3f3e33fe61e75","flag":"browser.urlbar.matchOnlyTyped","source":"firefox-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"64b25c6a44abc6026330de95d7b3f3e33fe61e75","flag":"browser.urlbar.restrict.typed","source":"firefox-js","action":"added","after":[{"value":"\"~\"","type":"string","kind":"pref"}]}
+  ]
+}

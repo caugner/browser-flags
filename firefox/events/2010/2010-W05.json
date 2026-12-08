@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2010-W05",
+  "commits": [
+    {"sha":"d227ebde4f62f337cd0b17b12173a2cb18c43872","date":"2010-02-05T19:33:49Z","subject":"Flip OOPP (out-of-process plugins) pref to off for 1.9.3 alpha 1.  (Bug 544505)  r=bsmedberg","bugs":[544505],"version":"3.7a1pre","events":1},
+    {"sha":"3e931ef3563ff7b20b89ab6499f10487243e598b","date":"2010-02-05T19:35:04Z","subject":"Backed out changeset db1f6446efda (flip pref, bug 544505), which is intended only for 1.9.3a1 and not to stay on trunk.","bugs":[544505],"version":"3.7a1pre","backout":true,"events":1}
+  ],
+  "events": [
+    {"commit":"d227ebde4f62f337cd0b17b12173a2cb18c43872","flag":"dom.ipc.plugins.enabled","source":"firefox-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"3e931ef3563ff7b20b89ab6499f10487243e598b","flag":"dom.ipc.plugins.enabled","source":"firefox-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]}
+  ]
+}

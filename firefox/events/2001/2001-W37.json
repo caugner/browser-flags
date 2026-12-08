@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2001-W37",
+  "commits": [
+    {"sha":"1c847c2f2e8675ea3184c2b65374acdb6b221166","date":"2001-09-10T23:11:09Z","subject":"update user agent string and mac binary version, r=dveditz, sr=mscott, bug","bugs":[],"events":1},
+    {"sha":"bbd9d9b807f963ce3e9c37b89e72d2b29a011521","date":"2001-09-12T20:16:32Z","subject":"Add line-wrapping capability to the view source window.  Bug 22022,","bugs":[22022],"events":1}
+  ],
+  "events": [
+    {"commit":"1c847c2f2e8675ea3184c2b65374acdb6b221166","flag":"general.useragent.misc","source":"all-js","action":"changed","before":[{"value":"\"rv:0.9.3+\"","type":"string","kind":"pref"}],"after":[{"value":"\"rv:0.9.4+\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"bbd9d9b807f963ce3e9c37b89e72d2b29a011521","flag":"view_source.wrap_long_lines","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

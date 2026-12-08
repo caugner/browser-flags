@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2003-W05",
+  "commits": [
+    {"sha":"e7b682b468e97d0ebe82f65d0da15bfa0ddd4067","date":"2003-02-01T09:13:51Z","subject":"Part of 191524 - defaults - default satchel/automatic form fill to ON","bugs":[],"events":1},
+    {"sha":"620798b525081b16efcd75efe4ee6a7756d82e71","date":"2003-02-02T06:37:10Z","subject":"bump rv to 1.3b","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"e7b682b468e97d0ebe82f65d0da15bfa0ddd4067","flag":"browser.formfill.enable","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"620798b525081b16efcd75efe4ee6a7756d82e71","flag":"general.useragent.misc","source":"firefox-js","action":"changed","before":[{"value":"\"rv:1.3a\"","type":"string","kind":"pref"}],"after":[{"value":"\"rv:1.3b\"","type":"string","kind":"pref"}],"changes":["value"]}
+  ]
+}

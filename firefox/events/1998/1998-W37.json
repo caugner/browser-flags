@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "1998-W37",
+  "commits": [
+    {"sha":"91625e478e7b2a8760fe6e1ea65d1b33bc9c903d","date":"1998-09-12T02:37:24Z","subject":"Control the autoupdate via prefereneces. Changes from raman. Reviewed by rjc","bugs":[],"events":2},
+    {"sha":"812a01617220a392dcdba3c10a36585c2d1b5bdc","date":"1998-09-13T02:02:51Z","subject":"Added some more preferences for AutoUpdate","bugs":[],"events":2}
+  ],
+  "events": [
+    {"commit":"91625e478e7b2a8760fe6e1ea65d1b33bc9c903d","flag":"autoupdate.background_download_directory","source":"all-js","action":"added","after":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"91625e478e7b2a8760fe6e1ea65d1b33bc9c903d","flag":"autoupdate.background_download_enabled","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"812a01617220a392dcdba3c10a36585c2d1b5bdc","flag":"autoupdate.background_download_byte_range","source":"all-js","action":"added","after":[{"value":"3000","type":"int","kind":"pref"}]},
+    {"commit":"812a01617220a392dcdba3c10a36585c2d1b5bdc","flag":"autoupdate.background_download_interval","source":"all-js","action":"added","after":[{"value":"10000","type":"int","kind":"pref"}]}
+  ]
+}

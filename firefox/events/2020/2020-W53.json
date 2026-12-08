@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2020-W53",
+  "commits": [
+    {"sha":"ec17a8a4d5c57109cde055119e317899c42ddc38","date":"2020-12-28T13:15:02Z","subject":"Bug 1676966 - Don't block layout on global font fallback; load character maps asynchronously, and then reflow when available. r=lsalzman","bugs":[1676966],"revision":"D98904","version":"86.0a1","events":1},
+    {"sha":"abe513ffbd4303332035cbd8e23275fba14887f7","date":"2020-12-29T02:06:23Z","subject":"Backed out changeset 4a6818e6c81a (bug 1676966) for perma failures on AsyncCompositionManager.cpp. CLOSED TREE","bugs":[1676966],"version":"86.0a1","backout":true,"events":1},
+    {"sha":"867e9fd9ab0b53769759bd887a5af5d40c75f3d9","date":"2020-12-29T16:03:45Z","subject":"Bug 1676966 - Don't block layout on global font fallback; load character maps asynchronously, and then reflow when available. r=lsalzman","bugs":[1676966],"revision":"D98904","version":"86.0a1","events":1},
+    {"sha":"025708f8f2e9ec63c3f552155bd75c01190d1958","date":"2020-12-29T22:16:44Z","subject":"Backed out changeset 52eb1fa54b88 (bug 1676966) for causing mochitest failures in AsyncCompositionManager.cpp","bugs":[1676966],"version":"86.0a1","backout":true,"events":1},
+    {"sha":"3f9a2fb23dd2dff9a5231a6680b1979d63f91ac9","date":"2020-12-29T23:12:43Z","subject":"Bug 1678652 - Disable failIfMajorPerformanceCaveat by default. r=lsalzman","bugs":[1678652],"revision":"D100534","version":"86.0a1","events":1},
+    {"sha":"215f3efad238db6fcb0b3a82ed9d232f1893c2fb","date":"2020-12-30T12:34:49Z","subject":"Bug 1676966 - Don't block layout on global font fallback; load character maps asynchronously, and then reflow when available. r=lsalzman","bugs":[1676966],"revision":"D98904","version":"86.0a1","events":1},
+    {"sha":"0d1ba237df7afd5aff395bae849f0f04efdc7317","date":"2020-12-30T13:36:10Z","subject":"Backed out changeset 345d6be71db1 (bug 1676966) for mochitest without e10s failures. CLOSED TREE","bugs":[1676966],"version":"86.0a1","backout":true,"events":1},
+    {"sha":"fb38e744a6757acfb149075f99eea85be52f807d","date":"2020-12-30T16:18:39Z","subject":"Bug 1041377 - Part 3: Disable Backspace as keyboard shortcut for back/forward navigation on Windows and macOS. r=masayuki","bugs":[1041377],"revision":"D100533","version":"86.0a1","events":1},
+    {"sha":"059e23dfe9d76fc8ccf2c1a5254beff412e66ae5","date":"2020-12-31T00:33:48Z","subject":"Bug 1676966 - Don't block layout on global font fallback; load character maps asynchronously, and then reflow when available. r=lsalzman","bugs":[1676966],"revision":"D98904","version":"86.0a1","events":1},
+    {"sha":"f593fcd6caf619a1a0c1f22c3b5ca2bc14952194","date":"2021-01-01T01:50:52Z","subject":"Bug 1627014 - Implement CanvasRenderingContext2D.createConicGradient r=emilio","bugs":[1627014],"revision":"D100554","version":"86.0a1","events":1}
+  ],
+  "events": [
+    {"commit":"ec17a8a4d5c57109cde055119e317899c42ddc38","flag":"gfx.font_rendering.fallback.async","source":"static-prefs","action":"added","after":[{"value":"true","type":"RelaxedAtomicBool","mirror":"always"}]},
+    {"commit":"abe513ffbd4303332035cbd8e23275fba14887f7","flag":"gfx.font_rendering.fallback.async","source":"static-prefs","action":"removed","before":[{"value":"true","type":"RelaxedAtomicBool","mirror":"always"}]},
+    {"commit":"867e9fd9ab0b53769759bd887a5af5d40c75f3d9","flag":"gfx.font_rendering.fallback.async","source":"static-prefs","action":"added","after":[{"value":"true","type":"RelaxedAtomicBool","mirror":"always"}]},
+    {"commit":"025708f8f2e9ec63c3f552155bd75c01190d1958","flag":"gfx.font_rendering.fallback.async","source":"static-prefs","action":"removed","before":[{"value":"true","type":"RelaxedAtomicBool","mirror":"always"}]},
+    {"commit":"3f9a2fb23dd2dff9a5231a6680b1979d63f91ac9","flag":"webgl.disable-fail-if-major-performance-caveat","source":"static-prefs","action":"changed","before":[{"value":"false","type":"RelaxedAtomicBool","mirror":"always"}],"after":[{"value":"true","type":"RelaxedAtomicBool","mirror":"always"}],"changes":["value"]},
+    {"commit":"215f3efad238db6fcb0b3a82ed9d232f1893c2fb","flag":"gfx.font_rendering.fallback.async","source":"static-prefs","action":"added","after":[{"value":"true","type":"RelaxedAtomicBool","mirror":"always"}]},
+    {"commit":"0d1ba237df7afd5aff395bae849f0f04efdc7317","flag":"gfx.font_rendering.fallback.async","source":"static-prefs","action":"removed","before":[{"value":"true","type":"RelaxedAtomicBool","mirror":"always"}]},
+    {"commit":"fb38e744a6757acfb149075f99eea85be52f807d","flag":"browser.backspace_action","source":"firefox-js","action":"changed","before":[{"when":"!defined(UNIX_BUT_NOT_MAC)","value":"0","type":"int","kind":"pref"},{"when":"defined(UNIX_BUT_NOT_MAC)","value":"2","type":"int","kind":"pref"}],"after":[{"value":"2","type":"int","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"059e23dfe9d76fc8ccf2c1a5254beff412e66ae5","flag":"gfx.font_rendering.fallback.async","source":"static-prefs","action":"added","after":[{"value":"true","type":"RelaxedAtomicBool","mirror":"always"}]},
+    {"commit":"f593fcd6caf619a1a0c1f22c3b5ca2bc14952194","flag":"canvas.createConicGradient.enabled","source":"static-prefs","action":"added","after":[{"value":"@IS_NIGHTLY_BUILD@","type":"RelaxedAtomicBool","mirror":"always"}]}
+  ]
+}

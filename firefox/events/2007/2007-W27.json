@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2007-W27",
+  "commits": [
+    {"sha":"56b6f08cf4970faa397107463975d984fa154c65","date":"2007-07-03T23:34:15Z","subject":"Remove #ifdef DEBUG pref that isn't read in debug builds (see bug 383365 comment 2)","bugs":[383365],"version":"3.0a7pre","events":1},
+    {"sha":"ec017b0c9f71f3c57b4fe5e82b612c26093bc3b6","date":"2007-07-05T11:29:51Z","subject":"Remove non-cairo PostScript support. b=385577 r=kherron sr=pavlov","bugs":[385577],"version":"3.0a7pre","events":16}
+  ],
+  "events": [
+    {"commit":"56b6f08cf4970faa397107463975d984fa154c65","flag":"browser.dom.window.dump.enabled","source":"firefox-js","action":"removed","before":[{"when":"defined(DEBUG)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"ec017b0c9f71f3c57b4fe5e82b612c26093bc3b6","flag":"print.postscript.nativefont.ar","source":"all-js","action":"removed","before":[{"when":"!defined(XP_MACOSX) && defined(XP_UNIX)","value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"ec017b0c9f71f3c57b4fe5e82b612c26093bc3b6","flag":"print.postscript.nativefont.el","source":"all-js","action":"removed","before":[{"when":"!defined(XP_MACOSX) && defined(XP_UNIX)","value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"ec017b0c9f71f3c57b4fe5e82b612c26093bc3b6","flag":"print.postscript.nativefont.he","source":"all-js","action":"removed","before":[{"when":"!defined(XP_MACOSX) && defined(XP_UNIX)","value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"ec017b0c9f71f3c57b4fe5e82b612c26093bc3b6","flag":"print.postscript.nativefont.ja","source":"all-js","action":"removed","before":[{"when":"!defined(XP_MACOSX) && defined(XP_UNIX)","value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"ec017b0c9f71f3c57b4fe5e82b612c26093bc3b6","flag":"print.postscript.nativefont.ko","source":"all-js","action":"removed","before":[{"when":"!defined(XP_MACOSX) && defined(XP_UNIX)","value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"ec017b0c9f71f3c57b4fe5e82b612c26093bc3b6","flag":"print.postscript.nativefont.th","source":"all-js","action":"removed","before":[{"when":"!defined(XP_MACOSX) && defined(XP_UNIX)","value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"ec017b0c9f71f3c57b4fe5e82b612c26093bc3b6","flag":"print.postscript.nativefont.tr","source":"all-js","action":"removed","before":[{"when":"!defined(XP_MACOSX) && defined(XP_UNIX)","value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"ec017b0c9f71f3c57b4fe5e82b612c26093bc3b6","flag":"print.postscript.nativefont.x-baltic","source":"all-js","action":"removed","before":[{"when":"!defined(XP_MACOSX) && defined(XP_UNIX)","value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"ec017b0c9f71f3c57b4fe5e82b612c26093bc3b6","flag":"print.postscript.nativefont.x-central-euro","source":"all-js","action":"removed","before":[{"when":"!defined(XP_MACOSX) && defined(XP_UNIX)","value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"ec017b0c9f71f3c57b4fe5e82b612c26093bc3b6","flag":"print.postscript.nativefont.x-cyrillic","source":"all-js","action":"removed","before":[{"when":"!defined(XP_MACOSX) && defined(XP_UNIX)","value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"ec017b0c9f71f3c57b4fe5e82b612c26093bc3b6","flag":"print.postscript.nativefont.x-unicode","source":"all-js","action":"removed","before":[{"when":"!defined(XP_MACOSX) && defined(XP_UNIX)","value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"ec017b0c9f71f3c57b4fe5e82b612c26093bc3b6","flag":"print.postscript.nativefont.x-user-def","source":"all-js","action":"removed","before":[{"when":"!defined(XP_MACOSX) && defined(XP_UNIX)","value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"ec017b0c9f71f3c57b4fe5e82b612c26093bc3b6","flag":"print.postscript.nativefont.x-western","source":"all-js","action":"removed","before":[{"when":"!defined(XP_MACOSX) && defined(XP_UNIX)","value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"ec017b0c9f71f3c57b4fe5e82b612c26093bc3b6","flag":"print.postscript.nativefont.zh-CN","source":"all-js","action":"removed","before":[{"when":"!defined(XP_MACOSX) && defined(XP_UNIX)","value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"ec017b0c9f71f3c57b4fe5e82b612c26093bc3b6","flag":"print.postscript.nativefont.zh-HK","source":"all-js","action":"removed","before":[{"when":"!defined(XP_MACOSX) && defined(XP_UNIX)","value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"ec017b0c9f71f3c57b4fe5e82b612c26093bc3b6","flag":"print.postscript.nativefont.zh-TW","source":"all-js","action":"removed","before":[{"when":"!defined(XP_MACOSX) && defined(XP_UNIX)","value":"\"\"","type":"string","kind":"pref"}]}
+  ]
+}

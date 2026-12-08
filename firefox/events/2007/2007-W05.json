@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2007-W05",
+  "commits": [
+    {"sha":"29e1563d80c83925320ab9434ffc991b61326ff8","date":"2007-02-02T02:30:31Z","subject":"bug 369012: split client name and version number into separate query params","bugs":[369012],"version":"3.0a2pre","events":2}
+  ],
+  "events": [
+    {"commit":"29e1563d80c83925320ab9434ffc991b61326ff8","flag":"browser.safebrowsing.provider.0.lookupURL","source":"firefox-js","action":"changed","before":[{"when":"defined(MOZ_SAFE_BROWSING)","value":"\"http://sb.google.com/safebrowsing/lookup?sourceid=firefox-antiphish&features=TrustRank&client={moz:client}&mozver={moz:version}-{moz:buildid}&\"","type":"string","kind":"pref"}],"after":[{"when":"defined(MOZ_SAFE_BROWSING)","value":"\"http://sb.google.com/safebrowsing/lookup?sourceid=firefox-antiphish&features=TrustRank&client={moz:client}&appver={moz:version}&\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"29e1563d80c83925320ab9434ffc991b61326ff8","flag":"browser.safebrowsing.provider.0.updateURL","source":"firefox-js","action":"changed","before":[{"when":"defined(MOZ_SAFE_BROWSING)","value":"\"http://sb.google.com/safebrowsing/update?client={moz:client}&mozver={moz:version}-{moz:buildid}&\"","type":"string","kind":"pref"}],"after":[{"when":"defined(MOZ_SAFE_BROWSING)","value":"\"http://sb.google.com/safebrowsing/update?client={moz:client}&appver={moz:version}&\"","type":"string","kind":"pref"}],"changes":["value"]}
+  ]
+}

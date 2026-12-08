@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2010-W10",
+  "commits": [
+    {"sha":"d236eccfd2c4d16dfb8d80199feed863e4bd7dad","date":"2010-03-08T07:41:37Z","subject":"Bug 485721 - Roaming preferences redundant in Firefox. r=bsmedberg","bugs":[485721],"version":"3.7a3pre","events":2},
+    {"sha":"00888430c316106a0dd11a3b4e95cc1471651c16","date":"2010-03-08T15:33:24Z","subject":"Bug 550410.  Provide a pref to disable orientation events. r=dveditz","bugs":[550410],"version":"3.7a3pre","events":1},
+    {"sha":"bd0bdf7e37d8ccfc4f0545c4ba80ed4d3128fd13","date":"2010-03-09T21:02:25Z","subject":"b=538530; add a way to forcibly disable a11y on win32; r=surkov.alexander","bugs":[538530],"version":"3.7a3pre","events":1},
+    {"sha":"2cf78641e67f8c805f80298a8903bf7ead44bf4d","date":"2010-03-10T12:40:34Z","subject":"Bug 542941 - Part2: markPageAsFollowedLink and TRANSITION_FRAMED_LINK, r=dietrich sr=mconnor","bugs":[542941],"version":"3.7a3pre","events":1},
+    {"sha":"2c3d520edae5ebb04eea54646a50cea6c8a81aa5","date":"2010-03-11T03:35:37Z","subject":"Backout patch for c7562242f88e due to bustage","bugs":[],"version":"3.7a3pre","backout":true,"events":1},
+    {"sha":"a3daae8e65519c4cb83bbbe426ce638e4372c4d2","date":"2010-03-11T05:25:29Z","subject":"Bug 315727 Request Firefox respond to Windows scroll messages so pages can be scroll captured r=jmathies+smaug, sr=roc","bugs":[315727],"version":"3.7a3pre","events":1}
+  ],
+  "events": [
+    {"commit":"d236eccfd2c4d16dfb8d80199feed863e4bd7dad","flag":"roaming.default.files","source":"all-js","action":"removed","before":[{"value":"\"bookmarks.html,abook.mab,cookies.txt\"","type":"string","kind":"pref"}]},
+    {"commit":"d236eccfd2c4d16dfb8d80199feed863e4bd7dad","flag":"roaming.showInitialWarning","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"00888430c316106a0dd11a3b4e95cc1471651c16","flag":"accelerometer.enabled","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"bd0bdf7e37d8ccfc4f0545c4ba80ed4d3128fd13","flag":"accessibility.win32.force_disabled","source":"all-js","action":"added","after":[{"when":"!defined(XP_MACOSX)","value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"2cf78641e67f8c805f80298a8903bf7ead44bf4d","flag":"places.frecency.framedLinkVisitBonus","source":"firefox-js","action":"added","after":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"2c3d520edae5ebb04eea54646a50cea6c8a81aa5","flag":"browser.urlbar.restrict.openpage","source":"firefox-js","action":"removed","before":[{"value":"\"%\"","type":"string","kind":"pref"}]},
+    {"commit":"a3daae8e65519c4cb83bbbe426ce638e4372c4d2","flag":"mousewheel.emulate_at_wm_scroll","source":"all-js","action":"added","after":[{"when":"defined(XP_WIN)","value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

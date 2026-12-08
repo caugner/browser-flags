@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2007-W20",
+  "commits": [
+    {"sha":"7f156c452ae34485533ec20e48abdbc35abc545b","date":"2007-05-14T20:09:20Z","subject":"Bug 370195 – sql device for the offline cachepatch by Dave Camp <[email]> r=jst (content part) r=biesi (rest)","bugs":[370195],"version":"3.0a5pre","events":1},
+    {"sha":"c8dfc7955a1b42e01aae2ef5afd765c1011b2912","date":"2007-05-16T18:05:23Z","subject":"Bug 376238, add a pref to disable drag images, r=sr=roc","bugs":[376238],"version":"3.0a5pre","events":1}
+  ],
+  "events": [
+    {"commit":"7f156c452ae34485533ec20e48abdbc35abc545b","flag":"browser.cache.offline.capacity","source":"all-js","action":"changed","before":[{"value":"51200","type":"int","kind":"pref"}],"after":[{"value":"10240","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"c8dfc7955a1b42e01aae2ef5afd765c1011b2912","flag":"nglayout.enable_drag_images","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

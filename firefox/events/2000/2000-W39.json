@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2000-W39",
+  "commits": [
+    {"sha":"a9a319166f3304581957edc6e90a72859e6e9cfb","date":"2000-09-27T14:37:55Z","subject":"r=joki.  Switching off the \"nglayout.events.showHierarchicalHover\" pref by default.  This was enabled late in the beta 3 cycle and is causing performance problems with mousing over chrome.  No code change is required.","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"a9a319166f3304581957edc6e90a72859e6e9cfb","flag":"nglayout.events.showHierarchicalHover","source":"all-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["value"]}
+  ]
+}

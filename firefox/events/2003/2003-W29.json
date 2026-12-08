@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2003-W29",
+  "commits": [
+    {"sha":"be0b036921977ba8a948062b354bfe6bb797c0bd","date":"2003-07-20T04:04:37Z","subject":"Fix 184085 - Update start page to a Firebird specific page.","bugs":[],"events":4},
+    {"sha":"b23d8e48475018ca1688afe975053e103c358c10","date":"2003-07-20T15:32:58Z","subject":"b=161109 remove unused preference","bugs":[161109],"events":1},
+    {"sha":"b35a32ca14a378ca2d9a24cf188a5c6d59e8be49","date":"2003-07-20T23:42:48Z","subject":"Fix 205820 - 'Don't ask at startup' fails on multiple profiles b=204908","bugs":[204908],"events":1}
+  ],
+  "events": [
+    {"commit":"be0b036921977ba8a948062b354bfe6bb797c0bd","flag":"browser.startup.homepage","source":"firefox-js","action":"changed","before":[{"value":"\"chrome://navigator-region/locale/region.properties\"","type":"string","kind":"pref"}],"after":[{"value":"\"chrome://browser-region/locale/region.properties\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"be0b036921977ba8a948062b354bfe6bb797c0bd","flag":"browser.startup.homepage_override.1","source":"firefox-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"be0b036921977ba8a948062b354bfe6bb797c0bd","flag":"browser.throbber.url","source":"firefox-js","action":"changed","before":[{"value":"\"chrome://navigator-region/locale/region.properties\"","type":"string","kind":"pref"}],"after":[{"value":"\"chrome://browser-region/locale/region.properties\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"be0b036921977ba8a948062b354bfe6bb797c0bd","flag":"startup.homepage_override_url","source":"firefox-js","action":"removed","before":[{"value":"\"chrome://navigator-region/locale/region.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"b23d8e48475018ca1688afe975053e103c358c10","flag":"browser.display.enable_marquee","source":"firefox-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"b35a32ca14a378ca2d9a24cf188a5c6d59e8be49","flag":"profile.manage_only_at_launch","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

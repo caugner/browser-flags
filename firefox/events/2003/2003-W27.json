@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2003-W27",
+  "commits": [
+    {"sha":"284e402b15bb0e13b3fd2a908bb46579be6b02a5","date":"2003-07-05T07:33:09Z","subject":"Fix 209940 - update internet keywords to support unicode. patch by [email].","bugs":[],"events":1},
+    {"sha":"c50df8e19b81ce1d7755b33fd9145960beacc6b5","date":"2003-07-06T02:40:23Z","subject":"Fix 197702 - switch shift+scroll and alt+scroll for compatibility with IE/Opera.","bugs":[],"events":2},
+    {"sha":"2bc6d49c594ec66fae051c21a7148a1775f6df72","date":"2003-07-06T02:53:51Z","subject":"Fix 201476 - change all.js to not advertise unsupported \"compress\".","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"284e402b15bb0e13b3fd2a908bb46579be6b02a5","flag":"keyword.URL","source":"firefox-js","action":"changed","before":[{"value":"\"http://www.google.com/search?btnI=I%27m+Feeling+Lucky&q=\"","type":"string","kind":"pref"}],"after":[{"value":"\"http://www.google.com/search?btnI=I%27m+Feeling+Lucky&ie=UTF-8&oe=UTF-8&q=\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"c50df8e19b81ce1d7755b33fd9145960beacc6b5","flag":"mousewheel.withaltkey.action","source":"firefox-js","action":"changed","before":[{"value":"2","type":"int","kind":"pref"}],"after":[{"value":"0","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"c50df8e19b81ce1d7755b33fd9145960beacc6b5","flag":"mousewheel.withshiftkey.action","source":"firefox-js","action":"changed","before":[{"value":"0","type":"int","kind":"pref"}],"after":[{"value":"2","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"2bc6d49c594ec66fae051c21a7148a1775f6df72","flag":"network.http.accept-encoding","source":"firefox-js","action":"changed","before":[{"value":"\"gzip,deflate,compress;q=0.9\"","type":"string","kind":"pref"}],"after":[{"value":"\"gzip,deflate\"","type":"string","kind":"pref"}],"changes":["value"]}
+  ]
+}

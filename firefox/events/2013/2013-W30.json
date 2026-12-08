@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2013-W30",
+  "commits": [
+    {"sha":"a5bbaf70ca8154437e0fde0d4561d8ca413d8511","date":"2013-07-22T14:54:10Z","subject":"Bug 896489. Enable Azure CoreGraphics for content. r=joe","bugs":[896489],"version":"25.0a1","events":2},
+    {"sha":"5a2daf1e45a2ee49a9690ac5cf74948aac8ad00e","date":"2013-07-22T22:08:33Z","subject":"Bug 895182 - [CSS Filters] Implement parsing for blur, brightness, contrast, grayscale, invert, opacity, saturate, sepia. Co-authored with Dirk Schulze (krit). r=heycam","bugs":[895182],"version":"25.0a1","events":1},
+    {"sha":"977bf5fda4b7543a55a702aa1c7b96bb3d46b311","date":"2013-07-23T14:47:16Z","subject":"Bug 895182 - [CSS Filters] Implement parsing for blur, brightness, contrast, grayscale, invert, opacity, saturate, sepia. Co-authored with Dirk Schulze (krit). r=heycam","bugs":[895182],"version":"25.0a1","events":1},
+    {"sha":"69c6c1cc68df9d138cd98cbab16cd73ac20dd64c","date":"2013-07-23T15:36:45Z","subject":"Backed out changeset f24d81b85929 (bug 895182) for Windows build failures on a CLOSED TREE","bugs":[895182],"version":"25.0a1","backout":true,"events":1},
+    {"sha":"b5b248492edb7039eb3e87b8c2098f0288203d36","date":"2013-07-24T15:29:04Z","subject":"Bug 817580 - Pref off new webapps actor features until we secure remote debugger connection. r=paul.rouget","bugs":[817580],"version":"25.0a1","events":1},
+    {"sha":"5b48205c34e98172da6c666a049fd5701c2f24ad","date":"2013-07-24T22:33:31Z","subject":"Bug 870043 - Factor the watchdog machinery into a helper class. r=mrbkap","bugs":[870043],"version":"25.0a1","events":1},
+    {"sha":"ab1aa2a3d18647b7949f7b53b5927713e787382a","date":"2013-07-24T22:33:32Z","subject":"Bug 870043 - Disable the watchdog on b2g. r=mrbkap","bugs":[870043],"version":"25.0a1","events":1},
+    {"sha":"2b07e139334628a138b16c1d33355e820ee5da0f","date":"2013-07-25T19:41:13Z","subject":"Bug 896250 - Set layers to 1 for android, since 20 causes reftest to fail. r=joe","bugs":[896250],"version":"25.0a1","events":1},
+    {"sha":"5ce2faba7e76f6730058298b4af372be654e13f5","date":"2013-07-25T22:48:32Z","subject":"Bug 888304 - Temporarily disable content touch events on Desktop until we properly support them. r=jimm","bugs":[888304],"version":"25.0a1","events":1},
+    {"sha":"a080037c412b838044f787baf1dfe2f4acf8cbc3","date":"2013-07-26T04:25:43Z","subject":"Bug 837199 - Write interface to query application reputation (r=paolo,sr=mossop)","bugs":[837199],"version":"25.0a1","events":1},
+    {"sha":"d42cb77540fd55fc72d830cd5045fa0b078aa6a3","date":"2013-07-26T05:22:40Z","subject":"Backed out changesets 4f35e943f939 and da5fa63e90cb (bug 896250) for causing frequent OSX debug asserts on a CLOSED TREE.","bugs":[896250],"version":"25.0a1","backout":true,"events":1},
+    {"sha":"22351cd58ba37b0b54082b8dfa17436cf831578d","date":"2013-07-26T20:20:23Z","subject":"Backout 4c89002460da (Bug 873378) for breaking the settings app on B2G","bugs":[873378],"version":"25.0a1","backout":true,"events":2},
+    {"sha":"735cad0706c26a9692b0177fa4233ec165685667","date":"2013-07-26T21:22:46Z","subject":"bug 912549 - spdy/3.1 r=hurley","bugs":[912549],"version":"27.0a1","events":1},
+    {"sha":"c6d47175dacb83414c6a52aaa87de7ce79f41092","date":"2013-07-26T21:26:31Z","subject":"Bug 891954 - Skip Necko IPC security checks for desktop Firefox (r=jduell)","bugs":[891954],"version":"25.0a1","events":1},
+    {"sha":"964346df5bf2f4cb3f43cf24b486b4b1e033ac71","date":"2013-07-27T13:25:00Z","subject":"Bug 897930 - Unhide hidden preference for disabling green download flash animation added in bug #861613. r=mak","bugs":[897930,861613],"version":"25.0a1","events":1},
+    {"sha":"30ee7724c092c1a300cbf1c93e36c50ed813e9a1","date":"2013-07-27T14:18:25Z","subject":"Bug 788422 - Use UserAgentOverrides.jsm as designed to fix YouTube on tablets. r=bnicholson","bugs":[788422],"version":"25.0a1","events":1}
+  ],
+  "events": [
+    {"commit":"a5bbaf70ca8154437e0fde0d4561d8ca413d8511","flag":"gfx.content.azure.backends","source":"all-js","action":"changed","before":[{"when":"!defined(XP_WIN) && !defined(XP_MACOSX)","value":"\"cairo\"","type":"string","kind":"pref"},{"when":"defined(XP_WIN)","value":"\"direct2d\"","type":"string","kind":"pref"}],"after":[{"when":"!defined(XP_WIN) && !defined(XP_MACOSX)","value":"\"cairo\"","type":"string","kind":"pref"},{"when":"!defined(XP_WIN) && defined(XP_MACOSX)","value":"\"cg\"","type":"string","kind":"pref"},{"when":"defined(XP_WIN)","value":"\"direct2d\"","type":"string","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"a5bbaf70ca8154437e0fde0d4561d8ca413d8511","flag":"gfx.content.azure.enabled","source":"all-js","action":"changed","before":[{"when":"!defined(XP_WIN)","value":"false","type":"bool","kind":"pref"},{"when":"defined(XP_WIN)","value":"true","type":"bool","kind":"pref"}],"after":[{"when":"!defined(XP_WIN)","value":"false","type":"bool","kind":"pref"},{"when":"!defined(XP_WIN) && defined(XP_MACOSX)","value":"true","type":"bool","kind":"pref"},{"when":"defined(XP_WIN)","value":"true","type":"bool","kind":"pref"}],"changes":["condition"]},
+    {"commit":"5a2daf1e45a2ee49a9690ac5cf74948aac8ad00e","flag":"layout.css.filters.enabled","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"977bf5fda4b7543a55a702aa1c7b96bb3d46b311","flag":"layout.css.filters.enabled","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"69c6c1cc68df9d138cd98cbab16cd73ac20dd64c","flag":"layout.css.filters.enabled","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"b5b248492edb7039eb3e87b8c2098f0288203d36","flag":"devtools.debugger.enable-content-actors","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"5b48205c34e98172da6c666a049fd5701c2f24ad","flag":"dom.use_watchdog","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"ab1aa2a3d18647b7949f7b53b5927713e787382a","flag":"dom.use_watchdog","source":"b2g-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"2b07e139334628a138b16c1d33355e820ee5da0f","flag":"layers.max-active","source":"android-mobile-js","action":"changed","before":[{"value":"20","type":"int","kind":"pref"}],"after":[{"value":"1","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"5ce2faba7e76f6730058298b4af372be654e13f5","flag":"dom.w3c_touch_events.enabled","source":"firefox-js","action":"added","after":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"a080037c412b838044f787baf1dfe2f4acf8cbc3","flag":"browser.safebrowsing.appRepURL","source":"firefox-js","action":"added","after":[{"when":"defined(MOZ_SAFE_BROWSING) && !defined(MOZILLA_OFFICIAL)","value":"\"https://sb-ssl.google.com/safebrowsing/clientreport/download\"","type":"string","kind":"pref"}]},
+    {"commit":"d42cb77540fd55fc72d830cd5045fa0b078aa6a3","flag":"layers.max-active","source":"android-mobile-js","action":"changed","before":[{"value":"1","type":"int","kind":"pref"}],"after":[{"value":"20","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"22351cd58ba37b0b54082b8dfa17436cf831578d","flag":"layers.max-active","source":"all-js","action":"removed","before":[{"value":"-1","type":"int","kind":"pref"}]},
+    {"commit":"22351cd58ba37b0b54082b8dfa17436cf831578d","flag":"layers.max-active","source":"android-mobile-js","action":"removed","before":[{"value":"20","type":"int","kind":"pref"}]},
+    {"commit":"735cad0706c26a9692b0177fa4233ec165685667","flag":"network.http.spdy.enabled.v3-1","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"c6d47175dacb83414c6a52aaa87de7ce79f41092","flag":"network.disable.ipc.security","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"964346df5bf2f4cb3f43cf24b486b4b1e033ac71","flag":"browser.download.animateNotifications","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"30ee7724c092c1a300cbf1c93e36c50ed813e9a1","flag":"general.useragent.override.youtube.com","source":"android-mobile-js","action":"added","after":[{"value":"\"Android; Tablet;#Android; Mobile;\"","type":"string","kind":"pref"}]}
+  ]
+}

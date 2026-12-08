@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "1999-W27",
+  "commits": [
+    {"sha":"e89bb78bdef89025ec1d644e1ac0b1e9a28eb34e","date":"1999-07-05T01:21:30Z","subject":"Adding netcenter Preg pref","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"e89bb78bdef89025ec1d644e1ac0b1e9a28eb34e","flag":"netcenter.register","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

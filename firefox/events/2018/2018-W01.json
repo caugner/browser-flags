@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2018-W01",
+  "commits": [
+    {"sha":"4ac0b1d8b24d400e30653a0d2b56ae5b9618ac89","date":"2018-01-03T03:55:37Z","subject":"Bug 1406825 - Enable Custom Elements on Nightly by default; r=smaug","bugs":[1406825],"version":"59.0a1","events":1},
+    {"sha":"dbf750334db7bffb24fc9a8efe7ba46a35b127de","date":"2018-01-03T17:35:49Z","subject":"Bug 1425993 - Make security violation events Nightly-only and update test expectations accordingly. r=smaug","bugs":[1425993],"version":"59.0a1","events":1},
+    {"sha":"59c35b947c14ee088071af01b8298380a21d6bc8","date":"2018-01-03T18:31:00Z","subject":"Bug 1427809 - Enable Simplify Print Feature by default on Linux. r=mconley","bugs":[1427809],"version":"60.0a1","events":1},
+    {"sha":"0c75cf7e7e625fa55b30918a3ba3719605257fbc","date":"2018-01-04T09:32:58Z","subject":"Bug 1417473 - Enable the hybrid content telemetry API. r=chutten","bugs":[1417473],"version":"59.0a1","events":1},
+    {"sha":"23933ec3594ff2d165ef37e27ce38b3cdddb1251","date":"2018-01-04T09:32:58Z","subject":"Bug 1417473 - Enable the hybrid content telemetry API. r=chutten","bugs":[1417473],"version":"59.0a1","events":1},
+    {"sha":"a28c2eeaf2634a0683fcd8df7ca4d99031802bb0","date":"2018-01-04T22:50:21Z","subject":"Backing out 8fd1d4a79a48 (Bug 952453) due to notification bustage on MacOS","bugs":[952453],"version":"59.0a1","backout":true,"events":1},
+    {"sha":"69844e6d0f70f81538d260b53accbb9017e37b46","date":"2018-01-05T09:43:17Z","subject":"Bug 1397740 - Removed security.xcto_nosniff_block_images from about:config r=ckerschb,fkiefer","bugs":[1397740],"version":"60.0a1","events":1},
+    {"sha":"7aedfa322e52f1022bf3d11c173c09ffa351fc81","date":"2018-01-05T11:45:25Z","subject":"Backed out 3 changesets (bug 1417473) for failing browser_HybridContentTelemetry.js. r=backout on a CLOSED TREE","bugs":[1417473],"version":"59.0a1","backout":true,"events":1},
+    {"sha":"eeb09d7b521b216adc96f4660145b282f63b7cf6","date":"2018-01-05T16:52:04Z","subject":"Bug 1425999 - Remove the dom.disable_window_status_change pref, as it no longer can be disabled, r=qdot","bugs":[1425999],"version":"59.0a1","events":2},
+    {"sha":"07ad2b26681826409dbb5e0b750cd469e3a9c707","date":"2018-01-06T21:25:25Z","subject":"Bug 1421358 - Remove GCRuntime::notifyDidPaint and refresh_frame_slices.enabled pref. r=jonco","bugs":[1421358],"version":"59.0a1","events":1}
+  ],
+  "events": [
+    {"commit":"4ac0b1d8b24d400e30653a0d2b56ae5b9618ac89","flag":"dom.webcomponents.customelements.enabled","source":"all-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"when":"!defined(NIGHTLY_BUILD)","value":"false","type":"bool","kind":"pref"},{"when":"defined(NIGHTLY_BUILD)","value":"true","type":"bool","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"dbf750334db7bffb24fc9a8efe7ba46a35b127de","flag":"security.csp.enable_violation_events","source":"all-js","action":"changed","before":[{"when":"!defined(EARLY_BETA_OR_EARLIER)","value":"false","type":"bool","kind":"pref"},{"when":"defined(EARLY_BETA_OR_EARLIER)","value":"true","type":"bool","kind":"pref"}],"after":[{"when":"!defined(NIGHTLY_BUILD)","value":"false","type":"bool","kind":"pref"},{"when":"defined(NIGHTLY_BUILD)","value":"true","type":"bool","kind":"pref"}],"changes":["condition"]},
+    {"commit":"59c35b947c14ee088071af01b8298380a21d6bc8","flag":"print.use_simplify_page","source":"firefox-js","action":"changed","before":[{"when":"!defined(UNIX_BUT_NOT_MAC)","value":"true","type":"bool","kind":"pref"},{"when":"defined(UNIX_BUT_NOT_MAC) && defined(NIGHTLY_BUILD)","value":"true","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["condition"]},
+    {"commit":"0c75cf7e7e625fa55b30918a3ba3719605257fbc","flag":"toolkit.telemetry.hybridContent.enabled","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"23933ec3594ff2d165ef37e27ce38b3cdddb1251","flag":"toolkit.telemetry.hybridContent.enabled","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"a28c2eeaf2634a0683fcd8df7ca4d99031802bb0","flag":"notification.feature.enabled","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"69844e6d0f70f81538d260b53accbb9017e37b46","flag":"security.xcto_nosniff_block_images","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"7aedfa322e52f1022bf3d11c173c09ffa351fc81","flag":"toolkit.telemetry.hybridContent.enabled","source":"firefox-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"eeb09d7b521b216adc96f4660145b282f63b7cf6","flag":"dom.disable_window_status_change","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"eeb09d7b521b216adc96f4660145b282f63b7cf6","flag":"dom.disable_window_status_change","source":"firefox-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"07ad2b26681826409dbb5e0b750cd469e3a9c707","flag":"javascript.options.mem.gc_refresh_frame_slices_enabled","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2004-W12",
+  "commits": [
+    {"sha":"b32ad1cbc5b6abd04679b379c06c74cb7bfd5180","date":"2004-03-15T21:15:20Z","subject":"Landing patch for bug 17578 \"I want Kerberos authentication and TGT forwarding\"","bugs":[17578],"version":"0.8.0+","events":3},
+    {"sha":"9810adcd329cab5da891b73ebea6c8edf0155e72","date":"2004-03-17T00:22:20Z","subject":"patch for bug 237325 \"mailto protocol should be a non-exposed protocol in firefox [makes SendPage work correctly with xremote]\" r=bryner","bugs":[237325],"version":"0.8.0+","events":1}
+  ],
+  "events": [
+    {"commit":"b32ad1cbc5b6abd04679b379c06c74cb7bfd5180","flag":"network.http.confirm_superfluous_auth","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"b32ad1cbc5b6abd04679b379c06c74cb7bfd5180","flag":"network.negotiate-auth.delegation-uris","source":"all-js","action":"added","after":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"b32ad1cbc5b6abd04679b379c06c74cb7bfd5180","flag":"network.negotiate-auth.trusted-uris","source":"all-js","action":"added","after":[{"value":"\"https://\"","type":"string","kind":"pref"}]},
+    {"commit":"9810adcd329cab5da891b73ebea6c8edf0155e72","flag":"network.protocol-handler.expose.mailto","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

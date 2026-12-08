@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2002-W09",
+  "commits": [
+    {"sha":"2d265396a26577424cd1e6198021bfae5069f9d7","date":"2002-02-25T23:38:02Z","subject":"Add UI for browser.block.target_new_window (used to be named","bugs":[],"events":2},
+    {"sha":"0b2cbd31e8725bfe5396e3ac83e053b583d2cc4c","date":"2002-02-26T04:50:21Z","subject":"32571, present confirmation dialog before allowing scripts to close windows.","bugs":[],"events":1},
+    {"sha":"a28db9f8c4125bdc611247ead574a35ab147cb10","date":"2002-02-26T05:28:26Z","subject":"partially backing out my last change - weird dependency problem","bugs":[],"events":1},
+    {"sha":"618acaff2f1f66bd9edcecab0e0a935027a40e99","date":"2002-02-27T00:42:51Z","subject":"125181 - add pref to filter chrome:// errors in javascript console. r=ben sr=hewitt a=asa","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"2d265396a26577424cd1e6198021bfae5069f9d7","flag":"browser.block.target_new_window","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"2d265396a26577424cd1e6198021bfae5069f9d7","flag":"browser.target_new_blocked","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"0b2cbd31e8725bfe5396e3ac83e053b583d2cc4c","flag":"dom.allow_scripts_to_close_windows","source":"all-js","action":"added","after":[{"value":"1","type":"int","kind":"pref"}]},
+    {"commit":"a28db9f8c4125bdc611247ead574a35ab147cb10","flag":"dom.allow_scripts_to_close_windows","source":"all-js","action":"removed","before":[{"value":"1","type":"int","kind":"pref"}]},
+    {"commit":"618acaff2f1f66bd9edcecab0e0a935027a40e99","flag":"javascript.options.showInConsole","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

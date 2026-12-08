@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2004-W27",
+  "commits": [
+    {"sha":"b32e0fcc0f9809a3c57635faefc33c6906522ca6","date":"2004-07-01T23:31:47Z","subject":"fixes bug 224237 \"PAC: make failover behave according to specification\"","bugs":[224237],"version":"0.8.0+","events":1}
+  ],
+  "events": [
+    {"commit":"b32e0fcc0f9809a3c57635faefc33c6906522ca6","flag":"network.proxy.failover_timeout","source":"all-js","action":"added","after":[{"value":"1800","type":"int","kind":"pref"}]}
+  ]
+}

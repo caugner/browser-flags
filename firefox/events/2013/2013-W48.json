@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2013-W48",
+  "commits": [
+    {"sha":"554063498fe9884af423e4d6a49704e63a21828e","date":"2013-11-25T00:46:39Z","subject":"Bug 942343: pref off RTCPeerConnection for B2G until it's functional r=ekr,smaug,jsmith","bugs":[942343],"version":"28.0a1","events":3},
+    {"sha":"aa7e826658dc77feeefdd2a22e180da0dfe8f007","date":"2013-11-25T06:14:41Z","subject":"Bug 942587 - Do not cloak \"Nexus Personal\" BankID plugin name. r=bsmedberg","bugs":[942587],"version":"28.0a1","events":1},
+    {"sha":"7b4abc26e361baa663c76f53fed1d6de48d05ce1","date":"2013-11-25T07:07:34Z","subject":"Bug 914584. Pref on OMTC for b2g desktop builds. r=fabrice","bugs":[914584],"version":"28.0a1","events":1},
+    {"sha":"32136614b15f2f44476222632dca251dc1e49e21","date":"2013-11-26T13:50:21Z","subject":"Bug 942021 - Reduce the delay blocking events in order to show the highlight. r=fabrice","bugs":[942021],"version":"28.0a1","events":1},
+    {"sha":"25708d83a4c7a69092ea40478398d81f68b368c1","date":"2013-11-26T22:19:41Z","subject":"Bug 943248. Enable image visibility on b2g. r=mats","bugs":[943248],"version":"28.0a1","events":2},
+    {"sha":"2f226a07ab47b921e18ad9e1069ae62c094fcb2a","date":"2013-11-28T07:17:39Z","subject":"Bug 938023 - Implement the download API : Part 1, webidl. r=auswerk","bugs":[938023],"version":"28.0a1","events":1},
+    {"sha":"cb3ccb6fa9e8d72f81ec854aaffbbc4836dc894c","date":"2013-11-28T07:18:08Z","subject":"Bug 938023 - Implement the download API : Part 2, implementation. r=auswerk","bugs":[938023],"version":"28.0a1","events":1},
+    {"sha":"d3e369fabe9df00b87cc294434c5a842d28d28b6","date":"2013-11-29T04:11:49Z","subject":"Bug 830881 - Port layerscope GL changes to new layers. r=vlad","bugs":[830881],"version":"28.0a1","events":2},
+    {"sha":"d20f4b9ad8b1c6b3b8c3ceaf1c97ca4b4e5ce84f","date":"2013-11-30T00:57:00Z","subject":"Bug 887978 - Enable WebVTT. r=cpearce, bz","bugs":[887978],"version":"28.0a1","events":1}
+  ],
+  "events": [
+    {"commit":"554063498fe9884af423e4d6a49704e63a21828e","flag":"media.navigator.video.max_fr","source":"all-js","action":"changed","before":[{"when":"defined(MOZ_WEBRTC)","value":"0","type":"int","kind":"pref"}],"after":[{"when":"defined(MOZ_WEBRTC) && !defined(MOZ_WIDGET_GONK)","value":"0","type":"int","kind":"pref"},{"when":"defined(MOZ_WEBRTC) && defined(MOZ_WIDGET_GONK)","value":"30","type":"int","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"554063498fe9884af423e4d6a49704e63a21828e","flag":"media.navigator.video.max_fs","source":"all-js","action":"changed","before":[{"when":"defined(MOZ_WEBRTC)","value":"0","type":"int","kind":"pref"}],"after":[{"when":"defined(MOZ_WEBRTC) && !defined(MOZ_WIDGET_GONK)","value":"0","type":"int","kind":"pref"},{"when":"defined(MOZ_WEBRTC) && defined(MOZ_WIDGET_GONK)","value":"1200","type":"int","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"554063498fe9884af423e4d6a49704e63a21828e","flag":"media.peerconnection.enabled","source":"all-js","action":"changed","before":[{"when":"defined(MOZ_WEBRTC)","value":"true","type":"bool","kind":"pref"}],"after":[{"when":"defined(MOZ_WEBRTC) && !defined(MOZ_WIDGET_GONK)","value":"true","type":"bool","kind":"pref"},{"when":"defined(MOZ_WEBRTC) && defined(MOZ_WIDGET_GONK)","value":"false","type":"bool","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"aa7e826658dc77feeefdd2a22e180da0dfe8f007","flag":"plugins.enumerable_names","source":"all-js","action":"changed","before":[{"value":"\"Java,QuickTime,Shockwave\"","type":"string","kind":"pref"}],"after":[{"value":"\"Java,Nexus Personal,QuickTime,Shockwave\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"7b4abc26e361baa663c76f53fed1d6de48d05ce1","flag":"layers.offmainthreadcomposition.enabled","source":"b2g-js","action":"changed","before":[{"when":"!defined(MOZ_WIDGET_GONK)","value":"false","type":"bool","kind":"pref"},{"when":"defined(MOZ_WIDGET_GONK)","value":"true","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"32136614b15f2f44476222632dca251dc1e49e21","flag":"ui.touch_activation.duration_ms","source":"all-js","action":"changed","before":[{"value":"100","type":"int","kind":"pref"}],"after":[{"value":"10","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"25708d83a4c7a69092ea40478398d81f68b368c1","flag":"layout.imagevisibility.enabled","source":"b2g-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"25708d83a4c7a69092ea40478398d81f68b368c1","flag":"layout.imagevisibility.enabled_for_browser_elements_only","source":"b2g-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"2f226a07ab47b921e18ad9e1069ae62c094fcb2a","flag":"dom.mozDownloads.enabled","source":"b2g-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"cb3ccb6fa9e8d72f81ec854aaffbbc4836dc894c","flag":"dom.downloads.max_retention_days","source":"b2g-js","action":"added","after":[{"value":"7","type":"int","kind":"pref"}]},
+    {"commit":"d3e369fabe9df00b87cc294434c5a842d28d28b6","flag":"gfx.layerscope.enabled","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"d3e369fabe9df00b87cc294434c5a842d28d28b6","flag":"gfx.layerscope.port","source":"all-js","action":"added","after":[{"value":"23456","type":"int","kind":"pref"}]},
+    {"commit":"d20f4b9ad8b1c6b3b8c3ceaf1c97ca4b4e5ce84f","flag":"media.webvtt.enabled","source":"all-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]}
+  ]
+}

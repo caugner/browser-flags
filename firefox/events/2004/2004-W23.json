@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2004-W23",
+  "commits": [
+    {"sha":"73ea183dea9757542b3ba0562c38a7cfd0dbe050","date":"2004-06-01T21:31:54Z","subject":"218315 we don't actually inherit this pref anymore, add it to firefox.js, false for Unix, true for OS X/Win","bugs":[],"version":"0.8.0+","events":1},
+    {"sha":"3a479a04bcd341c1e58500820ae7f85829dc90b6","date":"2004-06-05T09:26:01Z","subject":"bug 162020 option to delay enabling confirmation buttons r=mkaply,sr=sspitzer","bugs":[162020],"version":"0.8.0+","events":1}
+  ],
+  "events": [
+    {"commit":"73ea183dea9757542b3ba0562c38a7cfd0dbe050","flag":"browser.urlbar.clickSelectsAll","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"},{"when":"defined(XP_UNIX) && !defined(XP_MACOSX)","value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"3a479a04bcd341c1e58500820ae7f85829dc90b6","flag":"security.dialog_enable_delay","source":"all-js","action":"added","after":[{"value":"2000","type":"int","kind":"pref"}]}
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2007-W12",
+  "commits": [
+    {"sha":"4bb135366a1a6cba32dc0c2de79b14626f76574f","date":"2007-03-23T21:27:14Z","subject":"Bug 330569: provide configuration option for enabling new relimit option in JS, r=mrbkap, sr=jst","bugs":[330569],"version":"3.0a3pre","events":1}
+  ],
+  "events": [
+    {"commit":"4bb135366a1a6cba32dc0c2de79b14626f76574f","flag":"javascript.options.relimit","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

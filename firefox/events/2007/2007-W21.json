@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2007-W21",
+  "commits": [
+    {"sha":"1721ceaff60b6c696dad3089a640d947e12c1716","date":"2007-05-21T14:19:21Z","subject":"bug 335387 - remove remnants of content packs, r=bsmedberg","bugs":[335387],"version":"3.0a5pre","events":1},
+    {"sha":"8e65aeac553596a28e6efee5ef804a722a393e0a","date":"2007-05-25T11:08:57Z","subject":"Bug 345950 - Provide a browser.tabs.tabMaxWidth. Patch by Dao Gottwald <[email]>, r=mano","bugs":[345950],"version":"3.0a5pre","events":1}
+  ],
+  "events": [
+    {"commit":"1721ceaff60b6c696dad3089a640d947e12c1716","flag":"general.useragent.contentlocale","source":"all-js","action":"removed","before":[{"value":"\"chrome://navigator-region/locale/region.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"8e65aeac553596a28e6efee5ef804a722a393e0a","flag":"browser.tabs.tabMaxWidth","source":"firefox-js","action":"added","after":[{"value":"250","type":"int","kind":"pref"}]}
+  ]
+}

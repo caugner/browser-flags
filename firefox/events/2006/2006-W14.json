@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2006-W14",
+  "commits": [
+    {"sha":"305164c057dd10aed0dc7ad0ad6bbc864d859a61","date":"2006-04-08T02:35:16Z","subject":"Bug 193923: disable fart sound by default, r=mconnor, sr=jag","bugs":[193923],"version":"3.0a1","events":1},
+    {"sha":"83e09e9818cc1fbdc9e03f8724a0649accaa5d2c","date":"2006-04-08T10:11:19Z","subject":"Bug 107433 - Make it possible to turn off click-and-hold contextual menu access. r=pedemonte, sr=neil.","bugs":[107433],"version":"3.0a1","events":1},
+    {"sha":"8e04bf3873ef4c234fcf3b36e8e8b30b47e0d2e5","date":"2006-04-08T14:45:48Z","subject":"Implemented bidi.edit.caret_movement_style pref, default is \"visual, but logical during selection\". bug=330175 r=smontagu sr=roc","bugs":[],"version":"3.0a1","events":1}
+  ],
+  "events": [
+    {"commit":"305164c057dd10aed0dc7ad0ad6bbc864d859a61","flag":"accessibility.typeaheadfind.soundURL","source":"all-js","action":"changed","before":[{"value":"\"default\"","type":"string","kind":"pref"},{"when":"!defined(XP_MACOSX) && defined(XP_UNIX)","value":"\"beep\"","type":"string","kind":"pref"},{"when":"defined(XP_MACOSX)","value":"\"beep\"","type":"string","kind":"pref"}],"after":[{"value":"\"beep\"","type":"string","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"83e09e9818cc1fbdc9e03f8724a0649accaa5d2c","flag":"ui.click_hold_context_menus","source":"all-js","action":"added","after":[{"when":"defined(XP_MACOSX)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"8e04bf3873ef4c234fcf3b36e8e8b30b47e0d2e5","flag":"bidi.edit.caret_movement_style","source":"all-js","action":"added","after":[{"value":"2","type":"int","kind":"pref"}]}
+  ]
+}

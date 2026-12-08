@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2003-W24",
+  "commits": [
+    {"sha":"e7ac803ad24569b1abf9f0474472742b412f1ce3","date":"2003-06-09T08:30:04Z","subject":"Bug 202388 runtime switch between system prefs and mozilla prefs.","bugs":[202388],"events":2}
+  ],
+  "events": [
+    {"commit":"e7ac803ad24569b1abf9f0474472742b412f1ce3","flag":"config.use_system_prefs","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"e7ac803ad24569b1abf9f0474472742b412f1ce3","flag":"config.use_system_prefs.accessibility","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

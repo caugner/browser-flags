@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2010-W47",
+  "commits": [
+    {"sha":"21145e6ff9e8eaa40ce5e75639af3b999031513a","date":"2010-11-23T03:48:55Z","subject":"Bug 602685 - Sync UI: Implement easy setup for Fennec (part 2 - basic functionality) [r=mbrubeck]","bugs":[602685],"events":1}
+  ],
+  "events": [
+    {"commit":"21145e6ff9e8eaa40ce5e75639af3b999031513a","flag":"browser.sync.enabled","source":"xul-mobile-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2011-W36",
+  "commits": [
+    {"sha":"dc29da768367b4644d4dc7db414953f3bd376514","date":"2011-09-06T15:47:00Z","subject":"Bug 676047 - \"[Rapid Release] Mobile: Lightbox promo in product to promote Firefox Aurora\" [r=mark.finkle]","bugs":[676047],"version":"9.0a1","events":1},
+    {"sha":"f8c4a14d16c3bbb39d5f6443d25fb48f697072f7","date":"2011-09-06T19:07:07Z","subject":"Bug 683296 - Change GL layers pref default on Android, but blacklist all devices. r=jrmuizel","bugs":[683296],"version":"9.0a1","events":1},
+    {"sha":"2f4ee6282083cea1607b566fb982fc19510d377a","date":"2011-09-06T20:14:59Z","subject":"Bug 684627 - Add time limit to nsEventStateManager::IsHandlingUserInput(). r=smaug","bugs":[684627],"version":"9.0a1","events":1},
+    {"sha":"d4d482d799dbe1ad56f2ac3d710ec7487720a81c","date":"2011-09-08T20:15:37Z","subject":"Bug 669410 - Reduce the SQLite caches' default size in url-classifier. r=dcamp","bugs":[669410],"version":"9.0a1","events":2},
+    {"sha":"5120ca326bbeca11f2a76c84c52fd628fc1a493b","date":"2011-09-09T03:12:08Z","subject":"Bug 685727 - Remove What's New page from the Firefox Update Experience, r=gavin. Don't see the point to build for this little change so DONTBUILD","bugs":[685727],"version":"9.0a1","events":1},
+    {"sha":"ef1952dd904f7fe8c130c936fc9a291896e673b7","date":"2011-09-10T00:01:42Z","subject":"Bug 658319 - Use mozmm for Fennec chrome theme on all platforms [r=mfinkle]","bugs":[658319],"version":"9.0a1","events":1}
+  ],
+  "events": [
+    {"commit":"dc29da768367b4644d4dc7db414953f3bd376514","flag":"app.channelURL","source":"xul-mobile-js","action":"added","after":[{"value":"\"http://www.mozilla.org/%LOCALE%/firefox/channel/\"","type":"string","kind":"pref"}]},
+    {"commit":"f8c4a14d16c3bbb39d5f6443d25fb48f697072f7","flag":"layers.acceleration.disabled","source":"xul-mobile-js","action":"changed","before":[{"when":"!(MOZ_PLATFORM_MAEMO == 6)","value":"true","type":"bool","kind":"pref"},{"when":"MOZ_PLATFORM_MAEMO == 6","value":"false","type":"bool","kind":"pref"}],"after":[{"when":"!(MOZ_PLATFORM_MAEMO == 6) && !defined(ANDROID)","value":"true","type":"bool","kind":"pref"},{"when":"!(MOZ_PLATFORM_MAEMO == 6) && defined(ANDROID)","value":"false","type":"bool","kind":"pref"},{"when":"MOZ_PLATFORM_MAEMO == 6","value":"false","type":"bool","kind":"pref"}],"changes":["condition"]},
+    {"commit":"2f4ee6282083cea1607b566fb982fc19510d377a","flag":"dom.event.handling-user-input-time-limit","source":"all-js","action":"added","after":[{"value":"1000","type":"int","kind":"pref"}]},
+    {"commit":"d4d482d799dbe1ad56f2ac3d710ec7487720a81c","flag":"urlclassifier.lookupcachemax","source":"firefox-js","action":"added","after":[{"when":"defined(MOZ_SAFE_BROWSING)","value":"1048576","type":"int","kind":"pref"}]},
+    {"commit":"d4d482d799dbe1ad56f2ac3d710ec7487720a81c","flag":"urlclassifier.updatecachemax","source":"firefox-js","action":"changed","before":[{"when":"defined(MOZ_SAFE_BROWSING) && !defined(RESTRICT_CACHEMAX)","value":"-1","type":"int","kind":"pref"},{"when":"defined(MOZ_SAFE_BROWSING) && defined(RESTRICT_CACHEMAX)","value":"104857600","type":"int","kind":"pref"}],"after":[{"when":"defined(MOZ_SAFE_BROWSING)","value":"41943040","type":"int","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"5120ca326bbeca11f2a76c84c52fd628fc1a493b","flag":"startup.homepage_override_url","source":"branding-official-js","action":"changed","before":[{"value":"\"http://www.mozilla.com/%LOCALE%/%APP%/%VERSION%/whatsnew/\"","type":"string","kind":"pref"}],"after":[{"value":"\"\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"ef1952dd904f7fe8c130c936fc9a291896e673b7","flag":"layout.css.dpi","source":"xul-mobile-js","action":"added","after":[{"when":"!defined(ANDROID) && !defined(MOZ_PLATFORM_MAEMO)","value":"160","type":"int","kind":"pref"}]}
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "1998-W35",
+  "commits": [
+    {"sha":"d40691faa150373062b45615baa051a1ff8ab3da","date":"1998-08-28T07:03:39Z","subject":"change default homepage","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"d40691faa150373062b45615baa051a1ff8ab3da","flag":"browser.startup.homepage","source":"all-js","action":"changed","before":[{"value":"\"http://home.netscape.com/\"","type":"string","kind":"pref"}],"after":[{"value":"\"http://www.mozilla.org/\"","type":"string","kind":"pref"}],"changes":["value"]}
+  ]
+}

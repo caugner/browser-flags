@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2008-W28",
+  "commits": [
+    {"sha":"4455ff2ec55ab52dee9ed1ca58f9ed727e12085c","date":"2008-07-09T17:33:40Z","subject":"Enabling spatial navigation in Fennec. b=443009, r=mfinkle","bugs":[443009],"events":1},
+    {"sha":"ed978320b424803471cf657d03d4092a057aa080","date":"2008-07-11T18:51:28Z","subject":"Add popup blocker UI.  b=436057 r=mfinkle","bugs":[436057],"events":3}
+  ],
+  "events": [
+    {"commit":"4455ff2ec55ab52dee9ed1ca58f9ed727e12085c","flag":"snav.enabled","source":"xul-mobile-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"ed978320b424803471cf657d03d4092a057aa080","flag":"browser.chromeURL","source":"xul-mobile-js","action":"added","after":[{"value":"\"chrome://browser/content/\"","type":"string","kind":"pref"}]},
+    {"commit":"ed978320b424803471cf657d03d4092a057aa080","flag":"dom.disable_open_during_load","source":"xul-mobile-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"ed978320b424803471cf657d03d4092a057aa080","flag":"privacy.popups.showBrowserMessage","source":"xul-mobile-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

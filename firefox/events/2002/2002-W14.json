@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2002-W14",
+  "commits": [
+    {"sha":"a9ee4d7e70956b5e0ebe03a57451a4743eb90c3f","date":"2002-04-01T05:56:35Z","subject":"44070: match browser and OS locale. (reusing r=alecf,sr=hyatt,a=asa","bugs":[],"events":1},
+    {"sha":"8309d725f4ac561c7f15dc9efd00a8034236f0d1","date":"2002-04-04T23:19:50Z","subject":"Bug 135196. F7 to toggle browse with caret hits a JS error. Checking in try/catch fix and forgotten all.js part of original patch for bug 128025. r=bzbarsky, sr=hewitt, a=asa","bugs":[135196,128025],"events":1}
+  ],
+  "events": [
+    {"commit":"a9ee4d7e70956b5e0ebe03a57451a4743eb90c3f","flag":"intl.locale.matchOS","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"8309d725f4ac561c7f15dc9efd00a8034236f0d1","flag":"accessibility.warn_on_browsewithcaret","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

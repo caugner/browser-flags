@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2001-W45",
+  "commits": [
+    {"sha":"3450966bce550275c86c73b2437c266dfa1b2131","date":"2001-11-07T05:05:52Z","subject":"Default value for pref to override broken-image layout. b=102281 r=kmcclusk sr=waterson","bugs":[102281],"events":1},
+    {"sha":"5c0876cb110885fc1f62f4d8a5e7fd56afd831d5","date":"2001-11-07T06:29:29Z","subject":"Fix for 71705, stop right click from triggering onclick handlers in base html content, though not in xml/xul/chrome.  reviewed a while ago, lost in tree.  r:saari,sr:hyatt","bugs":[],"events":1},
+    {"sha":"fc72082356024a77305d588f1e0f783ff0d191e9","date":"2001-11-07T06:40:04Z","subject":"Fix for 32087, custom icon support in tabs and url bar. r=andreww, sr=hewitt","bugs":[],"events":1},
+    {"sha":"2cff3163dfca6dc8500d744780ce7d13dd734e4b","date":"2001-11-08T05:06:48Z","subject":"Turn off favicon.ico and remove support for turning it on from the UI. r=hixie, sr=ben, a=asa","bugs":[],"events":2}
+  ],
+  "events": [
+    {"commit":"3450966bce550275c86c73b2437c266dfa1b2131","flag":"browser.display.force_inline_alttext","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"5c0876cb110885fc1f62f4d8a5e7fd56afd831d5","flag":"nglayout.events.dispatchLeftClickOnly","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"fc72082356024a77305d588f1e0f783ff0d191e9","flag":"browser.chrome.site_icons","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"2cff3163dfca6dc8500d744780ce7d13dd734e4b","flag":"browser.chrome.favicons","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"2cff3163dfca6dc8500d744780ce7d13dd734e4b","flag":"browser.chrome.site_icons","source":"all-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]}
+  ]
+}

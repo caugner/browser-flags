@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2009-W08",
+  "commits": [
+    {"sha":"ae4b53fb912591794dd0856c4c60ddbc03670aa1","date":"2009-02-16T07:34:56Z","subject":"Bug 477908 - Set a smaller value for DOWNLOAD_BACKGROUND_INTERVAL for non official builds. r=mconnor","bugs":[477908],"version":"3.2a1pre","events":1},
+    {"sha":"6982dbb0a21abfecceb6dff949cf973544a2fcee","date":"2009-02-18T18:04:46Z","subject":"Bug 476009 -  F7 caret browsing shortcut should be disabled r=gavin","bugs":[476009],"events":1},
+    {"sha":"141469d220fdeaa4d88a1343f344c413024fc8e2","date":"2009-02-20T04:05:07Z","subject":"b=478982 Gecko users may need to prevent autoplay for video/audio content in messages r=roc,dolske sr=roc","bugs":[478982],"version":"3.2a1pre","events":1}
+  ],
+  "events": [
+    {"commit":"ae4b53fb912591794dd0856c4c60ddbc03670aa1","flag":"app.update.download.backgroundInterval","source":"branding-unofficial-js","action":"added","after":[{"value":"60","type":"int","kind":"pref"}]},
+    {"commit":"6982dbb0a21abfecceb6dff949cf973544a2fcee","flag":"accessibility.browsewithcaret_shortcut.enabled","source":"xul-mobile-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"141469d220fdeaa4d88a1343f344c413024fc8e2","flag":"media.autoplay.enabled","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

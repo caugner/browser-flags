@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2003-W03",
+  "commits": [
+    {"sha":"f358847cee3f27e18c62c00a5bede8ddcb762734","date":"2003-01-14T04:03:35Z","subject":"Bug 176296. Create accessibility.typeaheadfind.autostart boolean pref. If false, / or ' is required to start Find As You Type. Also fixes bug 183998, allowing manual start with / or ' in mailnews. Find As You Type now uses the command system to get notification that a new find should start. r=kyle,","bugs":[176296,183998],"events":3},
+    {"sha":"1b003dba9584fd1ba9f28666b3a3e6c2af87a4bb","date":"2003-01-18T10:17:58Z","subject":"Landing pref based, automatic image resizing.","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"f358847cee3f27e18c62c00a5bede8ddcb762734","flag":"accessibility.typeaheadfind.autostart","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"f358847cee3f27e18c62c00a5bede8ddcb762734","flag":"accessibility.typeaheadfind.enablesound","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"f358847cee3f27e18c62c00a5bede8ddcb762734","flag":"accessibility.typeaheadfind.enabletimeout","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"1b003dba9584fd1ba9f28666b3a3e6c2af87a4bb","flag":"browser.enable_automatic_image_resizing","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

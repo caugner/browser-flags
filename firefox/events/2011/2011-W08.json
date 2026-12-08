@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2011-W08",
+  "commits": [
+    {"sha":"bf2b431705af399720242194aa6be27f5959e550","date":"2011-02-24T10:52:30Z","subject":"Bug 636176 - Sync should not sync general.autoScroll. r=philikon a=beltzner","bugs":[636176],"version":"4.0b13pre","events":1},
+    {"sha":"b062aee91144af5c372bc04768bdad03bd4eb551","date":"2011-02-25T01:02:24Z","subject":"Bug 636223 - Clear Private Data should disconnect Fennec from Sync [r=mfinkle]","bugs":[636223],"events":1},
+    {"sha":"9293a7b6fdb7cc8a596c5f7c410f20d0d2f60b5d","date":"2011-02-25T16:23:02Z","subject":"Bug 636689 - Rename the HTML5 parser enablement pref and make it show in about:support. r+a=jst.","bugs":[636689],"version":"4.0b13pre","events":2},
+    {"sha":"c2f87bcb8d9b5dd17f3514bb89734899aef9b5ae","date":"2011-02-26T08:57:00Z","subject":"Bug 627729 - Force the old HTML parser for document.open()ed documents whose host name ends with \".mail.live.com\". r=bzbarsky, a=blocking2.0-final.","bugs":[627729],"version":"4.0b13pre","events":1}
+  ],
+  "events": [
+    {"commit":"bf2b431705af399720242194aa6be27f5959e550","flag":"services.sync.prefs.sync.general.autoScroll","source":"firefox-js","action":"removed","before":[{"when":"defined(MOZ_SERVICES_SYNC)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"b062aee91144af5c372bc04768bdad03bd4eb551","flag":"privacy.item.syncAccount","source":"xul-mobile-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"9293a7b6fdb7cc8a596c5f7c410f20d0d2f60b5d","flag":"html5.enable","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"9293a7b6fdb7cc8a596c5f7c410f20d0d2f60b5d","flag":"html5.parser.enable","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"c2f87bcb8d9b5dd17f3514bb89734899aef9b5ae","flag":"html5.hotmailworkaround","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

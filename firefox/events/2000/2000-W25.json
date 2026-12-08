@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2000-W25",
+  "commits": [
+    {"sha":"27f736278ed1ce44bcf69cf9b6ed232edb409596","date":"2000-06-21T19:23:51Z","subject":"changing milestone from M16 to M17 in user agent string.","bugs":[],"events":1},
+    {"sha":"a39fa056e7765df142ec9592eb15c10b3f6afa2b","date":"2000-06-23T04:49:47Z","subject":"Bug #30157 --> add \"network.protocols.useSystemDefaults\" preference which is currently FALSE.","bugs":[30157],"events":1}
+  ],
+  "events": [
+    {"commit":"27f736278ed1ce44bcf69cf9b6ed232edb409596","flag":"general.useragent.misc","source":"all-js","action":"changed","before":[{"value":"\"m16\"","type":"string","kind":"pref"}],"after":[{"value":"\"m17\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"a39fa056e7765df142ec9592eb15c10b3f6afa2b","flag":"network.protocols.useSystemDefaults","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

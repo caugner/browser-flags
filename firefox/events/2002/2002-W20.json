@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2002-W20",
+  "commits": [
+    {"sha":"f3545c77f396065d2aceaa2e83d2d22dd704a1a6","date":"2002-05-17T22:24:06Z","subject":"Fixing bug 141442. Make window.openDialog() overridable from web content, and move the security check into the actual method implementation. r=[email], sr=[email]","bugs":[141442],"events":1}
+  ],
+  "events": [
+    {"commit":"f3545c77f396065d2aceaa2e83d2d22dd704a1a6","flag":"capability.policy.default.Window.openDialog","source":"all-js","action":"removed","before":[{"value":"\"noAccess\"","type":"string","kind":"pref"}]}
+  ]
+}

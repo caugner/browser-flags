@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2010-W46",
+  "commits": [
+    {"sha":"9232a8e43d6ef9954a829362165cb8ac7ca2c4ac","date":"2010-11-16T22:50:34Z","subject":"Bug 590777 - part 2: Calculate viewport scale based on display DPI [r=mfinkle]","bugs":[590777],"events":2},
+    {"sha":"20fcdd7eee1764fc0a671a47159be33fed300ba6","date":"2010-11-17T03:38:00Z","subject":"Bug 612816 - Remove some dead prefs from firefox.js; r=dao","bugs":[612816],"version":"4.2a1pre","events":3},
+    {"sha":"fd4b7cf6d45eb2803d6d9635cf04f02b04529d22","date":"2010-11-18T19:36:46Z","subject":"Bug 590777 - part 3: Convert various constants from pixels to physical units [r=mfinkle]","bugs":[590777],"events":3},
+    {"sha":"9b9b003a082b39e7e4d5334a43db67d7e445add8","date":"2010-11-20T05:23:27Z","subject":"Bug 59314 - Alerts should be content-modal, not window-modal (Part 2). r=jst, feedback=gavin, a=blocking+","bugs":[59314],"version":"4.0b8pre","events":1},
+    {"sha":"db0fff2c21d0c08c34969d94cfaad4a37807a4da","date":"2010-11-20T17:49:12Z","subject":"bug 603879 - part 2 - update harfbuzz integration to support arabic etc shaping. r=jdaggett a=blocking2.0","bugs":[603879],"version":"4.0b8pre","events":1},
+    {"sha":"e252c5c64fd9720077f5e362ee9077625a3f1cd0","date":"2010-11-20T19:53:14Z","subject":"Bug 601909 - Persist web console height; f=ddahl r=dietrich a=blocking2.0","bugs":[601909],"version":"4.0b8pre","events":1},
+    {"sha":"f08a5468f7f55ad1f9ae9abbab2c2f205fdf8f6f","date":"2010-11-21T08:50:36Z","subject":"Bug 592284 - Accelerate TCP connection retries in HTTP. r=honzab a=blocking2.0","bugs":[592284],"version":"4.0b8pre","events":1}
+  ],
+  "events": [
+    {"commit":"9232a8e43d6ef9954a829362165cb8ac7ca2c4ac","flag":"browser.viewport.scaleRatio","source":"xul-mobile-js","action":"added","after":[{"value":"-1","type":"int","kind":"pref"}]},
+    {"commit":"9232a8e43d6ef9954a829362165cb8ac7ca2c4ac","flag":"zoom.dpiScale","source":"xul-mobile-js","action":"removed","before":[{"value":"150","type":"int","kind":"pref"}]},
+    {"commit":"20fcdd7eee1764fc0a671a47159be33fed300ba6","flag":"custtoolbar.personal_toolbar_folder","source":"firefox-js","action":"removed","before":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"20fcdd7eee1764fc0a671a47159be33fed300ba6","flag":"general.startup.browser","source":"firefox-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"20fcdd7eee1764fc0a671a47159be33fed300ba6","flag":"profile.allow_automigration","source":"firefox-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"fd4b7cf6d45eb2803d6d9635cf04f02b04529d22","flag":"ui.dragThreshold","source":"xul-mobile-js","action":"added","after":[{"value":"24","type":"int","kind":"pref"}]},
+    {"commit":"fd4b7cf6d45eb2803d6d9635cf04f02b04529d22","flag":"ui.dragThresholdX","source":"xul-mobile-js","action":"removed","before":[{"value":"25","type":"int","kind":"pref"}]},
+    {"commit":"fd4b7cf6d45eb2803d6d9635cf04f02b04529d22","flag":"ui.dragThresholdY","source":"xul-mobile-js","action":"removed","before":[{"value":"25","type":"int","kind":"pref"}]},
+    {"commit":"9b9b003a082b39e7e4d5334a43db67d7e445add8","flag":"prompts.tab_modal.enabled","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"db0fff2c21d0c08c34969d94cfaad4a37807a4da","flag":"gfx.font_rendering.harfbuzz.level","source":"all-js","action":"changed","before":[{"value":"1","type":"int","kind":"pref"}],"after":[{"value":"2","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"e252c5c64fd9720077f5e362ee9077625a3f1cd0","flag":"devtools.hud.height","source":"firefox-js","action":"added","after":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"f08a5468f7f55ad1f9ae9abbab2c2f205fdf8f6f","flag":"network.http.connection-retry-timeout","source":"all-js","action":"added","after":[{"value":"250","type":"int","kind":"pref"}]}
+  ]
+}

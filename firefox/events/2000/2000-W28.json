@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2000-W28",
+  "commits": [
+    {"sha":"f8bf7d21ea483105b16df87942c3afbd2b4b7e07","date":"2000-07-13T23:46:53Z","subject":"39790 : [L12y] Move all localizable prefs into chrome://.r=morse.","bugs":[],"events":4},
+    {"sha":"7b24a07954fc938d598ec886ff755599d4ad1aa5","date":"2000-07-14T23:01:53Z","subject":"Fix 45398, a=valeski, r=gagan","bugs":[],"events":2}
+  ],
+  "events": [
+    {"commit":"f8bf7d21ea483105b16df87942c3afbd2b4b7e07","flag":"browser.search.defaulturl","source":"all-js","action":"changed","before":[{"value":"\"http://search.netscape.com/cgi-bin/search?search=\"","type":"string","kind":"pref"}],"after":[{"value":"\"chrome://navigator/locale/navigator.properties\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"f8bf7d21ea483105b16df87942c3afbd2b4b7e07","flag":"general.useragent.locale","source":"all-js","action":"changed","before":[{"value":"\"en-US\"","type":"string","kind":"pref"}],"after":[{"value":"\"chrome://navigator/locale/navigator.properties\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"f8bf7d21ea483105b16df87942c3afbd2b4b7e07","flag":"intl.accept_languages","source":"all-js","action":"changed","before":[{"value":"\"en\"","type":"string","kind":"pref"}],"after":[{"value":"\"chrome://navigator/locale/navigator.properties\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"f8bf7d21ea483105b16df87942c3afbd2b4b7e07","flag":"wallet.Server","source":"all-js","action":"changed","before":[{"value":"\"http://www.mozilla.org/wallet/tables/\"","type":"string","kind":"pref"}],"after":[{"value":"\"chrome://navigator/locale/navigator.properties\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"7b24a07954fc938d598ec886ff755599d4ad1aa5","flag":"network.http.pipelining.firstrequest","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"7b24a07954fc938d598ec886ff755599d4ad1aa5","flag":"network.http.pipelining.maxrequests","source":"all-js","action":"added","after":[{"value":"4","type":"int","kind":"pref"}]}
+  ]
+}

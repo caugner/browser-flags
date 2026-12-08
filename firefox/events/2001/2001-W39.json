@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2001-W39",
+  "commits": [
+    {"sha":"2452fd83a5ab4f3864fe773841de35f74e6d5b8c","date":"2001-09-24T04:38:41Z","subject":"100706. Tabbrowser stuff. r=jag, sr=blake","bugs":[],"events":4},
+    {"sha":"5f3f3e1545f784472c10039d9d2d28f10955266e","date":"2001-09-26T00:19:34Z","subject":"Use vendor-neutral version of translation UI from Alis Technologies. Bug 77207. r=hwaara, sr=shaver.","bugs":[77207],"events":1},
+    {"sha":"5ba7a6a74daf596bbbfe9cfd5b06f469563c75eb","date":"2001-09-27T21:41:26Z","subject":"bug 98882, implement p3p cookie management, r=harishd,jag, sr=alecf","bugs":[98882],"events":5},
+    {"sha":"6140d2707ce5cb8951359e57efabc93ffd898bc5","date":"2001-09-28T23:58:46Z","subject":"Make search sidebar tab popping open upon search on by default.","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"2452fd83a5ab4f3864fe773841de35f74e6d5b8c","flag":"browser.tabs.opentabfor.bookmarks","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"2452fd83a5ab4f3864fe773841de35f74e6d5b8c","flag":"browser.tabs.opentabfor.middleclick","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"2452fd83a5ab4f3864fe773841de35f74e6d5b8c","flag":"browser.tabs.opentabfor.personaltoolbar","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"2452fd83a5ab4f3864fe773841de35f74e6d5b8c","flag":"browser.tabs.opentabfor.urlbar","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"5f3f3e1545f784472c10039d9d2d28f10955266e","flag":"browser.translation.service","source":"all-js","action":"changed","before":[{"value":"\"http://cgi.netscape.com/cgi-bin/translate.cgi?AlisUI=simple_frames/ns_home&AlisTargetURI=\"","type":"string","kind":"pref"}],"after":[{"value":"\"http://www.teletranslator.com:8120/?AlisUI=frames_ex/moz_home&alis_info=moz&AlisTargetURI=\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"5ba7a6a74daf596bbbfe9cfd5b06f469563c75eb","flag":"network.cookie.lifetime.behavior","source":"all-js","action":"added","after":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"5ba7a6a74daf596bbbfe9cfd5b06f469563c75eb","flag":"network.cookie.lifetime.days","source":"all-js","action":"added","after":[{"value":"90","type":"int","kind":"pref"}]},
+    {"commit":"5ba7a6a74daf596bbbfe9cfd5b06f469563c75eb","flag":"network.cookie.lifetime.enabled","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"5ba7a6a74daf596bbbfe9cfd5b06f469563c75eb","flag":"network.cookie.p3p","source":"all-js","action":"added","after":[{"value":"\"drdraaaa\"","type":"string","kind":"pref"}]},
+    {"commit":"5ba7a6a74daf596bbbfe9cfd5b06f469563c75eb","flag":"network.cookie.p3plevel","source":"all-js","action":"added","after":[{"value":"1","type":"int","kind":"pref"}]},
+    {"commit":"6140d2707ce5cb8951359e57efabc93ffd898bc5","flag":"browser.search.opensidebarsearchpanel","source":"all-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]}
+  ]
+}

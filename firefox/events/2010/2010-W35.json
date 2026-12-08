@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2010-W35",
+  "commits": [
+    {"sha":"6b3fb1e4601cf173716561b84dbdf148c006797e","date":"2010-08-30T05:35:21Z","subject":"Backed out changeset 6fe388a0fb5e (Bug 581076) due to test failures. a=bustage","bugs":[581076],"version":"4.0b5pre","backout":true,"events":1},
+    {"sha":"d0c9cf05d7a92f22909c8c0709b76cb7e1be4774","date":"2010-09-01T19:13:42Z","subject":"Bug 584348 - Update add-on button triggers no action on click/tap event [r=mbrubeck]","bugs":[584348],"events":2},
+    {"sha":"088ff404666b063eccc6307ac27b7ded4bfe4e90","date":"2010-09-01T23:25:15Z","subject":"pending pixel stuff","bugs":[],"events":3},
+    {"sha":"b4c4cb6e646994cadf769dffd00cc8c17812fc0b","date":"2010-09-01T23:27:07Z","subject":"Patch 1 (main patch) - Bug 583408 - Notify user when the certificate attribute check fails. r=dtownsend, a=blocking2.0-beta6","bugs":[583408],"version":"4.0b6pre","events":3},
+    {"sha":"a0c71cf7a336314621b4c3c86f1e13accb0510c3","date":"2010-09-02T04:05:22Z","subject":"Bug 537180 - Fennec uses old blocklisting URL [r=mfinkle]","bugs":[537180],"events":1},
+    {"sha":"674e918c402a6941efa6e8f5b1350c3edc3479bf","date":"2010-09-02T11:28:48Z","subject":"bug 569531 - enable harfbuzz by default on windows. r=roc approval2.0=roc","bugs":[569531],"version":"4.0b6pre","events":1},
+    {"sha":"33ddcf45299059d9d0f368841522d2d3d203e9b5","date":"2010-09-02T16:46:07Z","subject":"(half-baked) animated zoom","bugs":[],"events":1},
+    {"sha":"b87b6bbadf7e96a4912932fc3b4f5f4a12df27a5","date":"2010-09-03T03:42:19Z","subject":"Bug 586836 - Support Meego Network Managment [r=mfinkle]","bugs":[586836],"events":1},
+    {"sha":"60eb2471a1b5e5016c86c07baf3dd6864e6103ef","date":"2010-09-04T03:27:07Z","subject":"Bug 581212 - turn on Direct3D accelerated layers on Windows. r=vlad a=blocking2.0:beta6+","bugs":[581212],"version":"4.0b6pre","events":1},
+    {"sha":"d5168724aaac93038823b6bec15d06ad1e743597","date":"2010-09-04T04:34:05Z","subject":"Without roc's reftest patch, we can't turn on D3D9, because we don't have reftest coverage. Back out the on-by-default patch.","bugs":[],"version":"4.0b6pre","events":1},
+    {"sha":"93160df422283166a2813146636fffe1165bc8d0","date":"2010-09-05T05:39:38Z","subject":"Bug 581212 - turn on Direct3D accelerated layers by default on Windows. r=vlad a=blocking2.0:beta6+","bugs":[581212],"version":"4.0b6pre","events":1}
+  ],
+  "events": [
+    {"commit":"6b3fb1e4601cf173716561b84dbdf148c006797e","flag":"extensions.getAddons.search.browseURL","source":"firefox-js","action":"removed","before":[{"value":"\"https://addons.mozilla.org/%LOCALE%/%APP%/search?q=%TERMS%\"","type":"string","kind":"pref"}]},
+    {"commit":"d0c9cf05d7a92f22909c8c0709b76cb7e1be4774","flag":"extensions.getAddons.cache.enabled","source":"xul-mobile-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"d0c9cf05d7a92f22909c8c0709b76cb7e1be4774","flag":"extensions.getAddons.showPane","source":"xul-mobile-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"088ff404666b063eccc6307ac27b7ded4bfe4e90","flag":"toolkit.browser.cachePixelX","source":"xul-mobile-js","action":"added","after":[{"value":"500","type":"int","kind":"pref"}]},
+    {"commit":"088ff404666b063eccc6307ac27b7ded4bfe4e90","flag":"toolkit.browser.cachePixelY","source":"xul-mobile-js","action":"added","after":[{"value":"2000","type":"int","kind":"pref"}]},
+    {"commit":"088ff404666b063eccc6307ac27b7ded4bfe4e90","flag":"toolkit.browser.recacheRatio","source":"xul-mobile-js","action":"added","after":[{"value":"50","type":"int","kind":"pref"}]},
+    {"commit":"b4c4cb6e646994cadf769dffd00cc8c17812fc0b","flag":"app.update.cert.checkAttributes","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"b4c4cb6e646994cadf769dffd00cc8c17812fc0b","flag":"app.update.cert.maxErrors","source":"firefox-js","action":"added","after":[{"value":"5","type":"int","kind":"pref"}]},
+    {"commit":"b4c4cb6e646994cadf769dffd00cc8c17812fc0b","flag":"app.update.cert.requireBuiltIn","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"a0c71cf7a336314621b4c3c86f1e13accb0510c3","flag":"extensions.blocklist.url","source":"xul-mobile-js","action":"changed","before":[{"value":"\"https://addons.mozilla.org/blocklist/2/%APP_ID%/%APP_VERSION%/%PRODUCT%/%BUILD_ID%/%BUILD_TARGET%/%LOCALE%/%CHANNEL%/%OS_VERSION%/%DISTRIBUTION%/%DISTRIBUTION_VERSION%/\"","type":"string","kind":"pref"}],"after":[{"value":"\"https://addons.mozilla.org/blocklist/3/%APP_ID%/%APP_VERSION%/%PRODUCT%/%BUILD_ID%/%BUILD_TARGET%/%LOCALE%/%CHANNEL%/%OS_VERSION%/%DISTRIBUTION%/%DISTRIBUTION_VERSION%/\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"674e918c402a6941efa6e8f5b1350c3edc3479bf","flag":"gfx.font_rendering.harfbuzz.level","source":"all-js","action":"changed","before":[{"when":"!defined(XP_MACOSX)","value":"0","type":"int","kind":"pref"},{"when":"defined(XP_MACOSX)","value":"1","type":"int","kind":"pref"}],"after":[{"value":"1","type":"int","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"33ddcf45299059d9d0f368841522d2d3d203e9b5","flag":"browser.ui.zoom.animationFps","source":"xul-mobile-js","action":"removed","before":[{"value":"60","type":"int","kind":"pref"}]},
+    {"commit":"b87b6bbadf7e96a4912932fc3b4f5f4a12df27a5","flag":"network.autodial-helper.enabled","source":"xul-mobile-js","action":"changed","before":[{"when":"defined(MOZ_ENABLE_LIBCONIC)","value":"true","type":"bool","kind":"pref"}],"after":[{"when":"defined(MOZ_PLATFORM_MAEMO)","value":"true","type":"bool","kind":"pref"}],"changes":["condition"]},
+    {"commit":"60eb2471a1b5e5016c86c07baf3dd6864e6103ef","flag":"layers.accelerate-all","source":"all-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"when":"!defined(XP_WIN)","value":"false","type":"bool","kind":"pref"},{"when":"defined(XP_WIN)","value":"true","type":"bool","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"d5168724aaac93038823b6bec15d06ad1e743597","flag":"layers.accelerate-all","source":"all-js","action":"changed","before":[{"when":"!defined(XP_WIN)","value":"false","type":"bool","kind":"pref"},{"when":"defined(XP_WIN)","value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"93160df422283166a2813146636fffe1165bc8d0","flag":"layers.accelerate-all","source":"all-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"when":"!defined(XP_WIN)","value":"false","type":"bool","kind":"pref"},{"when":"defined(XP_WIN)","value":"true","type":"bool","kind":"pref"}],"changes":["condition","value"]}
+  ]
+}

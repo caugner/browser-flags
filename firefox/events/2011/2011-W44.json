@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2011-W44",
+  "commits": [
+    {"sha":"ae90d3d115df6e73ced5bd7a30333d64f7d6eb87","date":"2011-11-01T05:48:45Z","subject":"Bug 693901 - Add preference to globally (re)enable strict compatibility checks. r=dtownsend","bugs":[693901],"version":"10.0a1","events":1},
+    {"sha":"10ac3c4fa4330f028a3d4eeec29bc37bd5f141bd","date":"2011-11-02T16:18:54Z","subject":"Bug 684893 - part2: Happy-Eyeballs + let backup socket transport retry with both IPv4+6 on IPv6-only connection attempt failure, r=mcmanus","bugs":[684893],"version":"10.0a1","events":1},
+    {"sha":"cb5d46bc9d72f0dd9a10ee962da2220c3cbdacc9","date":"2011-11-03T14:50:40Z","subject":"Bug 695912: allow forcing MSAA on r=jgilbert","bugs":[695912],"version":"10.0a1","events":1},
+    {"sha":"4bc04b6774bbb550df21d77d04a0258dbc02db2b","date":"2011-11-03T16:37:43Z","subject":"Bug 645848 - Enable disk cache in fennec. r=dougt","bugs":[645848],"version":"10.0a1","events":2},
+    {"sha":"622136da87f986e376c67b77d6ff710e92757ad3","date":"2011-11-03T21:40:36Z","subject":"Bug 699475 - Integrate RuleView into Highlighter Sidebar; r=dcamp","bugs":[699475],"version":"10.0a1","events":1},
+    {"sha":"b30b02616165a144e1dca19b959748a45905ffe1","date":"2011-11-03T23:31:32Z","subject":"Bug 699459 - Add a pref to disable Battery API. r=sicking","bugs":[699459],"version":"10.0a1","events":1},
+    {"sha":"dd09b4669b61ef827d2c03682a40b4c862fe5a1d","date":"2011-11-04T22:18:58Z","subject":"Back out bug 429592 because of Linux opt jsreftest failure","bugs":[429592],"version":"10.0a1","backout":true,"events":1},
+    {"sha":"b45d3f86eef87b28e8f2f4f0347d0878c055e7ec","date":"2011-11-05T01:05:37Z","subject":"Bug 682356 - Remove metrics from AddonRepository searching; r=Mossop","bugs":[682356],"version":"11.0a1","events":1}
+  ],
+  "events": [
+    {"commit":"ae90d3d115df6e73ced5bd7a30333d64f7d6eb87","flag":"extensions.strictCompatibility","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"10ac3c4fa4330f028a3d4eeec29bc37bd5f141bd","flag":"network.http.fast-fallback-to-IPv4","source":"all-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"cb5d46bc9d72f0dd9a10ee962da2220c3cbdacc9","flag":"webgl.msaa-force","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"4bc04b6774bbb550df21d77d04a0258dbc02db2b","flag":"browser.cache.disk.capacity","source":"xul-mobile-js","action":"changed","before":[{"value":"0","type":"int","kind":"pref"}],"after":[{"value":"10240","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"4bc04b6774bbb550df21d77d04a0258dbc02db2b","flag":"browser.cache.disk.enable","source":"xul-mobile-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"622136da87f986e376c67b77d6ff710e92757ad3","flag":"devtools.ruleview.enabled","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"b30b02616165a144e1dca19b959748a45905ffe1","flag":"dom.battery.enabled","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"dd09b4669b61ef827d2c03682a40b4c862fe5a1d","flag":"hangmonitor.timeout","source":"all-js","action":"removed","before":[{"when":"!defined(DEBUG)","value":"30","type":"int","kind":"pref"},{"when":"defined(DEBUG)","value":"0","type":"int","kind":"pref"}]},
+    {"commit":"b45d3f86eef87b28e8f2f4f0347d0878c055e7ec","flag":"extensions.getAddons.get.url","source":"firefox-js","action":"changed","before":[{"value":"\"https://services.addons.mozilla.org/%LOCALE%/firefox/api/%API_VERSION%/search/guid:%IDS%?src=firefox&appOS=%OS%&appVersion=%VERSION%&tMain=%TIME_MAIN%&tFirstPaint=%TIME_FIRST_PAINT%&tSessionRestored=%TIME_SESSION_RESTORED%\"","type":"string","kind":"pref"}],"after":[{"value":"\"https://services.addons.mozilla.org/%LOCALE%/firefox/api/%API_VERSION%/search/guid:%IDS%?src=firefox&appOS=%OS%&appVersion=%VERSION%\"","type":"string","kind":"pref"}],"changes":["value"]}
+  ]
+}

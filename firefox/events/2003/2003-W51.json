@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2003-W51",
+  "commits": [
+    {"sha":"c35cf269fe561d429ddde2e75e93961623e6c12c","date":"2003-12-16T13:58:02Z","subject":"Bug 24954 Need ability to specify the user's directory with -installer p=[email] r=ccarlen sr=bienvenu a=asa","bugs":[24954],"events":2},
+    {"sha":"7ab2190a722bdef655d865214840cfee8d18576d","date":"2003-12-18T08:12:58Z","subject":"Preprocess all.js and turn off autoscroll by default on unix.","bugs":[],"events":1},
+    {"sha":"2d5ef71296d7d419b1961e08548de43b75a4a6d8","date":"2003-12-19T15:53:15Z","subject":"fix 228791 need ability to have unobscured mcd files, r/sr=mscott","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"c35cf269fe561d429ddde2e75e93961623e6c12c","flag":"profile.migration_behavior","source":"all-js","action":"added","after":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"c35cf269fe561d429ddde2e75e93961623e6c12c","flag":"profile.migration_directory","source":"all-js","action":"added","after":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"7ab2190a722bdef655d865214840cfee8d18576d","flag":"general.autoScroll","source":"firefox-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"when":"!defined(XP_UNIX)","value":"true","type":"bool","kind":"pref"}],"changes":["condition"]},
+    {"commit":"2d5ef71296d7d419b1961e08548de43b75a4a6d8","flag":"general.config.obscure_value","source":"all-js","action":"added","after":[{"value":"13","type":"int","kind":"pref"}]}
+  ]
+}

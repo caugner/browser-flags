@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2013-W33",
+  "commits": [
+    {"sha":"6658065d3f752e553628dd7e32cb21de581eeaa7","date":"2013-08-12T12:40:02Z","subject":"Bug 903396 - Move about:networking warning pref to modules/libpref/src/init/all.js. r=gavin","bugs":[903396],"version":"26.0a1","events":1},
+    {"sha":"5652118455e4b9ea8e784521867b4660fd99ae50","date":"2013-08-12T14:00:07Z","subject":"Bug 885505 - Enable Web Audio by default on all platforms; r=roc","bugs":[885505],"version":"26.0a1","events":3},
+    {"sha":"b9999cad499f63634321d78a8970cc777e5f49ce","date":"2013-08-13T04:49:25Z","subject":"Bug 861693 - Build system changes for DirectShow MP3 decoder HTML5 audio backend. r=ted","bugs":[861693],"version":"26.0a1","events":1},
+    {"sha":"bc019d28f35c18c87db732b65bff8e981c164cca","date":"2013-08-13T12:49:11Z","subject":"Bug 890304 - Remove the indexeddb.feature.enabled pref. r=sicking","bugs":[890304],"version":"26.0a1","events":2},
+    {"sha":"1fc4e8d42bf872d0ca4732e4a33d61cf0a2ef3e6","date":"2013-08-14T15:17:00Z","subject":"Bug 892488 - Get rid of the offline application cache prompt, r=ehsan+jonas","bugs":[892488],"version":"26.0a1","events":1},
+    {"sha":"94067096262bb477e2ba9b5f17326dbfccc3a496","date":"2013-08-14T17:29:10Z","subject":"Backed out changeset e91392042137 (bug 892488) for mochitest-3 failures.","bugs":[892488],"version":"26.0a1","backout":true,"events":1},
+    {"sha":"75db351b33d3328d65d4e858891d7569ad8b2dc8","date":"2013-08-14T21:00:03Z","subject":"Bug 903212 - Remove explicit compartment GC machinery. r=smaug","bugs":[903212],"version":"26.0a1","events":1},
+    {"sha":"a6055eb46a471a1f15508d04cc394f8a0c328ba9","date":"2013-08-14T22:49:45Z","subject":"Bug 914984 - Enable Azure content for b2g. r=nrc","bugs":[914984],"version":"27.0a1","events":2},
+    {"sha":"d1cdc1321013f1812ce64398e8b015d409d87181","date":"2013-08-15T11:45:30Z","subject":"Bug 905300 - Remove dead code in SpiderMonkey. r=bhackett","bugs":[905300],"version":"26.0a1","events":1},
+    {"sha":"4084059c0b8176c5adbd35806127857b01af0cd8","date":"2013-08-15T19:53:55Z","subject":"Bug 829229 - Please set the in-product update backoff to 48 hour. r=bbondy","bugs":[829229],"version":"26.0a1","events":1},
+    {"sha":"64af3518f84fe9b2e70a523007bc922301147c92","date":"2013-08-16T09:34:21Z","subject":"Bug 892488 - Get rid of the offline application cache prompt, r=ehsan+jonas","bugs":[892488],"version":"26.0a1","events":1},
+    {"sha":"01f880e3cea2d09bf426a9de3ac0cf81ad5a0c2c","date":"2013-08-16T19:07:05Z","subject":"Bug 874484 - Disable ADB after a timeout. r=fabrice","bugs":[874484],"version":"26.0a1","events":1}
+  ],
+  "events": [
+    {"commit":"6658065d3f752e553628dd7e32cb21de581eeaa7","flag":"network.warnOnAboutNetworking","source":"all-js","action":"moved","from":"firefox-js","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":[]},
+    {"commit":"5652118455e4b9ea8e784521867b4660fd99ae50","flag":"media.webaudio.enabled","source":"all-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"5652118455e4b9ea8e784521867b4660fd99ae50","flag":"media.webaudio.enabled","source":"android-mobile-js","action":"removed","before":[{"when":"!defined(RELEASE_BUILD)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"5652118455e4b9ea8e784521867b4660fd99ae50","flag":"media.webaudio.enabled","source":"firefox-js","action":"removed","before":[{"when":"!defined(RELEASE_BUILD)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"b9999cad499f63634321d78a8970cc777e5f49ce","flag":"media.directshow.enabled","source":"all-js","action":"added","after":[{"when":"defined(MOZ_DIRECTSHOW)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"bc019d28f35c18c87db732b65bff8e981c164cca","flag":"indexedDB.feature.enabled","source":"android-mobile-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"bc019d28f35c18c87db732b65bff8e981c164cca","flag":"indexedDB.feature.enabled","source":"b2g-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"1fc4e8d42bf872d0ca4732e4a33d61cf0a2ef3e6","flag":"offline-apps.allow_by_default","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"94067096262bb477e2ba9b5f17326dbfccc3a496","flag":"offline-apps.allow_by_default","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"75db351b33d3328d65d4e858891d7569ad8b2dc8","flag":"javascript.options.mem.disable_explicit_compartment_gc","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"a6055eb46a471a1f15508d04cc394f8a0c328ba9","flag":"gfx.content.azure.backends","source":"b2g-js","action":"added","after":[{"when":"defined(MOZ_WIDGET_GONK)","value":"\"cairo\"","type":"string","kind":"pref"}]},
+    {"commit":"a6055eb46a471a1f15508d04cc394f8a0c328ba9","flag":"gfx.content.azure.enabled","source":"b2g-js","action":"added","after":[{"when":"defined(MOZ_WIDGET_GONK)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"d1cdc1321013f1812ce64398e8b015d409d87181","flag":"javascript.options.mem.analysis_purge_mb","source":"all-js","action":"removed","before":[{"value":"100","type":"int","kind":"pref"}]},
+    {"commit":"4084059c0b8176c5adbd35806127857b01af0cd8","flag":"app.update.promptWaitTime","source":"branding-official-js","action":"changed","before":[{"value":"86400","type":"int","kind":"pref"}],"after":[{"value":"172800","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"64af3518f84fe9b2e70a523007bc922301147c92","flag":"offline-apps.allow_by_default","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"01f880e3cea2d09bf426a9de3ac0cf81ad5a0c2c","flag":"b2g.adb.timeout-hours","source":"b2g-js","action":"added","after":[{"value":"12","type":"int","kind":"pref"}]}
+  ]
+}

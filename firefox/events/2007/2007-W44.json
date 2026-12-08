@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2007-W44",
+  "commits": [
+    {"sha":"b8a9b11125a216d557ff9fccf83e6e03d4391b7d","date":"2007-10-29T18:29:14Z","subject":"Bug 399233 - \"Phishing UI hidden by content, inconsistent with malware\" [p=johnath r=tony r=biesi ui-r=beltzner a=blocking-firefox3+ for M9]","bugs":[399233],"version":"3.0a9pre","events":1},
+    {"sha":"4800b082a622e296818868e5494d1c2f0e9ff8aa","date":"2007-10-30T19:13:37Z","subject":"Bug 401214 - \"bring back support for MOUSE_SCROLL_TEXTSIZE (mousewheel.withcontrolkey.action = 3)\" [p=dao r+sr=sicking r+aM9=mconnor a=blocking1.9+ for M9]","bugs":[401214],"version":"3.0a9pre","events":1}
+  ],
+  "events": [
+    {"commit":"b8a9b11125a216d557ff9fccf83e6e03d4391b7d","flag":"urlclassifier.alternate_error_page","source":"firefox-js","action":"added","after":[{"when":"defined(MOZ_SAFE_BROWSING)","value":"\"blocked\"","type":"string","kind":"pref"}]},
+    {"commit":"4800b082a622e296818868e5494d1c2f0e9ff8aa","flag":"mousewheel.withcontrolkey.action","source":"firefox-js","action":"changed","before":[{"value":"3","type":"int","kind":"pref"}],"after":[{"value":"5","type":"int","kind":"pref"}],"changes":["value"]}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2006-W16",
+  "commits": [
+    {"sha":"6e1aa60654c19f1dcbca16f85764beb1437fff87","date":"2006-04-20T03:31:37Z","subject":"Make the UA string app token based on the display name of the app rather than always being Firefox/version.  b=334756  r=mconnor  sr=darin","bugs":[334756],"version":"3.0a1","events":1},
+    {"sha":"48719998bd167b634054cc98e8626cb40078eee9","date":"2006-04-21T16:51:43Z","subject":"Bug 334863: add browser.urlbar.autoFill to firefox.js, so that it shows up in about:config, patch by Peter Kasting <[email]>, r=mconnor","bugs":[334863],"version":"3.0a1","events":1}
+  ],
+  "events": [
+    {"commit":"6e1aa60654c19f1dcbca16f85764beb1437fff87","flag":"general.useragent.extra.firefox","source":"firefox-js","action":"changed","before":[{"value":"\"Firefox/@APP_VERSION@\"","type":"string","kind":"pref"}],"after":[{"value":"\"@APP_UA_NAME@/@APP_VERSION@\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"48719998bd167b634054cc98e8626cb40078eee9","flag":"browser.urlbar.autoFill","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

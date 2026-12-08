@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2010-W52",
+  "commits": [
+    {"sha":"e25bf5f2e2ff5a5141b3d56659aaaed6419fcf32","date":"2010-12-27T20:05:01Z","subject":"b=578877, reenable WebGL on Linux; r=vlad,a=b","bugs":[578877],"version":"4.0b9pre","events":1},
+    {"sha":"325df5ddff090f4e861b163b3382e158dc0729e7","date":"2010-12-28T05:27:36Z","subject":"Bug 611555 (2/2) - Add a pref to control reflow zoom [r=mfinkle]","bugs":[611555],"events":1},
+    {"sha":"63882f5ced7383217931ed6e68a9aa4cbcb9c4e2","date":"2010-12-29T07:35:49Z","subject":"bug 621837] error console spew for missing app.update.url.details r=vingtetun","bugs":[621837],"events":2},
+    {"sha":"d84f745716a18aa22dddfd43dd7f0c516412e916","date":"2010-12-31T02:43:08Z","subject":"Bug 515664 - when installing an addon, tabs should be restored on restart [r=mbrubeck]","bugs":[515664],"events":1}
+  ],
+  "events": [
+    {"commit":"e25bf5f2e2ff5a5141b3d56659aaaed6419fcf32","flag":"webgl.enabled_for_all_sites","source":"all-js","action":"changed","before":[{"when":"!defined(MOZ_WIDGET_GTK2)","value":"true","type":"bool","kind":"pref"},{"when":"defined(MOZ_WIDGET_GTK2)","value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"325df5ddff090f4e861b163b3382e158dc0729e7","flag":"browser.ui.zoom.reflow","source":"xul-mobile-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"63882f5ced7383217931ed6e68a9aa4cbcb9c4e2","flag":"app.update.url.details","source":"xul-mobile-js","action":"changed","before":[{"when":"defined(MOZ_UPDATER) && defined(MOZ_OFFICIAL_BRANDING)","value":"\"http://www.mozilla.com/%LOCALE%/mobile/releases/\"","type":"string","kind":"pref"}],"after":[{"when":"defined(MOZ_UPDATER) && !defined(MOZ_OFFICIAL_BRANDING)","value":"\"http://www.mozilla.com/%LOCALE%/mobile/\"","type":"string","kind":"pref"},{"when":"defined(MOZ_UPDATER) && defined(MOZ_OFFICIAL_BRANDING)","value":"\"http://www.mozilla.com/%LOCALE%/mobile/releases/\"","type":"string","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"63882f5ced7383217931ed6e68a9aa4cbcb9c4e2","flag":"app.update.url.manual","source":"xul-mobile-js","action":"changed","before":[{"when":"defined(MOZ_UPDATER) && defined(MOZ_OFFICIAL_BRANDING)","value":"\"http://www.mozilla.com/%LOCALE%/m/\"","type":"string","kind":"pref"}],"after":[{"when":"defined(MOZ_UPDATER) && !defined(MOZ_OFFICIAL_BRANDING)","value":"\"http://www.mozilla.com/%LOCALE%/mobile/\"","type":"string","kind":"pref"},{"when":"defined(MOZ_UPDATER) && defined(MOZ_OFFICIAL_BRANDING)","value":"\"http://www.mozilla.com/%LOCALE%/m/\"","type":"string","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"d84f745716a18aa22dddfd43dd7f0c516412e916","flag":"browser.sessionstore.resume_session_once","source":"xul-mobile-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

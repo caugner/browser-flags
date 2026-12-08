@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2002-W10",
+  "commits": [
+    {"sha":"b4a02e0a8f13bc9d5af4e9dc738d24ecb416d3a5","date":"2002-03-04T17:37:43Z","subject":"updating to set user-agent to 0.9.9+, kysmith checking in as cltbld","bugs":[],"events":1},
+    {"sha":"fc6d5e4b32f58dd7284144375669fa4fbf910dd2","date":"2002-03-06T07:48:55Z","subject":"fixes bug 124042 \"support internationalized URIs\" r=dougt, sr=alecf, a=asa","bugs":[124042],"events":1},
+    {"sha":"bfdd45d3108b117809d17645287264411c7931a7","date":"2002-03-08T22:04:52Z","subject":"Bug 127405 - disallow Web scripts from invoking full-screen mode. Patch by","bugs":[127405],"events":1}
+  ],
+  "events": [
+    {"commit":"b4a02e0a8f13bc9d5af4e9dc738d24ecb416d3a5","flag":"general.useragent.misc","source":"all-js","action":"changed","before":[{"value":"\"rv:0.9.8+\"","type":"string","kind":"pref"}],"after":[{"value":"\"rv:0.9.9+\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"fc6d5e4b32f58dd7284144375669fa4fbf910dd2","flag":"network.standard-url.escape-utf8","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"bfdd45d3108b117809d17645287264411c7931a7","flag":"capability.policy.default.Window.fullScreen","source":"all-js","action":"changed","before":[{"value":"\"allAccess\"","type":"string","kind":"pref"}],"after":[{"value":"\"noAccess\"","type":"string","kind":"pref"}],"changes":["value"]}
+  ]
+}

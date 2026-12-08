@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2000-W06",
+  "commits": [
+    {"sha":"a2a495fc5498541be5b51b94e190d70612b79216","date":"2000-02-08T05:54:11Z","subject":"10465. Adding User Agent components. locale=permanent, changeable by i18n and l10n. milestone=temporary until we have something automated","bugs":[],"events":2},
+    {"sha":"e7ec0590824ef2eef3edbe9defa80fe7cd9d99ad","date":"2000-02-11T00:57:02Z","subject":"24679. removing the milestone from the UA string","bugs":[],"events":1},
+    {"sha":"d8b25fcc3a4e3c2c29576c9ac6c0c306eaf83c62","date":"2000-02-11T01:17:39Z","subject":"Add sidebar panel list url (bug 26073).","bugs":[26073],"events":1},
+    {"sha":"3d713ffd360debf9a34d007e15bfcd64db8a2e70","date":"2000-02-11T04:18:39Z","subject":"Fix 18439 windows.status allows reading links","bugs":[],"events":1},
+    {"sha":"c09b5acd27d6ec185d80b1f583e8287a27a62a49","date":"2000-02-11T05:04:18Z","subject":"part of my last check in r=don","bugs":[],"events":1},
+    {"sha":"042dcb18a51db3dfd526cc5349746d4d871970e8","date":"2000-02-12T19:51:59Z","subject":"fix bug 26672, move files from peoplestage to mozilla.org, r=sspitzer","bugs":[26672],"events":1},
+    {"sha":"a5b1981086a7e3d9c3ee39a83c59be88ab424e7a","date":"2000-02-13T19:55:05Z","subject":"remove wallet, bug 27027, r=dp","bugs":[27027],"events":1}
+  ],
+  "events": [
+    {"commit":"a2a495fc5498541be5b51b94e190d70612b79216","flag":"general.milestone","source":"all-js","action":"added","after":[{"value":"\"m13\"","type":"string","kind":"pref"}]},
+    {"commit":"a2a495fc5498541be5b51b94e190d70612b79216","flag":"general.useragent.locale","source":"all-js","action":"added","after":[{"value":"\"en-US\"","type":"string","kind":"pref"}]},
+    {"commit":"e7ec0590824ef2eef3edbe9defa80fe7cd9d99ad","flag":"general.milestone","source":"all-js","action":"changed","before":[{"value":"\"m13\"","type":"string","kind":"pref"}],"after":[{"value":"\"\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"d8b25fcc3a4e3c2c29576c9ac6c0c306eaf83c62","flag":"sidebar.customize.all_panels.url","source":"all-js","action":"added","after":[{"value":"\"http://sidebar-rdf.netscape.com/%LOCALE%/sidebar-rdf/%SIDEBAR_VERSION%/all-panels.rdf\"","type":"string","kind":"pref"}]},
+    {"commit":"3d713ffd360debf9a34d007e15bfcd64db8a2e70","flag":"security.policy.default.location.href.read","source":"all-js","action":"added","after":[{"value":"\"sameOrigin\"","type":"string","kind":"pref"}]},
+    {"commit":"c09b5acd27d6ec185d80b1f583e8287a27a62a49","flag":"browser.use_document_fonts","source":"all-js","action":"changed","before":[{"value":"2","type":"int","kind":"pref"}],"after":[{"value":"1","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"042dcb18a51db3dfd526cc5349746d4d871970e8","flag":"wallet.Server","source":"all-js","action":"changed","before":[{"value":"\"http://people.netscape.com/morse/wallet/tables/\"","type":"string","kind":"pref"}],"after":[{"value":"\"http://www.mozilla.org/wallet/tables/\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"a5b1981086a7e3d9c3ee39a83c59be88ab424e7a","flag":"wallet.enabled","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

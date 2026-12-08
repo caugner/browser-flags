@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2002-W04",
+  "commits": [
+    {"sha":"5042c89bb994c689433207a36c067ac839072534","date":"2002-01-26T00:13:05Z","subject":"update user agent string, bug 119973","bugs":[119973],"events":1}
+  ],
+  "events": [
+    {"commit":"5042c89bb994c689433207a36c067ac839072534","flag":"general.useragent.misc","source":"all-js","action":"changed","before":[{"value":"\"rv:0.9.7+\"","type":"string","kind":"pref"}],"after":[{"value":"\"rv:0.9.8+\"","type":"string","kind":"pref"}],"changes":["value"]}
+  ]
+}

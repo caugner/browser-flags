@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "1999-W47",
+  "commits": [
+    {"sha":"66cbcc2a0168c1534068ccba9e7d19486ae0c3bd","date":"1999-11-22T23:44:54Z","subject":"adding offline prefs default for the prefs -r dp","bugs":[],"events":3},
+    {"sha":"b85d05e475fab65e4394beefcd4316d0f94ebfc1","date":"1999-11-24T00:21:12Z","subject":"Turned gfx scrollbars on by default. -r Mcaffe","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"66cbcc2a0168c1534068ccba9e7d19486ae0c3bd","flag":"offline.prompt_synch_on_exit","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"66cbcc2a0168c1534068ccba9e7d19486ae0c3bd","flag":"offline.send.unsent_messages","source":"all-js","action":"added","after":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"66cbcc2a0168c1534068ccba9e7d19486ae0c3bd","flag":"offline.startup_state","source":"all-js","action":"added","after":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"b85d05e475fab65e4394beefcd4316d0f94ebfc1","flag":"nglayout.widget.gfxscrollbars","source":"all-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]}
+  ]
+}

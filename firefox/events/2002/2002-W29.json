@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2002-W29",
+  "commits": [
+    {"sha":"6e24e564a9c0701d39fe94a77c0f89998eee7198","date":"2002-07-15T21:13:59Z","subject":"updating for mozilla1.1b, sr=leaf, kysmith checking in as cltbld, bugzilla 157557","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"6e24e564a9c0701d39fe94a77c0f89998eee7198","flag":"general.useragent.misc","source":"all-js","action":"changed","before":[{"value":"\"rv:1.1a+\"","type":"string","kind":"pref"}],"after":[{"value":"\"rv:1.1b\"","type":"string","kind":"pref"}],"changes":["value"]}
+  ]
+}

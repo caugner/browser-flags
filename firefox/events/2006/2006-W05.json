@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2006-W05",
+  "commits": [
+    {"sha":"7ad2987c772312937473142c4a79b777f8ff52ad","date":"2006-01-31T21:33:12Z","subject":"Tighten up some stuff.  Bug 325297, r+sr=jst","bugs":[325297],"version":"1.6a1","events":20},
+    {"sha":"fd9b3e39ad3d89c3cedda5fa7fbe63b966f572db","date":"2006-02-05T01:11:58Z","subject":"Make Firefox stop overriding the browser.display.screen_resolution pref, and remove the UI for it.  b=323962  r=mconnor","bugs":[323962],"version":"1.6a1","events":1}
+  ],
+  "events": [
+    {"commit":"7ad2987c772312937473142c4a79b777f8ff52ad","flag":"capability.policy.default.Window.closed","source":"all-js","action":"removed","before":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"7ad2987c772312937473142c4a79b777f8ff52ad","flag":"capability.policy.default.Window.closed.get","source":"all-js","action":"added","after":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"7ad2987c772312937473142c4a79b777f8ff52ad","flag":"capability.policy.default.Window.document","source":"all-js","action":"removed","before":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"7ad2987c772312937473142c4a79b777f8ff52ad","flag":"capability.policy.default.Window.document.get","source":"all-js","action":"added","after":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"7ad2987c772312937473142c4a79b777f8ff52ad","flag":"capability.policy.default.Window.frames","source":"all-js","action":"removed","before":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"7ad2987c772312937473142c4a79b777f8ff52ad","flag":"capability.policy.default.Window.frames.get","source":"all-js","action":"added","after":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"7ad2987c772312937473142c4a79b777f8ff52ad","flag":"capability.policy.default.Window.history","source":"all-js","action":"removed","before":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"7ad2987c772312937473142c4a79b777f8ff52ad","flag":"capability.policy.default.Window.history.get","source":"all-js","action":"added","after":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"7ad2987c772312937473142c4a79b777f8ff52ad","flag":"capability.policy.default.Window.length","source":"all-js","action":"removed","before":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"7ad2987c772312937473142c4a79b777f8ff52ad","flag":"capability.policy.default.Window.length.get","source":"all-js","action":"added","after":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"7ad2987c772312937473142c4a79b777f8ff52ad","flag":"capability.policy.default.Window.opener","source":"all-js","action":"removed","before":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"7ad2987c772312937473142c4a79b777f8ff52ad","flag":"capability.policy.default.Window.opener.get","source":"all-js","action":"added","after":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"7ad2987c772312937473142c4a79b777f8ff52ad","flag":"capability.policy.default.Window.parent","source":"all-js","action":"removed","before":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"7ad2987c772312937473142c4a79b777f8ff52ad","flag":"capability.policy.default.Window.parent.get","source":"all-js","action":"added","after":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"7ad2987c772312937473142c4a79b777f8ff52ad","flag":"capability.policy.default.Window.self","source":"all-js","action":"removed","before":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"7ad2987c772312937473142c4a79b777f8ff52ad","flag":"capability.policy.default.Window.self.get","source":"all-js","action":"added","after":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"7ad2987c772312937473142c4a79b777f8ff52ad","flag":"capability.policy.default.Window.top","source":"all-js","action":"removed","before":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"7ad2987c772312937473142c4a79b777f8ff52ad","flag":"capability.policy.default.Window.top.get","source":"all-js","action":"added","after":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"7ad2987c772312937473142c4a79b777f8ff52ad","flag":"capability.policy.default.Window.window","source":"all-js","action":"removed","before":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"7ad2987c772312937473142c4a79b777f8ff52ad","flag":"capability.policy.default.Window.window.get","source":"all-js","action":"added","after":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"fd9b3e39ad3d89c3cedda5fa7fbe63b966f572db","flag":"browser.display.screen_resolution","source":"firefox-js","action":"removed","before":[{"when":"!defined(XP_OS2)","value":"96","type":"int","kind":"pref"}]}
+  ]
+}

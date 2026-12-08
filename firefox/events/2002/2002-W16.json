@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2002-W16",
+  "commits": [
+    {"sha":"43ddcd34db90a69e292940cdce629b506b60d1ce","date":"2002-04-16T18:48:19Z","subject":"Fix for bug 132140. Clean up prefs backend. r=dveditz, sr=alecf.","bugs":[132140],"events":6},
+    {"sha":"dea54236715586b93628093a5840af0d40b96089","date":"2002-04-18T22:36:39Z","subject":"fixes bug 60811 \"[RFE] User should be able to force HTTP proxy transactions","bugs":[60811],"events":1},
+    {"sha":"fa8d3e1d1191aa420389ad42d8a7e4e7f5d6252e","date":"2002-04-19T07:00:16Z","subject":"133863 - plug-in finder service pref ui - r=hewitt, sr=jag, a=asa","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"43ddcd34db90a69e292940cdce629b506b60d1ce","flag":"browser.chromeURL","source":"all-js","action":"added","after":[{"value":"\"chrome://navigator/content/navigator.xul\"","type":"string","kind":"pref"}]},
+    {"commit":"43ddcd34db90a69e292940cdce629b506b60d1ce","flag":"mail.directory","source":"all-js","action":"changed","before":[{"value":"\"\"","type":"string","kind":"localDefPref"}],"after":[{"value":"\"\"","type":"string","kind":"pref"}],"changes":["attrs"]},
+    {"commit":"43ddcd34db90a69e292940cdce629b506b60d1ce","flag":"mail.signature_file","source":"all-js","action":"changed","before":[{"value":"\"\"","type":"string","kind":"localDefPref"}],"after":[{"value":"\"\"","type":"string","kind":"pref"}],"changes":["attrs"]},
+    {"commit":"43ddcd34db90a69e292940cdce629b506b60d1ce","flag":"news.directory","source":"all-js","action":"changed","before":[{"value":"\"\"","type":"string","kind":"localDefPref"}],"after":[{"value":"\"\"","type":"string","kind":"pref"}],"changes":["attrs"]},
+    {"commit":"43ddcd34db90a69e292940cdce629b506b60d1ce","flag":"security.directory","source":"all-js","action":"changed","before":[{"value":"\"\"","type":"string","kind":"localDefPref"}],"after":[{"value":"\"\"","type":"string","kind":"pref"}],"changes":["attrs"]},
+    {"commit":"43ddcd34db90a69e292940cdce629b506b60d1ce","flag":"startup.homepage_override_url","source":"all-js","action":"added","after":[{"value":"\"chrome://navigator-region/locale/region.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"dea54236715586b93628093a5840af0d40b96089","flag":"network.http.proxy.version","source":"all-js","action":"added","after":[{"value":"\"1.1\"","type":"string","kind":"pref"}]},
+    {"commit":"fa8d3e1d1191aa420389ad42d8a7e4e7f5d6252e","flag":"application.use_ns_plugin_finder","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

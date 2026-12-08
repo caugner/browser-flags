@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2011-W01",
+  "commits": [
+    {"sha":"309fa6c657393d411c14153f414d2ad9037687ba","date":"2011-01-04T00:37:01Z","subject":"Bug 607860 - remove navigator.mozNotification from Firefox desktop. r=jst/jonas a=betaN+","bugs":[607860],"version":"4.0b9pre","events":1},
+    {"sha":"c6762ca6df80833e79a2fafb70d60fec69a3d5c9","date":"2011-01-04T01:06:27Z","subject":"Bug 620523 - Use Firefox error console pref and dont require restart [r=mfinkle]","bugs":[620523],"events":3},
+    {"sha":"b2fc20263fdc1e46342decb0befbde4e3f78ff4c","date":"2011-01-05T19:02:00Z","subject":"Bug 623063 - Remove useless <tooltip> from browser.xul","bugs":[623063],"events":1},
+    {"sha":"66b166d5509c8a60bd2543dc3e50c6deba529d0b","date":"2011-01-05T19:53:21Z","subject":"Bug 628197. Implement do-not-track HTTP header to express user intent to halt tracking across site. r=dwitte, a=jst.","bugs":[628197],"version":"4.0b11pre","events":1},
+    {"sha":"a6ed2756460b4a5b72df990131c5eafbdc5d552b","date":"2011-01-05T21:48:48Z","subject":"bug 499292 - hide fallback text for a short time while a font downloads. r=jdaggett a=beltzner","bugs":[499292],"version":"4.0b12pre","events":1},
+    {"sha":"263116a5de2274cd31bf97c6ed661a47196f9511","date":"2011-01-05T23:11:14Z","subject":"Bug 613551 - JSGC_MAX_MALLOC_BYTES is too large on mobile.  Pref change. [r=jst] a=blocking-fennec","bugs":[613551],"version":"4.0b9pre","events":2},
+    {"sha":"5a06aad165544fc26e6925671f09682e26f789aa","date":"2011-01-06T17:19:48Z","subject":"Bug 623072 - Reduce JSGC_MAX_MALLOC_BYTES usage. Note this change will slow some benchmarks down, but will overall make us use less memory. r=mfinkle","bugs":[623072],"events":1},
+    {"sha":"fff8711fb7ab5c21c44a2f1dacfd73aad438651d","date":"2011-01-06T20:20:23Z","subject":"Bug 623675 - Don't snap zoom to 100% as aggressively [r=mfinkle]","bugs":[623675],"events":1},
+    {"sha":"e946f6d94434fa483f220b51b41edebe668fcf83","date":"2011-01-07T16:11:22Z","subject":"bug 623921: Out of an abundance of caution back out feature: 592284 - HTTP Syn Retry r=honzab a=backout","bugs":[623921],"version":"4.0b9pre","events":1},
+    {"sha":"5f05607467bb64690c2f7f2fd5829262abd2354f","date":"2011-01-07T20:28:02Z","subject":"Bug 572160 - Put tabs in the title bar when the window is maximized. r=gavin ui-r=faaborg a=b","bugs":[572160],"version":"4.0b9pre","events":1},
+    {"sha":"de90585c44d1f32e0ce54586b09b3efc7203e8c7","date":"2011-01-08T00:35:40Z","subject":"Bug 613909 - Disable pinch gestures by default & revert three finger vertical swipe gestures. r=dolske ui-r=beltzner a=blocking-beta9","bugs":[613909],"version":"4.0b9pre","events":6},
+    {"sha":"088bd6c18bea2a7c92519d957bce6cead8dcb3df","date":"2011-01-08T01:00:32Z","subject":"Bug 622536 - OnProgress/OnStatus events processing is very expensive in Remote fennec. r=gal sr=mfinkle","bugs":[622536],"events":1},
+    {"sha":"80b184cd7a13e4e913be0eb0ea293b75f7700496","date":"2011-01-08T04:15:19Z","subject":"regressed tPan and tShutdown (and mfinkle said it also hurt tS) Backed out changeset fd2537bf5603","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"309fa6c657393d411c14153f414d2ad9037687ba","flag":"notification.feature.enabled","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"c6762ca6df80833e79a2fafb70d60fec69a3d5c9","flag":"browser.console.showInPanel","source":"xul-mobile-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"c6762ca6df80833e79a2fafb70d60fec69a3d5c9","flag":"devtools.errorconsole.enabled","source":"xul-mobile-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"c6762ca6df80833e79a2fafb70d60fec69a3d5c9","flag":"notification.feature.enabled","source":"xul-mobile-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"b2fc20263fdc1e46342decb0befbde4e3f78ff4c","flag":"browser.chrome.toolbar_tips","source":"xul-mobile-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"66b166d5509c8a60bd2543dc3e50c6deba529d0b","flag":"privacy.donottrackheader.enabled","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"a6ed2756460b4a5b72df990131c5eafbdc5d552b","flag":"gfx.downloadable_fonts.fallback_delay","source":"all-js","action":"added","after":[{"value":"3000","type":"int","kind":"pref"}]},
+    {"commit":"263116a5de2274cd31bf97c6ed661a47196f9511","flag":"javascript.options.mem.high_water_mark","source":"all-js","action":"changed","before":[{"value":"32","type":"int","kind":"pref"}],"after":[{"value":"128","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"263116a5de2274cd31bf97c6ed661a47196f9511","flag":"javascript.options.mem.max","source":"all-js","action":"added","after":[{"value":"-1","type":"int","kind":"pref"}]},
+    {"commit":"5a06aad165544fc26e6925671f09682e26f789aa","flag":"javascript.options.mem.high_water_mark","source":"xul-mobile-js","action":"added","after":[{"value":"32","type":"int","kind":"pref"}]},
+    {"commit":"fff8711fb7ab5c21c44a2f1dacfd73aad438651d","flag":"browser.ui.zoom.pageFitGranularity","source":"xul-mobile-js","action":"changed","before":[{"value":"5","type":"int","kind":"pref"}],"after":[{"value":"9","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"e946f6d94434fa483f220b51b41edebe668fcf83","flag":"network.http.connection-retry-timeout","source":"all-js","action":"removed","before":[{"value":"250","type":"int","kind":"pref"}]},
+    {"commit":"5f05607467bb64690c2f7f2fd5829262abd2354f","flag":"browser.tabs.drawInTitlebar","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"de90585c44d1f32e0ce54586b09b3efc7203e8c7","flag":"browser.gesture.pinch.in","source":"firefox-js","action":"changed","before":[{"value":"\"cmd_fullZoomReduce\"","type":"string","kind":"pref"}],"after":[{"value":"\"\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"de90585c44d1f32e0ce54586b09b3efc7203e8c7","flag":"browser.gesture.pinch.in.shift","source":"firefox-js","action":"changed","before":[{"value":"\"cmd_fullZoomReset\"","type":"string","kind":"pref"}],"after":[{"value":"\"\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"de90585c44d1f32e0ce54586b09b3efc7203e8c7","flag":"browser.gesture.pinch.out","source":"firefox-js","action":"changed","before":[{"value":"\"cmd_fullZoomEnlarge\"","type":"string","kind":"pref"}],"after":[{"value":"\"\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"de90585c44d1f32e0ce54586b09b3efc7203e8c7","flag":"browser.gesture.pinch.out.shift","source":"firefox-js","action":"changed","before":[{"value":"\"cmd_fullZoomReset\"","type":"string","kind":"pref"}],"after":[{"value":"\"\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"de90585c44d1f32e0ce54586b09b3efc7203e8c7","flag":"browser.gesture.swipe.down","source":"firefox-js","action":"changed","before":[{"value":"\"Browser:ShowTabView\"","type":"string","kind":"pref"}],"after":[{"value":"\"cmd_scrollBottom\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"de90585c44d1f32e0ce54586b09b3efc7203e8c7","flag":"browser.gesture.swipe.up","source":"firefox-js","action":"changed","before":[{"value":"\"Browser:HideTabView\"","type":"string","kind":"pref"}],"after":[{"value":"\"cmd_scrollTop\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"088bd6c18bea2a7c92519d957bce6cead8dcb3df","flag":"javascript.options.methodjit.chrome","source":"xul-mobile-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"80b184cd7a13e4e913be0eb0ea293b75f7700496","flag":"javascript.options.methodjit.chrome","source":"xul-mobile-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["value"]}
+  ]
+}

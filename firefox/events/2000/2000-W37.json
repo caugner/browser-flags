@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2000-W37",
+  "commits": [
+    {"sha":"0ec8914e9f2c66909e8a785a9e3824013e454516","date":"2000-09-12T21:42:54Z","subject":"proxy.ssl.connect pref should be always set to true; a=gagan","bugs":[],"events":1},
+    {"sha":"8dc5321b440e12914df73d1264eb18ece92b691e","date":"2000-09-14T04:52:50Z","subject":"fix for bug 44036","bugs":[44036],"events":1},
+    {"sha":"0ae0e639ec0dfe2a01fa729eeae521eafd8a129c","date":"2000-09-15T06:13:58Z","subject":"Part of fix for bug 5693, add new pref to allow no firing of hierarchical :hover state if performance slowed. r:jst.","bugs":[5693],"events":1}
+  ],
+  "events": [
+    {"commit":"0ec8914e9f2c66909e8a785a9e3824013e454516","flag":"network.http.proxy.ssl.connect","source":"all-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"8dc5321b440e12914df73d1264eb18ece92b691e","flag":"browser.search.defaultengine","source":"all-js","action":"removed","before":[{"value":"\"engine://D%3A%5Cmozilla%5Cdist%5CWIN32_D.OBJ%5Cbin%5Csearchplugins%5CNetscapeSearch.src\"","type":"string","kind":"pref"}]},
+    {"commit":"0ae0e639ec0dfe2a01fa729eeae521eafd8a129c","flag":"nglayout.events.showHierarchicalHover","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

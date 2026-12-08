@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2004-W01",
+  "commits": [
+    {"sha":"bdbab1532a8952726068bc4e867772f6acd0c9cf","date":"2003-12-31T23:03:08Z","subject":"Fix the security warning dialogs to work as designed for Firebird:","bugs":[],"events":10}
+  ],
+  "events": [
+    {"commit":"bdbab1532a8952726068bc4e867772f6acd0c9cf","flag":"security.warn_entering_secure","source":"firefox-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"bdbab1532a8952726068bc4e867772f6acd0c9cf","flag":"security.warn_entering_secure.show_once","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"bdbab1532a8952726068bc4e867772f6acd0c9cf","flag":"security.warn_entering_weak","source":"firefox-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"bdbab1532a8952726068bc4e867772f6acd0c9cf","flag":"security.warn_entering_weak.show_once","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"bdbab1532a8952726068bc4e867772f6acd0c9cf","flag":"security.warn_leaving_secure","source":"firefox-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"bdbab1532a8952726068bc4e867772f6acd0c9cf","flag":"security.warn_leaving_secure.show_once","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"bdbab1532a8952726068bc4e867772f6acd0c9cf","flag":"security.warn_submit_insecure","source":"firefox-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"bdbab1532a8952726068bc4e867772f6acd0c9cf","flag":"security.warn_submit_insecure.show_once","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"bdbab1532a8952726068bc4e867772f6acd0c9cf","flag":"security.warn_viewing_mixed","source":"firefox-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"bdbab1532a8952726068bc4e867772f6acd0c9cf","flag":"security.warn_viewing_mixed.show_once","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2008-W13",
+  "commits": [
+    {"sha":"d9dc606e1044961cc1e4873189a748dfc394d06d","date":"2008-03-24T15:12:18Z","subject":"Bug 423974 - \"Add .pr (Puerto Rico) to IDN whitelist\" [p=[email] (Gervase Markham) a1.9b5=beltzner]","bugs":[423974],"version":"3.0b5pre","events":1},
+    {"sha":"364e39121ad216886af49a0c6c9d4fb542bbcf8e","date":"2008-03-24T17:18:38Z","subject":"Bug 423486 - Remove help viewer from Firefox and point to SUMO, r=gavin, ui-r=beltzner, a1.9b5=beltzner","bugs":[423486],"version":"3.0b5pre","events":1},
+    {"sha":"8abc662ca1fe6992cb08cf81fb328c632f8a5c02","date":"2008-03-27T05:00:47Z","subject":"Bug 419315 - All bookmarks lost after using \"Restore all user preferences\" (r=mano, re-land, testing perf)","bugs":[419315],"version":"3.0pre","events":2},
+    {"sha":"44fcb03c9a3c078806e676ca654f0d3a92add23d","date":"2008-03-30T04:45:40Z","subject":"Bug 423303 - default Mac Bengali serif font contains a typo of some sort. r=jdaggett, sr=roc, a/1.9=beltzner","bugs":[423303],"version":"3.0pre","events":2}
+  ],
+  "events": [
+    {"commit":"d9dc606e1044961cc1e4873189a748dfc394d06d","flag":"network.IDN.whitelist.pr","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"364e39121ad216886af49a0c6c9d4fb542bbcf8e","flag":"app.support.baseURL","source":"firefox-js","action":"added","after":[{"value":"\"http://support.mozilla.com/1/%APP%/%VERSION%/%OS%/%LOCALE%/\"","type":"string","kind":"pref"}]},
+    {"commit":"8abc662ca1fe6992cb08cf81fb328c632f8a5c02","flag":"browser.places.createdSmartBookmarks","source":"firefox-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"8abc662ca1fe6992cb08cf81fb328c632f8a5c02","flag":"browser.places.importBookmarksHTML","source":"firefox-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"44fcb03c9a3c078806e676ca654f0d3a92add23d","flag":"font.name-list.serif.x-beng","source":"all-js","action":"changed","before":[{"when":"defined(XP_MACOSX)","value":"\"সোলাইমান লিপি\"","type":"string","kind":"pref"},{"when":"defined(XP_WIN)","value":"\"Akaash, Ekushey Punarbhaba, Code2000, Arial Unicode MS\"","type":"string","kind":"pref"}],"after":[{"when":"defined(XP_MACOSX)","value":"\"সোলাইমান লিপি\"","type":"string","kind":"pref"},{"when":"defined(XP_WIN)","value":"\"Akaash, Ekushey Punarbhaba, Code2000, Arial Unicode MS\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"44fcb03c9a3c078806e676ca654f0d3a92add23d","flag":"font.name.serif.x-beng","source":"all-js","action":"changed","before":[{"when":"defined(XP_MACOSX)","value":"\"সোলাইমান লিপি\"","type":"string","kind":"pref"},{"when":"defined(XP_WIN)","value":"\"Akaash\"","type":"string","kind":"pref"}],"after":[{"when":"defined(XP_MACOSX)","value":"\"সোলাইমান লিপি\"","type":"string","kind":"pref"},{"when":"defined(XP_WIN)","value":"\"Akaash\"","type":"string","kind":"pref"}],"changes":["value"]}
+  ]
+}

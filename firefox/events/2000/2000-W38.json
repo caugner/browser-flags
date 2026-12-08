@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2000-W38",
+  "commits": [
+    {"sha":"573d71eac0dda537d251ae27b8c580dccb7334e0","date":"2000-09-18T03:27:09Z","subject":"fix for #22163 from Decklin Foster.","bugs":[],"events":1},
+    {"sha":"3492353e87c8ed3c03b4527ccc90e65829925739","date":"2000-09-18T03:35:40Z","subject":"whoops, the default is supposed to be false, not true.","bugs":[],"events":1},
+    {"sha":"ca9f4efebe0b9e69fb183ab99ef8f228f926af51","date":"2000-09-18T23:04:07Z","subject":"#53096","bugs":[],"events":2}
+  ],
+  "events": [
+    {"commit":"573d71eac0dda537d251ae27b8c580dccb7334e0","flag":"browser.urlbar.clickSelectsAll","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"3492353e87c8ed3c03b4527ccc90e65829925739","flag":"browser.urlbar.clickSelectsAll","source":"all-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"ca9f4efebe0b9e69fb183ab99ef8f228f926af51","flag":"ui.key.accelKey","source":"all-js","action":"added","after":[{"value":"17","type":"int","kind":"pref"}]},
+    {"commit":"ca9f4efebe0b9e69fb183ab99ef8f228f926af51","flag":"ui.key.acceleratorKey","source":"all-js","action":"removed","before":[{"value":"17","type":"int","kind":"pref"}]}
+  ]
+}

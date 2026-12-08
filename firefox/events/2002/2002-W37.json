@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2002-W37",
+  "commits": [
+    {"sha":"48c5e6356ecd147c38234f2c949410b21c3cfa96","date":"2002-09-13T22:21:57Z","subject":"fixes bug 141641 \"disabling cross-site HTTPS referrers breaks sites\"","bugs":[141641],"events":1},
+    {"sha":"0a9780812006ac401981ff4c8055d8b586fb5bfb","date":"2002-09-13T23:06:49Z","subject":"new popup window policy pref default thing. bug 166442 r=jag","bugs":[166442],"events":1}
+  ],
+  "events": [
+    {"commit":"48c5e6356ecd147c38234f2c949410b21c3cfa96","flag":"network.http.sendSecureXSiteReferrer","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"0a9780812006ac401981ff4c8055d8b586fb5bfb","flag":"privacy.popups.policy","source":"all-js","action":"added","after":[{"value":"1","type":"int","kind":"pref"}]}
+  ]
+}

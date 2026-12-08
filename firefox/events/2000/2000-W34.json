@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2000-W34",
+  "commits": [
+    {"sha":"bb5293a94c4b35b326cf92a18b4a8e723670cb64","date":"2000-08-23T00:53:04Z","subject":"Fix for 49431. r=ben","bugs":[],"events":7},
+    {"sha":"52c1f92f60e8c3cbb81237d08af8d710e600d0ea","date":"2000-08-24T00:05:40Z","subject":"49401: alt key shouldn't focus menubar unless ui.key.menuAccessKeyFocuses","bugs":[],"events":1},
+    {"sha":"c5faaae71846052f66b310e4e2931101de500007","date":"2000-08-25T05:59:11Z","subject":"Turning off ctrl+mousewheel text zooming by default.  It's not properly","bugs":[],"events":2}
+  ],
+  "events": [
+    {"commit":"bb5293a94c4b35b326cf92a18b4a8e723670cb64","flag":"browser.toolbars.showbutton.bookmarks","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"bb5293a94c4b35b326cf92a18b4a8e723670cb64","flag":"browser.toolbars.showbutton.go","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"bb5293a94c4b35b326cf92a18b4a8e723670cb64","flag":"browser.toolbars.showbutton.home","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"bb5293a94c4b35b326cf92a18b4a8e723670cb64","flag":"browser.toolbars.showbutton.mynetscape","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"bb5293a94c4b35b326cf92a18b4a8e723670cb64","flag":"browser.toolbars.showbutton.net2phone","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"bb5293a94c4b35b326cf92a18b4a8e723670cb64","flag":"browser.toolbars.showbutton.print","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"bb5293a94c4b35b326cf92a18b4a8e723670cb64","flag":"browser.toolbars.showbutton.search","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"52c1f92f60e8c3cbb81237d08af8d710e600d0ea","flag":"ui.key.menuAccessKeyFocuses","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"c5faaae71846052f66b310e4e2931101de500007","flag":"mousewheel.withcontrolkey.action","source":"all-js","action":"changed","before":[{"value":"3","type":"int","kind":"pref"}],"after":[{"value":"0","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"c5faaae71846052f66b310e4e2931101de500007","flag":"mousewheel.withcontrolkey.sysnumlines","source":"all-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2007-W32",
+  "commits": [
+    {"sha":"77f2c983665ae1949952445a3c56b4b026a7ad07","date":"2007-08-09T22:11:22Z","subject":"fetch malware data with the url classifier.  b=389501, r=tony","bugs":[389501],"version":"3.0a8pre","events":1},
+    {"sha":"4612910ba46257b200608bfec82b2249847858b1","date":"2007-08-09T22:21:54Z","subject":"Bug 391380 - moz-icon: launches handler dialog.  r=bzbarsky, sr=dmose, a=bzbarsky","bugs":[391380],"version":"3.0a8pre","events":1}
+  ],
+  "events": [
+    {"commit":"77f2c983665ae1949952445a3c56b4b026a7ad07","flag":"browser.safebrowsing.malware.enabled","source":"firefox-js","action":"added","after":[{"when":"defined(MOZ_SAFE_BROWSING)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"4612910ba46257b200608bfec82b2249847858b1","flag":"network.protocol-handler.external.moz-icon","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2004-W08",
+  "commits": [
+    {"sha":"877edfa77c46e22167de8cb564bc902e756f3561","date":"2004-02-16T07:49:28Z","subject":"Fix 233918 - Firefox user agent string still says Firebird.","bugs":[],"version":"0.8.0+","events":1}
+  ],
+  "events": [
+    {"commit":"877edfa77c46e22167de8cb564bc902e756f3561","flag":"general.useragent.vendor","source":"firefox-js","action":"changed","before":[{"value":"\"Firebird\"","type":"string","kind":"pref"}],"after":[{"value":"\"Firefox\"","type":"string","kind":"pref"}],"changes":["value"]}
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2003-W20",
+  "commits": [
+    {"sha":"3d05c4e254605ff6a1f562c38c18655cfb00c3ec","date":"2003-05-14T22:34:29Z","subject":"pick up a trunk fix for arabic","bugs":[],"events":1},
+    {"sha":"4a0446310783d1f998ccad596831cb56929a0145","date":"2003-05-14T22:36:33Z","subject":"Remove some code left over from old native form controls.  b=205575  r+sr=roc  a=asa","bugs":[205575],"events":1},
+    {"sha":"a1a7afa6feceaa745a18a50304258142f772de34","date":"2003-05-16T00:18:06Z","subject":"Bug 202253 - Remove prefs granting pages at www.mozilla.org access to the clipboard. r=mkaply, sr=heikki, a=asa","bugs":[202253],"events":5}
+  ],
+  "events": [
+    {"commit":"3d05c4e254605ff6a1f562c38c18655cfb00c3ec","flag":"bidi.numeral","source":"firefox-js","action":"changed","before":[{"value":"1","type":"int","kind":"pref"}],"after":[{"value":"0","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"4a0446310783d1f998ccad596831cb56929a0145","flag":"nglayout.widget.mode","source":"all-js","action":"removed","before":[{"value":"2","type":"int","kind":"pref"}]},
+    {"commit":"a1a7afa6feceaa745a18a50304258142f772de34","flag":"capability.policy.allowclipboard.Clipboard.cutcopy","source":"all-js","action":"removed","before":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"a1a7afa6feceaa745a18a50304258142f772de34","flag":"capability.policy.allowclipboard.Clipboard.paste","source":"all-js","action":"removed","before":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"a1a7afa6feceaa745a18a50304258142f772de34","flag":"capability.policy.allowclipboard.sites","source":"all-js","action":"removed","before":[{"value":"\"http://www.mozilla.org\"","type":"string","kind":"pref"}]},
+    {"commit":"a1a7afa6feceaa745a18a50304258142f772de34","flag":"capability.policy.default_policynames","source":"all-js","action":"changed","before":[{"value":"\"mailnews allowclipboard\"","type":"string","kind":"pref"}],"after":[{"value":"\"mailnews\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"a1a7afa6feceaa745a18a50304258142f772de34","flag":"capability.policy.policynames","source":"all-js","action":"removed","before":[{"value":"\"\"","type":"string","kind":"pref"}]}
+  ]
+}

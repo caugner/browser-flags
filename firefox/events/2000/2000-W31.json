@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2000-W31",
+  "commits": [
+    {"sha":"00a8179d83be76aba88a19f6fa21dae9de9ffdee","date":"2000-08-02T21:54:18Z","subject":"Fix for bug #28112 cache not persistent in charset menu, r=nhotta, a=ftang.","bugs":[28112],"events":2}
+  ],
+  "events": [
+    {"commit":"00a8179d83be76aba88a19f6fa21dae9de9ffdee","flag":"intl.charsetmenu.browser.cache","source":"all-js","action":"added","after":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"00a8179d83be76aba88a19f6fa21dae9de9ffdee","flag":"intl.charsetmenu.cache","source":"all-js","action":"removed","before":[{"value":"\"\"","type":"string","kind":"pref"}]}
+  ]
+}

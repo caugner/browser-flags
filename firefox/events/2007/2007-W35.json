@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2007-W35",
+  "commits": [
+    {"sha":"ddb5ebcf44a511fbebc0ab54533d81b4f3785473","date":"2007-08-29T16:30:32Z","subject":"Bug 389600 - add .pl to IDN whitelist. Patch by gerv; a=bzbarsky.","bugs":[389600],"version":"3.0a8pre","events":1},
+    {"sha":"16d013438f3be44f876ad418d0e233312cb73dd4","date":"2007-09-02T15:33:09Z","subject":"Bug 324397 - 'Allow cookies for the original site only' preference, should be selected by default p=Daniel Veditz <[email]> r=mconnor","bugs":[324397],"version":"3.0a8pre","events":1},
+    {"sha":"4fe4561af3f94f52bba3aea4fc4997c42e40c37f","date":"2007-09-02T18:42:38Z","subject":"try to back out 324397 to see if it's the cause of orange on bm-xserve08","bugs":[],"version":"3.0a8pre","events":1}
+  ],
+  "events": [
+    {"commit":"ddb5ebcf44a511fbebc0ab54533d81b4f3785473","flag":"network.IDN.whitelist.pl","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"16d013438f3be44f876ad418d0e233312cb73dd4","flag":"network.cookie.cookieBehavior","source":"firefox-js","action":"changed","before":[{"value":"0","type":"int","kind":"pref"}],"after":[{"value":"1","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"4fe4561af3f94f52bba3aea4fc4997c42e40c37f","flag":"network.cookie.cookieBehavior","source":"firefox-js","action":"changed","before":[{"value":"1","type":"int","kind":"pref"}],"after":[{"value":"0","type":"int","kind":"pref"}],"changes":["value"]}
+  ]
+}

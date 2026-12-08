@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2013-W52",
+  "commits": [
+    {"sha":"e5a569a1a0fb0edbcc2afc7d97cd89342c9725e4","date":"2013-12-24T14:32:55Z","subject":"Bug 913665 - Detect minified files and pretty print them by default; r=fitzgen","bugs":[913665],"version":"29.0a1","events":1},
+    {"sha":"a16cac4d5822c58f2098996fc9e62396ac0db8ca","date":"2013-12-25T08:21:59Z","subject":"Bug 960416 - Always use JIT hardening. r=luke","bugs":[960416],"version":"29.0a1","events":1}
+  ],
+  "events": [
+    {"commit":"e5a569a1a0fb0edbcc2afc7d97cd89342c9725e4","flag":"devtools.debugger.auto-pretty-print","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"a16cac4d5822c58f2098996fc9e62396ac0db8ca","flag":"javascript.options.jit_hardening","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

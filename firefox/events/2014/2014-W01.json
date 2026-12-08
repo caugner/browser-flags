@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2014-W01",
+  "commits": [
+    {"sha":"e3e5ea110008664d9515b2153e11eba40521958c","date":"2014-01-02T05:26:09Z","subject":"Bug 952602 - #ifdef EARLY_BETA_OR_EARLIER to disable navigator.plugins[] cloaking before GA release. r=bsmedberg a=sylvestre","bugs":[952602],"version":"31.0a1","events":1},
+    {"sha":"e275b843747fa4a27fc1dab1b55624b1a873da45","date":"2014-01-02T07:18:20Z","subject":"Bug 213517 part 2 - Remove the x-user-def language group. r=jfkthame.","bugs":[213517],"version":"29.0a1","events":9}
+  ],
+  "events": [
+    {"commit":"e3e5ea110008664d9515b2153e11eba40521958c","flag":"plugins.enumerable_names","source":"all-js","action":"changed","before":[{"value":"\"Java,Nexus Personal,QuickTime,Shockwave\"","type":"string","kind":"pref"}],"after":[{"when":"!defined(EARLY_BETA_OR_EARLIER)","value":"\"*\"","type":"string","kind":"pref"},{"when":"defined(EARLY_BETA_OR_EARLIER)","value":"\"Java,Nexus Personal,QuickTime,Shockwave\"","type":"string","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"e275b843747fa4a27fc1dab1b55624b1a873da45","flag":"font.default.x-user-def","source":"all-js","action":"removed","before":[{"when":"!defined(ANDROID) && !defined(XP_MACOSX) && defined(XP_UNIX)","value":"\"serif\"","type":"string","kind":"pref"},{"when":"defined(ANDROID)","value":"\"sans-serif\"","type":"string","kind":"pref"}]},
+    {"commit":"e275b843747fa4a27fc1dab1b55624b1a873da45","flag":"font.minimum-size.x-user-def","source":"all-js","action":"removed","before":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"e275b843747fa4a27fc1dab1b55624b1a873da45","flag":"font.name-list.sans-serif.x-user-def","source":"all-js","action":"removed","before":[{"when":"defined(ANDROID) && !defined(MOZ_WIDGET_GONK)","value":"\"Clear Sans, Roboto, Droid Sans\"","type":"string","kind":"pref"}]},
+    {"commit":"e275b843747fa4a27fc1dab1b55624b1a873da45","flag":"font.name-list.serif.x-user-def","source":"all-js","action":"removed","before":[{"when":"defined(ANDROID) && !defined(MOZ_WIDGET_GONK)","value":"\"Droid Serif\"","type":"string","kind":"pref"}]},
+    {"commit":"e275b843747fa4a27fc1dab1b55624b1a873da45","flag":"font.name.monospace.x-user-def","source":"all-js","action":"removed","before":[{"when":"!defined(ANDROID) && !defined(XP_MACOSX) && defined(XP_UNIX)","value":"\"monospace\"","type":"string","kind":"pref"},{"when":"defined(ANDROID) && !defined(MOZ_WIDGET_GONK)","value":"\"Droid Sans Mono\"","type":"string","kind":"pref"},{"when":"defined(ANDROID) && defined(MOZ_WIDGET_GONK)","value":"\"Fira Mono OT\"","type":"string","kind":"pref"}]},
+    {"commit":"e275b843747fa4a27fc1dab1b55624b1a873da45","flag":"font.name.sans-serif.x-user-def","source":"all-js","action":"removed","before":[{"when":"!defined(ANDROID) && !defined(XP_MACOSX) && defined(XP_UNIX)","value":"\"sans-serif\"","type":"string","kind":"pref"},{"when":"defined(ANDROID) && !defined(MOZ_WIDGET_GONK)","value":"\"Clear Sans\"","type":"string","kind":"pref"},{"when":"defined(ANDROID) && defined(MOZ_WIDGET_GONK)","value":"\"Fira Sans OT\"","type":"string","kind":"pref"}]},
+    {"commit":"e275b843747fa4a27fc1dab1b55624b1a873da45","flag":"font.name.serif.x-user-def","source":"all-js","action":"removed","before":[{"when":"!defined(ANDROID) && !defined(XP_MACOSX) && defined(XP_UNIX)","value":"\"serif\"","type":"string","kind":"pref"},{"when":"defined(ANDROID) && !defined(MOZ_WIDGET_GONK)","value":"\"Charis SIL Compact\"","type":"string","kind":"pref"},{"when":"defined(ANDROID) && defined(MOZ_WIDGET_GONK)","value":"\"Charis SIL Compact\"","type":"string","kind":"pref"}]},
+    {"commit":"e275b843747fa4a27fc1dab1b55624b1a873da45","flag":"font.size.fixed.x-user-def","source":"all-js","action":"removed","before":[{"when":"!defined(ANDROID) && !defined(XP_MACOSX) && defined(XP_UNIX)","value":"12","type":"int","kind":"pref"},{"when":"defined(ANDROID)","value":"12","type":"int","kind":"pref"}]},
+    {"commit":"e275b843747fa4a27fc1dab1b55624b1a873da45","flag":"font.size.variable.x-user-def","source":"all-js","action":"removed","before":[{"when":"!defined(ANDROID) && !defined(XP_MACOSX) && defined(XP_UNIX)","value":"16","type":"int","kind":"pref"},{"when":"defined(ANDROID)","value":"16","type":"int","kind":"pref"}]}
+  ]
+}

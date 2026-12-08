@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2014-W52",
+  "commits": [
+    {"sha":"840c68ec3191f6465ceb8e9fff398cc18aac40fd","date":"2014-12-22T16:35:54Z","subject":"Bug 619521 - Part 1: Send a notification of any scripts for which font coverage is lacking. r=jdaggett","bugs":[619521],"version":"37.0a1","events":1},
+    {"sha":"4f48774c36ced6d269323379933d63730d0a2d67","date":"2014-12-22T17:25:35Z","subject":"Bug 1114486 - Add a trailing slash to loop.gettingStarted.url so switchToTab works properly with the redirect adding the slash. r=jaws","bugs":[1114486],"version":"37.0a1","events":1},
+    {"sha":"800591b6d3b22d32116410f611a52576d8c2241c","date":"2014-12-22T20:55:00Z","subject":"Bug 423758 - Add NTLMv2 to internal NTLM handler. r=keeler","bugs":[423758],"version":"37.0a1","events":4},
+    {"sha":"36d4d5e90ed3fa0ff06ddb86cf146fbf33d69c18","date":"2014-12-23T09:52:27Z","subject":"Bug 1071769 - Enable DrawTargetTiled on b2g. r=Bas","bugs":[1071769],"version":"37.0a1","events":1},
+    {"sha":"7946f5f306306c6e9f90bb44de1b20945593f8fd","date":"2014-12-23T10:31:54Z","subject":"Bug 1112054 - Disable WebSockets in workers on Fx35. r=smaug, a=lsblakk","bugs":[1112054],"version":"37.0a1","events":1},
+    {"sha":"a73e8cdc025dc572f5e7facf7a7081ba70418e29","date":"2014-12-23T11:17:12Z","subject":"Bug 1109120 - use a geoip xhr request for more reliable country detection for search. r=gavin","bugs":[1109120],"version":"37.0a1","events":2},
+    {"sha":"ea68cd25081fdf036cf41b04c709b2a4c7452e17","date":"2014-12-23T19:14:00Z","subject":"Bug 1112258 - Don't enable timeline panel by default on developer edition. r=vporof","bugs":[1112258],"version":"37.0a1","events":1},
+    {"sha":"681dbfd72f4c1fca76eecc65ba17d06309ecadb5","date":"2014-12-25T00:57:03Z","subject":"Bug 998863: Asynchronous Plugin Initialization, Part 9: PluginModuleParent changes; r=jimm","bugs":[998863],"version":"37.0a1","events":1},
+    {"sha":"4227fff1a3414957d2021837729cbc2c2f7a8d80","date":"2014-12-25T02:28:45Z","subject":"Backed out 15 changesets (bug 1070755, bug 998863) for e10s bustage","bugs":[1070755,998863],"version":"37.0a1","backout":true,"events":1},
+    {"sha":"55c1fca741644a9d2988b29d3aabbe4bff1960fc","date":"2014-12-25T16:16:14Z","subject":"Back out 342ab0e1b537 (bug 1071769) for b2g reftest-14 and reftest-15 failures in position-dynamic-changes/","bugs":[1071769],"version":"37.0a1","backout":true,"events":1}
+  ],
+  "events": [
+    {"commit":"840c68ec3191f6465ceb8e9fff398cc18aac40fd","flag":"gfx.missing_fonts.notify","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"4f48774c36ced6d269323379933d63730d0a2d67","flag":"loop.gettingStarted.url","source":"firefox-js","action":"changed","before":[{"value":"\"https://www.mozilla.org/%LOCALE%/firefox/%VERSION%/hello/start\"","type":"string","kind":"pref"}],"after":[{"value":"\"https://www.mozilla.org/%LOCALE%/firefox/%VERSION%/hello/start/\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"800591b6d3b22d32116410f611a52576d8c2241c","flag":"network.auth.force-generic-ntlm-v1","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"800591b6d3b22d32116410f611a52576d8c2241c","flag":"network.negotiate-auth.allow-insecure-ntlm-v1","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"800591b6d3b22d32116410f611a52576d8c2241c","flag":"network.negotiate-auth.allow-insecure-ntlm-v1-https","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"800591b6d3b22d32116410f611a52576d8c2241c","flag":"network.ntlm.send-lm-response","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"36d4d5e90ed3fa0ff06ddb86cf146fbf33d69c18","flag":"layers.tiled-drawtarget.enabled","source":"all-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"},{"when":"defined(XP_MACOSX)","value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"},{"when":"defined(MOZ_WIDGET_GONK)","value":"true","type":"bool","kind":"pref"},{"when":"defined(XP_MACOSX)","value":"true","type":"bool","kind":"pref"}],"changes":["condition"]},
+    {"commit":"7946f5f306306c6e9f90bb44de1b20945593f8fd","flag":"dom.workers.websocket.enabled","source":"all-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"when":"!defined(RELEASE_BUILD)","value":"true","type":"bool","kind":"pref"},{"when":"defined(RELEASE_BUILD)","value":"false","type":"bool","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"a73e8cdc025dc572f5e7facf7a7081ba70418e29","flag":"browser.search.geoip.timeout","source":"firefox-js","action":"added","after":[{"value":"2000","type":"int","kind":"pref"}]},
+    {"commit":"a73e8cdc025dc572f5e7facf7a7081ba70418e29","flag":"browser.search.geoip.url","source":"firefox-js","action":"added","after":[{"value":"\"https://location.services.mozilla.com/v1/country?key=%MOZILLA_API_KEY%\"","type":"string","kind":"pref"}]},
+    {"commit":"ea68cd25081fdf036cf41b04c709b2a4c7452e17","flag":"devtools.timeline.enabled","source":"firefox-js","action":"changed","before":[{"when":"!defined(MOZ_DEV_EDITION)","value":"false","type":"bool","kind":"pref"},{"when":"defined(MOZ_DEV_EDITION)","value":"true","type":"bool","kind":"pref"}],"after":[{"when":"!defined(NIGHTLY_BUILD)","value":"false","type":"bool","kind":"pref"},{"when":"defined(NIGHTLY_BUILD)","value":"true","type":"bool","kind":"pref"}],"changes":["condition"]},
+    {"commit":"681dbfd72f4c1fca76eecc65ba17d06309ecadb5","flag":"dom.ipc.plugins.asyncInit","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"4227fff1a3414957d2021837729cbc2c2f7a8d80","flag":"dom.ipc.plugins.asyncInit","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"55c1fca741644a9d2988b29d3aabbe4bff1960fc","flag":"layers.tiled-drawtarget.enabled","source":"all-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"},{"when":"defined(MOZ_WIDGET_GONK)","value":"true","type":"bool","kind":"pref"},{"when":"defined(XP_MACOSX)","value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"},{"when":"defined(XP_MACOSX)","value":"true","type":"bool","kind":"pref"}],"changes":["condition"]}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2003-W45",
+  "commits": [
+    {"sha":"526f0c4ea3e30d33e6abfe22f03fd321d4e377c0","date":"2003-11-04T22:44:51Z","subject":"remove support for dom.disable_cookie_{get,set} prefs.","bugs":[],"events":2},
+    {"sha":"18fcbdfc4887f906c89094f8907148e72f36a765","date":"2003-11-06T19:35:22Z","subject":"#223782","bugs":[],"events":2}
+  ],
+  "events": [
+    {"commit":"526f0c4ea3e30d33e6abfe22f03fd321d4e377c0","flag":"dom.disable_cookie_get","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"526f0c4ea3e30d33e6abfe22f03fd321d4e377c0","flag":"dom.disable_cookie_set","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"18fcbdfc4887f906c89094f8907148e72f36a765","flag":"dom.disable_cookie_get","source":"firefox-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"18fcbdfc4887f906c89094f8907148e72f36a765","flag":"dom.disable_cookie_set","source":"firefox-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

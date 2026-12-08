@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2008-W35",
+  "commits": [
+    {"sha":"850e6902e060c0d9737c4b129eb403f017d5a051","date":"2008-08-28T21:45:58Z","subject":"Bug 437954: change default downlaod directory to ~/Downloads, r=mfinkle","bugs":[437954],"events":1}
+  ],
+  "events": [
+    {"commit":"850e6902e060c0d9737c4b129eb403f017d5a051","flag":"browser.download.folderList","source":"xul-mobile-js","action":"changed","before":[{"value":"0","type":"int","kind":"pref"}],"after":[{"value":"1","type":"int","kind":"pref"}],"changes":["value"]}
+  ]
+}

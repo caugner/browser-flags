@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2007-W42",
+  "commits": [
+    {"sha":"1602a623290e1f19fff0de83855c3a45021b37eb","date":"2007-10-19T08:19:34Z","subject":"Bug 397695 - \"Remove checkForChromelessWindow() code\" [p=johnath r=gavin a1.9=mconnor]","bugs":[397695],"version":"3.0a9pre","events":1}
+  ],
+  "events": [
+    {"commit":"1602a623290e1f19fff0de83855c3a45021b37eb","flag":"browser.warn_chromeless_window.infobar","source":"firefox-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

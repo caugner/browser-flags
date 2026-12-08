@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2006-W09",
+  "commits": [
+    {"sha":"afdf0d8605835d92d1a9e4fb6b3bc529a199f1c3","date":"2006-02-27T22:35:35Z","subject":"Bug #324521 --> poor inline spell checking performance on large text documents. When adding or ignoring a word, just spell check the existing spell selection instead of the entire document since those are the only words that would possibly be effected. Limit the size of the spell check selection to","bugs":[324521],"version":"1.6a1","events":1},
+    {"sha":"b9dbf6929cb7f02a94c3d02e1eb90b15cd2ad24d","date":"2006-02-28T10:00:47Z","subject":"Rename browser.display.screen_resolution pref, for which we used to have user interface, to layout.css.dpi, so old settings no longer take effect.  b=327406  r+sr=roc","bugs":[327406],"version":"1.6a1","events":2},
+    {"sha":"9a3f9baeee5bfc6c9eb91de47477b5877b28e34d","date":"2006-03-03T20:19:49Z","subject":"Change browser.link.open_newwindow to 3 on the trunk to match the branch, r=mconnor","bugs":[],"version":"1.6a1","events":1}
+  ],
+  "events": [
+    {"commit":"afdf0d8605835d92d1a9e4fb6b3bc529a199f1c3","flag":"extensions.spellcheck.inline.max-misspellings","source":"all-js","action":"added","after":[{"value":"250","type":"int","kind":"pref"}]},
+    {"commit":"b9dbf6929cb7f02a94c3d02e1eb90b15cd2ad24d","flag":"browser.display.screen_resolution","source":"all-js","action":"removed","before":[{"when":"!defined(XP_MACOSX) && defined(XP_UNIX)","value":"-1","type":"int","kind":"pref"},{"when":"XP_OS2","value":"-1","type":"int","kind":"pref"}]},
+    {"commit":"b9dbf6929cb7f02a94c3d02e1eb90b15cd2ad24d","flag":"layout.css.dpi","source":"all-js","action":"added","after":[{"when":"!defined(XP_MACOSX) && defined(XP_UNIX)","value":"-1","type":"int","kind":"pref"},{"when":"XP_OS2","value":"-1","type":"int","kind":"pref"}]},
+    {"commit":"9a3f9baeee5bfc6c9eb91de47477b5877b28e34d","flag":"browser.link.open_newwindow","source":"firefox-js","action":"changed","before":[{"value":"2","type":"int","kind":"pref"}],"after":[{"value":"3","type":"int","kind":"pref"}],"changes":["value"]}
+  ]
+}

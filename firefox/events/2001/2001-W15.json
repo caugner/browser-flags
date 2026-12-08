@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2001-W15",
+  "commits": [
+    {"sha":"aba3b9dd20f31ecc84f35d7c826fd1ba423153a9","date":"2001-04-09T22:17:11Z","subject":"Implemented focus appearance prefs. bug 74225, r=rods, sr=attinasi","bugs":[74225],"events":5},
+    {"sha":"bab6bdfa2feaf8e245428d9b34d0d680762540a8","date":"2001-04-09T23:13:30Z","subject":"71910: Location field for home page in Navigator prefs panel empty","bugs":[],"events":2},
+    {"sha":"fb6b6c0b80b524fdd2cc101b7b4e54340e23db13","date":"2001-04-13T23:11:45Z","subject":"fix for 73520, update user agent to 0.8.1+","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"aba3b9dd20f31ecc84f35d7c826fd1ba423153a9","flag":"browser.display.focus_background_color","source":"all-js","action":"added","after":[{"value":"\"#117722\"","type":"string","kind":"pref"}]},
+    {"commit":"aba3b9dd20f31ecc84f35d7c826fd1ba423153a9","flag":"browser.display.focus_ring_on_anything","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"aba3b9dd20f31ecc84f35d7c826fd1ba423153a9","flag":"browser.display.focus_ring_width","source":"all-js","action":"added","after":[{"value":"1","type":"int","kind":"pref"}]},
+    {"commit":"aba3b9dd20f31ecc84f35d7c826fd1ba423153a9","flag":"browser.display.focus_text_color","source":"all-js","action":"added","after":[{"value":"\"#ffffff\"","type":"string","kind":"pref"}]},
+    {"commit":"aba3b9dd20f31ecc84f35d7c826fd1ba423153a9","flag":"browser.display.use_focus_colors","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"bab6bdfa2feaf8e245428d9b34d0d680762540a8","flag":"browser.search.defaulturl","source":"all-js","action":"changed","before":[{"value":"\"chrome://navigator/locale/navigator.properties\"","type":"string","kind":"pref"}],"after":[{"value":"\"chrome://navigator-region/locale/region.properties\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"bab6bdfa2feaf8e245428d9b34d0d680762540a8","flag":"browser.startup.homepage","source":"all-js","action":"changed","before":[{"value":"\"chrome://navigator/locale/navigator.properties\"","type":"string","kind":"pref"}],"after":[{"value":"\"chrome://navigator-region/locale/region.properties\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"fb6b6c0b80b524fdd2cc101b7b4e54340e23db13","flag":"general.useragent.misc","source":"all-js","action":"changed","before":[{"value":"\"0.8.1\"","type":"string","kind":"pref"}],"after":[{"value":"\"rv:0.8.1+\"","type":"string","kind":"pref"}],"changes":["value"]}
+  ]
+}

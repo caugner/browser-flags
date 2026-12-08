@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2001-W27",
+  "commits": [
+    {"sha":"04f1c51e0da78a171bd7b23d0491e9abcf7f58f3","date":"2001-07-02T22:24:09Z","subject":"Moved \"font.size.\" prefs from all.js to platform files and","bugs":[],"events":29},
+    {"sha":"36b1b8996a82c4898ca15dae3535e8e50e262f70","date":"2001-07-03T01:06:36Z","subject":"Focusing urlbar should select contents (37587). r=brade sr=ben","bugs":[],"events":1},
+    {"sha":"69714d1d188fd25de658043d5b25ea61b45fa94a","date":"2001-07-05T18:03:45Z","subject":"Adding a default for browser.history.grouping (this was part of the history outliner patch, r=alecf sr=ben)","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"04f1c51e0da78a171bd7b23d0491e9abcf7f58f3","flag":"font.default","source":"all-js","action":"removed","before":[{"value":"\"serif\"","type":"string","kind":"pref"}]},
+    {"commit":"04f1c51e0da78a171bd7b23d0491e9abcf7f58f3","flag":"font.size.fixed.ar","source":"all-js","action":"removed","before":[{"value":"13","type":"int","kind":"pref"}]},
+    {"commit":"04f1c51e0da78a171bd7b23d0491e9abcf7f58f3","flag":"font.size.fixed.el","source":"all-js","action":"removed","before":[{"value":"13","type":"int","kind":"pref"}]},
+    {"commit":"04f1c51e0da78a171bd7b23d0491e9abcf7f58f3","flag":"font.size.fixed.he","source":"all-js","action":"removed","before":[{"value":"13","type":"int","kind":"pref"}]},
+    {"commit":"04f1c51e0da78a171bd7b23d0491e9abcf7f58f3","flag":"font.size.fixed.ja","source":"all-js","action":"removed","before":[{"value":"16","type":"int","kind":"pref"}]},
+    {"commit":"04f1c51e0da78a171bd7b23d0491e9abcf7f58f3","flag":"font.size.fixed.ko","source":"all-js","action":"removed","before":[{"value":"16","type":"int","kind":"pref"}]},
+    {"commit":"04f1c51e0da78a171bd7b23d0491e9abcf7f58f3","flag":"font.size.fixed.th","source":"all-js","action":"removed","before":[{"value":"13","type":"int","kind":"pref"}]},
+    {"commit":"04f1c51e0da78a171bd7b23d0491e9abcf7f58f3","flag":"font.size.fixed.tr","source":"all-js","action":"removed","before":[{"value":"13","type":"int","kind":"pref"}]},
+    {"commit":"04f1c51e0da78a171bd7b23d0491e9abcf7f58f3","flag":"font.size.fixed.x-baltic","source":"all-js","action":"removed","before":[{"value":"13","type":"int","kind":"pref"}]},
+    {"commit":"04f1c51e0da78a171bd7b23d0491e9abcf7f58f3","flag":"font.size.fixed.x-central-euro","source":"all-js","action":"removed","before":[{"value":"13","type":"int","kind":"pref"}]},
+    {"commit":"04f1c51e0da78a171bd7b23d0491e9abcf7f58f3","flag":"font.size.fixed.x-cyrillic","source":"all-js","action":"removed","before":[{"value":"13","type":"int","kind":"pref"}]},
+    {"commit":"04f1c51e0da78a171bd7b23d0491e9abcf7f58f3","flag":"font.size.fixed.x-unicode","source":"all-js","action":"removed","before":[{"value":"13","type":"int","kind":"pref"}]},
+    {"commit":"04f1c51e0da78a171bd7b23d0491e9abcf7f58f3","flag":"font.size.fixed.x-western","source":"all-js","action":"removed","before":[{"value":"13","type":"int","kind":"pref"}]},
+    {"commit":"04f1c51e0da78a171bd7b23d0491e9abcf7f58f3","flag":"font.size.fixed.zh-CN","source":"all-js","action":"removed","before":[{"value":"16","type":"int","kind":"pref"}]},
+    {"commit":"04f1c51e0da78a171bd7b23d0491e9abcf7f58f3","flag":"font.size.fixed.zh-TW","source":"all-js","action":"removed","before":[{"value":"16","type":"int","kind":"pref"}]},
+    {"commit":"04f1c51e0da78a171bd7b23d0491e9abcf7f58f3","flag":"font.size.variable.ar","source":"all-js","action":"removed","before":[{"value":"16","type":"int","kind":"pref"}]},
+    {"commit":"04f1c51e0da78a171bd7b23d0491e9abcf7f58f3","flag":"font.size.variable.el","source":"all-js","action":"removed","before":[{"value":"16","type":"int","kind":"pref"}]},
+    {"commit":"04f1c51e0da78a171bd7b23d0491e9abcf7f58f3","flag":"font.size.variable.he","source":"all-js","action":"removed","before":[{"value":"16","type":"int","kind":"pref"}]},
+    {"commit":"04f1c51e0da78a171bd7b23d0491e9abcf7f58f3","flag":"font.size.variable.ja","source":"all-js","action":"removed","before":[{"value":"16","type":"int","kind":"pref"}]},
+    {"commit":"04f1c51e0da78a171bd7b23d0491e9abcf7f58f3","flag":"font.size.variable.ko","source":"all-js","action":"removed","before":[{"value":"16","type":"int","kind":"pref"}]},
+    {"commit":"04f1c51e0da78a171bd7b23d0491e9abcf7f58f3","flag":"font.size.variable.th","source":"all-js","action":"removed","before":[{"value":"16","type":"int","kind":"pref"}]},
+    {"commit":"04f1c51e0da78a171bd7b23d0491e9abcf7f58f3","flag":"font.size.variable.tr","source":"all-js","action":"removed","before":[{"value":"16","type":"int","kind":"pref"}]},
+    {"commit":"04f1c51e0da78a171bd7b23d0491e9abcf7f58f3","flag":"font.size.variable.x-baltic","source":"all-js","action":"removed","before":[{"value":"16","type":"int","kind":"pref"}]},
+    {"commit":"04f1c51e0da78a171bd7b23d0491e9abcf7f58f3","flag":"font.size.variable.x-central-euro","source":"all-js","action":"removed","before":[{"value":"16","type":"int","kind":"pref"}]},
+    {"commit":"04f1c51e0da78a171bd7b23d0491e9abcf7f58f3","flag":"font.size.variable.x-cyrillic","source":"all-js","action":"removed","before":[{"value":"16","type":"int","kind":"pref"}]},
+    {"commit":"04f1c51e0da78a171bd7b23d0491e9abcf7f58f3","flag":"font.size.variable.x-unicode","source":"all-js","action":"removed","before":[{"value":"16","type":"int","kind":"pref"}]},
+    {"commit":"04f1c51e0da78a171bd7b23d0491e9abcf7f58f3","flag":"font.size.variable.x-western","source":"all-js","action":"removed","before":[{"value":"16","type":"int","kind":"pref"}]},
+    {"commit":"04f1c51e0da78a171bd7b23d0491e9abcf7f58f3","flag":"font.size.variable.zh-CN","source":"all-js","action":"removed","before":[{"value":"16","type":"int","kind":"pref"}]},
+    {"commit":"04f1c51e0da78a171bd7b23d0491e9abcf7f58f3","flag":"font.size.variable.zh-TW","source":"all-js","action":"removed","before":[{"value":"16","type":"int","kind":"pref"}]},
+    {"commit":"36b1b8996a82c4898ca15dae3535e8e50e262f70","flag":"browser.urlbar.clickSelectsAll","source":"all-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"69714d1d188fd25de658043d5b25ea61b45fa94a","flag":"browser.history.grouping","source":"all-js","action":"added","after":[{"value":"\"day\"","type":"string","kind":"pref"}]}
+  ]
+}

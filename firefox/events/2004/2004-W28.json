@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2004-W28",
+  "commits": [
+    {"sha":"63ba853a860aa63fb8b14abbb84a40b8a48375f8","date":"2004-07-07T18:55:29Z","subject":"bug 250180 block shell: protocol","bugs":[250180],"version":"0.8.0+","events":1},
+    {"sha":"ca542bf993123fa29b938aef4f6a75743d54880d","date":"2004-07-09T22:02:10Z","subject":"landing pref changes for bug 237586 \"Implement negotiateauth using SSPI for Windows\" r=cneberg a=shaver","bugs":[237586],"version":"0.9.0+","events":1}
+  ],
+  "events": [
+    {"commit":"63ba853a860aa63fb8b14abbb84a40b8a48375f8","flag":"network.protocol-handler.external.shell","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"ca542bf993123fa29b938aef4f6a75743d54880d","flag":"network.negotiate-auth.trusted-uris","source":"all-js","action":"changed","before":[{"value":"\"https://\"","type":"string","kind":"pref"}],"after":[{"value":"\"\"","type":"string","kind":"pref"}],"changes":["value"]}
+  ]
+}

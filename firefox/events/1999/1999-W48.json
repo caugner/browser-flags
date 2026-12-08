@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "1999-W48",
+  "commits": [
+    {"sha":"e5fde0dcb654da5840c904b330dfd71945ffced0","date":"1999-12-01T22:23:22Z","subject":"Fix","bugs":[],"events":1},
+    {"sha":"f5b8acc54cee937e017a3983bacbb8b4785ac5b8","date":"1999-12-02T07:54:47Z","subject":"*cringe* Bug #14928 --> throw the switch for uri loading! With this turned on, all urls which are run through","bugs":[14928],"events":1}
+  ],
+  "events": [
+    {"commit":"e5fde0dcb654da5840c904b330dfd71945ffced0","flag":"security.policy.default.eventtarget.addeventlistener","source":"all-js","action":"added","after":[{"value":"\"sameOrigin\"","type":"string","kind":"pref"}]},
+    {"commit":"f5b8acc54cee937e017a3983bacbb8b4785ac5b8","flag":"browser.uriloader","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

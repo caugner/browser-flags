@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "1998-W23",
+  "commits": [
+    {"sha":"5689103f4b937c0dd2e4306807e56a8a5090b728","date":"1998-06-07T09:23:42Z","subject":"merging from SMARTUPDATE_BRANCH","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"5689103f4b937c0dd2e4306807e56a8a5090b728","flag":"autoupdate.confirm_install","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

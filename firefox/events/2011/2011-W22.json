@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2011-W22",
+  "commits": [
+    {"sha":"bba784c6e1516cd0c36292b3f9517718df68fe18","date":"2011-06-01T15:46:29Z","subject":"[INFER] Fix comment, temporarily turn on -a in browser for tests.","bugs":[],"version":"6.0a1","events":1},
+    {"sha":"9a887c8e3cbb1797c25079ccc47ef44f69623df6","date":"2011-06-02T08:00:13Z","subject":"Bug 652657 - Design Telemetry UI r=gavin ui-r=limi","bugs":[652657],"version":"7.0a1","events":2},
+    {"sha":"b2fd73ed74c3ae6d8db501f13df606025503e854","date":"2011-06-02T08:00:13Z","subject":"Bug 652657 - Allow to opt-in for telemetry reporting. r=gavin,ui-r=limi","bugs":[652657],"version":"7.0a1","events":2},
+    {"sha":"0effc78aaef5f66e879c867589a3591b5d07c01e","date":"2011-06-02T17:40:27Z","subject":"[INFER] Move inference methods out of JSContext, bug 657412.","bugs":[657412],"version":"6.0a1","events":1},
+    {"sha":"e34d359e1ee7562c4a8d16f3441697b8d2c2e810","date":"2011-06-03T04:31:07Z","subject":"Bug 661471. Part 1: Create preference to force particular font families to use 'GDI Classic' rendering with DirectWrite. r=jdaggett,jfkthame","bugs":[661471],"version":"7.0a1","events":1},
+    {"sha":"eb01034703e4de20d9b92f950a1cb0580a676289","date":"2011-06-03T04:31:08Z","subject":"Bug 661471. Part 4: Force DirectWrite to use 'GDI Classic' rendering for sans-serif 'core Web fonts' of size < 16 pixels. r=jdaggett,jfkthame","bugs":[661471],"version":"7.0a1","events":2},
+    {"sha":"f6f4de6c73ef0313fb00bae60703cac6f9a18d8d","date":"2011-06-03T04:31:08Z","subject":"Bug 661471. Part 2: Add a pref to limit the forcing of 'GDI Classic' to a maximum font size. r=jdaggett,jfkthame","bugs":[661471],"version":"7.0a1","events":1},
+    {"sha":"eaa39cded3fd56f9aee30e60f23d65a3377f81bc","date":"2011-06-04T07:35:45Z","subject":"bug 661869 - include Segoe UI in list of fonts rendered in GDI Classic mode. r=jfkthame","bugs":[661869],"version":"7.0a1","events":1}
+  ],
+  "events": [
+    {"commit":"bba784c6e1516cd0c36292b3f9517718df68fe18","flag":"javascript.options.methodjit_always","source":"all-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"9a887c8e3cbb1797c25079ccc47ef44f69623df6","flag":"toolkit.telemetry.infoURL","source":"all-js","action":"added","after":[{"value":"\"http://www.mozilla.com/legal/privacy/firefox.html#telemetry\"","type":"string","kind":"pref"}]},
+    {"commit":"9a887c8e3cbb1797c25079ccc47ef44f69623df6","flag":"toolkit.telemetry.server_owner","source":"all-js","action":"added","after":[{"value":"\"Mozilla\"","type":"string","kind":"pref"}]},
+    {"commit":"b2fd73ed74c3ae6d8db501f13df606025503e854","flag":"toolkit.telemetry.infoURL","source":"all-js","action":"added","after":[{"value":"\"http://www.mozilla.com/legal/privacy/firefox.html#telemetry\"","type":"string","kind":"pref"}]},
+    {"commit":"b2fd73ed74c3ae6d8db501f13df606025503e854","flag":"toolkit.telemetry.server_owner","source":"all-js","action":"added","after":[{"value":"\"Mozilla\"","type":"string","kind":"pref"}]},
+    {"commit":"0effc78aaef5f66e879c867589a3591b5d07c01e","flag":"javascript.options.methodjit_always","source":"all-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"e34d359e1ee7562c4a8d16f3441697b8d2c2e810","flag":"gfx.font_rendering.cleartype_params.force_gdi_classic_for_families","source":"all-js","action":"added","after":[{"when":"defined(XP_WIN)","value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"eb01034703e4de20d9b92f950a1cb0580a676289","flag":"gfx.font_rendering.cleartype_params.force_gdi_classic_for_families","source":"all-js","action":"changed","before":[{"when":"defined(XP_WIN)","value":"\"\"","type":"string","kind":"pref"}],"after":[{"when":"defined(XP_WIN)","value":"\"Arial,Courier New,Tahoma,Trebuchet MS,Verdana\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"eb01034703e4de20d9b92f950a1cb0580a676289","flag":"gfx.font_rendering.cleartype_params.force_gdi_classic_max_size","source":"all-js","action":"changed","before":[{"when":"defined(XP_WIN)","value":"0","type":"int","kind":"pref"}],"after":[{"when":"defined(XP_WIN)","value":"15","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"f6f4de6c73ef0313fb00bae60703cac6f9a18d8d","flag":"gfx.font_rendering.cleartype_params.force_gdi_classic_max_size","source":"all-js","action":"added","after":[{"when":"defined(XP_WIN)","value":"0","type":"int","kind":"pref"}]},
+    {"commit":"eaa39cded3fd56f9aee30e60f23d65a3377f81bc","flag":"gfx.font_rendering.cleartype_params.force_gdi_classic_for_families","source":"all-js","action":"changed","before":[{"when":"defined(XP_WIN)","value":"\"Arial,Courier New,Tahoma,Trebuchet MS,Verdana\"","type":"string","kind":"pref"}],"after":[{"when":"defined(XP_WIN)","value":"\"Arial,Courier New,Segoe UI,Tahoma,Trebuchet MS,Verdana\"","type":"string","kind":"pref"}],"changes":["value"]}
+  ]
+}

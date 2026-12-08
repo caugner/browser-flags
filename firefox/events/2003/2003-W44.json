@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2003-W44",
+  "commits": [
+    {"sha":"f00cfdcde4489b8201b784e4d087b499453094dc","date":"2003-11-02T01:21:46Z","subject":"remove prefs print.use_global_printsettings and print.save_print_settings (not used in the backend). They offer few if any interest. Their default behavior is kept: a print action and Page Setup change will be saved and windows share the same print settings.","bugs":[],"events":2}
+  ],
+  "events": [
+    {"commit":"f00cfdcde4489b8201b784e4d087b499453094dc","flag":"print.save_print_settings","source":"firefox-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"f00cfdcde4489b8201b784e4d087b499453094dc","flag":"print.use_global_printsettings","source":"firefox-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

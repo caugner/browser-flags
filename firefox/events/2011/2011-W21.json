@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2011-W21",
+  "commits": [
+    {"sha":"f45cdd5448fcaa85ea5111059552ab1cb759aee0","date":"2011-05-23T14:56:59Z","subject":"Bug 658111 Enable Windows high resolution scrolling in default settings r=smaug","bugs":[658111],"version":"6.0a1","events":1},
+    {"sha":"f2fbdbb84e95a1784a111104b040e33648ad7dd3","date":"2011-05-23T19:40:51Z","subject":"Bug 584989 - Add .<Lanka> and .<Ilangai> to IDN whitelist.","bugs":[584989],"version":"6.0a1","events":2},
+    {"sha":"e9035e32c06eb1d0668f0cb454f39f3993e14874","date":"2011-05-23T19:42:22Z","subject":"Bug 629053 - Add .lv to IDN TLD whitelist.","bugs":[629053],"version":"6.0a1","events":1},
+    {"sha":"6bc4e009ae167f8a814cdc98eab61364a7b04c60","date":"2011-05-23T19:43:39Z","subject":"Bug 632161 - add Syrian ccTLD <.Souria> to IDN TLD whitelist.","bugs":[632161],"version":"6.0a1","events":1},
+    {"sha":"35d307d63f540027a50fa92fa6088b37375ad225","date":"2011-05-23T19:44:38Z","subject":"Bug 642194 - Add .asia to IDN TLD whitelist.","bugs":[642194],"version":"6.0a1","events":1},
+    {"sha":"ae1daf4816030c5a50454e360d4cd21ac2db14d0","date":"2011-05-24T02:19:24Z","subject":"bug 570341 - Initial implementation of web timing specification","bugs":[570341],"version":"6.0a1","events":1},
+    {"sha":"ad43a3d3f2ecb042b5f738f305ce9bb89127834a","date":"2011-05-24T05:47:25Z","subject":"Bug 566489 - Enable inline autocomplete again, but make it smarter for URLs r=sdwilsh sr=gavin a=sheriff","bugs":[566489],"version":"6.0a1","events":1},
+    {"sha":"c420efe03690881a1b2409212e05b9273c8a9dbf","date":"2011-05-24T06:54:23Z","subject":"Backed out changeset ae5b84b96fd7 (bug 570341) due to test failures DONTBUILD. a=sheriff","bugs":[570341],"version":"6.0a1","backout":true,"events":1},
+    {"sha":"34429e3cad4331aeb3e9adcd47929c01761ed743","date":"2011-05-24T06:58:28Z","subject":"Bug 621117 - Support native cursor manipulation from OOP plugins on OS X. r=josh,bsmedberg a=sheriff","bugs":[621117],"version":"6.0a1","events":1},
+    {"sha":"6fa1ddb7e23666dde2a9b44db7d784c274a587a2","date":"2011-05-25T21:31:56Z","subject":"Bug 406026: Point users to a specific page for each blocklisted item. r=dtownsend","bugs":[406026],"version":"7.0a1","events":1},
+    {"sha":"462cb1f9fba87d4b16a2092e7f91f30e2ce7fc13","date":"2011-05-26T22:52:47Z","subject":"Backout Bug 566489, r=sdwilsh","bugs":[566489],"version":"7.0a1","backout":true,"events":1},
+    {"sha":"0e8aaec90570c73f640d0e15fbec454ed924f93d","date":"2011-05-27T12:49:02Z","subject":"Bug 656666 - Update HudService.jsm to allow GCLI integration; r=msucan,dao,l10n","bugs":[656666],"version":"10.0a1","events":1}
+  ],
+  "events": [
+    {"commit":"f45cdd5448fcaa85ea5111059552ab1cb759aee0","flag":"mousewheel.enable_pixel_scrolling","source":"all-js","action":"changed","before":[{"when":"defined(XP_MACOSX)","value":"true","type":"bool","kind":"pref"},{"when":"defined(XP_WIN)","value":"false","type":"bool","kind":"pref"}],"after":[{"when":"defined(XP_MACOSX)","value":"true","type":"bool","kind":"pref"},{"when":"defined(XP_WIN)","value":"true","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"f2fbdbb84e95a1784a111104b040e33648ad7dd3","flag":"network.IDN.whitelist.xn--fzc2c9e2c","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"f2fbdbb84e95a1784a111104b040e33648ad7dd3","flag":"network.IDN.whitelist.xn--xkc2al3hye2a","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"e9035e32c06eb1d0668f0cb454f39f3993e14874","flag":"network.IDN.whitelist.lv","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"6bc4e009ae167f8a814cdc98eab61364a7b04c60","flag":"network.IDN.whitelist.xn--ogbpf8fl","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"35d307d63f540027a50fa92fa6088b37375ad225","flag":"network.IDN.whitelist.asia","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"ae1daf4816030c5a50454e360d4cd21ac2db14d0","flag":"dom.enable_performance","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"user_pref"}]},
+    {"commit":"ad43a3d3f2ecb042b5f738f305ce9bb89127834a","flag":"browser.urlbar.autoFill","source":"firefox-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"c420efe03690881a1b2409212e05b9273c8a9dbf","flag":"dom.enable_performance","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"user_pref"}]},
+    {"commit":"34429e3cad4331aeb3e9adcd47929c01761ed743","flag":"dom.ipc.plugins.nativeCursorSupport","source":"firefox-js","action":"added","after":[{"when":"defined(XP_MACOSX)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"6fa1ddb7e23666dde2a9b44db7d784c274a587a2","flag":"extensions.blocklist.itemURL","source":"firefox-js","action":"added","after":[{"value":"\"https://addons.mozilla.org/%LOCALE%/%APP%/blocked/%blockID%\"","type":"string","kind":"pref"}]},
+    {"commit":"462cb1f9fba87d4b16a2092e7f91f30e2ce7fc13","flag":"browser.urlbar.autoFill","source":"firefox-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"0e8aaec90570c73f640d0e15fbec454ed924f93d","flag":"devtools.gcli.enable","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

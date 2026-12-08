@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2003-W16",
+  "commits": [
+    {"sha":"d70bba9afca08feb5babe5c3ef2678c57aa3972e","date":"2003-04-15T01:49:51Z","subject":"Bug 197671 Separate \"When Navigator starts up\" from \"What a new tab/window does\" preferences","bugs":[197671],"events":2},
+    {"sha":"138fe18b157fb89f2b3c90548196e4178d79bbf6","date":"2003-04-16T02:36:49Z","subject":"Bug 197671: make defaults for what page to load on startup, new window, and new tab be what they used to be. Patch by [email], r=/sr=jag","bugs":[197671],"events":1},
+    {"sha":"9e66696035a8e2b192274440aa23ce1830e58c6f","date":"2003-04-18T02:10:41Z","subject":"fix for bug 188956 - Clean up Cache pref panel. This changes the UI display in cache panel from KB to MB. r-varga, sr-alecf.","bugs":[188956],"events":1}
+  ],
+  "events": [
+    {"commit":"d70bba9afca08feb5babe5c3ef2678c57aa3972e","flag":"browser.tabs.loadOnNewTab","source":"all-js","action":"added","after":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"d70bba9afca08feb5babe5c3ef2678c57aa3972e","flag":"browser.windows.loadOnNewWindow","source":"all-js","action":"added","after":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"138fe18b157fb89f2b3c90548196e4178d79bbf6","flag":"browser.windows.loadOnNewWindow","source":"all-js","action":"changed","before":[{"value":"0","type":"int","kind":"pref"}],"after":[{"value":"-1","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"9e66696035a8e2b192274440aa23ce1830e58c6f","flag":"browser.cache.disk.capacity","source":"all-js","action":"changed","before":[{"value":"50000","type":"int","kind":"pref"}],"after":[{"value":"51200","type":"int","kind":"pref"}],"changes":["value"]}
+  ]
+}

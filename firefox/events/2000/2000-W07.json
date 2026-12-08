@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2000-W07",
+  "commits": [
+    {"sha":"45e226fa90fcfa569abbb8179a150878721b3118","date":"2000-02-14T06:18:00Z","subject":"forgot to remove timebomb preferences which are no longer used in mozilla.","bugs":[],"events":6},
+    {"sha":"7fd5ff97d86ebbb5227ef2971ab8bb77b6d29d1a","date":"2000-02-15T22:47:35Z","subject":"Fixed bugs 23390, 27459. Adding required prefs. r=gayatrib","bugs":[],"events":3},
+    {"sha":"82fc18f12d97e4ec51b2ae4ca6eedcc446b41d9a","date":"2000-02-16T04:59:54Z","subject":"Add default pref value for the Charset Detector. r=none (one-liner)","bugs":[],"events":1},
+    {"sha":"397e32bfbe32bde5a8abac4229da4aa8ca4db109","date":"2000-02-16T06:19:12Z","subject":"bug 20185 [PDT+], use nsViewManager2 by default. r=sfraser","bugs":[20185],"events":1},
+    {"sha":"7b63a5d2a62700779b3e545fa40359b72717ff1c","date":"2000-02-17T02:27:21Z","subject":"fix for #24916, implement the \"first time startup page\" r=alecf, a=jevering","bugs":[],"events":2},
+    {"sha":"327a9d2dbf1383d10668fc1657c474b680a22de5","date":"2000-02-17T21:27:51Z","subject":"bug 27027, remove wallet, r=matt, a=jar","bugs":[27027],"events":1},
+    {"sha":"986cc93de05ea9d933597183b6892286e155c0c9","date":"2000-02-18T03:42:56Z","subject":"fix for #14349, r=alecf,nhotta a=phil","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"45e226fa90fcfa569abbb8179a150878721b3118","flag":"general.bproxy_cert_digest","source":"all-js","action":"removed","before":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"45e226fa90fcfa569abbb8179a150878721b3118","flag":"timebomb.expiration_time","source":"all-js","action":"removed","before":[{"value":"-1","type":"int","kind":"config"}]},
+    {"commit":"45e226fa90fcfa569abbb8179a150878721b3118","flag":"timebomb.relative_timebomb_days","source":"all-js","action":"removed","before":[{"value":"-1","type":"int","kind":"config"}]},
+    {"commit":"45e226fa90fcfa569abbb8179a150878721b3118","flag":"timebomb.relative_timebomb_secret_name","source":"all-js","action":"removed","before":[{"value":"\"general.bproxy_cert_digest\"","type":"string","kind":"config"}]},
+    {"commit":"45e226fa90fcfa569abbb8179a150878721b3118","flag":"timebomb.relative_timebomb_warning_days","source":"all-js","action":"removed","before":[{"value":"-1","type":"int","kind":"config"}]},
+    {"commit":"45e226fa90fcfa569abbb8179a150878721b3118","flag":"timebomb.warning_time","source":"all-js","action":"removed","before":[{"value":"-1","type":"int","kind":"config"}]},
+    {"commit":"7fd5ff97d86ebbb5227ef2971ab8bb77b6d29d1a","flag":"browser.registration.acceptdomain","source":"all-js","action":"added","after":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"7fd5ff97d86ebbb5227ef2971ab8bb77b6d29d1a","flag":"browser.registration.mailservername","source":"all-js","action":"added","after":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"7fd5ff97d86ebbb5227ef2971ab8bb77b6d29d1a","flag":"browser.registration.mailservertype","source":"all-js","action":"added","after":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"82fc18f12d97e4ec51b2ae4ca6eedcc446b41d9a","flag":"intl.charset.detector","source":"all-js","action":"added","after":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"397e32bfbe32bde5a8abac4229da4aa8ca4db109","flag":"nglayout.view.useViewManager2","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"7b63a5d2a62700779b3e545fa40359b72717ff1c","flag":"browser.startup.homepage_override","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"7b63a5d2a62700779b3e545fa40359b72717ff1c","flag":"browser.startup.homepage_override.1","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"327a9d2dbf1383d10668fc1657c474b680a22de5","flag":"wallet.enabled","source":"all-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"986cc93de05ea9d933597183b6892286e155c0c9","flag":"prefs.converted-to-utf8","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

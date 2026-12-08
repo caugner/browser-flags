@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "1999-W50",
+  "commits": [
+    {"sha":"f134e638f90146c53561f9c45d844c1e382a41e1","date":"1999-12-14T07:33:01Z","subject":"Adding default for browser.cache.enable.  r=syd, a=chofmann,jar","bugs":[],"events":1},
+    {"sha":"874c6511f5e389edba2c0a4323f76208b76fa0bf","date":"1999-12-18T06:46:56Z","subject":"changes from [email] for the mouse wheel configuration.","bugs":[],"events":8}
+  ],
+  "events": [
+    {"commit":"f134e638f90146c53561f9c45d844c1e382a41e1","flag":"browser.cache.enable","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"874c6511f5e389edba2c0a4323f76208b76fa0bf","flag":"mousewheel.withaltkey","source":"all-js","action":"added","after":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"874c6511f5e389edba2c0a4323f76208b76fa0bf","flag":"mousewheel.withaltkey.numlines","source":"all-js","action":"added","after":[{"value":"10","type":"int","kind":"pref"}]},
+    {"commit":"874c6511f5e389edba2c0a4323f76208b76fa0bf","flag":"mousewheel.withcontrolkey","source":"all-js","action":"added","after":[{"value":"1","type":"int","kind":"pref"}]},
+    {"commit":"874c6511f5e389edba2c0a4323f76208b76fa0bf","flag":"mousewheel.withcontrolkey.numlines","source":"all-js","action":"added","after":[{"value":"1","type":"int","kind":"pref"}]},
+    {"commit":"874c6511f5e389edba2c0a4323f76208b76fa0bf","flag":"mousewheel.withnokey","source":"all-js","action":"added","after":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"874c6511f5e389edba2c0a4323f76208b76fa0bf","flag":"mousewheel.withnokey.numlines","source":"all-js","action":"added","after":[{"value":"1","type":"int","kind":"pref"}]},
+    {"commit":"874c6511f5e389edba2c0a4323f76208b76fa0bf","flag":"mousewheel.withshiftkey","source":"all-js","action":"added","after":[{"value":"2","type":"int","kind":"pref"}]},
+    {"commit":"874c6511f5e389edba2c0a4323f76208b76fa0bf","flag":"mousewheel.withshiftkey.numlines","source":"all-js","action":"added","after":[{"value":"1","type":"int","kind":"pref"}]}
+  ]
+}

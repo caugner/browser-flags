@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "1998-W31",
+  "commits": [
+    {"sha":"f27c71c01e0f4341f47ea76b8507a7440224ecb1","date":"1998-07-27T10:41:02Z","subject":"Add xfe pref for toggling PORT and PASV ftp modes.","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"f27c71c01e0f4341f47ea76b8507a7440224ecb1","flag":"network.ftp.passive","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

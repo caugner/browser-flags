@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2018-W25",
+  "commits": [
+    {"sha":"373f43e9e5b648cf2dd333842fa6c359e606588d","date":"2018-06-19T05:51:00Z","subject":"Bug 1467755 - Disable background tabs network de-prioritization and response throttling on Android, we don't know the active tab id, r=valentin","bugs":[1467755],"version":"62.0a1","events":2},
+    {"sha":"b57ce3681c0f6e1df74bde192df887241a5b419d","date":"2018-06-19T14:13:37Z","subject":"Bug 1468495 - Reset the inspector widths for the first run of 3 pane inspector. r=pbro","bugs":[1468495],"version":"62.0a1","events":1},
+    {"sha":"85894b64e174f6361b1f70eb128ee6b2cacf3c41","date":"2018-06-19T14:14:06Z","subject":"Bug 1464571 - fixes DOM Worker performance counters - r=baku,froydnj","bugs":[1464571],"version":"62.0a1","events":1},
+    {"sha":"fd5db4ba8539d0c5608d0dcac0a91e7917ecc1c1","date":"2018-06-19T15:26:25Z","subject":"Bug 1469024 Define service worker parent intercept pref in StaticPrefList and read it once at startup. r=asuth","bugs":[1469024],"version":"62.0a1","events":1},
+    {"sha":"c7e7e25439c5b5cfc5e525793ed72a92390817a4","date":"2018-06-20T15:57:49Z","subject":"Bug 1268889 - Implement Clear-Site-Data header - part 2 - pref, r=smaug","bugs":[1268889],"version":"62.0a1","events":1},
+    {"sha":"a248176b202aecb5f0bd253946d6b6c8c62940b1","date":"2018-06-20T17:38:21Z","subject":"Bug 1461921 - Block storage access for third-parties on the tracking protection list - part 1 - Pref and Blocking check, r=ehsan","bugs":[1461921],"version":"62.0a1","events":1},
+    {"sha":"8eeb1463f7804db1ebd2decebfea71c80556e1b2","date":"2018-06-20T18:04:51Z","subject":"Bug 1469072 - Add infrastructure to move Activity Stream into its own content process. r=kmag,mconley","bugs":[1469072],"revision":"D1731","version":"63.0a1","events":3},
+    {"sha":"f34a1e1a47447e523c0a87bc810ca78c8298f670","date":"2018-06-20T21:44:19Z","subject":"bug 1470005 - change default TRR blacklist duration to 60 seconds r=mcmanus","bugs":[1470005],"version":"62.0a1","events":1},
+    {"sha":"024e378fa571d22810d217e7258eb84fc6dac984","date":"2018-06-21T00:21:17Z","subject":"Bug 1421501 - WebIDL and DOM for PrioEncoder r=edgar,hsivonen","bugs":[1421501],"version":"63.0a1","events":2},
+    {"sha":"58fe7dbb82dfc2b8ba623e72e747fc28d37fc16c","date":"2018-06-21T00:21:17Z","subject":"Bug 1421501 - WebIDL and DOM for PrioEncoder r=edgar,hsivonen","bugs":[1421501],"version":"63.0a1","events":2},
+    {"sha":"a893f33c9d97632c053e29e3cfd5dcacccb6dcfd","date":"2018-06-21T00:21:17Z","subject":"Bug 1421501 - WebIDL and DOM for PrioEncoder r=edgar,hsivonen","bugs":[1421501],"version":"63.0a1","events":2},
+    {"sha":"9efd9a949ab17856456bee2918ca891c3ceb1d44","date":"2018-06-21T22:14:33Z","subject":"Bug 1463919 - Have HTMLMediaElement ask for autoplay permission when playback otherwise blocked. r=jya","bugs":[1463919],"version":"63.0a1","events":1},
+    {"sha":"442fc838f26eb012674ff93146eddc5ba8124bce","date":"2018-06-21T22:16:25Z","subject":"Bug 1469684 - Allow switching between installed locales r=flod,jaws","bugs":[1469684],"version":"63.0a1","events":1},
+    {"sha":"d7f0607ae30ed2ceb8f70b3b8898ebabbcc441e1","date":"2018-06-22T23:30:14Z","subject":"Bug 1430038 - Part 1: Add VR process to the process list; r=kip, jimm","bugs":[1430038],"revision":"D2876","version":"63.0a1","events":1}
+  ],
+  "events": [
+    {"commit":"373f43e9e5b648cf2dd333842fa6c359e606588d","flag":"network.http.active_tab_priority","source":"all-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"when":"!defined(ANDROID)","value":"true","type":"bool","kind":"pref"},{"when":"defined(ANDROID)","value":"false","type":"bool","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"373f43e9e5b648cf2dd333842fa6c359e606588d","flag":"network.http.throttle.enable","source":"all-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"when":"!defined(ANDROID)","value":"true","type":"bool","kind":"pref"},{"when":"defined(ANDROID)","value":"false","type":"bool","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"b57ce3681c0f6e1df74bde192df887241a5b419d","flag":"devtools.inspector.three-pane-first-run","source":"devtools-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"85894b64e174f6361b1f70eb128ee6b2cacf3c41","flag":"dom.performance.enable_scheduler_timing","source":"static-prefs","action":"added","after":[{"value":"false","type":"RelaxedAtomicBool","mirror":"always"}]},
+    {"commit":"fd5db4ba8539d0c5608d0dcac0a91e7917ecc1c1","flag":"dom.serviceWorkers.parent_intercept","source":"static-prefs","action":"added","after":[{"value":"false","type":"bool","mirror":"never"}]},
+    {"commit":"c7e7e25439c5b5cfc5e525793ed72a92390817a4","flag":"dom.clearSiteData.enabled","source":"static-prefs","action":"added","after":[{"when":"!defined(NIGHTLY)","value":"false","type":"bool","mirror":"always"},{"when":"defined(NIGHTLY)","value":"true","type":"bool","mirror":"always"}]},
+    {"commit":"a248176b202aecb5f0bd253946d6b6c8c62940b1","flag":"privacy.trackingprotection.storagerestriction.enabled","source":"static-prefs","action":"added","after":[{"value":"false","type":"bool","mirror":"always"}]},
+    {"commit":"8eeb1463f7804db1ebd2decebfea71c80556e1b2","flag":"browser.tabs.remote.separatePrivilegedContentProcess","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"8eeb1463f7804db1ebd2decebfea71c80556e1b2","flag":"dom.ipc.keepProcessesAlive.privileged","source":"all-js","action":"added","after":[{"value":"1","type":"int","kind":"pref"}]},
+    {"commit":"8eeb1463f7804db1ebd2decebfea71c80556e1b2","flag":"dom.ipc.processCount.privileged","source":"all-js","action":"added","after":[{"value":"1","type":"int","kind":"pref"}]},
+    {"commit":"f34a1e1a47447e523c0a87bc810ca78c8298f670","flag":"network.trr.blacklist-duration","source":"all-js","action":"changed","before":[{"value":"1200","type":"int","kind":"pref"}],"after":[{"value":"60","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"024e378fa571d22810d217e7258eb84fc6dac984","flag":"prio.publicKeyA","source":"firefox-js","action":"added","after":[{"value":"\"35AC1C7576C7C6EDD7FED6BCFC337B34D48CB4EE45C86BEEFB40BD8875707733\"","type":"string","kind":"pref"}]},
+    {"commit":"024e378fa571d22810d217e7258eb84fc6dac984","flag":"prio.publicKeyB","source":"firefox-js","action":"added","after":[{"value":"\"26E6674E65425B823F1F1D5F96E3BB3EF9E406EC7FBA7DEF8B08A35DD135AF50\"","type":"string","kind":"pref"}]},
+    {"commit":"58fe7dbb82dfc2b8ba623e72e747fc28d37fc16c","flag":"prio.publicKeyA","source":"firefox-js","action":"added","after":[{"value":"\"35AC1C7576C7C6EDD7FED6BCFC337B34D48CB4EE45C86BEEFB40BD8875707733\"","type":"string","kind":"pref"}]},
+    {"commit":"58fe7dbb82dfc2b8ba623e72e747fc28d37fc16c","flag":"prio.publicKeyB","source":"firefox-js","action":"added","after":[{"value":"\"26E6674E65425B823F1F1D5F96E3BB3EF9E406EC7FBA7DEF8B08A35DD135AF50\"","type":"string","kind":"pref"}]},
+    {"commit":"a893f33c9d97632c053e29e3cfd5dcacccb6dcfd","flag":"prio.publicKeyA","source":"firefox-js","action":"added","after":[{"value":"\"35AC1C7576C7C6EDD7FED6BCFC337B34D48CB4EE45C86BEEFB40BD8875707733\"","type":"string","kind":"pref"}]},
+    {"commit":"a893f33c9d97632c053e29e3cfd5dcacccb6dcfd","flag":"prio.publicKeyB","source":"firefox-js","action":"added","after":[{"value":"\"26E6674E65425B823F1F1D5F96E3BB3EF9E406EC7FBA7DEF8B08A35DD135AF50\"","type":"string","kind":"pref"}]},
+    {"commit":"9efd9a949ab17856456bee2918ca891c3ceb1d44","flag":"media.autoplay.ask-permission","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"442fc838f26eb012674ff93146eddc5ba8124bce","flag":"intl.multilingual.enabled","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"d7f0607ae30ed2ceb8f70b3b8898ebabbcc441e1","flag":"dom.vr.process.enabled","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

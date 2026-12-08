@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2008-W26",
+  "commits": [
+    {"sha":"61362f9715fc3dbb42e8724ad1302225474fdc72","date":"2008-06-26T15:51:38Z","subject":"Bug 439495 - remove references of \"browser.download.manager.useWindow\"","bugs":[439495],"version":"3.1a1pre","events":2}
+  ],
+  "events": [
+    {"commit":"61362f9715fc3dbb42e8724ad1302225474fdc72","flag":"browser.download.manager.openDelay","source":"firefox-js","action":"removed","before":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"61362f9715fc3dbb42e8724ad1302225474fdc72","flag":"browser.download.manager.useWindow","source":"firefox-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "1999-W51",
+  "commits": [
+    {"sha":"27b44a5314a621bbe594f938c35e7db8899b5769","date":"1999-12-23T22:09:29Z","subject":"whoops, forgot to check in the default pref for #18118.","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"27b44a5314a621bbe594f938c35e7db8899b5769","flag":"profile.confirm_automigration","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

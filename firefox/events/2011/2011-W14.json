@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2011-W14",
+  "commits": [
+    {"sha":"6593a507ec42706482e76537e27ceb2844f0d82e","date":"2011-04-07T05:04:00Z","subject":"Bug 639754 - Remove MOZ_IPC checks (mobile bustage fix). r=mfinkle","bugs":[639754],"version":"4.2a1pre","events":1},
+    {"sha":"a4171b64db6dc6b34195d6304c6b53583072eb11","date":"2011-04-08T16:29:09Z","subject":"Bug 648368: add branding for Aurora, graphics by Sean Martell <[email]>, r=dolske","bugs":[648368],"version":"4.2a1pre","events":12},
+    {"sha":"9949daf34d5ed2bef9e0325090ad293702f75dd6","date":"2011-04-08T19:53:47Z","subject":"bug 648570: increase http idle pconn pool from 30 to 256 on desktop. r=jduell","bugs":[648570],"version":"6.0a1","events":1},
+    {"sha":"f13d6d0f58e07e1c0ce01ea6f1567ed48b15288f","date":"2011-04-08T19:53:47Z","subject":"bug 648570: increase http idle pconn pool from 30 to 256 on desktop. r=jduell","bugs":[648570],"version":"4.2a1pre","events":1},
+    {"sha":"218df6356b21ed2c0f5825ea45f83bf3497ecb98","date":"2011-04-09T19:38:25Z","subject":"Bug 639179 Part 4: Panning speed determines initial kinetic speed r=mbrubeck","bugs":[639179],"version":"4.2a1pre","events":1},
+    {"sha":"5f715931abedb7efa3ac19ccb49fe26fe1189bf3","date":"2011-04-09T19:38:26Z","subject":"Bug 639179 Part 5: Use exponential approximation for kinetic friction r=mbrubeck","bugs":[639179],"version":"4.2a1pre","events":4},
+    {"sha":"645d158dade3402a761e5663492a2ac9507df026","date":"2011-04-10T01:22:06Z","subject":"Back out fd6ad8e567c9 (Bug 639179 Part 5) due to mobile unittest orange.","bugs":[639179],"version":"4.2a1pre","backout":true,"events":4},
+    {"sha":"c4cdd5a0f6e73096a6f656ff81b250c60dd311b8","date":"2011-04-10T01:22:29Z","subject":"Back out 97a7a9f80725 (Bug 639179 Part 4) due to mobile unittest orange.","bugs":[639179],"version":"4.2a1pre","backout":true,"events":1}
+  ],
+  "events": [
+    {"commit":"6593a507ec42706482e76537e27ceb2844f0d82e","flag":"browser.tabs.remote","source":"xul-mobile-js","action":"changed","before":[{"when":"!defined(MOZ_IPC)","value":"false","type":"bool","kind":"pref"},{"when":"defined(MOZ_IPC)","value":"true","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"a4171b64db6dc6b34195d6304c6b53583072eb11","flag":"app.releaseNotesURL","source":"branding-aurora-js","action":"added","after":[{"value":"\"http://www.mozilla.org/projects/%APP%/%VERSION%/releasenotes/\"","type":"string","kind":"pref"}]},
+    {"commit":"a4171b64db6dc6b34195d6304c6b53583072eb11","flag":"app.update.download.backgroundInterval","source":"branding-aurora-js","action":"added","after":[{"value":"60","type":"int","kind":"pref"}]},
+    {"commit":"a4171b64db6dc6b34195d6304c6b53583072eb11","flag":"app.update.interval","source":"branding-aurora-js","action":"added","after":[{"value":"28800","type":"int","kind":"pref"}]},
+    {"commit":"a4171b64db6dc6b34195d6304c6b53583072eb11","flag":"app.update.url.details","source":"branding-aurora-js","action":"added","after":[{"value":"\"http://www.mozilla.org/projects/%APP%/\"","type":"string","kind":"pref"}]},
+    {"commit":"a4171b64db6dc6b34195d6304c6b53583072eb11","flag":"app.update.url.manual","source":"branding-aurora-js","action":"added","after":[{"value":"\"http://nightly.mozilla.org/\"","type":"string","kind":"pref"}]},
+    {"commit":"a4171b64db6dc6b34195d6304c6b53583072eb11","flag":"app.vendorURL","source":"branding-aurora-js","action":"added","after":[{"value":"\"http://www.mozilla.org/projects/%APP%/\"","type":"string","kind":"pref"}]},
+    {"commit":"a4171b64db6dc6b34195d6304c6b53583072eb11","flag":"browser.search.param.yahoo-f-CN","source":"branding-aurora-js","action":"added","after":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"a4171b64db6dc6b34195d6304c6b53583072eb11","flag":"browser.search.param.yahoo-fr","source":"branding-aurora-js","action":"added","after":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"a4171b64db6dc6b34195d6304c6b53583072eb11","flag":"browser.search.param.yahoo-fr-cjkt","source":"branding-aurora-js","action":"added","after":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"a4171b64db6dc6b34195d6304c6b53583072eb11","flag":"browser.search.param.yahoo-fr-ja","source":"branding-aurora-js","action":"added","after":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"a4171b64db6dc6b34195d6304c6b53583072eb11","flag":"startup.homepage_override_url","source":"branding-aurora-js","action":"added","after":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"a4171b64db6dc6b34195d6304c6b53583072eb11","flag":"startup.homepage_welcome_url","source":"branding-aurora-js","action":"added","after":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"9949daf34d5ed2bef9e0325090ad293702f75dd6","flag":"network.http.max-connections","source":"all-js","action":"changed","before":[{"value":"30","type":"int","kind":"pref"}],"after":[{"value":"256","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"f13d6d0f58e07e1c0ce01ea6f1567ed48b15288f","flag":"network.http.max-connections","source":"all-js","action":"changed","before":[{"value":"30","type":"int","kind":"pref"}],"after":[{"value":"256","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"218df6356b21ed2c0f5825ea45f83bf3497ecb98","flag":"browser.ui.kinetic.speedSensitivity","source":"xul-mobile-js","action":"removed","before":[{"value":"80","type":"int","kind":"pref"}]},
+    {"commit":"5f715931abedb7efa3ac19ccb49fe26fe1189bf3","flag":"browser.ui.kinetic.decelerationRate","source":"xul-mobile-js","action":"removed","before":[{"value":"20","type":"int","kind":"pref"}]},
+    {"commit":"5f715931abedb7efa3ac19ccb49fe26fe1189bf3","flag":"browser.ui.kinetic.exponentialC","source":"xul-mobile-js","action":"added","after":[{"value":"1400","type":"int","kind":"pref"}]},
+    {"commit":"5f715931abedb7efa3ac19ccb49fe26fe1189bf3","flag":"browser.ui.kinetic.polynomialC","source":"xul-mobile-js","action":"added","after":[{"value":"100","type":"int","kind":"pref"}]},
+    {"commit":"5f715931abedb7efa3ac19ccb49fe26fe1189bf3","flag":"browser.ui.kinetic.updateInterval","source":"xul-mobile-js","action":"changed","before":[{"value":"30","type":"int","kind":"pref"}],"after":[{"value":"16","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"645d158dade3402a761e5663492a2ac9507df026","flag":"browser.ui.kinetic.decelerationRate","source":"xul-mobile-js","action":"added","after":[{"value":"20","type":"int","kind":"pref"}]},
+    {"commit":"645d158dade3402a761e5663492a2ac9507df026","flag":"browser.ui.kinetic.exponentialC","source":"xul-mobile-js","action":"removed","before":[{"value":"1400","type":"int","kind":"pref"}]},
+    {"commit":"645d158dade3402a761e5663492a2ac9507df026","flag":"browser.ui.kinetic.polynomialC","source":"xul-mobile-js","action":"removed","before":[{"value":"100","type":"int","kind":"pref"}]},
+    {"commit":"645d158dade3402a761e5663492a2ac9507df026","flag":"browser.ui.kinetic.updateInterval","source":"xul-mobile-js","action":"changed","before":[{"value":"16","type":"int","kind":"pref"}],"after":[{"value":"30","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"c4cdd5a0f6e73096a6f656ff81b250c60dd311b8","flag":"browser.ui.kinetic.speedSensitivity","source":"xul-mobile-js","action":"added","after":[{"value":"80","type":"int","kind":"pref"}]}
+  ]
+}

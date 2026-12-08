@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2009-W39",
+  "commits": [
+    {"sha":"33a642f2b4dc688ab426f074d332e81ad69c12c2","date":"2009-09-22T08:40:12Z","subject":"Bug 511771 - Provide a way for Web content to preview and install lightweight themes. r=mconnor, sr=vlad","bugs":[511771],"version":"3.7a1pre","events":3},
+    {"sha":"4732cca6847fe0196e506ba2de9372ba6f0e6ac7","date":"2009-09-22T14:21:15Z","subject":"[mq]: locales","bugs":[],"events":1},
+    {"sha":"29080a5d22fa526a9b3c76b4b9eb8d7333c7879b","date":"2009-09-23T06:53:35Z","subject":"Bug 449283: DPI on n810 is incorrect (Fennec CSS part), r=stuart","bugs":[449283],"events":1},
+    {"sha":"49a94fcb14a089fd5ca032a1a00ba9a24a64cb33","date":"2009-09-23T14:34:17Z","subject":"Bug 517478 - signon.expireMasterPassword is obsolete and should be removed;  (Bv1-TK) Remove obsolete default pref value","bugs":[517478],"version":"3.7a1pre","events":1},
+    {"sha":"fea1d7af303ae3476dc8c47ce77f0d3bab996f16","date":"2009-09-23T22:04:51Z","subject":"Bug 514467: fix links in about:firefox, r=mfinkle, a=stuart","bugs":[514467],"events":5},
+    {"sha":"8f583c4568a1a1750e445e7c45f818e2476b4692","date":"2009-09-24T10:58:04Z","subject":"Bug 513817 Switch scrolling to 6 lines in the default case for 3.6 on windows r=roc, ui=faaborg","bugs":[513817],"version":"3.7a1pre","events":4},
+    {"sha":"87b1f6516dbfdc3f5faac2c3d97a2d618d4e581a","date":"2009-09-25T17:11:02Z","subject":"Bug 482918 - Move HTML5 parsing off the main thread. r=bnewman.","bugs":[482918],"version":"3.7a1pre","events":1}
+  ],
+  "events": [
+    {"commit":"33a642f2b4dc688ab426f074d332e81ad69c12c2","flag":"xpinstall.whitelist.add","source":"firefox-js","action":"changed","before":[{"value":"\"update.mozilla.org\"","type":"string","kind":"pref"}],"after":[{"value":"\"addons.mozilla.org\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"33a642f2b4dc688ab426f074d332e81ad69c12c2","flag":"xpinstall.whitelist.add.103","source":"firefox-js","action":"removed","before":[{"value":"\"addons.mozilla.org\"","type":"string","kind":"pref"}]},
+    {"commit":"33a642f2b4dc688ab426f074d332e81ad69c12c2","flag":"xpinstall.whitelist.add.36","source":"firefox-js","action":"added","after":[{"value":"\"getpersonas.com\"","type":"string","kind":"pref"}]},
+    {"commit":"4732cca6847fe0196e506ba2de9372ba6f0e6ac7","flag":"intl.locale.matchOS","source":"xul-mobile-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"29080a5d22fa526a9b3c76b4b9eb8d7333c7879b","flag":"layout.css.devPixelsPerPx","source":"xul-mobile-js","action":"changed","before":[{"when":"defined(WINCE)","value":"\"1\"","type":"string","kind":"pref"}],"after":[{"value":"\"1\"","type":"string","kind":"pref"}],"changes":["condition"]},
+    {"commit":"49a94fcb14a089fd5ca032a1a00ba9a24a64cb33","flag":"signon.expireMasterPassword","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"fea1d7af303ae3476dc8c47ce77f0d3bab996f16","flag":"app.creditsURL","source":"xul-mobile-js","action":"added","after":[{"value":"\"http://www.mozilla.com/%LOCALE%/mobile/credits\"","type":"string","kind":"pref"}]},
+    {"commit":"fea1d7af303ae3476dc8c47ce77f0d3bab996f16","flag":"app.faqURL","source":"xul-mobile-js","action":"added","after":[{"value":"\"http://www.mozilla.com/%LOCALE%/mobile/faq/\"","type":"string","kind":"pref"}]},
+    {"commit":"fea1d7af303ae3476dc8c47ce77f0d3bab996f16","flag":"app.privacyURL","source":"xul-mobile-js","action":"added","after":[{"value":"\"http://www.mozilla.com/%LOCALE%/legal/privacy/firefox/mobile/\"","type":"string","kind":"pref"}]},
+    {"commit":"fea1d7af303ae3476dc8c47ce77f0d3bab996f16","flag":"app.releaseNotesURL","source":"xul-mobile-js","action":"changed","before":[{"value":"\"http://www.mozilla.com/%LOCALE%/%APP%/%VERSION%/releasenotes/\"","type":"string","kind":"pref"}],"after":[{"value":"\"http://www.mozilla.com/%LOCALE%/mobile/%VERSION%/releasenotes/\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"fea1d7af303ae3476dc8c47ce77f0d3bab996f16","flag":"app.support.baseURL","source":"xul-mobile-js","action":"changed","before":[{"value":"\"http://support.mozilla.com/1/%APP%/%VERSION%/%OS%/%LOCALE%/\"","type":"string","kind":"pref"}],"after":[{"value":"\"http://support.mozilla.com/1/mobile/%VERSION%/%OS%/%LOCALE%/\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"8f583c4568a1a1750e445e7c45f818e2476b4692","flag":"mousewheel.acceleration.start","source":"all-js","action":"changed","before":[{"value":"3","type":"int","kind":"pref"}],"after":[{"value":"-1","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"8f583c4568a1a1750e445e7c45f818e2476b4692","flag":"mousewheel.system_scroll_override_on_root_content.enabled","source":"all-js","action":"added","after":[{"when":"!defined(XP_MACOSX) && defined(XP_UNIX)","value":"false","type":"bool","kind":"pref"},{"when":"defined(XP_BEOS)","value":"false","type":"bool","kind":"pref"},{"when":"defined(XP_MACOSX)","value":"false","type":"bool","kind":"pref"},{"when":"defined(XP_OS2)","value":"false","type":"bool","kind":"pref"},{"when":"defined(XP_WIN)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"8f583c4568a1a1750e445e7c45f818e2476b4692","flag":"mousewheel.system_scroll_override_on_root_content.horizontal.factor","source":"all-js","action":"added","after":[{"value":"200","type":"int","kind":"pref"}]},
+    {"commit":"8f583c4568a1a1750e445e7c45f818e2476b4692","flag":"mousewheel.system_scroll_override_on_root_content.vertical.factor","source":"all-js","action":"added","after":[{"value":"200","type":"int","kind":"pref"}]},
+    {"commit":"87b1f6516dbfdc3f5faac2c3d97a2d618d4e581a","flag":"html5.offmainthread","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

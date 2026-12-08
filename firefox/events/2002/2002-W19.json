@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2002-W19",
+  "commits": [
+    {"sha":"2a5babefec1dc5104356ada05093e81704a23e94","date":"2002-05-08T20:43:49Z","subject":"Bug 136696. Active Accessibility: support get_accKeyboardShortcut(). r=jgaunt, sr=jst","bugs":[136696],"events":1}
+  ],
+  "events": [
+    {"commit":"2a5babefec1dc5104356ada05093e81704a23e94","flag":"ui.key.generalAccessKey","source":"all-js","action":"added","after":[{"value":"18","type":"int","kind":"pref"}]}
+  ]
+}

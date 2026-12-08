@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2002-W02",
+  "commits": [
+    {"sha":"9b3dfe7d0d28e5f544e80cf5d0e020d10ebd359c","date":"2002-01-11T00:19:57Z","subject":"Add video/x-mng to the Accept header.  Patch by Peter Janes","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"9b3dfe7d0d28e5f544e80cf5d0e020d10ebd359c","flag":"network.http.accept.default","source":"all-js","action":"changed","before":[{"value":"\"text/xml, application/xml, application/xhtml+xml, text/html;q=0.9, image/png, image/jpeg, image/gif;q=0.2, text/plain;q=0.8, text/css, */*;q=0.1\"","type":"string","kind":"pref"}],"after":[{"value":"\"text/xml,application/xml,application/xhtml+xml,text/html;q=0.9,text/plain;q=0.8,video/x-mng,image/png,image/jpeg,image/gif;q=0.2,text/css,*/*;q=0.1\"","type":"string","kind":"pref"}],"changes":["value"]}
+  ]
+}

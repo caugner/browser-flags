@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2008-W31",
+  "commits": [
+    {"sha":"72d9734e9d33dccce2951f10954a67088fdc96ef","date":"2008-08-01T21:20:56Z","subject":"change default http settings to concurrency of 4 per server (leaving","bugs":[],"events":5}
+  ],
+  "events": [
+    {"commit":"72d9734e9d33dccce2951f10954a67088fdc96ef","flag":"network.http.max-connections","source":"xul-mobile-js","action":"changed","before":[{"value":"4","type":"int","kind":"pref"}],"after":[{"value":"6","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"72d9734e9d33dccce2951f10954a67088fdc96ef","flag":"network.http.max-connections-per-server","source":"xul-mobile-js","action":"changed","before":[{"value":"1","type":"int","kind":"pref"}],"after":[{"value":"4","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"72d9734e9d33dccce2951f10954a67088fdc96ef","flag":"network.http.max-persistent-connections-per-proxy","source":"xul-mobile-js","action":"changed","before":[{"value":"1","type":"int","kind":"pref"}],"after":[{"value":"4","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"72d9734e9d33dccce2951f10954a67088fdc96ef","flag":"network.http.max-persistent-connections-per-server","source":"xul-mobile-js","action":"changed","before":[{"value":"1","type":"int","kind":"pref"}],"after":[{"value":"4","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"72d9734e9d33dccce2951f10954a67088fdc96ef","flag":"network.http.pipelining.maxrequests","source":"xul-mobile-js","action":"changed","before":[{"value":"2","type":"int","kind":"pref"}],"after":[{"value":"6","type":"int","kind":"pref"}],"changes":["value"]}
+  ]
+}

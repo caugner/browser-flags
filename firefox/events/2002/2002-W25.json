@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2002-W25",
+  "commits": [
+    {"sha":"6b547b11a8fb9810cf390bd1a087aec5d720fbc8","date":"2002-06-19T22:20:49Z","subject":"updating the user agent string, a=asa","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"6b547b11a8fb9810cf390bd1a087aec5d720fbc8","flag":"general.useragent.misc","source":"all-js","action":"changed","before":[{"value":"\"rv:1.1a\"","type":"string","kind":"pref"}],"after":[{"value":"\"rv:1.1a+\"","type":"string","kind":"pref"}],"changes":["value"]}
+  ]
+}

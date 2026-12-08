@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2012-W04",
+  "commits": [
+    {"sha":"344b916af61fd1fa6730bffe4e88341c759b7670","date":"2012-01-25T00:31:33Z","subject":"Bug 719309 - Hook up touch events pref and disable them for now. r=mfinkle","bugs":[719309],"version":"12.0a1","events":3},
+    {"sha":"41be4171313ba2b3ab0a2d12d7d04e839fb887fd","date":"2012-01-25T22:31:30Z","subject":"Bug 682299 - Implement CORS support for the <video> tag. r=roc","bugs":[682299],"version":"12.0a1","events":1},
+    {"sha":"57cc2cd067b6020789352836be088c81f3800c1b","date":"2012-01-25T22:43:27Z","subject":"Bug 455553 - Part 3 - about:newtab integration; r=fryn,gavin","bugs":[455553],"version":"12.0a1","events":2},
+    {"sha":"a29ae58873d2e8f57e817478c59f35b051392978","date":"2012-01-25T22:43:27Z","subject":"Bug 455553 - Part 3 - about:newtab integration; r=fryn,gavin","bugs":[455553],"version":"12.0a1","events":2},
+    {"sha":"6dec0cabdde552482e6983f5efc71486ee471657","date":"2012-01-26T17:27:49Z","subject":"Backed out changeset 746adaa9c9da (bug 455553)","bugs":[455553],"version":"12.0a1","backout":true,"events":2},
+    {"sha":"51609e878ea573675d0a0c712f597b837d90f524","date":"2012-01-26T21:51:23Z","subject":"Bug 708774 - Always use fullscreen landscape keyboard in native Android fennec [r=mfinkle]","bugs":[708774],"version":"12.0a1","events":1},
+    {"sha":"c2e441db603c838dc030a181ac721394a4d2d5ff","date":"2012-01-27T04:07:15Z","subject":"Bug 721301 - Disable font inflation by default in XUL fennec [r=mfinkle]","bugs":[721301],"version":"12.0a1","events":1},
+    {"sha":"7fa17d94c38eae562a32fc4f5b7f25c197ea15dd","date":"2012-01-27T16:13:53Z","subject":"Bug 719607 - The HTML Tree Panel should NOT use the registerTools mechanism. r=rcampbell","bugs":[719607],"version":"13.0a1","events":1},
+    {"sha":"176d85d4418b11dfb29fdc3efec90735e2915850","date":"2012-01-28T06:04:54Z","subject":"Bug 701092 - Limit session restore attempts. r=mfinkle","bugs":[701092],"version":"12.0a1","events":2},
+    {"sha":"75f6d97bc968f5bfb15a0c8acedf8dd2a97ec2fd","date":"2012-01-28T13:48:00Z","subject":"Bug 696755: Open the inspector sidebar on inspect if previously active. r=rcampbell","bugs":[696755],"version":"13.0a1","events":2},
+    {"sha":"c7bda6e3321998be7d32416c04ebbf9f2943e877","date":"2012-01-29T04:16:26Z","subject":"Bug 720400 - Crash in nsPluginInstanceOwner::RemovePluginView @ mozilla::AndroidBridge::EnsureJNIThread [r=blassey]","bugs":[720400],"version":"12.0a1","events":1}
+  ],
+  "events": [
+    {"commit":"344b916af61fd1fa6730bffe4e88341c759b7670","flag":"dom.w3c_touch_events.enabled","source":"android-mobile-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"344b916af61fd1fa6730bffe4e88341c759b7670","flag":"dom.w3c_touch_events.safetyX","source":"android-mobile-js","action":"removed","before":[{"value":"5","type":"int","kind":"pref"}]},
+    {"commit":"344b916af61fd1fa6730bffe4e88341c759b7670","flag":"dom.w3c_touch_events.safetyY","source":"android-mobile-js","action":"removed","before":[{"value":"20","type":"int","kind":"pref"}]},
+    {"commit":"41be4171313ba2b3ab0a2d12d7d04e839fb887fd","flag":"media.enforce_same_site_origin","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"57cc2cd067b6020789352836be088c81f3800c1b","flag":"browser.newtab.url","source":"firefox-js","action":"added","after":[{"value":"\"about:blank\"","type":"string","kind":"pref"}]},
+    {"commit":"57cc2cd067b6020789352836be088c81f3800c1b","flag":"browser.newtabpage.enabled","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"a29ae58873d2e8f57e817478c59f35b051392978","flag":"browser.newtab.url","source":"firefox-js","action":"added","after":[{"value":"\"about:blank\"","type":"string","kind":"pref"}]},
+    {"commit":"a29ae58873d2e8f57e817478c59f35b051392978","flag":"browser.newtabpage.enabled","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"6dec0cabdde552482e6983f5efc71486ee471657","flag":"browser.newtab.url","source":"firefox-js","action":"removed","before":[{"value":"\"about:blank\"","type":"string","kind":"pref"}]},
+    {"commit":"6dec0cabdde552482e6983f5efc71486ee471657","flag":"browser.newtabpage.enabled","source":"firefox-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"51609e878ea573675d0a0c712f597b837d90f524","flag":"widget.ime.android.landscape_fullscreen","source":"android-mobile-js","action":"changed","before":[{"value":"-1","type":"int","kind":"pref"}],"after":[{"value":"1","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"c2e441db603c838dc030a181ac721394a4d2d5ff","flag":"font.size.inflation.minTwips","source":"xul-mobile-js","action":"changed","before":[{"value":"120","type":"int","kind":"pref"}],"after":[{"value":"0","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"7fa17d94c38eae562a32fc4f5b7f25c197ea15dd","flag":"devtools.inspector.htmlPanelOpen","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"176d85d4418b11dfb29fdc3efec90735e2915850","flag":"browser.sessionstore.max_resumed_crashes","source":"android-mobile-js","action":"added","after":[{"value":"1","type":"int","kind":"pref"}]},
+    {"commit":"176d85d4418b11dfb29fdc3efec90735e2915850","flag":"browser.sessionstore.recent_crashes","source":"android-mobile-js","action":"added","after":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"75f6d97bc968f5bfb15a0c8acedf8dd2a97ec2fd","flag":"devtools.inspector.activeSidebar","source":"firefox-js","action":"added","after":[{"value":"\"ruleview\"","type":"string","kind":"pref"}]},
+    {"commit":"75f6d97bc968f5bfb15a0c8acedf8dd2a97ec2fd","flag":"devtools.inspector.sidebarOpen","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"c7bda6e3321998be7d32416c04ebbf9f2943e877","flag":"plugin.disable","source":"xul-mobile-js","action":"changed","before":[{"when":"!(MOZ_PLATFORM_MAEMO == 6) && !defined(ANDROID)","value":"true","type":"bool","kind":"pref"},{"when":"!(MOZ_PLATFORM_MAEMO == 6) && defined(ANDROID)","value":"false","type":"bool","kind":"pref"},{"when":"MOZ_PLATFORM_MAEMO == 6","value":"false","type":"bool","kind":"pref"}],"after":[{"when":"!(MOZ_PLATFORM_MAEMO == 6) && !defined(ANDROID)","value":"true","type":"bool","kind":"pref"},{"when":"!(MOZ_PLATFORM_MAEMO == 6) && defined(ANDROID)","value":"true","type":"bool","kind":"pref"},{"when":"MOZ_PLATFORM_MAEMO == 6","value":"false","type":"bool","kind":"pref"}],"changes":["value"]}
+  ]
+}

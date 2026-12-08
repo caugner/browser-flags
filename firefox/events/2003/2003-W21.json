@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2003-W21",
+  "commits": [
+    {"sha":"a5afa6cb125dec2f8284ba110ccfd9552503e8f6","date":"2003-05-19T04:23:22Z","subject":"Remove MOZ_PHOENIX #ifdef in nsSecurityWarningDialogs.cpp; set default security dialog prefs in all.js instead.  Fixes bug 172091.  Affects firebird build only.","bugs":[172091],"events":5},
+    {"sha":"29b2e01016e2f2e40743e94ffbd21ca9e80eb33b","date":"2003-05-21T01:35:57Z","subject":"default smooth scrolling to off until it works better","bugs":[],"events":1},
+    {"sha":"5c7cbbbd0bb99299a954a09c3b74ad4cc65728e3","date":"2003-05-23T12:03:40Z","subject":"Landing bookmarks changes.","bugs":[],"events":3},
+    {"sha":"59456328236f5d49fb5cd88156bdd9ad9a4cc2f4","date":"2003-05-24T02:40:08Z","subject":"Bug 193730: fix typo in \"pref\" name \"intl.menuitems.alwaysappendaccesskeys\" (access, not acces). Patch by mc <[email]>, r=sr=jag","bugs":[193730],"events":2}
+  ],
+  "events": [
+    {"commit":"a5afa6cb125dec2f8284ba110ccfd9552503e8f6","flag":"security.warn_entering_secure","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"a5afa6cb125dec2f8284ba110ccfd9552503e8f6","flag":"security.warn_entering_weak","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"a5afa6cb125dec2f8284ba110ccfd9552503e8f6","flag":"security.warn_leaving_secure","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"a5afa6cb125dec2f8284ba110ccfd9552503e8f6","flag":"security.warn_submit_insecure","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"a5afa6cb125dec2f8284ba110ccfd9552503e8f6","flag":"security.warn_viewing_mixed","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"29b2e01016e2f2e40743e94ffbd21ca9e80eb33b","flag":"general.smoothScroll","source":"firefox-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"5c7cbbbd0bb99299a954a09c3b74ad4cc65728e3","flag":"browser.bookmarks.confirm_sorting","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"5c7cbbbd0bb99299a954a09c3b74ad4cc65728e3","flag":"browser.bookmarks.sort.direction","source":"all-js","action":"removed","before":[{"value":"\"descending\"","type":"string","kind":"pref"}]},
+    {"commit":"5c7cbbbd0bb99299a954a09c3b74ad4cc65728e3","flag":"browser.bookmarks.sort.resource","source":"all-js","action":"removed","before":[{"value":"\"rdf:http://home.netscape.com/NC-rdf#Name\"","type":"string","kind":"pref"}]},
+    {"commit":"59456328236f5d49fb5cd88156bdd9ad9a4cc2f4","flag":"intl.menuitems.alwaysappendacceskeys","source":"all-js","action":"removed","before":[{"value":"\"chrome://navigator/locale/navigator.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"59456328236f5d49fb5cd88156bdd9ad9a4cc2f4","flag":"intl.menuitems.alwaysappendaccesskeys","source":"all-js","action":"added","after":[{"value":"\"chrome://navigator/locale/navigator.properties\"","type":"string","kind":"pref"}]}
+  ]
+}

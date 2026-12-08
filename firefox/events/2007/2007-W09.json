@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2007-W09",
+  "commits": [
+    {"sha":"e598da576d76779a6865cb4be52820383240b17b","date":"2007-03-02T05:07:30Z","subject":"Bug 347276 - Remove searchconfig.properties and other unused prefs, r=gavin","bugs":[347276],"version":"3.0a3pre","events":5},
+    {"sha":"ba246ecd59058b18b6e50d22d45f7458c2673789","date":"2007-03-04T20:44:22Z","subject":"Bug 360493: add filters to password manager to also match on actionURL, patch by [email], r=mano, sr=dveditz","bugs":[360493],"version":"3.0a3pre","events":1}
+  ],
+  "events": [
+    {"commit":"e598da576d76779a6865cb4be52820383240b17b","flag":"browser.search.order.Yahoo","source":"firefox-js","action":"removed","before":[{"value":"\"chrome://branding/content/searchconfig.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"e598da576d76779a6865cb4be52820383240b17b","flag":"browser.search.order.Yahoo.1","source":"firefox-js","action":"removed","before":[{"value":"\"chrome://branding/content/searchconfig.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"e598da576d76779a6865cb4be52820383240b17b","flag":"browser.search.order.Yahoo.2","source":"firefox-js","action":"removed","before":[{"value":"\"chrome://branding/content/searchconfig.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"e598da576d76779a6865cb4be52820383240b17b","flag":"browser.search.param.Google.1.custom","source":"firefox-js","action":"removed","before":[{"value":"\"chrome://branding/content/searchconfig.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"e598da576d76779a6865cb4be52820383240b17b","flag":"browser.search.param.Google.1.default","source":"firefox-js","action":"removed","before":[{"value":"\"chrome://branding/content/searchconfig.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"ba246ecd59058b18b6e50d22d45f7458c2673789","flag":"signon.SignonFileName2","source":"firefox-js","action":"added","after":[{"value":"\"signons2.txt\"","type":"string","kind":"pref"}]}
+  ]
+}

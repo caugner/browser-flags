@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2008-W27",
+  "commits": [
+    {"sha":"0ddacf6949134f668ebf6baebaa12ac2539a69ac","date":"2008-07-02T10:30:12Z","subject":"Bug 424626 – (linux) Firefox is put into offline mode on startup when NetworkManager is running but not controlling the active network interface. - unhide pref [r=gavin(irc)]","bugs":[424626],"version":"3.1a1pre","events":1},
+    {"sha":"469210b210640c9d254a2bde690c5581b6b181ba","date":"2008-07-02T16:36:41Z","subject":"Bug 439340: set cachemax on OS/2, too, so that the desktop stays responsive,","bugs":[439340],"version":"3.1a1pre","events":1}
+  ],
+  "events": [
+    {"commit":"0ddacf6949134f668ebf6baebaa12ac2539a69ac","flag":"toolkit.networkmanager.disable","source":"all-js","action":"added","after":[{"when":"!defined(XP_MACOSX) && defined(XP_UNIX)","value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"469210b210640c9d254a2bde690c5581b6b181ba","flag":"urlclassifier.updatecachemax","source":"firefox-js","action":"changed","before":[{"when":"defined(MOZ_SAFE_BROWSING) && !defined(MOZ_WIDGET_GTK2)","value":"-1","type":"int","kind":"pref"},{"when":"defined(MOZ_SAFE_BROWSING) && defined(MOZ_WIDGET_GTK2)","value":"104857600","type":"int","kind":"pref"}],"after":[{"when":"defined(MOZ_SAFE_BROWSING) && !defined(RESTRICT_CACHEMAX)","value":"-1","type":"int","kind":"pref"},{"when":"defined(MOZ_SAFE_BROWSING) && defined(RESTRICT_CACHEMAX)","value":"104857600","type":"int","kind":"pref"}],"changes":["condition"]}
+  ]
+}

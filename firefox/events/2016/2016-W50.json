@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2016-W50",
+  "commits": [
+    {"sha":"034d46d20f2300117188a8909dda22b088823c01","date":"2016-12-14T13:16:21Z","subject":"Bug 1286716 - Implement plane splitting (for OpenGL backend) r=mattwoodrow","bugs":[1286716],"version":"53.0a1","events":1},
+    {"sha":"ee7fdb41ef4de19ecf3baa7dbd28c328fab27bf2","date":"2016-12-14T19:31:20Z","subject":"Bug 1321412 - Add support for partial prerendering to ShouldPrerenderTransformedContent(). r=mattwoodrow","bugs":[1321412],"version":"53.0a1","events":1},
+    {"sha":"287f6ad312c080668f832059863de13b2d45fa42","date":"2016-12-15T04:39:26Z","subject":"Bug 1321408 - Pre: Remove all references to Marionette from b2g. r=ato","bugs":[1321408],"version":"53.0a1","events":3},
+    {"sha":"79fb3d34891dae759f4779a26bf11df5c055ed01","date":"2016-12-15T15:40:50Z","subject":"Bug 1322720 - don't show the homepage on firstrun if a pref is flipped, r=dao","bugs":[1322720],"version":"53.0a1","events":1},
+    {"sha":"0a3647f201cf151eca6e192f9308e509aeb8c0f3","date":"2016-12-15T23:53:50Z","subject":"Bug 1322565 - Remove gecko.handlerService.allowRegisterFromDifferentHost. r=gijs","bugs":[1322565],"version":"53.0a1","events":1},
+    {"sha":"2775f5da7087c1238727355ae4ff12a86dc4a2e9","date":"2016-12-15T23:53:50Z","subject":"Bug 1322565 - Remove gecko.handlerService.allowRegisterFromDifferentHost pref, r=gijs","bugs":[1322565],"version":"53.0a1","events":1},
+    {"sha":"8a9271d13f885504db56da7bb73af89242b6f803","date":"2016-12-16T02:42:00Z","subject":"Bug 1312243 - Block authentication dialog pop-ups by cancling 3 of them in a row, r=Dolske+mcmanus","bugs":[1312243],"version":"53.0a1","events":1},
+    {"sha":"9938c50d6d297221e5319b641bba3a632d77e284","date":"2016-12-16T03:53:29Z","subject":"Bug 1247229 - Turn on layout.css.clip-path-shapes.enabled on all releases. r=dholbert","bugs":[1247229],"version":"54.0a1","events":1},
+    {"sha":"ba01f4d72f8e75e8366d639e6b362842db0b4c2f","date":"2016-12-16T05:42:59Z","subject":"Bug 1323856 - Set v4 gethashURL to empty to avoid accidentally rolling out v4 hash completion. r=francois","bugs":[1323856],"version":"53.0a1","events":1},
+    {"sha":"493296df1761471f5f1a7c9a366e7e2d77e49c74","date":"2016-12-16T06:26:46Z","subject":"Bug 1322622 - Make form autofill handler a frame script and load from bootstrap.js. r=steveck","bugs":[1322622],"version":"53.0a1","events":1},
+    {"sha":"f6777acf5ed1cf832bca7b94cc4114b45f001ba7","date":"2016-12-16T07:50:17Z","subject":"Bug 1322736 part.4 Remove pref to enable BeforeAfterKeyboardEvent and permission to allow to handle the event r=smaug","bugs":[1322736],"version":"53.0a1","events":2},
+    {"sha":"0ed71444624f770095b1139bb7a2627dd921e4bc","date":"2016-12-16T15:41:22Z","subject":"Backed out changeset a6e2d96c1274 (bug 1322565) for eslint failure","bugs":[1322565],"version":"53.0a1","backout":true,"events":1},
+    {"sha":"b871970b79560bc77c41c4f5786f9448e60d90b9","date":"2016-12-16T16:02:04Z","subject":"Bug 1322729 - Have gfxContext always use DrawTarget::PushLayer/PopLayer. r=lsalzman","bugs":[1322729],"version":"53.0a1","events":1},
+    {"sha":"de3fea26932e9f809a08de64060b1bf4ad2811d1","date":"2016-12-16T16:34:42Z","subject":"Bug 1306470 - Create a services client for augmenting the PKP preload list between releases. r=leplatrem","bugs":[1306470],"version":"53.0a1","events":4},
+    {"sha":"4ab9ffd3481487588219998d50dbcf1de0e6c125","date":"2016-12-17T01:33:02Z","subject":"Bug 1324117 - Enable APZ scrollbar dragging on Nightly r=botond","bugs":[1324117],"version":"53.0a1","events":1},
+    {"sha":"6f58d16ce5ca260750ae3c44ba01ecc73fbc9c69","date":"2016-12-17T09:46:52Z","subject":"Bug 1323338 - Update IDN tables. r=smontagu","bugs":[1323338],"version":"53.0a1","events":1},
+    {"sha":"b60b8f6faed42fd374130001fc0623389901f115","date":"2016-12-17T20:56:33Z","subject":"Backed out changeset 3ae78eda5a0c (bug 1321865) for bug 1324209.","bugs":[1321865,1324209],"version":"53.0a1","backout":true,"events":1}
+  ],
+  "events": [
+    {"commit":"034d46d20f2300117188a8909dda22b088823c01","flag":"layers.geometry.opengl.enabled","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"ee7fdb41ef4de19ecf3baa7dbd28c328fab27bf2","flag":"layout.animation.prerender.partial","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"287f6ad312c080668f832059863de13b2d45fa42","flag":"marionette.defaultPrefs.enabled","source":"b2g-js","action":"removed","before":[{"when":"defined(ENABLE_MARIONETTE)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"287f6ad312c080668f832059863de13b2d45fa42","flag":"marionette.defaultPrefs.port","source":"b2g-js","action":"removed","before":[{"when":"defined(ENABLE_MARIONETTE)","value":"2828","type":"int","kind":"pref"}]},
+    {"commit":"287f6ad312c080668f832059863de13b2d45fa42","flag":"marionette.force-local","source":"b2g-js","action":"removed","before":[{"when":"defined(ENABLE_MARIONETTE) && !defined(MOZ_WIDGET_GONK)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"79fb3d34891dae759f4779a26bf11df5c055ed01","flag":"browser.startup.firstrunSkipsHomepage","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"0a3647f201cf151eca6e192f9308e509aeb8c0f3","flag":"gecko.handlerService.allowRegisterFromDifferentHost","source":"firefox-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"2775f5da7087c1238727355ae4ff12a86dc4a2e9","flag":"gecko.handlerService.allowRegisterFromDifferentHost","source":"firefox-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"8a9271d13f885504db56da7bb73af89242b6f803","flag":"prompts.authentication_dialog_abuse_limit","source":"all-js","action":"added","after":[{"value":"3","type":"int","kind":"pref"}]},
+    {"commit":"9938c50d6d297221e5319b641bba3a632d77e284","flag":"layout.css.clip-path-shapes.enabled","source":"all-js","action":"changed","before":[{"when":"!defined(RELEASE_OR_BETA)","value":"true","type":"bool","kind":"pref"},{"when":"defined(RELEASE_OR_BETA)","value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"ba01f4d72f8e75e8366d639e6b362842db0b4c2f","flag":"browser.safebrowsing.provider.google4.gethashURL","source":"all-js","action":"changed","before":[{"value":"\"https://safebrowsing.googleapis.com/v4/fullHashes:find?$ct=application/x-protobuf&key=%GOOGLE_API_KEY%\"","type":"string","kind":"pref"}],"after":[{"value":"\"\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"493296df1761471f5f1a7c9a366e7e2d77e49c74","flag":"browser.formautofill.enabled","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"f6777acf5ed1cf832bca7b94cc4114b45f001ba7","flag":"dom.beforeAfterKeyboardEvent.enabled","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"f6777acf5ed1cf832bca7b94cc4114b45f001ba7","flag":"dom.beforeAfterKeyboardEvent.enabled","source":"b2g-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"0ed71444624f770095b1139bb7a2627dd921e4bc","flag":"gecko.handlerService.allowRegisterFromDifferentHost","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"b871970b79560bc77c41c4f5786f9448e60d90b9","flag":"gfx.content.use-native-pushlayer","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"},{"when":"defined(MOZ_X11)","value":"true","type":"bool","kind":"pref"},{"when":"defined(XP_WIN)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"de3fea26932e9f809a08de64060b1bf4ad2811d1","flag":"services.blocklist.pinning.bucket","source":"all-js","action":"added","after":[{"value":"\"pinning\"","type":"string","kind":"pref"}]},
+    {"commit":"de3fea26932e9f809a08de64060b1bf4ad2811d1","flag":"services.blocklist.pinning.checked","source":"all-js","action":"added","after":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"de3fea26932e9f809a08de64060b1bf4ad2811d1","flag":"services.blocklist.pinning.collection","source":"all-js","action":"added","after":[{"value":"\"pins\"","type":"string","kind":"pref"}]},
+    {"commit":"de3fea26932e9f809a08de64060b1bf4ad2811d1","flag":"services.blocklist.pinning.enabled","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"4ab9ffd3481487588219998d50dbcf1de0e6c125","flag":"apz.drag.enabled","source":"all-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"when":"!defined(NIGHTLY_BUILD)","value":"false","type":"bool","kind":"pref"},{"when":"defined(NIGHTLY_BUILD)","value":"true","type":"bool","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"6f58d16ce5ca260750ae3c44ba01ecc73fbc9c69","flag":"network.IDN.blacklist_chars","source":"all-js","action":"changed","before":[{"value":"\"  ¼½¾ǃː̷̸։׃״؉؊٪۔܁܂܃܄ᅟᅠ᜵           ​‎‏․‧  ‪‫‬‭‮ ‹›⁁⁄⁒ ⅓⅔⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞⅟∕∶⎮╱⧶⧸⫻⫽⿰⿱⿲⿳⿴⿵⿶⿷⿸⿹⿺⿻　。〔〕〳ㅤ㈝㈞㎮㎯㏆㏟꞉︔︕︿﹝﹞﻿．／｡ﾠ￹￺￻￼�\"","type":"string","kind":"pref"}],"after":[{"value":"\"  ¼½¾ǃː̷̸։׃״؉؊٪۔܁܂܃܄ᅟᅠ᜵           ​‎‏‐․‧  ‪‫‬‭‮ ‹›⁁⁄⁒ ⅓⅔⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞⅟∕∶⎮╱⧶⧸⫻⫽⿰⿱⿲⿳⿴⿵⿶⿷⿸⿹⿺⿻　。〔〕〳ㅤ㈝㈞㎮㎯㏆㏟꞉︔︕︿﹝﹞﻿．／｡ﾠ￹￺￻￼�\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"b60b8f6faed42fd374130001fc0623389901f115","flag":"dom.IntersectionObserver.enabled","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2004-W50",
+  "commits": [
+    {"sha":"cbbdec2f3722f5145b0cbd79aa1e482d17b86608","date":"2004-12-07T04:53:07Z","subject":"Bug 273417 - Use the app id/version/buildid from nsXULAppAPI instead of using prefs r=darin a=ben","bugs":[273417],"version":"1.0+","events":3},
+    {"sha":"5755e4c7bc6f0328ccb61183995adb90652a6fc6","date":"2004-12-07T16:08:38Z","subject":"single window mode aviary branch merge. bug 172962, (265962, -266759)","bugs":[172962],"version":"1.0+","events":1},
+    {"sha":"17703335124416b8b9c7568ad6b848b7db35655b","date":"2004-12-07T16:08:57Z","subject":"single window mode aviary branch merge. bug 172962 r=jst,peterv","bugs":[172962],"version":"1.0+","events":6},
+    {"sha":"31e3d1b13830d60f3a8bd8a67feaeb00243c205f","date":"2004-12-09T19:01:35Z","subject":"Bug 186549: add a pref. that allows different windows to retain their own input locale settings","bugs":[186549],"version":"1.0+","events":1}
+  ],
+  "events": [
+    {"commit":"cbbdec2f3722f5145b0cbd79aa1e482d17b86608","flag":"app.build_id","source":"firefox-js","action":"removed","before":[{"value":"@BUILD_ID@","type":"expr","kind":"pref"}]},
+    {"commit":"cbbdec2f3722f5145b0cbd79aa1e482d17b86608","flag":"app.id","source":"firefox-js","action":"removed","before":[{"value":"\"{ec8030f7-c20a-464f-9b0e-13a3a9e97384}\"","type":"string","kind":"pref"}]},
+    {"commit":"cbbdec2f3722f5145b0cbd79aa1e482d17b86608","flag":"app.version","source":"firefox-js","action":"removed","before":[{"value":"@APP_VERSION@","type":"expr","kind":"pref"}]},
+    {"commit":"5755e4c7bc6f0328ccb61183995adb90652a6fc6","flag":"browser.tabs.showSingleWindowModePrefs","source":"firefox-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"17703335124416b8b9c7568ad6b848b7db35655b","flag":"browser.always_reuse_window","source":"all-js","action":"removed","before":[{"when":"defined(XP_MACOSX)","value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"17703335124416b8b9c7568ad6b848b7db35655b","flag":"browser.block.target_new_window","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"17703335124416b8b9c7568ad6b848b7db35655b","flag":"browser.link.open_external","source":"all-js","action":"added","after":[{"value":"1","type":"int","kind":"pref"}]},
+    {"commit":"17703335124416b8b9c7568ad6b848b7db35655b","flag":"browser.link.open_newwindow","source":"all-js","action":"added","after":[{"value":"2","type":"int","kind":"pref"}]},
+    {"commit":"17703335124416b8b9c7568ad6b848b7db35655b","flag":"browser.link.open_newwindow.restriction","source":"all-js","action":"added","after":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"17703335124416b8b9c7568ad6b848b7db35655b","flag":"browser.link.open_newwindow.ui","source":"all-js","action":"added","after":[{"value":"3","type":"int","kind":"pref"}]},
+    {"commit":"31e3d1b13830d60f3a8bd8a67feaeb00243c205f","flag":"intl.keyboard.per_window_layout","source":"all-js","action":"added","after":[{"when":"defined(XP_WIN)","value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

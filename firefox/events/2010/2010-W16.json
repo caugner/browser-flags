@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2010-W16",
+  "commits": [
+    {"sha":"e9c71df419ff1121622d9cc84004be7bcf8ba841","date":"2010-04-19T13:05:55Z","subject":"Bug 557814 - Add manual add-ons update back into Add-ons Manager [r=vingtetun]","bugs":[557814],"events":1},
+    {"sha":"994ade6effe04aa2535bc88251297d0c6de328a7","date":"2010-04-20T16:32:28Z","subject":"Bug 545869 - Remove small buffer #defines and use preferences. r=honza","bugs":[545869],"version":"3.7a5pre","events":2},
+    {"sha":"78c19ae81baecea98cc675b25645e4dec8126c6f","date":"2010-04-20T21:37:04Z","subject":"Bug 560591 - Improve network performance by changing the env variables r=mfinkle","bugs":[560591],"events":2},
+    {"sha":"f3db104105fcd25e5ae6c6849d6d7f2e398d54cb","date":"2010-04-21T17:29:00Z","subject":"Bug 560932 - increase the timeout for the plugin hang detector, we appear to be triggering it on slow machines which are functioning semi-normally, r=cjones a=rs for CLOSED TREE","bugs":[560932],"version":"3.7a5pre","events":1},
+    {"sha":"a9fe8446b1b678ec569ea7e8c824ee58ec311822","date":"2010-04-23T00:54:41Z","subject":"Bug 554979 - zoomin and zoomout should use better/nonlinear increments (missing part) [r=mfinkle]","bugs":[554979],"events":3}
+  ],
+  "events": [
+    {"commit":"e9c71df419ff1121622d9cc84004be7bcf8ba841","flag":"extensions.hideUpdateButton","source":"xul-mobile-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"994ade6effe04aa2535bc88251297d0c6de328a7","flag":"network.buffer.cache.count","source":"all-js","action":"added","after":[{"value":"24","type":"int","kind":"pref"}]},
+    {"commit":"994ade6effe04aa2535bc88251297d0c6de328a7","flag":"network.buffer.cache.size","source":"all-js","action":"added","after":[{"value":"4096","type":"int","kind":"pref"}]},
+    {"commit":"78c19ae81baecea98cc675b25645e4dec8126c6f","flag":"network.buffer.cache.count","source":"xul-mobile-js","action":"added","after":[{"value":"24","type":"int","kind":"pref"}]},
+    {"commit":"78c19ae81baecea98cc675b25645e4dec8126c6f","flag":"network.buffer.cache.size","source":"xul-mobile-js","action":"added","after":[{"value":"16384","type":"int","kind":"pref"}]},
+    {"commit":"f3db104105fcd25e5ae6c6849d6d7f2e398d54cb","flag":"dom.ipc.plugins.timeoutSecs","source":"all-js","action":"changed","before":[{"when":"!defined(DEBUG)","value":"10","type":"int","kind":"pref"},{"when":"defined(DEBUG)","value":"0","type":"int","kind":"pref"}],"after":[{"when":"!defined(DEBUG)","value":"30","type":"int","kind":"pref"},{"when":"defined(DEBUG)","value":"0","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"a9fe8446b1b678ec569ea7e8c824ee58ec311822","flag":"toolkit.zoomManager.zoomValues","source":"xul-mobile-js","action":"added","after":[{"value":"\".2,.3,.5,.67,.8,.9,1,1.1,1.2,1.33,1.5,1.7,2,2.4,3,4\"","type":"string","kind":"pref"}]},
+    {"commit":"a9fe8446b1b678ec569ea7e8c824ee58ec311822","flag":"zoom.maxPercent","source":"xul-mobile-js","action":"added","after":[{"value":"400","type":"int","kind":"pref"}]},
+    {"commit":"a9fe8446b1b678ec569ea7e8c824ee58ec311822","flag":"zoom.minPercent","source":"xul-mobile-js","action":"added","after":[{"value":"20","type":"int","kind":"pref"}]}
+  ]
+}

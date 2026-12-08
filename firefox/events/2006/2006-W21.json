@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2006-W21",
+  "commits": [
+    {"sha":"75a40cffacc1062e24aee191741c75853cd525f0","date":"2006-05-27T04:06:51Z","subject":"Bug 337873: Remove unused preference network.enablePad, patch by Jason Barnabe <[email]>, r=bzbarsky, sr=darin","bugs":[337873],"version":"3.0a1","events":1}
+  ],
+  "events": [
+    {"commit":"75a40cffacc1062e24aee191741c75853cd525f0","flag":"network.enablePad","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

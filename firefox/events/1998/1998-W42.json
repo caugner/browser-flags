@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "1998-W42",
+  "commits": [
+    {"sha":"5c52c33b5457660d718f31d0191c7f9f06a1dcb1","date":"1998-10-13T21:15:04Z","subject":"call me with questions","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"5c52c33b5457660d718f31d0191c7f9f06a1dcb1","flag":"network.dnsAttempt","source":"all-js","action":"added","after":[{"value":"0","type":"int","kind":"pref"}]}
+  ]
+}

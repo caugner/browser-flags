@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2001-W29",
+  "commits": [
+    {"sha":"640c0e3aa3e2f05daa49b63719c6324aa166df2e","date":"2001-07-19T03:16:51Z","subject":"Bug 91043 - document.write(ln) should be same-origin to prevent inserting content","bugs":[91043],"events":2},
+    {"sha":"36c40dbdee2edd7d4a49c1a7e881336400f7a792","date":"2001-07-19T04:02:49Z","subject":"Bug 90985 - add default size of scrollbar snap region.","bugs":[90985],"events":1}
+  ],
+  "events": [
+    {"commit":"640c0e3aa3e2f05daa49b63719c6324aa166df2e","flag":"capability.policy.default.HTMLDocument.write","source":"all-js","action":"removed","before":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"640c0e3aa3e2f05daa49b63719c6324aa166df2e","flag":"capability.policy.default.HTMLDocument.writeln","source":"all-js","action":"removed","before":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"36c40dbdee2edd7d4a49c1a7e881336400f7a792","flag":"slider.snapMultiplier","source":"all-js","action":"added","after":[{"value":"6","type":"int","kind":"pref"}]}
+  ]
+}

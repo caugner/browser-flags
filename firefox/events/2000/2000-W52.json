@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2000-W52",
+  "commits": [
+    {"sha":"34b98b05bfff190882129fc3808dbee2af5c5a2f","date":"2000-12-25T05:13:15Z","subject":"Fix 42732: open web location dialog should remember previous url and other clean-up. r=timeless sr=alecf","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"34b98b05bfff190882129fc3808dbee2af5c5a2f","flag":"general.open_location.last_url","source":"all-js","action":"added","after":[{"value":"\"\"","type":"string","kind":"pref"}]}
+  ]
+}

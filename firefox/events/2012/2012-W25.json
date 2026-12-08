@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2012-W25",
+  "commits": [
+    {"sha":"516fcfbd31d2e20a8c52893a268672679aa96d74","date":"2012-06-18T17:41:09Z","subject":"Bug 765470: Map \"magical\" debugging settings to prefs. r=gal","bugs":[765470],"version":"16.0a1","events":1},
+    {"sha":"f327f4e320d65832ebf6274a645819091d4e8159","date":"2012-06-19T23:19:13Z","subject":"Bug 761589 - Refactor accessibility.force_disabled to work on Mac too and make it tri-state. r=tbsaunde","bugs":[761589],"version":"16.0a1","events":2},
+    {"sha":"2b3f79f223f5f848e842a9644b815aeda8d5caaa","date":"2012-06-20T13:31:50Z","subject":"Use a preference setting to decide whether to bind to the loopback interface only, or all interfaces (Bug 764679); r=dcamp,mfinkle,jgriffin,vingtetun","bugs":[764679],"version":"16.0a1","events":1},
+    {"sha":"094596efd2fbdf4c7f18a0d624c1c07bf738c7a2","date":"2012-06-20T17:12:13Z","subject":"Bug 750686 - Implement style toolbar for Reader Mode (r=mfinkle)","bugs":[750686],"version":"16.0a1","events":3},
+    {"sha":"fb6d2a0a83057969c32c8f9bf295e2452bce9dc9","date":"2012-06-21T19:08:07Z","subject":"Bug 767073 - Disable clipboard.autocopy on Android. r=mbrubeck","bugs":[767073],"version":"16.0a1","events":1},
+    {"sha":"a9464fb31b2016b6cc028613c98aa49fb6322da4","date":"2012-06-22T07:37:49Z","subject":"Bug 749551 - Alarm API (Idl and dummy Dom). r=mounir sr=jonas","bugs":[749551],"version":"16.0a1","events":2},
+    {"sha":"8b2ce19c07b2a53d4714533f33a60992f6fac3dc","date":"2012-06-22T22:01:34Z","subject":"Bug 764869: implement a way for social providers to request that they be activated, r=jaws","bugs":[764869],"version":"17.0a1","events":2},
+    {"sha":"42cc75b123e0bc98372ba52a20ed1ebedecf61b6","date":"2012-06-23T12:32:54Z","subject":"Bug 764481 - Add a pref to enable/disable experimental form features. r=mounir","bugs":[764481],"version":"16.0a1","events":1},
+    {"sha":"de88538870ae8882dae1fe5ac75f87c4945c4a91","date":"2012-06-24T12:00:47Z","subject":"Bug 724055 - Create a really easy way to make new GCLI commands; r=dcamp","bugs":[724055],"version":"16.0a1","events":1}
+  ],
+  "events": [
+    {"commit":"516fcfbd31d2e20a8c52893a268672679aa96d74","flag":"b2g.keys.search.enabled","source":"b2g-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"f327f4e320d65832ebf6274a645819091d4e8159","flag":"accessibility.force_disabled","source":"all-js","action":"added","after":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"f327f4e320d65832ebf6274a645819091d4e8159","flag":"accessibility.win32.force_disabled","source":"all-js","action":"removed","before":[{"when":"!defined(XP_MACOSX)","value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"2b3f79f223f5f848e842a9644b815aeda8d5caaa","flag":"devtools.debugger.force-local","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"094596efd2fbdf4c7f18a0d624c1c07bf738c7a2","flag":"reader.color_scheme","source":"android-mobile-js","action":"added","after":[{"value":"\"light\"","type":"string","kind":"pref"}]},
+    {"commit":"094596efd2fbdf4c7f18a0d624c1c07bf738c7a2","flag":"reader.font_size","source":"android-mobile-js","action":"added","after":[{"value":"4","type":"int","kind":"pref"}]},
+    {"commit":"094596efd2fbdf4c7f18a0d624c1c07bf738c7a2","flag":"reader.margin_size","source":"android-mobile-js","action":"added","after":[{"value":"5","type":"int","kind":"pref"}]},
+    {"commit":"fb6d2a0a83057969c32c8f9bf295e2452bce9dc9","flag":"clipboard.autocopy","source":"all-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"},{"when":"!defined(ANDROID) && !defined(XP_MACOSX) && defined(XP_UNIX)","value":"true","type":"bool","kind":"pref"},{"when":"defined(ANDROID)","value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"},{"when":"!defined(ANDROID) && !defined(XP_MACOSX) && defined(XP_UNIX)","value":"true","type":"bool","kind":"pref"}],"changes":["condition"]},
+    {"commit":"a9464fb31b2016b6cc028613c98aa49fb6322da4","flag":"dom.mozAlarms.enabled","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"a9464fb31b2016b6cc028613c98aa49fb6322da4","flag":"dom.mozAlarms.enabled","source":"b2g-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"8b2ce19c07b2a53d4714533f33a60992f6fac3dc","flag":"browser.social.whitelist","source":"firefox-js","action":"added","after":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"8b2ce19c07b2a53d4714533f33a60992f6fac3dc","flag":"social.active","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"42cc75b123e0bc98372ba52a20ed1ebedecf61b6","flag":"dom.experimental_forms","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"de88538870ae8882dae1fe5ac75f87c4945c4a91","flag":"devtools.commands.dir","source":"firefox-js","action":"added","after":[{"value":"\"\"","type":"string","kind":"pref"}]}
+  ]
+}

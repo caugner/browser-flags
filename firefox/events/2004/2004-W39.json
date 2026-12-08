@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2004-W39",
+  "commits": [
+    {"sha":"c39b3434cd8c1fd243b8e3d2a880c6c7c4a36618","date":"2004-09-21T20:19:48Z","subject":"Merge bug 246014 from the aviary branch, splitting nsIXULChromeRegistry into a separate piece for seamonkey-only methods. Original Firefox patch r=bryner sr=ben seamonkey merge r+sr=jst","bugs":[246014],"version":"0.9.1+","events":3},
+    {"sha":"3670a919a061904e93acc2fc51a7e202e36823e5","date":"2004-09-24T18:39:33Z","subject":"Followup for the checkin from bug 246014, this mixed the @substitution@ and #expand syntax badly, and needed an update to brower/app/Makefile.in from another bug.","bugs":[246014],"version":"0.9.1+","events":3}
+  ],
+  "events": [
+    {"commit":"c39b3434cd8c1fd243b8e3d2a880c6c7c4a36618","flag":"general.skins.selectedSkin","source":"firefox-js","action":"added","after":[{"value":"\"classic/1.0\"","type":"string","kind":"pref"}]},
+    {"commit":"c39b3434cd8c1fd243b8e3d2a880c6c7c4a36618","flag":"general.useragent.contentlocale","source":"firefox-js","action":"removed","before":[{"value":"\"chrome://browser-region/locale/region.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"c39b3434cd8c1fd243b8e3d2a880c6c7c4a36618","flag":"general.useragent.locale","source":"firefox-js","action":"changed","before":[{"value":"\"chrome://global/locale/intl.properties\"","type":"string","kind":"pref"}],"after":[{"value":"\"@AB_CD@\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"3670a919a061904e93acc2fc51a7e202e36823e5","flag":"app.build_id","source":"firefox-js","action":"changed","before":[{"value":"__BUILD_ID__","type":"expr","kind":"pref"}],"after":[{"value":"@BUILD_ID@","type":"expr","kind":"pref"}],"changes":["value"]},
+    {"commit":"3670a919a061904e93acc2fc51a7e202e36823e5","flag":"app.version","source":"firefox-js","action":"changed","before":[{"value":"__APP_VERSION__","type":"expr","kind":"pref"}],"after":[{"value":"@APP_VERSION@","type":"expr","kind":"pref"}],"changes":["value"]},
+    {"commit":"3670a919a061904e93acc2fc51a7e202e36823e5","flag":"general.useragent.vendorSub","source":"firefox-js","action":"changed","before":[{"value":"__APP_VERSION__","type":"expr","kind":"pref"}],"after":[{"value":"@APP_VERSION@","type":"expr","kind":"pref"}],"changes":["value"]}
+  ]
+}

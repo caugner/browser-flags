@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2002-W06",
+  "commits": [
+    {"sha":"58cafe9af8f55675c7e3baacddccde6ce518c138","date":"2002-02-08T01:36:56Z","subject":"bug 124065, add pref to ignore autocomplete, c=thieleke, r=morse, sr=alecf","bugs":[124065],"events":1},
+    {"sha":"8e40c6b38192992e43f1fb5af0514d5098003cda","date":"2002-02-08T22:40:36Z","subject":"Bug 122317 - make document.write and document.writeln callable cross-host.","bugs":[122317],"events":2}
+  ],
+  "events": [
+    {"commit":"58cafe9af8f55675c7e3baacddccde6ce518c138","flag":"wallet.crypto.autocompleteoverride","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"8e40c6b38192992e43f1fb5af0514d5098003cda","flag":"capability.policy.default.HTMLDocument.write","source":"all-js","action":"added","after":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"8e40c6b38192992e43f1fb5af0514d5098003cda","flag":"capability.policy.default.HTMLDocument.writeln","source":"all-js","action":"added","after":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]}
+  ]
+}

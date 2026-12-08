@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2000-W51",
+  "commits": [
+    {"sha":"fe47c2380dfb499285e1544247183e6f494ed66d","date":"2000-12-18T21:46:54Z","subject":"Fix 58141: turn on internet keywords by default. r=doron sr=alecf","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"fe47c2380dfb499285e1544247183e6f494ed66d","flag":"keyword.enabled","source":"all-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]}
+  ]
+}

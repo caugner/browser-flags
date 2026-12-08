@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2013-W41",
+  "commits": [
+    {"sha":"8785e29499bf45f648b502d100a699cbd2c63b6e","date":"2013-10-08T21:00:48Z","subject":"Bug 922338: update link to phishing protection info in Firefox, r=dao,wesj,mbrubeck,fabrice","bugs":[922338],"version":"27.0a1","events":3},
+    {"sha":"e6cc8b5c937d00412b5807d3c1e9e1dba41ce2c8","date":"2013-10-09T05:52:38Z","subject":"Bug 922193 - Add VariablesView as manifest editor in App Manager. r=paul","bugs":[922193],"version":"27.0a1","events":1},
+    {"sha":"2251efde7c9d5322e3a291c68b3797dce48d7c51","date":"2013-10-10T00:21:49Z","subject":"bug 950768 - http/2-draft08 pref off r=hurley r=mcmanus","bugs":[950768],"version":"29.0a1","events":3},
+    {"sha":"e7d4fbba43cf613d07ae063d45ce47211fd81720","date":"2013-10-10T00:48:40Z","subject":"Bug 717490 - Remove support for importing logins from legacy signons.txt format, as well as base64 conversion. r=mattn","bugs":[717490],"version":"27.0a1","events":5},
+    {"sha":"8962f9dddd40574d89be86358e8a63003969d970","date":"2013-10-11T20:52:50Z","subject":"Bug 925073 - Create a pref to enable/disable pretty printing in the UI; r=vporof","bugs":[925073],"version":"27.0a1","events":1},
+    {"sha":"0ec4a1f1399e7a978c18d26280dae2fa03ba5047","date":"2013-10-12T17:59:50Z","subject":"Bug 698437 - Allow spatial navigation with directional controller. r=kats","bugs":[698437],"version":"27.0a1","events":2},
+    {"sha":"4a47e564ece81b93bba9117959ede7c3a1287a57","date":"2013-10-13T01:44:50Z","subject":"Bug 881935 - Part 2: Device configuration for max-fs and max-fr. r=derf","bugs":[881935],"version":"27.0a1","events":2}
+  ],
+  "events": [
+    {"commit":"8785e29499bf45f648b502d100a699cbd2c63b6e","flag":"browser.safebrowsing.warning.infoURL","source":"android-mobile-js","action":"removed","before":[{"when":"defined(MOZ_SAFE_BROWSING)","value":"\"http://www.mozilla.com/%LOCALE%/firefox/phishing-protection/\"","type":"string","kind":"pref"}]},
+    {"commit":"8785e29499bf45f648b502d100a699cbd2c63b6e","flag":"browser.safebrowsing.warning.infoURL","source":"b2g-js","action":"removed","before":[{"when":"defined(MOZ_SAFE_BROWSING)","value":"\"http://www.mozilla.com/%LOCALE%/%APP%/phishing-protection/\"","type":"string","kind":"pref"}]},
+    {"commit":"8785e29499bf45f648b502d100a699cbd2c63b6e","flag":"browser.safebrowsing.warning.infoURL","source":"firefox-js","action":"removed","before":[{"when":"defined(MOZ_SAFE_BROWSING)","value":"\"https://www.mozilla.org/%LOCALE%/firefox/phishing-protection/\"","type":"string","kind":"pref"}]},
+    {"commit":"e6cc8b5c937d00412b5807d3c1e9e1dba41ce2c8","flag":"devtools.appmanager.manifestEditor.enabled","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"2251efde7c9d5322e3a291c68b3797dce48d7c51","flag":"network.http.spdy.enabled.http2draft","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"2251efde7c9d5322e3a291c68b3797dce48d7c51","flag":"network.http.spdy.enforce-tls-profile","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"2251efde7c9d5322e3a291c68b3797dce48d7c51","flag":"network.http.spdy.push-allowance","source":"all-js","action":"changed","before":[{"value":"65536","type":"int","kind":"pref"}],"after":[{"value":"131072","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"e7d4fbba43cf613d07ae063d45ce47211fd81720","flag":"signon.SignonFileName","source":"all-js","action":"removed","before":[{"value":"\"signons.txt\"","type":"string","kind":"pref"}]},
+    {"commit":"e7d4fbba43cf613d07ae063d45ce47211fd81720","flag":"signon.SignonFileName","source":"android-mobile-js","action":"removed","before":[{"value":"\"signons.txt\"","type":"string","kind":"pref"}]},
+    {"commit":"e7d4fbba43cf613d07ae063d45ce47211fd81720","flag":"signon.SignonFileName","source":"b2g-js","action":"removed","before":[{"value":"\"signons.txt\"","type":"string","kind":"pref"}]},
+    {"commit":"e7d4fbba43cf613d07ae063d45ce47211fd81720","flag":"signon.SignonFileName2","source":"all-js","action":"removed","before":[{"value":"\"signons2.txt\"","type":"string","kind":"pref"}]},
+    {"commit":"e7d4fbba43cf613d07ae063d45ce47211fd81720","flag":"signon.SignonFileName3","source":"all-js","action":"removed","before":[{"value":"\"signons3.txt\"","type":"string","kind":"pref"}]},
+    {"commit":"8962f9dddd40574d89be86358e8a63003969d970","flag":"devtools.debugger.pretty-print-enabled","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"0ec4a1f1399e7a978c18d26280dae2fa03ba5047","flag":"snav.enabled","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"0ec4a1f1399e7a978c18d26280dae2fa03ba5047","flag":"snav.enabled","source":"android-mobile-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"4a47e564ece81b93bba9117959ede7c3a1287a57","flag":"media.navigator.video.max_fr","source":"all-js","action":"added","after":[{"when":"defined(MOZ_WEBRTC)","value":"0","type":"int","kind":"pref"}]},
+    {"commit":"4a47e564ece81b93bba9117959ede7c3a1287a57","flag":"media.navigator.video.max_fs","source":"all-js","action":"added","after":[{"when":"defined(MOZ_WEBRTC)","value":"0","type":"int","kind":"pref"}]}
+  ]
+}

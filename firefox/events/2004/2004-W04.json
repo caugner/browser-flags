@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2004-W04",
+  "commits": [
+    {"sha":"a15a5af83003bd7a4759bba1af2571de9be99780","date":"2004-01-23T05:00:13Z","subject":"Re-landing prefs from bug 178910 that were accidentally removed in bug 224578 due to merge conflicts. r=Sergei Dolgov","bugs":[178910,224578],"version":"0.8.0+","events":4}
+  ],
+  "events": [
+    {"commit":"a15a5af83003bd7a4759bba1af2571de9be99780","flag":"browser.download.dir","source":"all-js","action":"added","after":[{"when":"XP_BEOS","value":"\"/boot/home/Downloads\"","type":"string","kind":"pref"}]},
+    {"commit":"a15a5af83003bd7a4759bba1af2571de9be99780","flag":"ui.key.accelKey","source":"all-js","action":"changed","before":[{"value":"17","type":"int","kind":"pref"},{"when":"defined(XP_MACOSX)","value":"224","type":"int","kind":"pref"}],"after":[{"value":"17","type":"int","kind":"pref"},{"when":"XP_BEOS","value":"18","type":"int","kind":"pref"},{"when":"defined(XP_MACOSX)","value":"224","type":"int","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"a15a5af83003bd7a4759bba1af2571de9be99780","flag":"ui.key.generalAccessKey","source":"all-js","action":"changed","before":[{"value":"18","type":"int","kind":"pref"},{"when":"defined(XP_MACOSX)","value":"17","type":"int","kind":"pref"}],"after":[{"value":"18","type":"int","kind":"pref"},{"when":"XP_BEOS","value":"17","type":"int","kind":"pref"},{"when":"defined(XP_MACOSX)","value":"17","type":"int","kind":"pref"}],"changes":["condition"]},
+    {"commit":"a15a5af83003bd7a4759bba1af2571de9be99780","flag":"ui.key.menuAccessKey","source":"all-js","action":"changed","before":[{"value":"18","type":"int","kind":"pref"},{"when":"defined(XP_MACOSX)","value":"0","type":"int","kind":"pref"}],"after":[{"value":"18","type":"int","kind":"pref"},{"when":"XP_BEOS","value":"17","type":"int","kind":"pref"},{"when":"defined(XP_MACOSX)","value":"0","type":"int","kind":"pref"}],"changes":["condition","value"]}
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2003-W10",
+  "commits": [
+    {"sha":"e4bbabee61980f62703ca84d6296a42a45530f86","date":"2003-03-03T06:41:51Z","subject":"some cleanup","bugs":[],"events":3},
+    {"sha":"180abf337ba2e9127deaa3384137af431f6861fa","date":"2003-03-04T13:56:36Z","subject":"#192355","bugs":[],"events":6},
+    {"sha":"594f15b6bfd4c145e9590e86d23fb2ed31c45ec4","date":"2003-03-05T01:34:34Z","subject":"192193 - preload popup blocking whitelist. r=danm, sr=jag","bugs":[],"events":1},
+    {"sha":"bf3cc3eaadc86a8c03e4d3774a55c174ed706ac9","date":"2003-03-05T13:30:24Z","subject":"Bug 116441 [clickSelectsAll] should not trigger if click is after end of URL r=jag sr=bz","bugs":[116441],"events":1}
+  ],
+  "events": [
+    {"commit":"e4bbabee61980f62703ca84d6296a42a45530f86","flag":"network.image.enable","source":"firefox-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"e4bbabee61980f62703ca84d6296a42a45530f86","flag":"network.image.enableForOriginatingWebsiteOnly","source":"firefox-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"e4bbabee61980f62703ca84d6296a42a45530f86","flag":"network.image.imageBehavior","source":"firefox-js","action":"added","after":[{"value":"0","type":"int","kind":"user_pref"}]},
+    {"commit":"180abf337ba2e9127deaa3384137af431f6861fa","flag":"capability.policy.allowclipboard.Clipboard.cutcopy","source":"all-js","action":"added","after":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"180abf337ba2e9127deaa3384137af431f6861fa","flag":"capability.policy.allowclipboard.Clipboard.paste","source":"all-js","action":"added","after":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"180abf337ba2e9127deaa3384137af431f6861fa","flag":"capability.policy.allowclipboard.sites","source":"all-js","action":"added","after":[{"value":"\"http://www.mozilla.org\"","type":"string","kind":"pref"}]},
+    {"commit":"180abf337ba2e9127deaa3384137af431f6861fa","flag":"capability.policy.default.Clipboard.cutcopy","source":"all-js","action":"added","after":[{"value":"\"noAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"180abf337ba2e9127deaa3384137af431f6861fa","flag":"capability.policy.default.Clipboard.paste","source":"all-js","action":"added","after":[{"value":"\"noAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"180abf337ba2e9127deaa3384137af431f6861fa","flag":"capability.policy.default_policynames","source":"all-js","action":"changed","before":[{"value":"\"mailnews\"","type":"string","kind":"pref"}],"after":[{"value":"\"mailnews allowclipboard\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"594f15b6bfd4c145e9590e86d23fb2ed31c45ec4","flag":"privacy.popups.prefill_whitelist","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"bf3cc3eaadc86a8c03e4d3774a55c174ed706ac9","flag":"browser.urlbar.clickAtEndSelects","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

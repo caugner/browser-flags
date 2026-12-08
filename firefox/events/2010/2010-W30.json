@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2010-W30",
+  "commits": [
+    {"sha":"44525a85a3e8217d8d862ca2235be683a44966a5","date":"2010-07-26T19:35:16Z","subject":"Bug 508082: Implement a raw video decoder.  Based on an earlier patch by Brad Lassey. r=doublec","bugs":[508082],"version":"4.0b3pre","events":1}
+  ],
+  "events": [
+    {"commit":"44525a85a3e8217d8d862ca2235be683a44966a5","flag":"media.raw.enabled","source":"all-js","action":"added","after":[{"when":"defined(MOZ_RAW)","value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

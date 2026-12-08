@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "1999-W35",
+  "commits": [
+    {"sha":"46ae6f4490ee080306ae2b01bbf9ecc12627582f","date":"1999-08-31T02:48:28Z","subject":"fetch server location from a pref","bugs":[],"events":8}
+  ],
+  "events": [
+    {"commit":"46ae6f4490ee080306ae2b01bbf9ecc12627582f","flag":"network.cookie.filterName","source":"all-js","action":"removed","before":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"46ae6f4490ee080306ae2b01bbf9ecc12627582f","flag":"network.signon.rememberSignons","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"46ae6f4490ee080306ae2b01bbf9ecc12627582f","flag":"privacy.warn_no_policy","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"46ae6f4490ee080306ae2b01bbf9ecc12627582f","flag":"signon.Notified","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"46ae6f4490ee080306ae2b01bbf9ecc12627582f","flag":"signon.rememberSignons","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"46ae6f4490ee080306ae2b01bbf9ecc12627582f","flag":"wallet.Server","source":"all-js","action":"added","after":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"46ae6f4490ee080306ae2b01bbf9ecc12627582f","flag":"wallet.notified","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"46ae6f4490ee080306ae2b01bbf9ecc12627582f","flag":"wallet.useDialogs","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

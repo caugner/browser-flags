@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2000-W43",
+  "commits": [
+    {"sha":"6622f738dedf0222e371460acba7a7e5b3897873","date":"2000-10-24T00:52:02Z","subject":"Bug #48403 --> don't allow JS running in a mailnews sand box to change the name of it's containing iframe.","bugs":[48403],"events":2}
+  ],
+  "events": [
+    {"commit":"6622f738dedf0222e371460acba7a7e5b3897873","flag":"capability.policy.mailnews.sites","source":"all-js","action":"added","after":[{"value":"\"mailbox: imap: news: pop: pop3:\"","type":"string","kind":"pref"}]},
+    {"commit":"6622f738dedf0222e371460acba7a7e5b3897873","flag":"capability.policy.mailnews.window.name","source":"all-js","action":"added","after":[{"value":"\"noAccess\"","type":"string","kind":"pref"}]}
+  ]
+}

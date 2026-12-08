@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2011-W35",
+  "commits": [
+    {"sha":"42d50b76155712583922b5c25b55abc625858e35","date":"2011-08-30T12:12:02Z","subject":"Bug 582596 - Style view centered around answering common CSS questions, f=l10n, r=dolske, msucan","bugs":[582596],"version":"9.0a1","events":1},
+    {"sha":"5d15ed0fb920185278a76dc0dcc8669f16ddc2e7","date":"2011-08-30T14:23:59Z","subject":"Bug 674210 - Reduce places.sqlite cache size and reorganize history expiration around the new value.","bugs":[674210],"version":"9.0a1","events":1},
+    {"sha":"e786fe2bcfa415f304595d8ee31370a3633f9956","date":"2011-08-31T02:03:47Z","subject":"Bug 505115 - Part 17 - Add style tests for the new transform functions, and transitions. r=dbaron","bugs":[505115],"version":"9.0a1","events":1},
+    {"sha":"9ada47c80cf89f5567de485725a787558606f9d3","date":"2011-08-31T20:50:44Z","subject":"Bug 683709 - Add 'layers.acceleration.draw-fps' pref to profile; r=ajuma","bugs":[683709],"version":"9.0a1","events":1},
+    {"sha":"1609f98b0bdd59c42ad48e9234ba56ac03885d35","date":"2011-09-01T22:12:22Z","subject":"Bug 630880. Decrease update interval length for nightly users. r=gavin","bugs":[630880],"version":"9.0a1","events":2},
+    {"sha":"6067ec6bb199f8103a57dc9baae07a5221634afd","date":"2011-09-02T13:03:08Z","subject":"Revert to changeset e6fc4594c22e which was the last one to get a green Win7 tp run","bugs":[],"version":"9.0a1","backout":true,"events":2},
+    {"sha":"55deaf66534e695fcf1509680b2c77221951a539","date":"2011-09-02T13:15:54Z","subject":"Revert to 176fae7de173 which was fine.","bugs":[],"version":"9.0a1","backout":true,"events":2},
+    {"sha":"f480e1ba7aa10aabc7a04dd2131b0fc9c4cfd67c","date":"2011-09-02T16:37:54Z","subject":"Bug 675252 - Store buildid when locales are installed and make sure it is current on startup. r=mfinkle","bugs":[675252],"version":"9.0a1","events":1},
+    {"sha":"d24796cc6b653ce2508a4aeb622dd83e63096d26","date":"2011-09-04T20:39:05Z","subject":"Bug 545812 - DOM/content changes required for DOM full-screen API. r=jst","bugs":[545812],"version":"9.0a1","events":1},
+    {"sha":"128bd48d7b4c5aa2623a0a23fe073038c93dad7c","date":"2011-09-04T20:40:18Z","subject":"Bug 545812 - Break out of DOM full-screen mode upon non-alpha-numeric key input. r=smaug","bugs":[545812],"version":"9.0a1","events":1},
+    {"sha":"3c3df6680776cb4a1408664ec7abbef7d7bdcf7f","date":"2011-09-04T20:40:18Z","subject":"Bug 545812 - Only allow request and cancel full-screen api to work from a trusted event handler. r=smaug","bugs":[545812],"version":"9.0a1","events":1}
+  ],
+  "events": [
+    {"commit":"42d50b76155712583922b5c25b55abc625858e35","flag":"devtools.styleinspector.enabled","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"5d15ed0fb920185278a76dc0dcc8669f16ddc2e7","flag":"places.database.cache_to_memory_percentage","source":"firefox-js","action":"removed","before":[{"value":"6","type":"int","kind":"pref"}]},
+    {"commit":"e786fe2bcfa415f304595d8ee31370a3633f9956","flag":"layout.3d-transforms.enabled","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"9ada47c80cf89f5567de485725a787558606f9d3","flag":"layers.acceleration.draw-fps","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"1609f98b0bdd59c42ad48e9234ba56ac03885d35","flag":"app.update.interval","source":"branding-nightly-js","action":"changed","before":[{"value":"28800","type":"int","kind":"pref"}],"after":[{"value":"7200","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"1609f98b0bdd59c42ad48e9234ba56ac03885d35","flag":"app.update.interval","source":"branding-unofficial-js","action":"changed","before":[{"value":"28800","type":"int","kind":"pref"}],"after":[{"value":"86400","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"6067ec6bb199f8103a57dc9baae07a5221634afd","flag":"app.update.interval","source":"branding-nightly-js","action":"changed","before":[{"value":"7200","type":"int","kind":"pref"}],"after":[{"value":"28800","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"6067ec6bb199f8103a57dc9baae07a5221634afd","flag":"app.update.interval","source":"branding-unofficial-js","action":"changed","before":[{"value":"86400","type":"int","kind":"pref"}],"after":[{"value":"28800","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"55deaf66534e695fcf1509680b2c77221951a539","flag":"app.update.interval","source":"branding-nightly-js","action":"changed","before":[{"value":"28800","type":"int","kind":"pref"}],"after":[{"value":"7200","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"55deaf66534e695fcf1509680b2c77221951a539","flag":"app.update.interval","source":"branding-unofficial-js","action":"changed","before":[{"value":"28800","type":"int","kind":"pref"}],"after":[{"value":"86400","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"f480e1ba7aa10aabc7a04dd2131b0fc9c4cfd67c","flag":"extensions.compatability.locales.buildid","source":"xul-mobile-js","action":"added","after":[{"value":"\"0\"","type":"string","kind":"pref"}]},
+    {"commit":"d24796cc6b653ce2508a4aeb622dd83e63096d26","flag":"full-screen-api.enabled","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"128bd48d7b4c5aa2623a0a23fe073038c93dad7c","flag":"full-screen-api.key-input-restricted","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"3c3df6680776cb4a1408664ec7abbef7d7bdcf7f","flag":"full-screen-api.allow-trusted-requests-only","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

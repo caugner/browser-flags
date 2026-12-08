@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2001-W05",
+  "commits": [
+    {"sha":"bed1bae87b1efea55413df8426d606edbfb4560d","date":"2001-01-29T21:32:16Z","subject":"Bug #63346 --> add a pref for keeping the progress download dialog open","bugs":[63346],"events":1},
+    {"sha":"8229a3737306c666287976a3b99e334490dbb545","date":"2001-01-30T04:41:49Z","subject":"#60160","bugs":[],"events":2}
+  ],
+  "events": [
+    {"commit":"bed1bae87b1efea55413df8426d606edbfb4560d","flag":"browser.download.progressDnldDialog.keepAlive","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"8229a3737306c666287976a3b99e334490dbb545","flag":"browser.display.use_system_colors","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"8229a3737306c666287976a3b99e334490dbb545","flag":"browser.display.wfe.use_windows_colors","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

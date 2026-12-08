@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2011-W32",
+  "commits": [
+    {"sha":"1f6aaa8dc64d9516505a02ef30aeda4c3d600813","date":"2011-08-09T20:02:39Z","subject":"Bug 677256 - Migrate to Google Location Service v2. r=stover","bugs":[677256],"version":"9.0a1","events":2},
+    {"sha":"07149933c9af0565dc6f95a5decc8fef6e86e146","date":"2011-08-12T09:58:40Z","subject":"Bug 660784 - Add the Orion source code editor to the browser; r=ehsan,rcampbell,gavin.sharp","bugs":[660784],"version":"8.0a1","events":1},
+    {"sha":"df5c6a8e71340694a1fbe0a51b6688f874569df1","date":"2011-08-12T20:50:47Z","subject":"Bug 476430: Disable third-party add-ons by default and offer them to the user. r=Unfocused, r=robstrong","bugs":[476430],"version":"8.0a1","events":1}
+  ],
+  "events": [
+    {"commit":"1f6aaa8dc64d9516505a02ef30aeda4c3d600813","flag":"geo.wifi.uri","source":"firefox-js","action":"changed","before":[{"value":"\"https://www.google.com/loc/json\"","type":"string","kind":"pref"}],"after":[{"value":"\"https://maps.googleapis.com/maps/api/browserlocation/json\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"1f6aaa8dc64d9516505a02ef30aeda4c3d600813","flag":"geo.wifi.uri","source":"xul-mobile-js","action":"changed","before":[{"value":"\"https://www.google.com/loc/json\"","type":"string","kind":"pref"}],"after":[{"value":"\"https://maps.googleapis.com/maps/api/browserlocation/json\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"07149933c9af0565dc6f95a5decc8fef6e86e146","flag":"devtools.editor.component","source":"firefox-js","action":"added","after":[{"value":"\"textarea\"","type":"string","kind":"pref"}]},
+    {"commit":"df5c6a8e71340694a1fbe0a51b6688f874569df1","flag":"extensions.autoDisableScopes","source":"firefox-js","action":"added","after":[{"value":"10","type":"int","kind":"pref"}]}
+  ]
+}

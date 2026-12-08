@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2012-W03",
+  "commits": [
+    {"sha":"df65ab269062adfb4b701a82381f39c77a470f7b","date":"2012-01-16T02:45:03Z","subject":"Back out bccc0adeebd7 (bug 715198) for test failures aplenty","bugs":[715198],"version":"12.0a1","backout":true,"events":3},
+    {"sha":"0aed899f1c4b6ce7b535d83757e6938212833a1d","date":"2012-01-16T07:00:57Z","subject":"Bug 718281 - Hide Tilt outro transition in a pref; r=rcampbell","bugs":[718281],"version":"12.0a1","events":2},
+    {"sha":"fa907c15941988caea82e8a30df6391c1cc1555b","date":"2012-01-16T12:24:08Z","subject":"Bug 677166 - Part 4 - Add a pref to disable Network API. r=sicking","bugs":[677166],"version":"12.0a1","events":1},
+    {"sha":"d994617ae516d08c18e8f6f8679c50eb12b813e4","date":"2012-01-16T12:25:13Z","subject":"Bug 677166 - Part 5 - Use a pref for connection.metered. r=sicking","bugs":[677166],"version":"12.0a1","events":1},
+    {"sha":"b4f4c7b868ccc5d0e0efe1ed538e2f30105f44d1","date":"2012-01-17T09:48:19Z","subject":"Backout bug 580786 / bug 716639 / bug 692879 / bug 717921 / bug 692879 (2dc5909e63b0:ced751d32df6); a=philor","bugs":[580786,716639,692879,717921],"version":"12.0a1","backout":true,"events":1},
+    {"sha":"abd43a68791957213c595b046c625e5a854f823d","date":"2012-01-17T11:51:17Z","subject":"Bug 715198 - disable cache compression (avoid failures when new profile accessed by old software versions); r=bjarne","bugs":[715198],"version":"12.0a1","events":3},
+    {"sha":"fe64931e211d3227bf822e5fe27a72c78f5d244f","date":"2012-01-17T18:08:38Z","subject":"Back out efd165428f08 to 4a79fefefa28 (bug 580786, bug 716639, bug 692879, bug 717921) because of reftest error","bugs":[580786,716639,692879,717921],"version":"12.0a1","backout":true,"events":1},
+    {"sha":"766500ef608a4f1b14321c516fa1ccfe540ee7fa","date":"2012-01-19T01:41:28Z","subject":"Bug 719233 - Only use direct texturing on whitelisted devices r=blassey","bugs":[719233],"version":"12.0a1","events":2},
+    {"sha":"62b201e06146c66b960b838171fb5706ba2b19dd","date":"2012-01-19T11:31:24Z","subject":"Bug 566489 - Enable inline autocomplete again, but make it smarter.","bugs":[566489],"version":"12.0a1","events":2},
+    {"sha":"69b1275690192c7dac808bb5197ba2ad3606f6b4","date":"2012-01-20T12:49:15Z","subject":"Bug 708585 - Add a preference to control how app tabs are loaded if restore_on_demand is set. r=zpao","bugs":[708585],"version":"12.0a1","events":1},
+    {"sha":"8ab22287ae3273d9e95b3dd7ca1d41825b787436","date":"2012-01-20T20:29:04Z","subject":"Bug 719934: Disable GCLI by default. r=robcee","bugs":[719934],"version":"12.0a1","events":1}
+  ],
+  "events": [
+    {"commit":"df65ab269062adfb4b701a82381f39c77a470f7b","flag":"browser.cache.compression_level","source":"all-js","action":"changed","before":[{"value":"0","type":"int","kind":"pref"}],"after":[{"value":"5","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"df65ab269062adfb4b701a82381f39c77a470f7b","flag":"browser.cache.compression_level","source":"android-mobile-js","action":"removed","before":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"df65ab269062adfb4b701a82381f39c77a470f7b","flag":"browser.cache.compression_level","source":"xul-mobile-js","action":"changed","before":[{"value":"0","type":"int","kind":"pref"}],"after":[{"value":"1","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"0aed899f1c4b6ce7b535d83757e6938212833a1d","flag":"devtools.tilt.intro_transition","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"0aed899f1c4b6ce7b535d83757e6938212833a1d","flag":"devtools.tilt.outro_transition","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"fa907c15941988caea82e8a30df6391c1cc1555b","flag":"dom.network.enabled","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"d994617ae516d08c18e8f6f8679c50eb12b813e4","flag":"dom.network.metered","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"b4f4c7b868ccc5d0e0efe1ed538e2f30105f44d1","flag":"gfx.canvas.azure.enabled","source":"all-js","action":"changed","before":[{"when":"!defined(XP_WIN) && defined(XP_MACOSX)","value":"true","type":"bool","kind":"pref"},{"when":"defined(XP_WIN)","value":"true","type":"bool","kind":"pref"}],"after":[{"when":"defined(XP_WIN)","value":"true","type":"bool","kind":"pref"}],"changes":["condition"]},
+    {"commit":"abd43a68791957213c595b046c625e5a854f823d","flag":"browser.cache.compression_level","source":"all-js","action":"changed","before":[{"value":"5","type":"int","kind":"pref"}],"after":[{"value":"0","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"abd43a68791957213c595b046c625e5a854f823d","flag":"browser.cache.compression_level","source":"android-mobile-js","action":"added","after":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"abd43a68791957213c595b046c625e5a854f823d","flag":"browser.cache.compression_level","source":"xul-mobile-js","action":"changed","before":[{"value":"1","type":"int","kind":"pref"}],"after":[{"value":"0","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"fe64931e211d3227bf822e5fe27a72c78f5d244f","flag":"gfx.canvas.azure.enabled","source":"all-js","action":"changed","before":[{"when":"!defined(XP_WIN) && defined(XP_MACOSX)","value":"true","type":"bool","kind":"pref"},{"when":"defined(XP_WIN)","value":"true","type":"bool","kind":"pref"}],"after":[{"when":"defined(XP_WIN)","value":"true","type":"bool","kind":"pref"}],"changes":["condition"]},
+    {"commit":"766500ef608a4f1b14321c516fa1ccfe540ee7fa","flag":"direct-texture.force.disabled","source":"android-mobile-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"766500ef608a4f1b14321c516fa1ccfe540ee7fa","flag":"direct-texture.force.enabled","source":"android-mobile-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"62b201e06146c66b960b838171fb5706ba2b19dd","flag":"browser.urlbar.autoFill","source":"firefox-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"62b201e06146c66b960b838171fb5706ba2b19dd","flag":"browser.urlbar.delay","source":"firefox-js","action":"changed","before":[{"value":"50","type":"int","kind":"pref"}],"after":[{"value":"0","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"69b1275690192c7dac808bb5197ba2ad3606f6b4","flag":"browser.sessionstore.restore_pinned_tabs_on_demand","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"8ab22287ae3273d9e95b3dd7ca1d41825b787436","flag":"devtools.gcli.enable","source":"firefox-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["value"]}
+  ]
+}

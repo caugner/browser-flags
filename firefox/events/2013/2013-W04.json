@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2013-W04",
+  "commits": [
+    {"sha":"a4787653f97903ac2ab427f8531272b2e5a33669","date":"2013-01-21T10:48:48Z","subject":"Bug 801635 - Disable <input type='file'> for B2G. r=sicking","bugs":[801635],"version":"21.0a1","events":1},
+    {"sha":"b3e046b51bd8d360a47d0b6bac70bff175293920","date":"2013-01-21T19:43:06Z","subject":"Bug 831123 - Disable CSS error reporting by default on mobile r=blassey, r=jmaher a=android-only","bugs":[831123],"version":"21.0a1","events":1},
+    {"sha":"50587727300e10900b9f5b747b3b20c4be484d98","date":"2013-01-21T21:59:30Z","subject":"Bug 760564 - Persist the state of the pause-on-exceptions option, r=past","bugs":[760564],"version":"21.0a1","events":1},
+    {"sha":"1940313c2c5e774baf64d1cb10d4722975e29098","date":"2013-01-21T22:09:54Z","subject":"Bug 831525: Enable Skia canvas rendering on windows xp. r=mattwoodrow","bugs":[831525],"version":"21.0a1","events":1},
+    {"sha":"3069591b58ca36168e3d9414f4e96438ba2b605e","date":"2013-01-23T16:41:18Z","subject":"bug 833283 - remove the option to bypass OTS for downloaded fonts. r=jdaggett","bugs":[833283],"version":"21.0a1","events":1},
+    {"sha":"5e61a24fb213d4871d9c2305deba629b87e1aa13","date":"2013-01-23T22:56:56Z","subject":"Bug 804315: Increase activation delay for tap gestures. r=cjones a=lsblakk","bugs":[804315],"version":"21.0a1","events":1},
+    {"sha":"aaea0fda23f94d16690aa5990c5ea238c3d92648","date":"2013-01-24T14:53:18Z","subject":"Bug 832101 - Don't fluff out click targets for events from non-touch input [r=roc]","bugs":[832101],"version":"21.0a1","events":1},
+    {"sha":"0054a16fae6702df6c943c5e67fecf32ba85be9c","date":"2013-01-24T14:53:55Z","subject":"Bug 789358 - Re-enable click target fluffing in B2G [r=cjones]","bugs":[789358],"version":"21.0a1","events":2},
+    {"sha":"a4f6d46da2720abe6a8af31ff8c933a321241a9f","date":"2013-01-24T18:39:18Z","subject":"Rollup of bug 819000: Preload about:blank. r=cjones, r=jlebar","bugs":[819000],"version":"21.0a1","events":1},
+    {"sha":"03e9f7ae1be3726940db776b0da31508052adaab","date":"2013-01-25T05:24:57Z","subject":"Bug 788293 - Remove e4x support.  r=jorendorff,terrence,evilpie.","bugs":[788293],"version":"21.0a1","events":2},
+    {"sha":"2d2d004475722e7860749a950dc2a3063bb9264c","date":"2013-01-25T05:24:57Z","subject":"Bug 788293 - Remove e4x support.  r=jorendorff,terrence,evilpie.","bugs":[788293],"version":"21.0a1","events":2},
+    {"sha":"ac23ac92241b9e0da958a1e7458526c52cd7cb7c","date":"2013-01-25T22:38:30Z","subject":"Back out 2692ef57acaa (bug 789358) for causing bug 834883","bugs":[789358,834883],"version":"21.0a1","backout":true,"events":2},
+    {"sha":"5b02b850b5860d53ca9694adf32d57fa11ca92f3","date":"2013-01-26T21:14:01Z","subject":"Bug 834059 - Send processses into the foreground when they first launch, so they don't get killed quite so quickly. r=cjones","bugs":[834059],"version":"21.0a1","events":3},
+    {"sha":"127a7ed25e35971776d24ecdb7ca114c8b0f349d","date":"2013-01-27T19:30:21Z","subject":"Bug 835030 - Remove svg.smil.enabled pref. r=dholbert","bugs":[835030],"version":"21.0a1","events":1}
+  ],
+  "events": [
+    {"commit":"a4787653f97903ac2ab427f8531272b2e5a33669","flag":"dom.disable_input_file","source":"b2g-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"b3e046b51bd8d360a47d0b6bac70bff175293920","flag":"layout.css.report_errors","source":"android-mobile-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"50587727300e10900b9f5b747b3b20c4be484d98","flag":"devtools.debugger.ui.pause-on-exceptions","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"1940313c2c5e774baf64d1cb10d4722975e29098","flag":"gfx.canvas.azure.backends","source":"all-js","action":"changed","before":[{"when":"!defined(XP_WIN) && !defined(XP_MACOSX)","value":"\"cairo\"","type":"string","kind":"pref"},{"when":"!defined(XP_WIN) && defined(XP_MACOSX)","value":"\"cg\"","type":"string","kind":"pref"},{"when":"defined(XP_WIN)","value":"\"direct2d,cairo\"","type":"string","kind":"pref"}],"after":[{"when":"!defined(XP_WIN) && !defined(XP_MACOSX)","value":"\"cairo\"","type":"string","kind":"pref"},{"when":"!defined(XP_WIN) && defined(XP_MACOSX)","value":"\"cg\"","type":"string","kind":"pref"},{"when":"defined(XP_WIN)","value":"\"direct2d,skia,cairo\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"3069591b58ca36168e3d9414f4e96438ba2b605e","flag":"gfx.downloadable_fonts.sanitize","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"5e61a24fb213d4871d9c2305deba629b87e1aa13","flag":"ui.touch_activation.delay_ms","source":"all-js","action":"changed","before":[{"value":"50","type":"int","kind":"pref"}],"after":[{"value":"100","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"aaea0fda23f94d16690aa5990c5ea238c3d92648","flag":"ui.mouse.radius.inputSource.touchOnly","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"0054a16fae6702df6c943c5e67fecf32ba85be9c","flag":"ui.mouse.radius.enabled","source":"b2g-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"0054a16fae6702df6c943c5e67fecf32ba85be9c","flag":"ui.touch.radius.enabled","source":"b2g-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"a4f6d46da2720abe6a8af31ff8c933a321241a9f","flag":"dom.ipc.processPrelaunch.delayMs","source":"b2g-js","action":"changed","before":[{"when":"!defined(DEBUG)","value":"1000","type":"int","kind":"pref"}],"after":[{"when":"!defined(DEBUG)","value":"5000","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"03e9f7ae1be3726940db776b0da31508052adaab","flag":"javascript.options.xml.chrome","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"03e9f7ae1be3726940db776b0da31508052adaab","flag":"javascript.options.xml.content","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"2d2d004475722e7860749a950dc2a3063bb9264c","flag":"javascript.options.xml.chrome","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"2d2d004475722e7860749a950dc2a3063bb9264c","flag":"javascript.options.xml.content","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"ac23ac92241b9e0da958a1e7458526c52cd7cb7c","flag":"ui.mouse.radius.enabled","source":"b2g-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"ac23ac92241b9e0da958a1e7458526c52cd7cb7c","flag":"ui.touch.radius.enabled","source":"b2g-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"5b02b850b5860d53ca9694adf32d57fa11ca92f3","flag":"dom.ipc.processPriorityManager.backgroundGracePeriodMS","source":"b2g-js","action":"added","after":[{"value":"1000","type":"int","kind":"pref"}]},
+    {"commit":"5b02b850b5860d53ca9694adf32d57fa11ca92f3","flag":"dom.ipc.processPriorityManager.gracePeriodMS","source":"b2g-js","action":"removed","before":[{"value":"1000","type":"int","kind":"pref"}]},
+    {"commit":"5b02b850b5860d53ca9694adf32d57fa11ca92f3","flag":"dom.ipc.processPriorityManager.temporaryPriorityMS","source":"b2g-js","action":"added","after":[{"value":"5000","type":"int","kind":"pref"}]},
+    {"commit":"127a7ed25e35971776d24ecdb7ca114c8b0f349d","flag":"svg.smil.enabled","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2000-W04",
+  "commits": [
+    {"sha":"ebd27d86b31bee62cdb14f823ecb7721e44b3738","date":"2000-01-26T15:30:48Z","subject":"Fix 24563 Can not change window size with changing window innerHeight","bugs":[],"events":5}
+  ],
+  "events": [
+    {"commit":"ebd27d86b31bee62cdb14f823ecb7721e44b3738","flag":"security.policy.default.window.innerheight.write","source":"all-js","action":"removed","before":[{"value":"\"UniversalBrowserWrite\"","type":"string","kind":"pref"}]},
+    {"commit":"ebd27d86b31bee62cdb14f823ecb7721e44b3738","flag":"security.policy.default.window.innerwidth.write","source":"all-js","action":"removed","before":[{"value":"\"UniversalBrowserWrite\"","type":"string","kind":"pref"}]},
+    {"commit":"ebd27d86b31bee62cdb14f823ecb7721e44b3738","flag":"security.policy.default.window.outerheight.write","source":"all-js","action":"removed","before":[{"value":"\"UniversalBrowserWrite\"","type":"string","kind":"pref"}]},
+    {"commit":"ebd27d86b31bee62cdb14f823ecb7721e44b3738","flag":"security.policy.default.window.outerwidth.write","source":"all-js","action":"removed","before":[{"value":"\"UniversalBrowserWrite\"","type":"string","kind":"pref"}]},
+    {"commit":"ebd27d86b31bee62cdb14f823ecb7721e44b3738","flag":"security.policy.default.window.status","source":"all-js","action":"added","after":[{"value":"\"sameOrigin\"","type":"string","kind":"pref"}]}
+  ]
+}

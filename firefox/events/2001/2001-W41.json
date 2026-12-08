@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2001-W41",
+  "commits": [
+    {"sha":"7b15dfe7af173c6794bcbc0cfdfec91b311fdb1a","date":"2001-10-08T21:37:51Z","subject":"updating user agent to reflect new version, code from kysmith, r=leaf","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"7b15dfe7af173c6794bcbc0cfdfec91b311fdb1a","flag":"general.useragent.misc","source":"all-js","action":"changed","before":[{"value":"\"rv:0.9.4+\"","type":"string","kind":"pref"}],"after":[{"value":"\"rv:0.9.5+\"","type":"string","kind":"pref"}],"changes":["value"]}
+  ]
+}

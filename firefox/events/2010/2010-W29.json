@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2010-W29",
+  "commits": [
+    {"sha":"d0e3a55c274d48356bb67feeae6430cb803f51a6","date":"2010-07-19T14:51:03Z","subject":"Bug 541817 - Fennec needs find in page functionality [r=mfinkle]","bugs":[541817],"events":1},
+    {"sha":"db239bd595ba2d98e2e251c8e34659781e9e0a07","date":"2010-07-19T23:01:23Z","subject":"Bug 558287: Add support for searching add-ons on AMO via the search bar. r=dtownsend","bugs":[558287],"version":"4.0b2pre","events":2},
+    {"sha":"cd93e689d5269a27377f8c697ac75e055fef41b5","date":"2010-07-23T20:49:56Z","subject":"Bug 581252 - Replace 'Manage' button in the Bookmarks List with a context menu item [r=mfinkle]","bugs":[581252],"events":1}
+  ],
+  "events": [
+    {"commit":"d0e3a55c274d48356bb67feeae6430cb803f51a6","flag":"findhelper.autozoom","source":"xul-mobile-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"db239bd595ba2d98e2e251c8e34659781e9e0a07","flag":"extensions.getAddons.maxResults","source":"firefox-js","action":"added","after":[{"value":"15","type":"int","kind":"pref"}]},
+    {"commit":"db239bd595ba2d98e2e251c8e34659781e9e0a07","flag":"extensions.getAddons.search.url","source":"firefox-js","action":"added","after":[{"value":"\"https://services.addons.mozilla.org/%LOCALE%/%APP%/api/%API_VERSION%/search/%TERMS%/all/%MAX_RESULTS%/%OS%/%VERSION%\"","type":"string","kind":"pref"}]},
+    {"commit":"cd93e689d5269a27377f8c697ac75e055fef41b5","flag":"ui.click_hold_context_menus","source":"xul-mobile-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]}
+  ]
+}

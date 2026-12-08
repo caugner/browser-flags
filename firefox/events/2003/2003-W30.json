@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2003-W30",
+  "commits": [
+    {"sha":"aead6b597f3c5e1874f98f9bac2911d2ddc4ca33","date":"2003-07-21T19:45:07Z","subject":"Bump gecko revision to 1.5b (bug 186680)","bugs":[186680],"events":1},
+    {"sha":"5b4eb20e9beba487419d950309568f055fbb132c","date":"2003-07-25T21:52:00Z","subject":"bump version to 0.6.1","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"aead6b597f3c5e1874f98f9bac2911d2ddc4ca33","flag":"general.useragent.misc","source":"firefox-js","action":"changed","before":[{"value":"\"rv:1.5a\"","type":"string","kind":"pref"}],"after":[{"value":"\"rv:1.5b\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"5b4eb20e9beba487419d950309568f055fbb132c","flag":"general.useragent.vendorSub","source":"firefox-js","action":"changed","before":[{"value":"\"0.6\"","type":"string","kind":"pref"}],"after":[{"value":"\"0.6.1\"","type":"string","kind":"pref"}],"changes":["value"]}
+  ]
+}

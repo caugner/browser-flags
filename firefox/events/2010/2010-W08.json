@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2010-W08",
+  "commits": [
+    {"sha":"0009c15fea6065cda0569a30284211f2f12f6c9c","date":"2010-02-23T09:04:30Z","subject":"Bug 193911 - Increase default disk cache size. r=biesi, sr=bz","bugs":[193911],"version":"3.7a2pre","events":1},
+    {"sha":"562cabd9d20cc8849db513217e348cfd0cba241a","date":"2010-02-24T01:12:33Z","subject":"Backed out changeset bb9e847a02c8 (bug 193911) due to performance regressions.","bugs":[193911],"version":"3.7a2pre","backout":true,"events":1},
+    {"sha":"efd64616b57ca274f90eb84eb3f675315f74f5ad","date":"2010-02-25T05:58:16Z","subject":"Bug 544698 part 1: Move value processing from submission code to elements. Decomtaminate. Kill a few dead functions. r=jst","bugs":[544698],"version":"3.7a2pre","events":1},
+    {"sha":"6dd06519895cafa4b3fd4a7b35b4fed617711174","date":"2010-02-25T05:58:17Z","subject":"Bug 545059: Remove unneeded/non-working bidi.controlstextmode pref. r=smontagu","bugs":[545059],"version":"3.7a2pre","events":1},
+    {"sha":"4105eabfc03374c04a94fabc2dd99e201e51aa96","date":"2010-02-26T06:36:07Z","subject":"Bug 527707: Add Direct2D and DirectWrite backend integration to thebes and widget. Preffed off by default r=jrmuizel r=jmathies r=jfkthame","bugs":[527707],"version":"3.7a2pre","events":1},
+    {"sha":"212585fc38c750bbeead724d66c6945b2ca27b41","date":"2010-02-26T06:42:27Z","subject":"Bug 527707: Correction from rev 0e1c0b71bf13. Incorrect line came along.","bugs":[527707],"version":"3.7a2pre","events":1},
+    {"sha":"4793e2d1fdde0c7e0945cc331814479d0f70d9ec","date":"2010-02-26T09:18:38Z","subject":"Bug 543458 - Make the HTML5 tree op executor use nsContentSink code for deciding when to return to the event loop. r=bnewman.","bugs":[543458],"version":"3.7a4pre","events":5},
+    {"sha":"34b85e15e9e5fa69f2af1161724a5db6ddf30bbc","date":"2010-02-26T14:20:38Z","subject":"Bug 548177 - remove ATSUI text rendering code. r=jdaggett","bugs":[548177],"version":"3.7a2pre","events":1}
+  ],
+  "events": [
+    {"commit":"0009c15fea6065cda0569a30284211f2f12f6c9c","flag":"browser.cache.disk.capacity","source":"all-js","action":"changed","before":[{"when":"!defined(WINCE)","value":"51200","type":"int","kind":"pref"},{"when":"OS_ARCH==OpenVMS","value":"4096","type":"int","kind":"pref"},{"when":"defined(WINCE)","value":"20000","type":"int","kind":"pref"}],"after":[{"when":"!defined(WINCE)","value":"102400","type":"int","kind":"pref"},{"when":"OS_ARCH==OpenVMS","value":"4096","type":"int","kind":"pref"},{"when":"defined(WINCE)","value":"20000","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"562cabd9d20cc8849db513217e348cfd0cba241a","flag":"browser.cache.disk.capacity","source":"all-js","action":"changed","before":[{"when":"!defined(WINCE)","value":"102400","type":"int","kind":"pref"},{"when":"OS_ARCH==OpenVMS","value":"4096","type":"int","kind":"pref"},{"when":"defined(WINCE)","value":"20000","type":"int","kind":"pref"}],"after":[{"when":"!defined(WINCE)","value":"51200","type":"int","kind":"pref"},{"when":"OS_ARCH==OpenVMS","value":"4096","type":"int","kind":"pref"},{"when":"defined(WINCE)","value":"20000","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"efd64616b57ca274f90eb84eb3f675315f74f5ad","flag":"browser.forms.submit.backwards_compatible","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"6dd06519895cafa4b3fd4a7b35b4fed617711174","flag":"bidi.controlstextmode","source":"all-js","action":"removed","before":[{"value":"1","type":"int","kind":"pref"}]},
+    {"commit":"4105eabfc03374c04a94fabc2dd99e201e51aa96","flag":"gfx.font_rendering.directwrite.enabled","source":"all-js","action":"added","after":[{"when":"defined(XP_WIN)","value":"true","type":"bool","kind":"pref"},{"when":"defined(XP_WIN) && !defined(WINCE)","value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"212585fc38c750bbeead724d66c6945b2ca27b41","flag":"gfx.font_rendering.directwrite.enabled","source":"all-js","action":"changed","before":[{"when":"defined(XP_WIN)","value":"true","type":"bool","kind":"pref"},{"when":"defined(XP_WIN) && !defined(WINCE)","value":"false","type":"bool","kind":"pref"}],"after":[{"when":"defined(XP_WIN) && !defined(WINCE)","value":"false","type":"bool","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"4793e2d1fdde0c7e0945cc331814479d0f70d9ec","flag":"html5.flushtimer.interval","source":"all-js","action":"changed","before":[{"value":"100","type":"int","kind":"pref"}],"after":[{"value":"120","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"4793e2d1fdde0c7e0945cc331814479d0f70d9ec","flag":"html5.opqueue.initiallengthlimit","source":"all-js","action":"removed","before":[{"value":"200","type":"int","kind":"pref"}]},
+    {"commit":"4793e2d1fdde0c7e0945cc331814479d0f70d9ec","flag":"html5.opqueue.maxlength","source":"all-js","action":"removed","before":[{"value":"4500","type":"int","kind":"pref"}]},
+    {"commit":"4793e2d1fdde0c7e0945cc331814479d0f70d9ec","flag":"html5.opqueue.maxtime","source":"all-js","action":"removed","before":[{"value":"100","type":"int","kind":"pref"}]},
+    {"commit":"4793e2d1fdde0c7e0945cc331814479d0f70d9ec","flag":"html5.opqueue.minlength","source":"all-js","action":"removed","before":[{"value":"100","type":"int","kind":"pref"}]},
+    {"commit":"34b85e15e9e5fa69f2af1161724a5db6ddf30bbc","flag":"gfx.force_atsui_text","source":"all-js","action":"removed","before":[{"when":"defined(XP_MACOSX) && !defined(__LP64__)","value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

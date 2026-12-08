@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2003-W17",
+  "commits": [
+    {"sha":"c83377b4f61bcfea2c4e40dc0c7b34b1145e199b","date":"2003-04-21T23:01:36Z","subject":"Remove now-unused nsScrollingView and nsIScrollbar implementations.  Removed unused widget/public/nsWidgetSupport.h.  Bug 201624, r+sr=roc.","bugs":[201624],"events":1},
+    {"sha":"4032e2cbbc39b411e8d4224221b9e6366fb038ad","date":"2003-04-21T23:09:24Z","subject":"no bug. remove unused preference. r+sr=bzbarsky","bugs":[],"events":1},
+    {"sha":"bf4c5d70e5095a6bf9034f249f83a2c2f22c4016","date":"2003-04-22T03:08:23Z","subject":"enabling by default smooth scrolling","bugs":[],"events":1},
+    {"sha":"2eef023dc2be24abfbde6026eb940ca4082aa568","date":"2003-04-22T10:42:43Z","subject":"Update names here too","bugs":[],"events":2},
+    {"sha":"4406e3714368d15e92d0c3bdc9050b6c8694518b","date":"2003-04-23T05:11:58Z","subject":"Fix bug 105344. r=saari, sr=darin.","bugs":[105344],"events":1},
+    {"sha":"2bfdd2b2bdfa342a0bc0c23b75405a9ce2902a36","date":"2003-04-23T11:36:34Z","subject":"Remove rogue TM symbol that's causing many sites (including NYT) not to work","bugs":[],"events":1},
+    {"sha":"9e804a7522f794ac3a27d6f259cfe78dc5a5498a","date":"2003-04-23T13:48:59Z","subject":"enabling \"Memory cache should be based on amount of physical RAM\" (bug 105344 by gordon).","bugs":[105344],"events":1},
+    {"sha":"73e9dfb3b247409f796e3da46f927ae96a200164","date":"2003-04-23T19:28:12Z","subject":"name change part 2, a=brendan","bugs":[],"events":1},
+    {"sha":"f457e1f1ff0bb7e074a401c29fb24fe0ed08de8d","date":"2003-04-26T00:13:03Z","subject":"sync with some seamonkey default pref changes.","bugs":[],"events":3}
+  ],
+  "events": [
+    {"commit":"c83377b4f61bcfea2c4e40dc0c7b34b1145e199b","flag":"nglayout.widget.gfxscrollbars","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"4032e2cbbc39b411e8d4224221b9e6366fb038ad","flag":"nglayout.events.showHierarchicalHover","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"bf4c5d70e5095a6bf9034f249f83a2c2f22c4016","flag":"general.smoothScroll","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"2eef023dc2be24abfbde6026eb940ca4082aa568","flag":"general.useragent.vendor","source":"firefox-js","action":"changed","before":[{"value":"\"Phoenix\"","type":"string","kind":"pref"}],"after":[{"value":"\"Firebird� Browser\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"2eef023dc2be24abfbde6026eb940ca4082aa568","flag":"general.useragent.vendorSub","source":"firefox-js","action":"changed","before":[{"value":"\"0.5+\"","type":"string","kind":"pref"}],"after":[{"value":"\"0.6\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"4406e3714368d15e92d0c3bdc9050b6c8694518b","flag":"browser.cache.memory.capacity","source":"all-js","action":"removed","before":[{"value":"4096","type":"int","kind":"pref"}]},
+    {"commit":"2bfdd2b2bdfa342a0bc0c23b75405a9ce2902a36","flag":"general.useragent.vendor","source":"firefox-js","action":"changed","before":[{"value":"\"Firebird� Browser\"","type":"string","kind":"pref"}],"after":[{"value":"\"Firebird Browser\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"9e804a7522f794ac3a27d6f259cfe78dc5a5498a","flag":"browser.cache.memory.capacity","source":"firefox-js","action":"removed","before":[{"value":"4096","type":"int","kind":"pref"}]},
+    {"commit":"73e9dfb3b247409f796e3da46f927ae96a200164","flag":"general.useragent.vendor","source":"firefox-js","action":"changed","before":[{"value":"\"Firebird Browser\"","type":"string","kind":"pref"}],"after":[{"value":"\"Mozilla Firebird\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"f457e1f1ff0bb7e074a401c29fb24fe0ed08de8d","flag":"general.useragent.misc","source":"firefox-js","action":"changed","before":[{"value":"\"rv:1.4a\"","type":"string","kind":"pref"}],"after":[{"value":"\"rv:1.4b\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"f457e1f1ff0bb7e074a401c29fb24fe0ed08de8d","flag":"nglayout.events.showHierarchicalHover","source":"firefox-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"f457e1f1ff0bb7e074a401c29fb24fe0ed08de8d","flag":"nglayout.widget.gfxscrollbars","source":"firefox-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2000-W09",
+  "commits": [
+    {"sha":"44068095b0de2c435de6e7425f05026aa2c1b580","date":"2000-02-29T00:28:43Z","subject":"fix for #27984, r=alecf, a=rickg. implement GetLastPageVisited. also, for now, don't stuff the url in the history db (or use it for GetLastPageVisited) if it is not http: or https:. There is a bug here, we call AddPage() too often and with url that should not be in the history db. this makes history","bugs":[],"events":1},
+    {"sha":"94a45a0d034f032a955fbba4de574f233a0cd875","date":"2000-02-29T20:44:54Z","subject":"29164. adding milestone to mozilla build","bugs":[],"events":1},
+    {"sha":"77ba373e3f3678361aee635730183fd315a3330c","date":"2000-03-02T06:34:54Z","subject":"search appearance tweaks, single click hookup, default search engine hookup (b=26887, 29591, 28103) r=[email], [email] (pref hookup) a=[email]","bugs":[26887],"events":1},
+    {"sha":"9f38d9c810a193b6d27b1e778788995289e863d6","date":"2000-03-04T03:07:15Z","subject":"New search URL from Netcenter (mldavis)... approval from Jar to check this in immediately.","bugs":[],"events":1},
+    {"sha":"aeba011be31b7583a3d2230e7ea121badd6d764e","date":"2000-03-04T22:48:53Z","subject":"my half of the fix for bug #29861.  define defaults for","bugs":[29861],"events":1}
+  ],
+  "events": [
+    {"commit":"44068095b0de2c435de6e7425f05026aa2c1b580","flag":"browser.history.last_page_visited","source":"all-js","action":"added","after":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"94a45a0d034f032a955fbba4de574f233a0cd875","flag":"general.useragent.misc","source":"all-js","action":"added","after":[{"value":"\"m14\"","type":"string","kind":"pref"}]},
+    {"commit":"77ba373e3f3678361aee635730183fd315a3330c","flag":"browser.search.use_double_clicks","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"9f38d9c810a193b6d27b1e778788995289e863d6","flag":"browser.search.defaulturl","source":"all-js","action":"changed","before":[{"value":"\"http://search.netscape.com/cgi-bin/search?search=\"","type":"string","kind":"pref"}],"after":[{"value":"\"http://info.netscape.com/fwd/sidb1dnet/http://search.netscape.com/cgi-bin/search?search=\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"aeba011be31b7583a3d2230e7ea121badd6d764e","flag":"browser.throbber.url","source":"all-js","action":"added","after":[{"value":"\"http://www.mozilla.org\"","type":"string","kind":"pref"}]}
+  ]
+}

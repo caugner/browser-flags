@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2005-W08",
+  "commits": [
+    {"sha":"f781b10238570c8949b48d41a41ffb950c9a7f9f","date":"2005-02-21T18:11:18Z","subject":"Bug 258511 - preference to disable native SVG support.  r=bzbarsky, sr=roc","bugs":[258511],"version":"1.0+","events":1},
+    {"sha":"210147bf5a60e9bdf2b6df8558ac617e36a3d95e","date":"2005-02-25T09:07:58Z","subject":"274712 - new options dialog","bugs":[],"version":"1.0+","events":15}
+  ],
+  "events": [
+    {"commit":"f781b10238570c8949b48d41a41ffb950c9a7f9f","flag":"svg.enabled","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"210147bf5a60e9bdf2b6df8558ac617e36a3d95e","flag":"browser.display.screen_resolution","source":"firefox-js","action":"added","after":[{"value":"96","type":"int","kind":"pref"}]},
+    {"commit":"210147bf5a60e9bdf2b6df8558ac617e36a3d95e","flag":"browser.download.hide_plugins_without_extensions","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"210147bf5a60e9bdf2b6df8558ac617e36a3d95e","flag":"browser.download.show_plugins_in_list","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"210147bf5a60e9bdf2b6df8558ac617e36a3d95e","flag":"browser.preferences.animateFadeIn","source":"firefox-js","action":"added","after":[{"when":"!defined(XP_MACOSX)","value":"false","type":"bool","kind":"pref"},{"when":"defined(XP_MACOSX)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"210147bf5a60e9bdf2b6df8558ac617e36a3d95e","flag":"browser.preferences.instantApply","source":"firefox-js","action":"added","after":[{"when":"!defined(XP_WIN)","value":"true","type":"bool","kind":"pref"},{"when":"defined(XP_WIN)","value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"210147bf5a60e9bdf2b6df8558ac617e36a3d95e","flag":"network.cookie.denyRemovedCookies","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"210147bf5a60e9bdf2b6df8558ac617e36a3d95e","flag":"privacy.item.cache","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"210147bf5a60e9bdf2b6df8558ac617e36a3d95e","flag":"privacy.item.cookies","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"210147bf5a60e9bdf2b6df8558ac617e36a3d95e","flag":"privacy.item.downloads","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"210147bf5a60e9bdf2b6df8558ac617e36a3d95e","flag":"privacy.item.formdata","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"210147bf5a60e9bdf2b6df8558ac617e36a3d95e","flag":"privacy.item.history","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"210147bf5a60e9bdf2b6df8558ac617e36a3d95e","flag":"privacy.item.passwords","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"210147bf5a60e9bdf2b6df8558ac617e36a3d95e","flag":"privacy.item.siteprefs","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"210147bf5a60e9bdf2b6df8558ac617e36a3d95e","flag":"privacy.sanitize.promptOnSanitize","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"210147bf5a60e9bdf2b6df8558ac617e36a3d95e","flag":"privacy.sanitize.sanitizeOnShutdown","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2011-W40",
+  "commits": [
+    {"sha":"4091d8bb455cb80ec793f6be1b32e3b1282dfa9c","date":"2011-10-05T18:43:16Z","subject":"Bug 692200 - Make 'plugins.force.wmode' pref override any other wmode r=jst","bugs":[692200],"version":"10.0a1","events":1},
+    {"sha":"b9a489cbebd07765dcce12785f13d3ecbef0bc18","date":"2011-10-05T18:43:16Z","subject":"Bug 692200 - Make 'plugins.force.wmode' pref override any other wmode","bugs":[692200],"version":"10.0a1","events":1},
+    {"sha":"6ab19d0acd63f3bf81b2f87b9aea1fb88f2149cf","date":"2011-10-06T09:37:15Z","subject":"bug 689736 - enable harfbuzz on android for hebrew (to fix glyph mirroring) and thai scripts. r=smontagu","bugs":[689736],"version":"10.0a1","events":1},
+    {"sha":"cafc5c743afbb729e92d9815306d5d05d9b00edc","date":"2011-10-06T18:23:13Z","subject":"Bug 686701 - Revise handling of preventDefault on touch events. r=mbrubeck","bugs":[686701],"version":"10.0a1","events":2},
+    {"sha":"03fb4f1a1b66e9b4531a5b828c4f407f8ef9472c","date":"2011-10-07T17:46:02Z","subject":"bug 687265 - Front-end support for flash on Android Fennec r=mbrubeck,blassey,dolske,jst","bugs":[687265],"version":"10.0a1","events":2},
+    {"sha":"374e784879b74b2f50482e367f3bf6f1b343dd35","date":"2011-10-08T08:36:11Z","subject":"Bug 509664 - Add support for browser.link.open_newwindow.override.external. r=dao","bugs":[509664],"version":"10.0a1","events":1},
+    {"sha":"f68505860512c094b4dfad5e736c18a3b3f6901c","date":"2011-10-08T15:19:32Z","subject":"Bug 657472 - 'Tune' the time to wait before displaying the update been downloaded / restart notification and provide ability to override in the update xml; r=rstrong","bugs":[657472],"version":"10.0a1","events":4}
+  ],
+  "events": [
+    {"commit":"4091d8bb455cb80ec793f6be1b32e3b1282dfa9c","flag":"plugins.force.wmode","source":"xul-mobile-js","action":"changed","before":[{"when":"defined(MOZ_PLATFORM_MAEMO)","value":"\"opaque\"","type":"string","kind":"pref"}],"after":[{"value":"\"opaque\"","type":"string","kind":"pref"}],"changes":["condition"]},
+    {"commit":"b9a489cbebd07765dcce12785f13d3ecbef0bc18","flag":"plugins.force.wmode","source":"xul-mobile-js","action":"changed","before":[{"when":"defined(MOZ_PLATFORM_MAEMO)","value":"\"opaque\"","type":"string","kind":"pref"}],"after":[{"value":"\"opaque\"","type":"string","kind":"pref"}],"changes":["condition"]},
+    {"commit":"6ab19d0acd63f3bf81b2f87b9aea1fb88f2149cf","flag":"gfx.font_rendering.harfbuzz.scripts","source":"all-js","action":"changed","before":[{"when":"!defined(XP_MACOSX)","value":"3","type":"int","kind":"pref"},{"when":"defined(XP_MACOSX)","value":"71","type":"int","kind":"pref"}],"after":[{"when":"!defined(XP_MACOSX) && !defined(ANDROID)","value":"3","type":"int","kind":"pref"},{"when":"!defined(XP_MACOSX) && defined(ANDROID)","value":"71","type":"int","kind":"pref"},{"when":"defined(XP_MACOSX)","value":"71","type":"int","kind":"pref"}],"changes":["condition"]},
+    {"commit":"cafc5c743afbb729e92d9815306d5d05d9b00edc","flag":"dom.w3c_touch_events.safetyX","source":"xul-mobile-js","action":"changed","before":[{"value":"0","type":"int","kind":"pref"}],"after":[{"value":"5","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"cafc5c743afbb729e92d9815306d5d05d9b00edc","flag":"dom.w3c_touch_events.safetyY","source":"xul-mobile-js","action":"changed","before":[{"value":"120","type":"int","kind":"pref"}],"after":[{"value":"20","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"03fb4f1a1b66e9b4531a5b828c4f407f8ef9472c","flag":"dom.ipc.plugins.enabled","source":"xul-mobile-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"when":"!(MOZ_PLATFORM_MAEMO == 6) && !defined(ANDROID)","value":"true","type":"bool","kind":"pref"},{"when":"!(MOZ_PLATFORM_MAEMO == 6) && defined(ANDROID)","value":"false","type":"bool","kind":"pref"},{"when":"MOZ_PLATFORM_MAEMO == 6","value":"true","type":"bool","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"03fb4f1a1b66e9b4531a5b828c4f407f8ef9472c","flag":"plugin.disable","source":"xul-mobile-js","action":"changed","before":[{"when":"!(MOZ_PLATFORM_MAEMO == 6)","value":"true","type":"bool","kind":"pref"},{"when":"MOZ_PLATFORM_MAEMO == 6","value":"false","type":"bool","kind":"pref"}],"after":[{"when":"!(MOZ_PLATFORM_MAEMO == 6) && !defined(ANDROID)","value":"true","type":"bool","kind":"pref"},{"when":"!(MOZ_PLATFORM_MAEMO == 6) && defined(ANDROID)","value":"false","type":"bool","kind":"pref"},{"when":"MOZ_PLATFORM_MAEMO == 6","value":"false","type":"bool","kind":"pref"}],"changes":["condition"]},
+    {"commit":"374e784879b74b2f50482e367f3bf6f1b343dd35","flag":"browser.link.open_newwindow.override.external","source":"firefox-js","action":"added","after":[{"value":"-1","type":"int","kind":"pref"}]},
+    {"commit":"f68505860512c094b4dfad5e736c18a3b3f6901c","flag":"app.update.promptWaitTime","source":"branding-aurora-js","action":"added","after":[{"value":"86400","type":"int","kind":"pref"}]},
+    {"commit":"f68505860512c094b4dfad5e736c18a3b3f6901c","flag":"app.update.promptWaitTime","source":"branding-nightly-js","action":"added","after":[{"value":"43200","type":"int","kind":"pref"}]},
+    {"commit":"f68505860512c094b4dfad5e736c18a3b3f6901c","flag":"app.update.promptWaitTime","source":"branding-official-js","action":"moved","from":"firefox-js","before":[{"value":"43200","type":"int","kind":"pref"}],"after":[{"value":"86400","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"f68505860512c094b4dfad5e736c18a3b3f6901c","flag":"app.update.promptWaitTime","source":"branding-unofficial-js","action":"added","after":[{"value":"86400","type":"int","kind":"pref"}]}
+  ]
+}

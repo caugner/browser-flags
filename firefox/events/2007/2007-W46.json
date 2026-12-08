@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2007-W46",
+  "commits": [
+    {"sha":"c902f85ed99898692f0bea383725fc3069279de9","date":"2007-11-13T08:19:04Z","subject":"Bug 177838 - \"Make all popup windows resizable, ignoring resizable=no\" [p=dao r=sicking sr=jst a1.9=schrep]","bugs":[177838],"version":"3.0b2pre","events":1},
+    {"sha":"bc1e5e947e75cc3522c56d88e1cc109ce45dce0b","date":"2007-11-15T09:31:16Z","subject":"Bug 324397 - 'Allow cookies for the original site only' preference should be selected by default. patch by dveditz and dwitte; r=mconnor, a=schrep+mconnor","bugs":[324397],"version":"3.0b2pre","events":1},
+    {"sha":"f01d49921f3e03675be71caad30eeec62991bbeb","date":"2007-11-15T10:21:49Z","subject":"temporarily disabling cookies to investigate tinderbox orange.","bugs":[],"version":"3.0b2pre","events":1},
+    {"sha":"b371b850a0f666c3e003f0ee7b6f003ab5f04af7","date":"2007-11-15T10:43:16Z","subject":"Bug 403484 The ellipsis for UI should be localizable r=roc+mconnor, sr=roc, blocking1.9=mtschrep","bugs":[403484],"version":"3.0b2pre","events":1},
+    {"sha":"e469d792f7de88d1f1a418f53057a9386ae7fe76","date":"2007-11-15T11:02:47Z","subject":"b=403484 backing-out the previous patch, caused by testing failure.","bugs":[403484],"version":"3.0b2pre","events":1},
+    {"sha":"d7d2fd7f3a5201e67d7504ccb11f7c9da2270cf2","date":"2007-11-15T11:24:20Z","subject":"backing out due to tinderbox orange.","bugs":[],"version":"3.0b2pre","backout":true,"events":1}
+  ],
+  "events": [
+    {"commit":"c902f85ed99898692f0bea383725fc3069279de9","flag":"dom.disable_window_open_feature.resizable","source":"all-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"bc1e5e947e75cc3522c56d88e1cc109ce45dce0b","flag":"network.cookie.cookieBehavior","source":"firefox-js","action":"changed","before":[{"value":"0","type":"int","kind":"pref"}],"after":[{"value":"1","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"f01d49921f3e03675be71caad30eeec62991bbeb","flag":"network.cookie.cookieBehavior","source":"firefox-js","action":"changed","before":[{"value":"1","type":"int","kind":"pref"}],"after":[{"value":"2","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"b371b850a0f666c3e003f0ee7b6f003ab5f04af7","flag":"intl.ellipsis","source":"all-js","action":"added","after":[{"value":"\"chrome://global-platform/locale/intl.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"e469d792f7de88d1f1a418f53057a9386ae7fe76","flag":"intl.ellipsis","source":"all-js","action":"removed","before":[{"value":"\"chrome://global-platform/locale/intl.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"d7d2fd7f3a5201e67d7504ccb11f7c9da2270cf2","flag":"network.cookie.cookieBehavior","source":"firefox-js","action":"changed","before":[{"value":"2","type":"int","kind":"pref"}],"after":[{"value":"0","type":"int","kind":"pref"}],"changes":["value"]}
+  ]
+}

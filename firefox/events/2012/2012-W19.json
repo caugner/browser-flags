@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2012-W19",
+  "commits": [
+    {"sha":"f5aabcfe573e530274672f652eb91227ce4d0410","date":"2012-05-08T21:47:18Z","subject":"Bug 716107 part 2 - Remove full-screen-api.key-input-restricted keys pref. r=smaug","bugs":[716107],"version":"15.0a1","events":1},
+    {"sha":"576f29119fef058b31a19d6ef68e1fea45c49cd4","date":"2012-05-08T21:47:19Z","subject":"Bug 716107 part 6 - Add UI to approve DOM fullscreen entry. r=dao","bugs":[716107],"version":"15.0a1","events":2},
+    {"sha":"95a8bb58e71596b51e3a54e3b80ec6329a14571c","date":"2012-05-09T02:31:51Z","subject":"Bug 735471 - Add a pref to switch between window'd preferences and in-content preferences. r=jaws,bmcbride","bugs":[735471],"version":"15.0a1","events":1},
+    {"sha":"69991348104f97c3cfd396be6c27fd36232e6283","date":"2012-05-09T23:18:47Z","subject":"Bug 753393 - Add device-storage permission for Gaia apps and enable device storage preference for b2g. r=vingtetun","bugs":[753393],"version":"15.0a1","events":1},
+    {"sha":"2a96a838bfcf42db3440d170b345caaac5f5d1cd","date":"2012-05-10T17:33:54Z","subject":"Bug 720641 - Integrate GCLI into developer tools global toolbar; r=dcamp,dão,robcee,zpao","bugs":[720641],"version":"15.0a1","events":5},
+    {"sha":"2a63db411595f38e8adfcc3a66250f8e7f63060d","date":"2012-05-11T10:57:07Z","subject":"Bug 729951 - WebAPI does not refresh as offline when device switches from online to offline, r=mark.finkle","bugs":[729951],"version":"15.0a1","events":2},
+    {"sha":"588e20661bea0f893b50d4ae97155dd04c913b5a","date":"2012-05-11T14:54:47Z","subject":"Bug 724509 - Add an Option menu in the Inspector Toolbar. r=dao r=dcamp","bugs":[724509],"version":"15.0a1","events":2},
+    {"sha":"d0317209829959de04a909b76b8c3cecbeeb5bd3","date":"2012-05-12T04:07:28Z","subject":"Bug 735099 - Re-enable incremental GC (r=terrence)","bugs":[735099],"version":"15.0a1","events":1}
+  ],
+  "events": [
+    {"commit":"f5aabcfe573e530274672f652eb91227ce4d0410","flag":"full-screen-api.key-input-restricted","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"576f29119fef058b31a19d6ef68e1fea45c49cd4","flag":"full-screen-api.approval-required","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"576f29119fef058b31a19d6ef68e1fea45c49cd4","flag":"full-screen-api.warning.enabled","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"95a8bb58e71596b51e3a54e3b80ec6329a14571c","flag":"browser.preferences.inContent","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"69991348104f97c3cfd396be6c27fd36232e6283","flag":"device.storage.enabled","source":"b2g-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"2a96a838bfcf42db3440d170b345caaac5f5d1cd","flag":"devtools.gcli.allowSet","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"2a96a838bfcf42db3440d170b345caaac5f5d1cd","flag":"devtools.gcli.eagerHelper","source":"firefox-js","action":"added","after":[{"value":"2","type":"int","kind":"pref"}]},
+    {"commit":"2a96a838bfcf42db3440d170b345caaac5f5d1cd","flag":"devtools.gcli.enable","source":"firefox-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"2a96a838bfcf42db3440d170b345caaac5f5d1cd","flag":"devtools.gcli.hideIntro","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"2a96a838bfcf42db3440d170b345caaac5f5d1cd","flag":"devtools.toolbar.enabled","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"2a63db411595f38e8adfcc3a66250f8e7f63060d","flag":"network.manage-offline-status","source":"android-mobile-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"2a63db411595f38e8adfcc3a66250f8e7f63060d","flag":"network.manage-offline-status","source":"xul-mobile-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"588e20661bea0f893b50d4ae97155dd04c913b5a","flag":"devtools.inspector.highlighterShowInfobar","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"588e20661bea0f893b50d4ae97155dd04c913b5a","flag":"devtools.inspector.highlighterShowVeil","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"d0317209829959de04a909b76b8c3cecbeeb5bd3","flag":"javascript.options.mem.gc_incremental","source":"all-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]}
+  ]
+}

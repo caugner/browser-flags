@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2008-W34",
+  "commits": [
+    {"sha":"e934e729201bfe6cf07dc1deb814fe9f2836375e","date":"2008-08-18T08:34:41Z","subject":"Bug 126802 Printing while in print preview disabled on Unix. roc: review+ roc: superreview+","bugs":[126802],"version":"3.1a2pre","events":1},
+    {"sha":"d3cc3c786fdd06d6e4aef0a14595f059bba6a0ac","date":"2008-08-19T20:28:28Z","subject":"Bug 430061 - replace imglib use of necko memory cache with an imglib-specific cache, r=pav","bugs":[430061],"version":"3.1a2pre","events":2},
+    {"sha":"2e35b606b2ab9aefcc6b3e9cae3cbe3ed6f0c7c2","date":"2008-08-19T21:42:03Z","subject":"Backed out changeset e63a23edb90c due to Rlk regression (bug 430061).","bugs":[430061],"version":"3.1a2pre","backout":true,"events":2},
+    {"sha":"230db2968ddf23c7339e947298164cfbbd2ddd06","date":"2008-08-20T02:18:36Z","subject":"b=437959, r=gavin. View, install and remove add-ons","bugs":[437959],"events":17},
+    {"sha":"bf04fc509e636dc318ad267ba147e8c00c865bef","date":"2008-08-20T05:48:08Z","subject":"Bug 449596 - \"remove the browser.sessionstore.enabled pref\" (remove the pref) [r=dietrich]","bugs":[449596],"version":"3.1a2pre","events":1},
+    {"sha":"a5d4a0eea9902c8551a39d14ba155c495286b36a","date":"2008-08-20T15:49:00Z","subject":"improve JIT-control pref naming, add one for chrome JIT, add defaults to all.js","bugs":[],"version":"3.1a2pre","events":2}
+  ],
+  "events": [
+    {"commit":"e934e729201bfe6cf07dc1deb814fe9f2836375e","flag":"print.whileInPrintPreview","source":"all-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"},{"when":"!defined(XP_MACOSX) && defined(XP_UNIX)","value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"d3cc3c786fdd06d6e4aef0a14595f059bba6a0ac","flag":"image.cache.size","source":"all-js","action":"added","after":[{"value":"5242880","type":"int","kind":"pref"}]},
+    {"commit":"d3cc3c786fdd06d6e4aef0a14595f059bba6a0ac","flag":"image.cache.timeweight","source":"all-js","action":"added","after":[{"value":"500","type":"int","kind":"pref"}]},
+    {"commit":"2e35b606b2ab9aefcc6b3e9cae3cbe3ed6f0c7c2","flag":"image.cache.size","source":"all-js","action":"removed","before":[{"value":"5242880","type":"int","kind":"pref"}]},
+    {"commit":"2e35b606b2ab9aefcc6b3e9cae3cbe3ed6f0c7c2","flag":"image.cache.timeweight","source":"all-js","action":"removed","before":[{"value":"500","type":"int","kind":"pref"}]},
+    {"commit":"230db2968ddf23c7339e947298164cfbbd2ddd06","flag":"browser.dictionaries.download.url","source":"xul-mobile-js","action":"added","after":[{"value":"\"https://%LOCALE%.add-ons.mozilla.com/%LOCALE%/firefox/%VERSION%/dictionaries/\"","type":"string","kind":"pref"}]},
+    {"commit":"230db2968ddf23c7339e947298164cfbbd2ddd06","flag":"extensions.blocklist.detailsURL","source":"xul-mobile-js","action":"added","after":[{"value":"\"http://%LOCALE%.www.mozilla.com/%LOCALE%/blocklist/\"","type":"string","kind":"pref"}]},
+    {"commit":"230db2968ddf23c7339e947298164cfbbd2ddd06","flag":"extensions.blocklist.enabled","source":"xul-mobile-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"230db2968ddf23c7339e947298164cfbbd2ddd06","flag":"extensions.blocklist.interval","source":"xul-mobile-js","action":"added","after":[{"value":"86400","type":"int","kind":"pref"}]},
+    {"commit":"230db2968ddf23c7339e947298164cfbbd2ddd06","flag":"extensions.blocklist.url","source":"xul-mobile-js","action":"added","after":[{"value":"\"https://addons.mozilla.org/blocklist/2/%APP_ID%/%APP_VERSION%/%PRODUCT%/%BUILD_ID%/%BUILD_TARGET%/%LOCALE%/%CHANNEL%/%OS_VERSION%/%DISTRIBUTION%/%DISTRIBUTION_VERSION%/\"","type":"string","kind":"pref"}]},
+    {"commit":"230db2968ddf23c7339e947298164cfbbd2ddd06","flag":"extensions.getAddons.browseAddons","source":"xul-mobile-js","action":"added","after":[{"value":"\"https://%LOCALE%.add-ons.mozilla.com/%LOCALE%/%APP%\"","type":"string","kind":"pref"}]},
+    {"commit":"230db2968ddf23c7339e947298164cfbbd2ddd06","flag":"extensions.getAddons.maxResults","source":"xul-mobile-js","action":"added","after":[{"value":"5","type":"int","kind":"pref"}]},
+    {"commit":"230db2968ddf23c7339e947298164cfbbd2ddd06","flag":"extensions.getAddons.recommended.browseURL","source":"xul-mobile-js","action":"added","after":[{"value":"\"https://%LOCALE%.add-ons.mozilla.com/%LOCALE%/%APP%/recommended\"","type":"string","kind":"pref"}]},
+    {"commit":"230db2968ddf23c7339e947298164cfbbd2ddd06","flag":"extensions.getAddons.recommended.url","source":"xul-mobile-js","action":"added","after":[{"value":"\"https://services.addons.mozilla.org/%LOCALE%/%APP%/api/%API_VERSION%/list/featured/all/10/%OS%/%VERSION%\"","type":"string","kind":"pref"}]},
+    {"commit":"230db2968ddf23c7339e947298164cfbbd2ddd06","flag":"extensions.getAddons.search.browseURL","source":"xul-mobile-js","action":"added","after":[{"value":"\"https://%LOCALE%.add-ons.mozilla.com/%LOCALE%/%APP%/search?q=%TERMS%\"","type":"string","kind":"pref"}]},
+    {"commit":"230db2968ddf23c7339e947298164cfbbd2ddd06","flag":"extensions.getAddons.search.url","source":"xul-mobile-js","action":"added","after":[{"value":"\"https://services.addons.mozilla.org/%LOCALE%/%APP%/api/%API_VERSION%/search/%TERMS%/all/10/%OS%/%VERSION%\"","type":"string","kind":"pref"}]},
+    {"commit":"230db2968ddf23c7339e947298164cfbbd2ddd06","flag":"extensions.getAddons.showPane","source":"xul-mobile-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"230db2968ddf23c7339e947298164cfbbd2ddd06","flag":"extensions.hideInstallButton","source":"xul-mobile-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"230db2968ddf23c7339e947298164cfbbd2ddd06","flag":"xpinstall.dialog.progress.chrome","source":"xul-mobile-js","action":"changed","before":[{"value":"\"chrome://mozapps/content/extensions/extensions.xul?type=extensions\"","type":"string","kind":"pref"}],"after":[{"value":"\"chrome://browser/content/browser.xul\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"230db2968ddf23c7339e947298164cfbbd2ddd06","flag":"xpinstall.dialog.progress.skin","source":"xul-mobile-js","action":"changed","before":[{"value":"\"chrome://mozapps/content/extensions/extensions.xul?type=themes\"","type":"string","kind":"pref"}],"after":[{"value":"\"chrome://browser/content/browser.xul\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"230db2968ddf23c7339e947298164cfbbd2ddd06","flag":"xpinstall.dialog.progress.type.chrome","source":"xul-mobile-js","action":"changed","before":[{"value":"\"Extension:Manager-extensions\"","type":"string","kind":"pref"}],"after":[{"value":"\"navigator:browser\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"230db2968ddf23c7339e947298164cfbbd2ddd06","flag":"xpinstall.dialog.progress.type.skin","source":"xul-mobile-js","action":"changed","before":[{"value":"\"Extension:Manager-themes\"","type":"string","kind":"pref"}],"after":[{"value":"\"navigator:browser\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"bf04fc509e636dc318ad267ba147e8c00c865bef","flag":"browser.sessionstore.enabled","source":"firefox-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"a5d4a0eea9902c8551a39d14ba155c495286b36a","flag":"javascript.options.jit.chrome","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"a5d4a0eea9902c8551a39d14ba155c495286b36a","flag":"javascript.options.jit.content","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

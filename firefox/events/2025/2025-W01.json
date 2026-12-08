@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2025-W01",
+  "commits": [
+    {"sha":"ac979c84533c590a9b97a2664aa2bceda2f8da84","date":"2025-01-01T17:43:17Z","subject":"Bug 1903156 - Remove duplicate code from older menus once the new menus land. r=reader-mode-reviewers,desktop-theme-reviewers,dao,Gijs","bugs":[1903156],"revision":"D218772","version":"135.0a1","events":2},
+    {"sha":"41db38e60965c37e387715199c703d9f271abe89","date":"2025-01-03T15:41:31Z","subject":"Bug 1939876 - deactivate memory checker r=atossou","bugs":[1939876],"revision":"D233176","version":"135.0a1","events":1}
+  ],
+  "events": [
+    {"commit":"ac979c84533c590a9b97a2664aa2bceda2f8da84","flag":"reader.colors_menu.enabled","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"ac979c84533c590a9b97a2664aa2bceda2f8da84","flag":"reader.improved_text_menu.enabled","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"41db38e60965c37e387715199c703d9f271abe89","flag":"browser.ml.checkForMemory","source":"all-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["value"]}
+  ]
+}

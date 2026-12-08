@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2010-W21",
+  "commits": [
+    {"sha":"7745015aedb51dee20e8d9bc70b171913ee18e53","date":"2010-05-24T09:38:31Z","subject":"Bug 524201 - Move browserconfig.properties to a jar. r=gavin/pike/kev","bugs":[524201],"version":"3.7a5pre","events":1},
+    {"sha":"829c0da997e1e22d389cefc5ee2be2006a316108","date":"2010-05-24T15:28:54Z","subject":"Bug 546515: Part 2: Use D3D9 layers backend as the preferred hardware backend for Windows. r=roc","bugs":[546515],"version":"3.7a5pre","events":1},
+    {"sha":"329a9de433f07f34a125d4681f22e7fab7c0db04","date":"2010-05-27T05:05:30Z","subject":"Bug 504698.  Enable Cleartype content rendering by default on Win XP. r=jkew","bugs":[504698],"version":"3.7a5pre","events":2},
+    {"sha":"425c17dced41b97f459832122779e18fd809539f","date":"2010-05-27T16:03:10Z","subject":"Bug 522481 - Add a pref for win7 jump list content refresh time. r=dao.","bugs":[522481],"version":"3.7a5pre","events":1},
+    {"sha":"26b56e5d1e3b062880dc56d1f9b1613f2088fe6f","date":"2010-05-27T21:38:43Z","subject":"Bug 565475 - Allow 3rd party cookies for session only. r=sdwilsh","bugs":[565475],"version":"3.7a5pre","events":2},
+    {"sha":"8ad19dc148296ef78c14f1338df2c6c870a1c4a6","date":"2010-05-28T12:28:07Z","subject":"Bug 504698. Disable forcing on Cleartype for system fonts for now. r=jkew","bugs":[504698],"version":"3.7a5pre","events":1}
+  ],
+  "events": [
+    {"commit":"7745015aedb51dee20e8d9bc70b171913ee18e53","flag":"browser.startup.homepage","source":"firefox-js","action":"changed","before":[{"value":"\"resource:/browserconfig.properties\"","type":"string","kind":"pref"}],"after":[{"value":"\"chrome://branding/locale/browserconfig.properties\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"829c0da997e1e22d389cefc5ee2be2006a316108","flag":"mozilla.layers.prefer-opengl","source":"all-js","action":"added","after":[{"when":"defined(XP_WIN) && !defined(WINCE)","value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"329a9de433f07f34a125d4681f22e7fab7c0db04","flag":"gfx.font_rendering.cleartype.always_use_for_content","source":"all-js","action":"added","after":[{"when":"defined(XP_WIN)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"329a9de433f07f34a125d4681f22e7fab7c0db04","flag":"gfx.font_rendering.cleartype.use_for_downloadable_fonts","source":"all-js","action":"added","after":[{"when":"defined(XP_WIN)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"425c17dced41b97f459832122779e18fd809539f","flag":"browser.taskbar.lists.refreshInSeconds","source":"firefox-js","action":"added","after":[{"when":"defined(XP_WIN) && !defined(WINCE)","value":"30","type":"int","kind":"pref"}]},
+    {"commit":"26b56e5d1e3b062880dc56d1f9b1613f2088fe6f","flag":"network.cookie.cookieBehavior","source":"firefox-js","action":"removed","before":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"26b56e5d1e3b062880dc56d1f9b1613f2088fe6f","flag":"network.cookie.thirdparty.sessionOnly","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"8ad19dc148296ef78c14f1338df2c6c870a1c4a6","flag":"gfx.font_rendering.cleartype.always_use_for_content","source":"all-js","action":"changed","before":[{"when":"defined(XP_WIN)","value":"true","type":"bool","kind":"pref"}],"after":[{"when":"defined(XP_WIN)","value":"false","type":"bool","kind":"pref"}],"changes":["value"]}
+  ]
+}

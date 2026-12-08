@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2001-W07",
+  "commits": [
+    {"sha":"46e1b36ce57dcce4282d125eabc64356a12e4541","date":"2001-02-14T23:45:58Z","subject":"check in for [email] b=62777 r=ftang/waterson(for all.js) sr=erik","bugs":[62777],"events":7},
+    {"sha":"4b01684c82d7c40f5b9d9156363fba82e7ac6d7c","date":"2001-02-15T05:07:46Z","subject":"Pref accessibility.browsewithcaret implemented, bug=49508, r=sfraser, sr=waterson","bugs":[],"events":3}
+  ],
+  "events": [
+    {"commit":"46e1b36ce57dcce4282d125eabc64356a12e4541","flag":"bidi.characterset","source":"all-js","action":"added","after":[{"value":"1","type":"int","kind":"pref"}]},
+    {"commit":"46e1b36ce57dcce4282d125eabc64356a12e4541","flag":"bidi.clipboardtextmode","source":"all-js","action":"added","after":[{"value":"3","type":"int","kind":"pref"}]},
+    {"commit":"46e1b36ce57dcce4282d125eabc64356a12e4541","flag":"bidi.controlstextmode","source":"all-js","action":"added","after":[{"value":"1","type":"int","kind":"pref"}]},
+    {"commit":"46e1b36ce57dcce4282d125eabc64356a12e4541","flag":"bidi.direction","source":"all-js","action":"added","after":[{"value":"1","type":"int","kind":"pref"}]},
+    {"commit":"46e1b36ce57dcce4282d125eabc64356a12e4541","flag":"bidi.numeral","source":"all-js","action":"added","after":[{"value":"1","type":"int","kind":"pref"}]},
+    {"commit":"46e1b36ce57dcce4282d125eabc64356a12e4541","flag":"bidi.support","source":"all-js","action":"added","after":[{"value":"1","type":"int","kind":"pref"}]},
+    {"commit":"46e1b36ce57dcce4282d125eabc64356a12e4541","flag":"bidi.texttype","source":"all-js","action":"added","after":[{"value":"1","type":"int","kind":"pref"}]},
+    {"commit":"4b01684c82d7c40f5b9d9156363fba82e7ac6d7c","flag":"accessibility.browsewithcaret","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"4b01684c82d7c40f5b9d9156363fba82e7ac6d7c","flag":"accessibility.usebrailledisplay","source":"all-js","action":"added","after":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"4b01684c82d7c40f5b9d9156363fba82e7ac6d7c","flag":"accessibility.usetexttospeech","source":"all-js","action":"added","after":[{"value":"\"\"","type":"string","kind":"pref"}]}
+  ]
+}

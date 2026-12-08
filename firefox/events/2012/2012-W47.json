@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2012-W47",
+  "commits": [
+    {"sha":"5d11f7c8f704599fc1a38018d59a7c39ada20a8f","date":"2012-11-19T02:57:41Z","subject":"Bug 798694, part 3: Remove UA overrides from b2g product proper. r=fabrice","bugs":[798694],"version":"19.0a1","events":2},
+    {"sha":"f19d7924a7bfea54febf798f122cc6a4a2db71e6","date":"2012-11-19T17:58:38Z","subject":"Bug 804852: Support for the hwc implementation of Composer2D. r=mattwoodrow,mwu,roc sr=roc","bugs":[804852],"version":"19.0a1","events":1},
+    {"sha":"940ee1bda6a61916b69774a44af0af38566e46a3","date":"2012-11-20T19:55:14Z","subject":"Bug 803908: Enable font inflation for async pan/zoomed browsers. r=dbaron","bugs":[803908],"version":"20.0a1","events":2},
+    {"sha":"da5749b7db9a7a6a391bc28f0ab503180b570a06","date":"2012-11-21T19:16:53Z","subject":"Bug 783368 - Add a pref to control low precision tile rendering. r=bgirard","bugs":[783368],"version":"20.0a1","events":1},
+    {"sha":"1f225691bdba443f09c681db01031a44a02f0419","date":"2012-11-21T19:57:02Z","subject":"Backed out 11 changesets (bug 783368) because of build bustage on a CLOSED TREE","bugs":[783368],"version":"20.0a1","backout":true,"events":1},
+    {"sha":"a63d2b3cd9c8f952061170a8ca530b1b367286d7","date":"2012-11-21T22:34:20Z","subject":"Bug 783368 - Add a pref to control low precision tile rendering. r=bgirard","bugs":[783368],"version":"20.0a1","events":1},
+    {"sha":"728ef86c1ac405cce2b37ac100221de9cac97afd","date":"2012-11-22T02:40:57Z","subject":"Bug 805939: Wait for shadow trees to update orientation before recompositing. r=cjones","bugs":[805939],"version":"20.0a1","events":1},
+    {"sha":"edb84bc3d318fc036bc2a129bcd9512afe155623","date":"2012-11-22T02:40:57Z","subject":"Bug 805939: Wait for shadow trees to update orientation before recompositing. r=cjones","bugs":[805939],"version":"20.0a1","events":1},
+    {"sha":"69dc9e713474f0d5989aa5b7d0010fb5acd5cf9f","date":"2012-11-22T23:29:05Z","subject":"Bug 812908; add a debug pref for forcing active layers; r=roc","bugs":[812908],"version":"20.0a1","events":1}
+  ],
+  "events": [
+    {"commit":"5d11f7c8f704599fc1a38018d59a7c39ada20a8f","flag":"general.useragent.override.facebook.com","source":"b2g-js","action":"removed","before":[{"value":"\"(Mobile#(Android; Mobile\"","type":"string","kind":"pref"}]},
+    {"commit":"5d11f7c8f704599fc1a38018d59a7c39ada20a8f","flag":"general.useragent.override.youtube.com","source":"b2g-js","action":"removed","before":[{"value":"\"(Mobile#(Android; Mobile\"","type":"string","kind":"pref"}]},
+    {"commit":"f19d7924a7bfea54febf798f122cc6a4a2db71e6","flag":"layers.composer2d.enabled","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"940ee1bda6a61916b69774a44af0af38566e46a3","flag":"font.size.inflation.forceEnabled","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"940ee1bda6a61916b69774a44af0af38566e46a3","flag":"font.size.inflation.minTwips","source":"b2g-js","action":"added","after":[{"value":"120","type":"int","kind":"pref"}]},
+    {"commit":"da5749b7db9a7a6a391bc28f0ab503180b570a06","flag":"layers.low-precision-buffer","source":"android-mobile-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"1f225691bdba443f09c681db01031a44a02f0419","flag":"layers.low-precision-buffer","source":"android-mobile-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"a63d2b3cd9c8f952061170a8ca530b1b367286d7","flag":"layers.low-precision-buffer","source":"android-mobile-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"728ef86c1ac405cce2b37ac100221de9cac97afd","flag":"layers.orientation.sync.timeout","source":"b2g-js","action":"added","after":[{"value":"1000","type":"int","kind":"pref"}]},
+    {"commit":"edb84bc3d318fc036bc2a129bcd9512afe155623","flag":"layers.orientation.sync.timeout","source":"b2g-js","action":"added","after":[{"value":"1000","type":"int","kind":"pref"}]},
+    {"commit":"69dc9e713474f0d5989aa5b7d0010fb5acd5cf9f","flag":"layers.force-active","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2018-W24",
+  "commits": [
+    {"sha":"c0c2b75ecb53bc1cb3bf9b79960fbc96499829f3","date":"2018-06-12T20:22:50Z","subject":"Bug 1447931 - NetworkActivity becomes IOActivity - r=baku,mak,valentin","bugs":[1447931],"version":"62.0a1","events":2},
+    {"sha":"3cfc3020cffc589165208c0ce7520dbce5052796","date":"2018-06-13T00:51:37Z","subject":"Bug 1463748 - Fork and pref-off the new error pages r=johannh","bugs":[1463748],"version":"62.0a1","events":1},
+    {"sha":"4fc43fb0a761e11ed68abbb1d31967fa81273499","date":"2018-06-13T16:34:52Z","subject":"Bug 1438499 - show 'close multiple tabs' warning dialog when quitting, r=jaws,whimboo","bugs":[1438499],"version":"63.0a1","events":1},
+    {"sha":"d7732c4820dccf77005762872a1b93bd060d7a3d","date":"2018-06-13T17:43:48Z","subject":"Bug 1469376 - Initial stubs for WebGPU sketch API. - r=kvark,qdot","bugs":[1469376],"version":"63.0a1","events":1},
+    {"sha":"1a44a373e6aec5788e54de8c6029ad341e3982fa","date":"2018-06-14T18:08:14Z","subject":"Bug 1468801 - deprecate SkiaGL for Canvas2D. r=snorp","bugs":[1468801],"version":"62.0a1","events":2},
+    {"sha":"229202708a584a9b46a0ff8060aab897f9651c5c","date":"2018-06-14T18:54:19Z","subject":"Bug 1458917 - Register dedicated timer for Remote Settings r=Gijs","bugs":[1458917],"version":"63.0a1","events":2},
+    {"sha":"a35d37fc517ba6fb242f221f355c4be853c7f687","date":"2018-06-14T18:54:19Z","subject":"Bug 1458917 - Register dedicated timer for Remote Settings r=Gijs","bugs":[1458917],"version":"63.0a1","events":2},
+    {"sha":"ade43eef3236e84abadfba78e8e4672160c17cc6","date":"2018-06-14T18:54:19Z","subject":"Bug 1458917 - Register dedicated timer for Remote Settings r=Gijs","bugs":[1458917],"version":"63.0a1","events":2},
+    {"sha":"dd43cadf64ff5daeb26be17f33c3068da7f4a440","date":"2018-06-14T18:54:19Z","subject":"Bug 1458917 - Register dedicated timer for Remote Settings r=Gijs","bugs":[1458917],"version":"63.0a1","events":2},
+    {"sha":"e12d98a8f4a8df058191d11008fc0cbf23c00c87","date":"2018-06-15T21:21:19Z","subject":"Bug 1469041 - Expose WebRender's frame/scene debug indicators. r=kats","bugs":[1469041],"version":"62.0a1","events":3}
+  ],
+  "events": [
+    {"commit":"c0c2b75ecb53bc1cb3bf9b79960fbc96499829f3","flag":"io.activity.intervalMilliseconds","source":"all-js","action":"added","after":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"c0c2b75ecb53bc1cb3bf9b79960fbc96499829f3","flag":"network.activity.intervalMilliseconds","source":"all-js","action":"removed","before":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"3cfc3020cffc589165208c0ce7520dbce5052796","flag":"browser.security.newcerterrorpage.enabled","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"4fc43fb0a761e11ed68abbb1d31967fa81273499","flag":"browser.showQuitWarning","source":"firefox-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"d7732c4820dccf77005762872a1b93bd060d7a3d","flag":"dom.webgpu.enable","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"1a44a373e6aec5788e54de8c6029ad341e3982fa","flag":"gfx.canvas.azure.accelerated","source":"all-js","action":"removed","before":[{"when":"!defined(XP_WIN) && defined(XP_MACOSX)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"1a44a373e6aec5788e54de8c6029ad341e3982fa","flag":"gfx.canvas.azure.accelerated","source":"android-mobile-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"229202708a584a9b46a0ff8060aab897f9651c5c","flag":"services.blocklist.update_enabled","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"229202708a584a9b46a0ff8060aab897f9651c5c","flag":"services.settings.poll_interval","source":"all-js","action":"added","after":[{"value":"86400","type":"int","kind":"pref"}]},
+    {"commit":"a35d37fc517ba6fb242f221f355c4be853c7f687","flag":"services.blocklist.update_enabled","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"a35d37fc517ba6fb242f221f355c4be853c7f687","flag":"services.settings.poll_interval","source":"all-js","action":"added","after":[{"value":"86400","type":"int","kind":"pref"}]},
+    {"commit":"ade43eef3236e84abadfba78e8e4672160c17cc6","flag":"services.blocklist.update_enabled","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"ade43eef3236e84abadfba78e8e4672160c17cc6","flag":"services.settings.poll_interval","source":"all-js","action":"added","after":[{"value":"86400","type":"int","kind":"pref"}]},
+    {"commit":"dd43cadf64ff5daeb26be17f33c3068da7f4a440","flag":"services.blocklist.update_enabled","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"dd43cadf64ff5daeb26be17f33c3068da7f4a440","flag":"services.settings.poll_interval","source":"all-js","action":"added","after":[{"value":"86400","type":"int","kind":"pref"}]},
+    {"commit":"e12d98a8f4a8df058191d11008fc0cbf23c00c87","flag":"gfx.webrender.debug.echo-driver-messages","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"e12d98a8f4a8df058191d11008fc0cbf23c00c87","flag":"gfx.webrender.debug.new-frame-indicator","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"e12d98a8f4a8df058191d11008fc0cbf23c00c87","flag":"gfx.webrender.debug.new-scene-indicator","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

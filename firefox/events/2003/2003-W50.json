@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2003-W50",
+  "commits": [
+    {"sha":"027d6474fba94f469040fd2b0bb4ef0b8436b5e8","date":"2003-12-08T08:05:15Z","subject":"First part of bug 214260 work... teaching the download manager about XPInstall downloads, and providing an updated XPInstall confirmation dialog.","bugs":[214260],"events":3},
+    {"sha":"d6a7fd2753d0a98afa9aa99394ce13e29c7b4602","date":"2003-12-12T22:50:13Z","subject":"Bug 225490","bugs":[225490],"events":1},
+    {"sha":"acc505778a370bfd9996126ddbb07ab2b71cb89e","date":"2003-12-13T06:24:24Z","subject":"Bug 226643 - turn on IDN.  patch by [email].","bugs":[226643],"events":1}
+  ],
+  "events": [
+    {"commit":"027d6474fba94f469040fd2b0bb4ef0b8436b5e8","flag":"xpinstall.dialog.confirm","source":"firefox-js","action":"added","after":[{"value":"\"chrome://mozapps/content/xpinstall/xpinstallConfirm.xul\"","type":"string","kind":"pref"}]},
+    {"commit":"027d6474fba94f469040fd2b0bb4ef0b8436b5e8","flag":"xpinstall.dialog.progress","source":"firefox-js","action":"added","after":[{"value":"\"chrome://mozapps/content/downloads/downloads.xul\"","type":"string","kind":"pref"}]},
+    {"commit":"027d6474fba94f469040fd2b0bb4ef0b8436b5e8","flag":"xpinstall.dialog.progress.type","source":"firefox-js","action":"added","after":[{"value":"\"Download:Manager\"","type":"string","kind":"pref"}]},
+    {"commit":"d6a7fd2753d0a98afa9aa99394ce13e29c7b4602","flag":"network.search.url","source":"all-js","action":"removed","before":[{"value":"\"http://cgi.netscape.com/cgi-bin/url_search.cgi?search=\"","type":"string","kind":"pref"}]},
+    {"commit":"acc505778a370bfd9996126ddbb07ab2b71cb89e","flag":"network.enableIDN","source":"firefox-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]}
+  ]
+}

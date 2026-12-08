@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2008-W41",
+  "commits": [
+    {"sha":"6123bb4ef4a7069a661476672f97825684957a9d","date":"2008-10-06T20:57:18Z","subject":"Bug 394979 - Search Service is slow on startup. r=gavin","bugs":[394979],"version":"3.1b1pre","events":1},
+    {"sha":"62875f296cff68726e4e2393ba03c8d80512264f","date":"2008-10-08T23:28:31Z","subject":"Bug 445988 -  no focus rings around text input boxes in fennec p=tonikitoo r=roc sr=roc","bugs":[445988],"version":"3.1b2pre","events":1},
+    {"sha":"80b91de17142330c8b3dbec41bfcd1e26fcb779c","date":"2008-10-08T23:36:41Z","subject":"Bug 458700 -  Set proper focus_style values in fennec - mobile.js (after bug 445988) p=tonikitoo r=mfinkle","bugs":[458700,445988],"events":2},
+    {"sha":"8897e469148bfbea80214ed31690af4fd9feb242","date":"2008-10-11T18:47:31Z","subject":"Bug 448976 - turn the Session Restore prompt into an error page, r=dietrich","bugs":[448976],"version":"3.1b2pre","events":1},
+    {"sha":"7948fb12a8d63695d9a3d0f1dc4d87d4bea2739c","date":"2008-10-12T15:33:36Z","subject":"Bug 457906: browser.cache.disk.capacity MBs are calculated incorrectly. r=gavin","bugs":[457906],"version":"3.1b2pre","events":1},
+    {"sha":"3c445ce6d8f4dc13e2ffcbd96949fdf3755c0491","date":"2008-10-12T17:36:01Z","subject":"Bug 324164 - Unify Single Window Mode Preferences; r=gavin.sharp","bugs":[324164],"version":"3.1b2pre","events":1},
+    {"sha":"e98efb92d6cdbf644f9bd66b9b35cd9d326197da","date":"2008-10-12T21:42:00Z","subject":"Bug 458883, r+sr=bzbarsky","bugs":[458883],"version":"3.1b2pre","events":4}
+  ],
+  "events": [
+    {"commit":"6123bb4ef4a7069a661476672f97825684957a9d","flag":"browser.search.cache.enabled","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"62875f296cff68726e4e2393ba03c8d80512264f","flag":"browser.display.focus_ring_style","source":"all-js","action":"added","after":[{"value":"1","type":"int","kind":"pref"}]},
+    {"commit":"80b91de17142330c8b3dbec41bfcd1e26fcb779c","flag":"browser.display.focus_ring_on_anything","source":"xul-mobile-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"80b91de17142330c8b3dbec41bfcd1e26fcb779c","flag":"browser.display.focus_ring_style","source":"xul-mobile-js","action":"added","after":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"8897e469148bfbea80214ed31690af4fd9feb242","flag":"browser.sessionstore.max_resumed_crashes","source":"firefox-js","action":"added","after":[{"value":"1","type":"int","kind":"pref"}]},
+    {"commit":"7948fb12a8d63695d9a3d0f1dc4d87d4bea2739c","flag":"browser.cache.disk.capacity","source":"firefox-js","action":"removed","before":[{"value":"50000","type":"int","kind":"pref"}]},
+    {"commit":"3c445ce6d8f4dc13e2ffcbd96949fdf3755c0491","flag":"browser.link.open_external","source":"firefox-js","action":"removed","before":[{"value":"3","type":"int","kind":"pref"}]},
+    {"commit":"e98efb92d6cdbf644f9bd66b9b35cd9d326197da","flag":"capability.policy.mailnews.*.documentURI","source":"all-js","action":"added","after":[{"value":"\"noAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"e98efb92d6cdbf644f9bd66b9b35cd9d326197da","flag":"capability.policy.mailnews.*.getAttributeNode","source":"all-js","action":"added","after":[{"value":"\"noAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"e98efb92d6cdbf644f9bd66b9b35cd9d326197da","flag":"capability.policy.mailnews.*.getAttributeNodeNS","source":"all-js","action":"added","after":[{"value":"\"noAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"e98efb92d6cdbf644f9bd66b9b35cd9d326197da","flag":"capability.policy.mailnews.*.textContent","source":"all-js","action":"added","after":[{"value":"\"noAccess\"","type":"string","kind":"pref"}]}
+  ]
+}

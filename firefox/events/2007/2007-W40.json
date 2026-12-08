@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2007-W40",
+  "commits": [
+    {"sha":"37ab5029c4e51857c59aedecf5bf3c994903ad78","date":"2007-10-02T00:52:49Z","subject":"Bug 392496: New AUS update URL v3, send distribution information. r=sspitzer","bugs":[392496],"version":"3.0a9pre","events":1},
+    {"sha":"058ec18156f3df45282d10b47bea4218c72457b0","date":"2007-10-02T19:08:00Z","subject":"Bug 261655 - Can't completely disable the new \"Install Missing Plugins\" infobar. r=mconnor, a=mconnor","bugs":[261655],"version":"3.0a9pre","events":1},
+    {"sha":"a63971a5d08c1d6a70f74080cb5ec7666740b1e9","date":"2007-10-03T16:00:48Z","subject":"Bug 398174: add DM 'addToRecentDocs' pref to firefox.js, and add a comment explaining it's use, r+a=mconnor","bugs":[398174],"version":"3.0a9pre","events":1},
+    {"sha":"eba2bc3dcdd2b379b4d6b559523f95adacdebc29","date":"2007-10-05T20:33:26Z","subject":"temporarily disable sessionstore to gauge Tp impact","bugs":[],"version":"3.0a9pre","events":1},
+    {"sha":"136c6638cf1230c482d33626dafe45a272ca2df0","date":"2007-10-05T23:28:27Z","subject":"Turn session restore back on. Tests show a performance problem. See bug 398807.","bugs":[398807],"version":"3.0a9pre","events":1}
+  ],
+  "events": [
+    {"commit":"37ab5029c4e51857c59aedecf5bf3c994903ad78","flag":"app.update.url","source":"firefox-js","action":"changed","before":[{"value":"\"https://aus2.mozilla.org/update/2/%PRODUCT%/%VERSION%/%BUILD_ID%/%BUILD_TARGET%/%LOCALE%/%CHANNEL%/%OS_VERSION%/update.xml\"","type":"string","kind":"pref"}],"after":[{"value":"\"https://aus2.mozilla.org/update/3/%PRODUCT%/%VERSION%/%BUILD_ID%/%BUILD_TARGET%/%LOCALE%/%CHANNEL%/%OS_VERSION%/%DISTRIBUTION%/%DISTRIBUTION_VERSION%/update.xml\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"058ec18156f3df45282d10b47bea4218c72457b0","flag":"plugins.hide_infobar_for_missing_plugin","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"a63971a5d08c1d6a70f74080cb5ec7666740b1e9","flag":"browser.download.manager.addToRecentDocs","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"eba2bc3dcdd2b379b4d6b559523f95adacdebc29","flag":"browser.sessionstore.enabled","source":"firefox-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"136c6638cf1230c482d33626dafe45a272ca2df0","flag":"browser.sessionstore.enabled","source":"firefox-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]}
+  ]
+}

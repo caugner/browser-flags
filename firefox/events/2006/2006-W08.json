@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2006-W08",
+  "commits": [
+    {"sha":"6697ddcdcb6ed5f54d99f7217ef51776ef5d41ef","date":"2006-02-24T18:24:04Z","subject":"Bug 309251: set dom.disable_window_move_resize to false on the trunk (until bug 144069 is fixed), r=mconnor","bugs":[309251,144069],"version":"1.6a1","events":1},
+    {"sha":"e602e6cc8942b64aff8a0db15be856be3a5a9c85","date":"2006-02-25T22:54:49Z","subject":"Bug 328528: remove unused preferences, patch by Jason Barnabe (np) <[email]>, r=mconnor","bugs":[328528],"version":"1.6a1","events":2}
+  ],
+  "events": [
+    {"commit":"6697ddcdcb6ed5f54d99f7217ef51776ef5d41ef","flag":"dom.disable_window_move_resize","source":"firefox-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"e602e6cc8942b64aff8a0db15be856be3a5a9c85","flag":"browser.trim_user_and_password","source":"firefox-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"e602e6cc8942b64aff8a0db15be856be3a5a9c85","flag":"network.cookie.denyRemovedCookies","source":"firefox-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

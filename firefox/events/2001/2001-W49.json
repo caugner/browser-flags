@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2001-W49",
+  "commits": [
+    {"sha":"1a2a01b8879c8711217cccd7b4596f5f5317562a","date":"2001-12-06T00:02:24Z","subject":"Bug 43567 - ftp keeping connections alive forever","bugs":[43567],"events":1},
+    {"sha":"80514219c32ae8bc5aacee828861b3631457706a","date":"2001-12-08T00:23:04Z","subject":"fixes bug 83471 \"Redirection loops\"","bugs":[83471],"events":2},
+    {"sha":"164a0ede16bc89c05cafb1e07652b086a6ac99fa","date":"2001-12-08T22:02:34Z","subject":"take out the accidental useragent.override change.  Bug 114208,","bugs":[114208],"events":1}
+  ],
+  "events": [
+    {"commit":"1a2a01b8879c8711217cccd7b4596f5f5317562a","flag":"network.ftp.idleConnectionTimeout","source":"all-js","action":"added","after":[{"value":"300","type":"int","kind":"pref"}]},
+    {"commit":"80514219c32ae8bc5aacee828861b3631457706a","flag":"general.useragent.override","source":"all-js","action":"added","after":[{"value":"\"Mozilla/5.0 (X11; U; Linux i686; en-US; rv:0.9.5+) Gecko/20011010 Netscape6/6.1b1\"","type":"string","kind":"pref"}]},
+    {"commit":"80514219c32ae8bc5aacee828861b3631457706a","flag":"network.http.redirection-limit","source":"all-js","action":"added","after":[{"value":"10","type":"int","kind":"pref"}]},
+    {"commit":"164a0ede16bc89c05cafb1e07652b086a6ac99fa","flag":"general.useragent.override","source":"all-js","action":"removed","before":[{"value":"\"Mozilla/5.0 (X11; U; Linux i686; en-US; rv:0.9.5+) Gecko/20011010 Netscape6/6.1b1\"","type":"string","kind":"pref"}]}
+  ]
+}

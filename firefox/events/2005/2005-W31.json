@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2005-W31",
+  "commits": [
+    {"sha":"2918f799d7c1f59eeedab113030b1f0b345896cf","date":"2005-08-02T03:29:11Z","subject":"Fix for bug 302121: Implements feedview feature for better display of RSS and Atom feed files. r=mconnor, approval1.8b4+=mconnor","bugs":[302121],"version":"1.0+","events":5},
+    {"sha":"2aa575f373aef8f598a561b62a8fb8dc7c0ff14d","date":"2005-08-03T20:32:51Z","subject":"part of 302059 - default preferences r=darin","bugs":[],"version":"1.0+","events":5},
+    {"sha":"5fcdc944f5ad96bb93891d5aa801e10cc3f87181","date":"2005-08-03T20:34:17Z","subject":"302073 - turn on software update background checking by default r=darin a=bsmedberg","bugs":[],"version":"1.0+","events":1},
+    {"sha":"a8a93e87b1d785cffe8d979ac5bec1bbd5bac4c3","date":"2005-08-06T07:34:17Z","subject":"Bug 300590 - default bidi.browser.ui to false. r=mconnor, a=bsmedberg.","bugs":[300590],"version":"1.0+","events":1}
+  ],
+  "events": [
+    {"commit":"2918f799d7c1f59eeedab113030b1f0b345896cf","flag":"browser.feedview.articleLength","source":"firefox-js","action":"added","after":[{"value":"50","type":"int","kind":"pref"}]},
+    {"commit":"2918f799d7c1f59eeedab113030b1f0b345896cf","flag":"browser.feedview.externalCSS","source":"firefox-js","action":"added","after":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"2918f799d7c1f59eeedab113030b1f0b345896cf","flag":"browser.feedview.showBar","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"2918f799d7c1f59eeedab113030b1f0b345896cf","flag":"browser.feedview.showImage","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"2918f799d7c1f59eeedab113030b1f0b345896cf","flag":"browser.feedview.timerInterval","source":"firefox-js","action":"added","after":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"2aa575f373aef8f598a561b62a8fb8dc7c0ff14d","flag":"app.update.incompatible.mode","source":"firefox-js","action":"added","after":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"2aa575f373aef8f598a561b62a8fb8dc7c0ff14d","flag":"extensions.update.autoUpdate","source":"firefox-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"2aa575f373aef8f598a561b62a8fb8dc7c0ff14d","flag":"extensions.update.autoUpdateEnabled","source":"firefox-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"2aa575f373aef8f598a561b62a8fb8dc7c0ff14d","flag":"extensions.update.count","source":"firefox-js","action":"removed","before":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"2aa575f373aef8f598a561b62a8fb8dc7c0ff14d","flag":"extensions.update.severity.threshold","source":"firefox-js","action":"removed","before":[{"value":"5","type":"int","kind":"pref"}]},
+    {"commit":"5fcdc944f5ad96bb93891d5aa801e10cc3f87181","flag":"app.update.enabled","source":"firefox-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"a8a93e87b1d785cffe8d979ac5bec1bbd5bac4c3","flag":"bidi.browser.ui","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

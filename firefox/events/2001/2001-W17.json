@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2001-W17",
+  "commits": [
+    {"sha":"e9cf4cb3760c5ed0b52dce76ef21b9b44baa2e04","date":"2001-04-26T23:55:10Z","subject":"Disabling directory veiwer for protocols that honor network.dir.generate_html.  This includes ftp.  r=[email], sr=me","bugs":[],"events":1},
+    {"sha":"0103bd6d4fbb5a563f02fd926d4945db2b2e37b1","date":"2001-04-28T07:59:12Z","subject":"Fix for 77218. r=danm, sr=ben","bugs":[],"events":2}
+  ],
+  "events": [
+    {"commit":"e9cf4cb3760c5ed0b52dce76ef21b9b44baa2e04","flag":"network.dir.generate_html","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"0103bd6d4fbb5a563f02fd926d4945db2b2e37b1","flag":"browser.cache.disk_cache_size","source":"all-js","action":"changed","before":[{"value":"7680","type":"int","kind":"pref"}],"after":[{"value":"50000","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"0103bd6d4fbb5a563f02fd926d4945db2b2e37b1","flag":"browser.cache.memory_cache_size","source":"all-js","action":"changed","before":[{"value":"1024","type":"int","kind":"pref"}],"after":[{"value":"4096","type":"int","kind":"pref"}],"changes":["value"]}
+  ]
+}

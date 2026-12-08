@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2005-W23",
+  "commits": [
+    {"sha":"de469d7cd9408d718960a3cb1390722620387a96","date":"2005-06-06T21:37:18Z","subject":"turn on UI for update preferences and revise defaults and set of update default preferences a little","bugs":[],"version":"1.0+","events":7},
+    {"sha":"cd7d82aae4823cd16466e3636e650134700d371f","date":"2005-06-07T00:26:55Z","subject":"Make update selection a little better","bugs":[],"version":"1.0+","events":3},
+    {"sha":"079768c2c5b62ae515bb3be06c1e9bcb147ffeab","date":"2005-06-08T00:21:30Z","subject":"Implement new timer manager for handling of update interval timers for the update service and the extension manager","bugs":[],"version":"1.0+","events":1},
+    {"sha":"70e31b333fcceb613881818b6689ce00cec826b7","date":"2005-06-10T00:07:47Z","subject":"Add an 'errors' page to the update wizard to report verification errors.","bugs":[],"version":"1.0+","events":8},
+    {"sha":"b6c05541694ab75afa1fe91933261eb98365c7cd","date":"2005-06-11T01:11:00Z","subject":"Update firefox prefs accordingly for new update service.","bugs":[],"version":"1.0+","events":5}
+  ],
+  "events": [
+    {"commit":"de469d7cd9408d718960a3cb1390722620387a96","flag":"app.update.autoInstallMode","source":"firefox-js","action":"added","after":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"de469d7cd9408d718960a3cb1390722620387a96","flag":"app.update.performed","source":"firefox-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"de469d7cd9408d718960a3cb1390722620387a96","flag":"update.app.updateDescription","source":"firefox-js","action":"removed","before":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"de469d7cd9408d718960a3cb1390722620387a96","flag":"update.app.updateURL","source":"firefox-js","action":"removed","before":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"de469d7cd9408d718960a3cb1390722620387a96","flag":"update.app.updateVersion","source":"firefox-js","action":"removed","before":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"de469d7cd9408d718960a3cb1390722620387a96","flag":"update.app.updatesAvailable","source":"firefox-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"de469d7cd9408d718960a3cb1390722620387a96","flag":"update.extensions.wsdl","source":"firefox-js","action":"removed","before":[{"value":"\"chrome://mozapps/locale/extensions/extensions.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"cd7d82aae4823cd16466e3636e650134700d371f","flag":"app.update.autoInstallEnabled","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"cd7d82aae4823cd16466e3636e650134700d371f","flag":"app.update.autoUpdateEnabled","source":"firefox-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"cd7d82aae4823cd16466e3636e650134700d371f","flag":"app.update.timer","source":"firefox-js","action":"added","after":[{"value":"100000000","type":"int","kind":"pref"}]},
+    {"commit":"079768c2c5b62ae515bb3be06c1e9bcb147ffeab","flag":"app.update.timer","source":"firefox-js","action":"changed","before":[{"value":"100000000","type":"int","kind":"pref"}],"after":[{"value":"5000","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"70e31b333fcceb613881818b6689ce00cec826b7","flag":"app.update.manual.url","source":"firefox-js","action":"added","after":[{"value":"\"chrome://mozapps/locale/update/updates.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"70e31b333fcceb613881818b6689ce00cec826b7","flag":"app.update.url","source":"firefox-js","action":"changed","before":[{"value":"\"chrome://mozapps/locale/update/update.properties\"","type":"string","kind":"pref"}],"after":[{"value":"\"chrome://mozapps/locale/update/updates.properties\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"70e31b333fcceb613881818b6689ce00cec826b7","flag":"update.app.enabled","source":"firefox-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"70e31b333fcceb613881818b6689ce00cec826b7","flag":"update.app.url","source":"firefox-js","action":"removed","before":[{"value":"\"chrome://mozapps/locale/update/update.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"70e31b333fcceb613881818b6689ce00cec826b7","flag":"update.extensions.enabled","source":"firefox-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"70e31b333fcceb613881818b6689ce00cec826b7","flag":"update.interval","source":"firefox-js","action":"removed","before":[{"value":"3600000","type":"int","kind":"pref"}]},
+    {"commit":"70e31b333fcceb613881818b6689ce00cec826b7","flag":"update.severity","source":"firefox-js","action":"removed","before":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"70e31b333fcceb613881818b6689ce00cec826b7","flag":"update.showSlidingNotification","source":"firefox-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"b6c05541694ab75afa1fe91933261eb98365c7cd","flag":"app.update.manual.url","source":"firefox-js","action":"removed","before":[{"value":"\"chrome://mozapps/locale/update/updates.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"b6c05541694ab75afa1fe91933261eb98365c7cd","flag":"app.update.url","source":"firefox-js","action":"removed","before":[{"value":"\"chrome://mozapps/locale/update/updates.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"b6c05541694ab75afa1fe91933261eb98365c7cd","flag":"app.update.url.base","source":"firefox-js","action":"added","after":[{"value":"\"https://aus.mozilla.org/update/\"","type":"string","kind":"pref"}]},
+    {"commit":"b6c05541694ab75afa1fe91933261eb98365c7cd","flag":"app.update.url.manual","source":"firefox-js","action":"added","after":[{"value":"\"chrome://mozapps/locale/update/updates.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"b6c05541694ab75afa1fe91933261eb98365c7cd","flag":"app.update.url.override","source":"firefox-js","action":"added","after":[{"value":"\"chrome://mozapps/locale/update/updates.properties\"","type":"string","kind":"pref"}]}
+  ]
+}

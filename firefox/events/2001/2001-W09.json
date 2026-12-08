@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2001-W09",
+  "commits": [
+    {"sha":"95ef1c73daceae0edc58695e9c8fcd5cae50942f","date":"2001-02-27T01:08:17Z","subject":"Switching pref type from string to int (68208).  r=pchen, sr=alecf.  New bug filed for string/radio problem.","bugs":[],"events":1},
+    {"sha":"69bd72768fafd17d4359cfbd2ae6393981e4fd4e","date":"2001-02-27T23:33:47Z","subject":"Moved collation setting from pref to property for localizability, bug 62015, r=tao, sr=erik.","bugs":[62015],"events":2},
+    {"sha":"42a63a09ffb9d149b8b9000a13656bba7e5d4049","date":"2001-02-28T00:00:27Z","subject":"Backing out my attempt to fix (68208).  sr=alecf","bugs":[],"backout":true,"events":1}
+  ],
+  "events": [
+    {"commit":"95ef1c73daceae0edc58695e9c8fcd5cae50942f","flag":"font.default","source":"all-js","action":"changed","before":[{"value":"\"serif\"","type":"string","kind":"pref"}],"after":[{"value":"1","type":"int","kind":"pref"}],"changes":["value","type"]},
+    {"commit":"69bd72768fafd17d4359cfbd2ae6393981e4fd4e","flag":"intl.collationKeyAsCodePoint","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"69bd72768fafd17d4359cfbd2ae6393981e4fd4e","flag":"intl.collationOption","source":"all-js","action":"added","after":[{"value":"\"chrome://navigator/locale/navigator.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"42a63a09ffb9d149b8b9000a13656bba7e5d4049","flag":"font.default","source":"all-js","action":"changed","before":[{"value":"1","type":"int","kind":"pref"}],"after":[{"value":"\"serif\"","type":"string","kind":"pref"}],"changes":["value","type"]}
+  ]
+}

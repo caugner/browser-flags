@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2007-W18",
+  "commits": [
+    {"sha":"f0d999550605c49f9175144c981d3ead5c03e1b1","date":"2007-05-03T08:56:41Z","subject":"Bug 376008  bookmarks html import/export needs to move to /browser (r=mano)","bugs":[376008],"version":"3.0a5pre","events":1}
+  ],
+  "events": [
+    {"commit":"f0d999550605c49f9175144c981d3ead5c03e1b1","flag":"browser.places.importBookmarksHTML","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

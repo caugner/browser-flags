@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2003-W28",
+  "commits": [
+    {"sha":"66f0d5e022c0ad37cb968c02b41130c10d34cfc5","date":"2003-07-12T00:23:03Z","subject":"update userAgent string to 1.5b r=twalker; sr=ycalonje","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"66f0d5e022c0ad37cb968c02b41130c10d34cfc5","flag":"general.useragent.misc","source":"all-js","action":"changed","before":[{"value":"\"rv:1.5a\"","type":"string","kind":"pref"}],"after":[{"value":"\"rv:1.5b\"","type":"string","kind":"pref"}],"changes":["value"]}
+  ]
+}

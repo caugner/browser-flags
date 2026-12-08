@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2000-W22",
+  "commits": [
+    {"sha":"b629abc267f6f78132e3628b8131ffb7942c50c0","date":"2000-06-02T00:00:12Z","subject":"Added default pref to turn off URI security checks. Bug 16858 r=warerson a=beard. See also 40538","bugs":[16858],"events":1},
+    {"sha":"17de8a5b8975e173b16e2f12bfdacd76c8696c76","date":"2000-06-03T02:07:52Z","subject":"Patch from:","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"b629abc267f6f78132e3628b8131ffb7942c50c0","flag":"security.checkloaduri","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"17de8a5b8975e173b16e2f12bfdacd76c8696c76","flag":"middlemouse.scrollbarPosition","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

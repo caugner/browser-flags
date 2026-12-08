@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2012-W52",
+  "commits": [
+    {"sha":"8303fbfe0f0c76d8aff27ce9447c8562b2e17450","date":"2012-12-25T03:35:34Z","subject":"Bug 818400.  Add a preference to control :scope and pref it off in release builds for now.  r=dbaron","bugs":[818400],"version":"20.0a1","events":1},
+    {"sha":"9984de60e457535dfc2b6e16c5c432d9d904a1a5","date":"2012-12-26T17:28:42Z","subject":"Bug 821741: Load update prefs more dynamically to support automation in B2G. r=fabrice","bugs":[821741],"version":"20.0a1","events":1},
+    {"sha":"84cb3b20c3c1af3946d8cb8f0e672897623fd466","date":"2012-12-27T23:04:29Z","subject":"Bug 824172: Re-enable strict file:// security, because yes we have wifi and installed apps now. r=sicking","bugs":[824172],"version":"20.0a1","events":1},
+    {"sha":"20274a28d715ed0edeb2963ea0421092683c37ef","date":"2012-12-28T19:41:13Z","subject":"Bug 409686 - Remove off-by-default restart prompt code. r=gavin","bugs":[409686],"version":"20.0a1","events":1},
+    {"sha":"f67b0a6748b97fe572635bb46b8262140d3ce36b","date":"2012-12-29T18:11:04Z","subject":"Bug 820617 - Add a hook to make NetworkManager not manage offline status and use it in Marionette for B2G CI. r=jgriffin","bugs":[820617],"version":"20.0a1","events":1}
+  ],
+  "events": [
+    {"commit":"8303fbfe0f0c76d8aff27ce9447c8562b2e17450","flag":"layout.css.scope-pseudo.enabled","source":"all-js","action":"added","after":[{"when":"!defined(RELEASE_BUILD)","value":"true","type":"bool","kind":"pref"},{"when":"defined(RELEASE_BUILD)","value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"9984de60e457535dfc2b6e16c5c432d9d904a1a5","flag":"b2g.update.self-destruct-timeout","source":"b2g-js","action":"removed","before":[{"when":"defined(MOZ_UPDATER)","value":"5000","type":"int","kind":"pref"}]},
+    {"commit":"84cb3b20c3c1af3946d8cb8f0e672897623fd466","flag":"security.fileuri.strict_origin_policy","source":"b2g-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"20274a28d715ed0edeb2963ea0421092683c37ef","flag":"browser.warnOnRestart","source":"firefox-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"f67b0a6748b97fe572635bb46b8262140d3ce36b","flag":"network.gonk.manage-offline-status","source":"b2g-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

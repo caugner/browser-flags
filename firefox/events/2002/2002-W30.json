@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2002-W30",
+  "commits": [
+    {"sha":"5b45177f016dfd1e3b3daac42aa8a778f548ac4e","date":"2002-07-25T05:10:46Z","subject":"unix: should remove the Reveal Location & Launch File buttons from download progress dialog","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"5b45177f016dfd1e3b3daac42aa8a778f548ac4e","flag":"browser.download.progressDnldDialog.enable_launch_reveal_buttons","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

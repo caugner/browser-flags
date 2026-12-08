@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2007-W41",
+  "commits": [
+    {"sha":"e5bd252509721ef705da14f3d12a4830ef83645b","date":"2007-10-11T20:30:54Z","subject":"disabling the fix for bug #387996 (add a \"Places\" folder to the bookmarks menu, populated with smart folders) due to Ts, Txul, and RLk regressions","bugs":[387996],"version":"3.0a9pre","events":1},
+    {"sha":"ea6d3753f85dbdde97bfe952b80e568966b8294c","date":"2007-10-13T03:45:27Z","subject":"re-enable bug #387996: add a \"Places\" folder to the bookmarks menu, populated with smart folders the refcount leaks, Ts and Txul regressions should be better, using tinderbox to verify. see bug #399476, bug #399418 and bug #399460 for details","bugs":[387996,399476,399418,399460],"version":"3.0a9pre","events":1}
+  ],
+  "events": [
+    {"commit":"e5bd252509721ef705da14f3d12a4830ef83645b","flag":"browser.places.createdDefaultQueries","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"ea6d3753f85dbdde97bfe952b80e568966b8294c","flag":"browser.places.createdDefaultQueries","source":"firefox-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["value"]}
+  ]
+}

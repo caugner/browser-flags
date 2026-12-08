@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2016-W25",
+  "commits": [
+    {"sha":"118193b0436650e4841d81dbd716c95d583284f4","date":"2016-06-21T12:51:03Z","subject":"Bug 1272332 - Allow gtk the global dark theme behind a pref. r=karlt","bugs":[1272332],"version":"50.0a1","events":1},
+    {"sha":"86a3f47e4defe92806d9acd3e5f00097aa0262fd","date":"2016-06-21T18:46:34Z","subject":"Bug 1281192 - Set velocity bias to 0 on Fennec. r=rbarker","bugs":[1281192],"version":"50.0a1","events":2},
+    {"sha":"fb7be23c59b9a5671c14c582dcfa17bf91943d20","date":"2016-06-21T18:46:37Z","subject":"Bug 1281192 - Make the Fennec stationary displayport height multiplier match the corresponding skate multiplier to avoid constant resizing. r=rbarker","bugs":[1281192],"version":"50.0a1","events":1},
+    {"sha":"85f0645393464e48402d1d62ce0189302261f8c9","date":"2016-06-21T21:10:32Z","subject":"Bug 1268638 - Enable DXGL by default. - r=jrmuizel","bugs":[1268638],"version":"50.0a1","events":1},
+    {"sha":"dd2dd308fd15414f4e49ef249df4fba0de89ef04","date":"2016-06-21T21:10:32Z","subject":"Bug 1268638 - Add webgl.disable-wgl. - r=jrmuizel","bugs":[1268638],"version":"50.0a1","events":1},
+    {"sha":"cb2060e2a24eb9c19a80213eabb4505c278e6008","date":"2016-06-21T21:53:22Z","subject":"Backed out 8 changesets (bug 1268638) for build bustage CLOSED TREE","bugs":[1268638],"version":"50.0a1","backout":true,"events":2},
+    {"sha":"07a2199b7ac2a0892a3b89cd7d0a1ba7518cef14","date":"2016-06-23T00:47:41Z","subject":"Bug 1268638 - Enable DXGL by default. - r=jrmuizel","bugs":[1268638],"version":"50.0a1","events":1},
+    {"sha":"c6d99f0b05ddbb8e5d4705658b6d5440eda5dee9","date":"2016-06-23T00:47:41Z","subject":"Bug 1268638 - Add webgl.disable-wgl. - r=jrmuizel","bugs":[1268638],"version":"50.0a1","events":1},
+    {"sha":"c26d86639da54acff642994e86e97a0ee6f73294","date":"2016-06-23T07:47:24Z","subject":"Backed out changeset 7fed3871832f (bug 1268638)","bugs":[1268638],"version":"50.0a1","backout":true,"events":1},
+    {"sha":"5a69a0fafb6ca18085575dc83ae8fee8763c73e4","date":"2016-06-23T07:47:25Z","subject":"Backed out changeset c62305b23556 (bug 1268638)","bugs":[1268638],"version":"50.0a1","backout":true,"events":1},
+    {"sha":"7fd1534b22f70ced26c3a62615f1022c512e7282","date":"2016-06-23T14:59:45Z","subject":"Bug 1281505 - Only enable predictor prefetch by default on nightly. r=mayhemer","bugs":[1281505],"version":"50.0a1","events":1},
+    {"sha":"0807994fd92cc731e5e6b259df760feeda2d2fec","date":"2016-06-24T14:32:16Z","subject":"Bug 1127579 - Handle a user capturing a HTTPS login with an already saved login for the HTTP version. r=dolske","bugs":[1127579],"version":"50.0a1","events":1},
+    {"sha":"6c8f6814621e2d5fea87d9ca1113cd37d5949615","date":"2016-06-25T08:51:03Z","subject":"Bug 1281462 - Disable the modal highlight feature on Nightly for now. r=Gijs","bugs":[1281462],"version":"50.0a1","events":2},
+    {"sha":"58b1b440c959009c64d3d8c57c1fad1c99d27df4","date":"2016-06-26T23:01:06Z","subject":"Bug 1220019 - Use Kaiti for cursive in Chinese. r=jtd","bugs":[1220019],"version":"50.0a1","events":4}
+  ],
+  "events": [
+    {"commit":"118193b0436650e4841d81dbd716c95d583284f4","flag":"widget.allow-gtk-dark-theme","source":"all-js","action":"added","after":[{"when":"defined(MOZ_X11) && defined(MOZ_WIDGET_GTK)","value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"86a3f47e4defe92806d9acd3e5f00097aa0262fd","flag":"apz.velocity_bias","source":"all-js","action":"changed","before":[{"value":"\"1.0\"","type":"string","kind":"pref"}],"after":[{"value":"\"0.0\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"86a3f47e4defe92806d9acd3e5f00097aa0262fd","flag":"apz.velocity_bias","source":"firefox-js","action":"removed","before":[{"value":"\"0.0\"","type":"string","kind":"pref"}]},
+    {"commit":"fb7be23c59b9a5671c14c582dcfa17bf91943d20","flag":"apz.y_stationary_size_multiplier","source":"all-js","action":"changed","before":[{"value":"\"3.5\"","type":"string","kind":"pref"},{"when":"defined(MOZ_WIDGET_GONK) || defined(MOZ_WIDGET_ANDROID)","value":"\"1.8\"","type":"string","kind":"pref"}],"after":[{"value":"\"3.5\"","type":"string","kind":"pref"},{"when":"defined(MOZ_WIDGET_GONK) || defined(MOZ_WIDGET_ANDROID)","value":"\"1.5\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"85f0645393464e48402d1d62ce0189302261f8c9","flag":"webgl.dxgl.enabled","source":"all-js","action":"changed","before":[{"when":"defined(XP_WIN)","value":"false","type":"bool","kind":"pref"}],"after":[{"when":"defined(XP_WIN)","value":"true","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"dd2dd308fd15414f4e49ef249df4fba0de89ef04","flag":"webgl.disable-wgl","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"cb2060e2a24eb9c19a80213eabb4505c278e6008","flag":"webgl.disable-wgl","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"cb2060e2a24eb9c19a80213eabb4505c278e6008","flag":"webgl.dxgl.enabled","source":"all-js","action":"changed","before":[{"when":"defined(XP_WIN)","value":"true","type":"bool","kind":"pref"}],"after":[{"when":"defined(XP_WIN)","value":"false","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"07a2199b7ac2a0892a3b89cd7d0a1ba7518cef14","flag":"webgl.dxgl.enabled","source":"all-js","action":"changed","before":[{"when":"defined(XP_WIN)","value":"false","type":"bool","kind":"pref"}],"after":[{"when":"defined(XP_WIN)","value":"true","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"c6d99f0b05ddbb8e5d4705658b6d5440eda5dee9","flag":"webgl.disable-wgl","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"c26d86639da54acff642994e86e97a0ee6f73294","flag":"webgl.dxgl.enabled","source":"all-js","action":"changed","before":[{"when":"defined(XP_WIN)","value":"true","type":"bool","kind":"pref"}],"after":[{"when":"defined(XP_WIN)","value":"false","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"5a69a0fafb6ca18085575dc83ae8fee8763c73e4","flag":"webgl.disable-wgl","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"7fd1534b22f70ced26c3a62615f1022c512e7282","flag":"network.predictor.enable-prefetch","source":"all-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"when":"!defined(NIGHTLY_BUILD)","value":"false","type":"bool","kind":"pref"},{"when":"defined(NIGHTLY_BUILD)","value":"true","type":"bool","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"0807994fd92cc731e5e6b259df760feeda2d2fec","flag":"signon.schemeUpgrades","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"6c8f6814621e2d5fea87d9ca1113cd37d5949615","flag":"findbar.highlightAll","source":"firefox-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"6c8f6814621e2d5fea87d9ca1113cd37d5949615","flag":"findbar.modalHighlight","source":"firefox-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"58b1b440c959009c64d3d8c57c1fad1c99d27df4","flag":"font.name-list.cursive.zh-CN","source":"all-js","action":"added","after":[{"when":"defined(XP_WIN)","value":"\"KaiTi, KaiTi_GB2312\"","type":"string","kind":"pref"}]},
+    {"commit":"58b1b440c959009c64d3d8c57c1fad1c99d27df4","flag":"font.name.cursive.zh-CN","source":"all-js","action":"changed","before":[{"when":"defined(XP_WIN)","value":"\"KaiTi\"","type":"string","kind":"pref"}],"after":[{"when":"defined(XP_MACOSX)","value":"\"Kaiti SC\"","type":"string","kind":"pref"},{"when":"defined(XP_WIN)","value":"\"KaiTi\"","type":"string","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"58b1b440c959009c64d3d8c57c1fad1c99d27df4","flag":"font.name.cursive.zh-HK","source":"all-js","action":"added","after":[{"when":"defined(XP_MACOSX)","value":"\"Kaiti TC\"","type":"string","kind":"pref"},{"when":"defined(XP_WIN)","value":"\"DFKai-SB\"","type":"string","kind":"pref"}]},
+    {"commit":"58b1b440c959009c64d3d8c57c1fad1c99d27df4","flag":"font.name.cursive.zh-TW","source":"all-js","action":"added","after":[{"when":"defined(XP_MACOSX)","value":"\"Kaiti TC\"","type":"string","kind":"pref"},{"when":"defined(XP_WIN)","value":"\"DFKai-SB\"","type":"string","kind":"pref"}]}
+  ]
+}

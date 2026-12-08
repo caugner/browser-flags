@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2001-W06",
+  "commits": [
+    {"sha":"888652c440150695753da4f87fb125350a82c47d","date":"2001-02-09T04:48:26Z","subject":"change user agent string to reflect reality better (m18->0.8). r=timelese, a=blizzard","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"888652c440150695753da4f87fb125350a82c47d","flag":"general.useragent.misc","source":"all-js","action":"changed","before":[{"value":"\"m18\"","type":"string","kind":"pref"}],"after":[{"value":"\"0.8\"","type":"string","kind":"pref"}],"changes":["value"]}
+  ]
+}

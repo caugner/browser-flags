@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2007-W48",
+  "commits": [
+    {"sha":"a6d86cc0fe8a0836f712fe1cb6cc378f5ab7b3c7","date":"2007-11-27T05:32:23Z","subject":"Bug 369814: don't open jar: content unless served from a safe mime type.  r=bz, sr=dveditz, ui-r=beltzner","bugs":[369814],"version":"3.0b2pre","events":1},
+    {"sha":"a3ee70f9566554e80b3c1038353093954724cbac","date":"2007-11-28T10:15:23Z","subject":"Bug 404051 - Add .es to IDN TLD whitelist. Patch by gerv; a=beltzner.","bugs":[404051],"version":"3.0b2pre","events":1},
+    {"sha":"896388b7df3fb483ddb01cdb42c84a109b499af6","date":"2007-11-30T04:57:57Z","subject":"fix for bug #399664:  In location bar auto-complete, indicate which part of the result matches the query fix for bug #403159:  Switch location bar auto-complete to a two line view fix for bug #399281:  Transition location bar auto-complete results to a richlistbox widget r=gavin, with additional rev","bugs":[399664,403159,399281],"version":"3.0b2pre","events":2},
+    {"sha":"ce80149da155a909247071eb3e7bd061d6b4c948","date":"2007-12-01T18:24:24Z","subject":"Bug 397828: Make window.document and document.open no longer be allAccess","bugs":[397828],"version":"3.0b2pre","events":2},
+    {"sha":"619826c9f8b7013fce0553597d194bdedc3e4fa4","date":"2007-12-01T18:56:00Z","subject":"backing out due to test failures","bugs":[],"version":"3.0b2pre","backout":true,"events":2}
+  ],
+  "events": [
+    {"commit":"a6d86cc0fe8a0836f712fe1cb6cc378f5ab7b3c7","flag":"network.jar.open-unsafe-types","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"a3ee70f9566554e80b3c1038353093954724cbac","flag":"network.IDN.whitelist.es","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"896388b7df3fb483ddb01cdb42c84a109b499af6","flag":"browser.urlbar.maxRichResults","source":"firefox-js","action":"added","after":[{"value":"25","type":"int","kind":"pref"}]},
+    {"commit":"896388b7df3fb483ddb01cdb42c84a109b499af6","flag":"browser.urlbar.richResults","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"ce80149da155a909247071eb3e7bd061d6b4c948","flag":"capability.policy.default.HTMLDocument.open.get","source":"all-js","action":"removed","before":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"ce80149da155a909247071eb3e7bd061d6b4c948","flag":"capability.policy.default.Window.document.get","source":"all-js","action":"removed","before":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"619826c9f8b7013fce0553597d194bdedc3e4fa4","flag":"capability.policy.default.HTMLDocument.open.get","source":"all-js","action":"added","after":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"619826c9f8b7013fce0553597d194bdedc3e4fa4","flag":"capability.policy.default.Window.document.get","source":"all-js","action":"added","after":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]}
+  ]
+}

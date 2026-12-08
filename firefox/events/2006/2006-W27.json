@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2006-W27",
+  "commits": [
+    {"sha":"ebad289eebb97bdb1465f6b76d20cddf5d824cd0","date":"2006-07-04T20:10:30Z","subject":"fix for bug #342906.  tab overflow scroll:  clicking and holding the button","bugs":[342906],"version":"3.0a1","events":1},
+    {"sha":"e729599586454bac96361ed03e6e898f90cb0c79","date":"2006-07-05T14:04:36Z","subject":"bug 314119, use separate pref for update and first run, open these urls in different tabs. r=mconnor","bugs":[314119],"version":"3.0a1","events":1},
+    {"sha":"32635ec06d2564d9e387e796c8a3f9684863bfd2","date":"2006-07-06T06:32:03Z","subject":"fix for bug #341190","bugs":[341190],"version":"3.0a1","events":1}
+  ],
+  "events": [
+    {"commit":"ebad289eebb97bdb1465f6b76d20cddf5d824cd0","flag":"toolkit.scrollbox.clickToScroll.scrollDelay","source":"all-js","action":"added","after":[{"value":"200","type":"int","kind":"pref"}]},
+    {"commit":"e729599586454bac96361ed03e6e898f90cb0c79","flag":"startup.homepage_welcome_url","source":"firefox-js","action":"added","after":[{"value":"\"chrome://browser-region/locale/region.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"32635ec06d2564d9e387e796c8a3f9684863bfd2","flag":"app.update.url","source":"firefox-js","action":"changed","before":[{"value":"\"https://aus2.mozilla.org/update/1/%PRODUCT%/%VERSION%/%BUILD_ID%/%BUILD_TARGET%/%LOCALE%/%CHANNEL%/update.xml\"","type":"string","kind":"pref"}],"after":[{"value":"\"https://aus2.mozilla.org/update/2/%PRODUCT%/%VERSION%/%BUILD_ID%/%BUILD_TARGET%/%LOCALE%/%CHANNEL%/%OS_VERSION%/update.xml\"","type":"string","kind":"pref"}],"changes":["value"]}
+  ]
+}

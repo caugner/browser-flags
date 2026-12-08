@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2012-W36",
+  "commits": [
+    {"sha":"256775dcdf5c0953e2ff7c5f6f1a78e0c16b9fe5","date":"2012-09-03T10:59:55Z","subject":"Bug 775464 - Part 2: Fire event to mozbrowser embedder from parent on receiving HTTP auth request. r=jlebar","bugs":[775464],"version":"18.0a1","events":1},
+    {"sha":"3c86b350815419863f1ed209472767fd616c81c0","date":"2012-09-05T00:05:40Z","subject":"Bug 773460 - Change the default canvas over to Azure; r=nrc","bugs":[773460],"version":"18.0a1","events":1},
+    {"sha":"17c0b94b27171cc9d404e17384b135612baf604c","date":"2012-09-05T00:36:16Z","subject":"Bug 785237: Give prelaunch processes background priority, and move the background oom_adj up (down?) a class. r=jlebar","bugs":[785237],"version":"18.0a1","events":1},
+    {"sha":"bae4cd67b6a6e4c47d839f194818bd2f870ac7e5","date":"2012-09-05T12:27:31Z","subject":"bug 648603 - update connection limits; especially for proxies r=jduell","bugs":[648603],"version":"18.0a1","events":8},
+    {"sha":"2b9b562feda07a63e037b28d1441207c6c1599c4","date":"2012-09-06T01:07:21Z","subject":"Bug 775327 - App ID generation and storage is unsafe [r=sicking]","bugs":[775327],"version":"18.0a1","events":1},
+    {"sha":"e6b354556a45c159ff1ba17e052718dbe2d6a002","date":"2012-09-06T04:57:54Z","subject":"Bug 719286 - Basic OpenType SVG functionality r=roc","bugs":[719286],"version":"18.0a1","events":1},
+    {"sha":"efc520f372f57365b22efbf942bd7cbd70fca774","date":"2012-09-07T22:13:26Z","subject":"Bug 788310 - Hide mozAudioContext behind a pref; r=bzbarsky","bugs":[788310],"version":"18.0a1","events":1},
+    {"sha":"6a6153c56de5d9372523a77bda620a6956ad3dd4","date":"2012-09-07T22:35:22Z","subject":"Bug 743755 - Remove OSMesa support r=bjacob","bugs":[743755],"version":"18.0a1","events":2}
+  ],
+  "events": [
+    {"commit":"256775dcdf5c0953e2ff7c5f6f1a78e0c16b9fe5","flag":"browser.prompt.allowNative","source":"b2g-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"3c86b350815419863f1ed209472767fd616c81c0","flag":"gfx.canvas.azure.enabled","source":"all-js","action":"changed","before":[{"when":"!defined(XP_WIN) && !defined(XP_MACOSX) && !defined(ANDROID)","value":"false","type":"bool","kind":"pref"},{"when":"!defined(XP_WIN) && !defined(XP_MACOSX) && defined(ANDROID)","value":"true","type":"bool","kind":"pref"},{"when":"!defined(XP_WIN) && defined(XP_MACOSX)","value":"true","type":"bool","kind":"pref"},{"when":"defined(XP_WIN)","value":"true","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"17c0b94b27171cc9d404e17384b135612baf604c","flag":"hal.processPriorityManager.gonk.backgroundOomAdjust","source":"b2g-js","action":"changed","before":[{"value":"2","type":"int","kind":"pref"}],"after":[{"value":"6","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"bae4cd67b6a6e4c47d839f194818bd2f870ac7e5","flag":"network.http.max-connections","source":"b2g-js","action":"changed","before":[{"value":"6","type":"int","kind":"pref"}],"after":[{"value":"20","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"bae4cd67b6a6e4c47d839f194818bd2f870ac7e5","flag":"network.http.max-connections","source":"xul-mobile-js","action":"changed","before":[{"value":"6","type":"int","kind":"pref"}],"after":[{"value":"20","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"bae4cd67b6a6e4c47d839f194818bd2f870ac7e5","flag":"network.http.max-persistent-connections-per-proxy","source":"all-js","action":"changed","before":[{"value":"8","type":"int","kind":"pref"}],"after":[{"value":"32","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"bae4cd67b6a6e4c47d839f194818bd2f870ac7e5","flag":"network.http.max-persistent-connections-per-proxy","source":"android-mobile-js","action":"changed","before":[{"value":"8","type":"int","kind":"pref"}],"after":[{"value":"20","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"bae4cd67b6a6e4c47d839f194818bd2f870ac7e5","flag":"network.http.max-persistent-connections-per-proxy","source":"b2g-js","action":"changed","before":[{"value":"4","type":"int","kind":"pref"}],"after":[{"value":"20","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"bae4cd67b6a6e4c47d839f194818bd2f870ac7e5","flag":"network.http.max-persistent-connections-per-proxy","source":"xul-mobile-js","action":"changed","before":[{"value":"4","type":"int","kind":"pref"}],"after":[{"value":"20","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"bae4cd67b6a6e4c47d839f194818bd2f870ac7e5","flag":"network.http.max-persistent-connections-per-server","source":"b2g-js","action":"changed","before":[{"value":"4","type":"int","kind":"pref"}],"after":[{"value":"6","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"bae4cd67b6a6e4c47d839f194818bd2f870ac7e5","flag":"network.http.max-persistent-connections-per-server","source":"xul-mobile-js","action":"changed","before":[{"value":"4","type":"int","kind":"pref"}],"after":[{"value":"6","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"2b9b562feda07a63e037b28d1441207c6c1599c4","flag":"dom.mozApps.maxLocalId","source":"all-js","action":"added","after":[{"value":"10000","type":"int","kind":"pref"}]},
+    {"commit":"e6b354556a45c159ff1ba17e052718dbe2d6a002","flag":"gfx.font_rendering.opentype_svg.enabled","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"efc520f372f57365b22efbf942bd7cbd70fca774","flag":"media.webaudio.enabled","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"6a6153c56de5d9372523a77bda620a6956ad3dd4","flag":"webgl.force_osmesa","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"6a6153c56de5d9372523a77bda620a6956ad3dd4","flag":"webgl.osmesalib","source":"all-js","action":"removed","before":[{"value":"\"\"","type":"string","kind":"pref"}]}
+  ]
+}

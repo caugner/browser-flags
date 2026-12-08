@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2012-W24",
+  "commits": [
+    {"sha":"29691569e80bb3bc5687574c08f3b3e07755d4f0","date":"2012-06-12T01:44:45Z","subject":"Bug 736602 - Increase dom.min_background_timeout_value to 15 minutes for mobile r=mfinkle a=akeybl","bugs":[736602],"version":"16.0a1","events":1},
+    {"sha":"5e6a35965153c44a29f19d20b3d2faed7dd0068c","date":"2012-06-13T04:20:27Z","subject":"Bug 745137: Direct texturing for Gonk through gralloc, pref'd off. r=cjones","bugs":[745137],"version":"16.0a1","events":1},
+    {"sha":"c1d54b46466bd6b10fb07756569e7852d16398be","date":"2012-06-13T04:20:27Z","subject":"Bug 745137: Direct texturing for Gonk through gralloc, pref'd off. r=cjones","bugs":[745137],"version":"16.0a1","events":1},
+    {"sha":"5e153f7f9db8fb2900554e9ae585272aceaaa7b1","date":"2012-06-13T04:40:40Z","subject":"Backed out changeset beba1a053f5e","bugs":[],"version":"16.0a1","backout":true,"events":1},
+    {"sha":"17bde67387b39347a7dc4a39300da3360decd947","date":"2012-06-13T19:22:52Z","subject":"Bug 764119 - Explore by touch preference. r=davidb","bugs":[764119],"version":"16.0a1","events":1},
+    {"sha":"21d1f6cf48c6cbf2503adbb0e5fec6dfad28bbc8","date":"2012-06-14T21:19:27Z","subject":"Bug 765398 - Add a \"yes, I allow tracking\" option to DNT. (r=dolske)","bugs":[765398],"version":"21.0a1","events":3},
+    {"sha":"13851516cb5a8f744ac5dba3bcb81bda74258aa8","date":"2012-06-15T13:55:33Z","subject":"Bug 761023 - [devtb] Developer Toolbar should re-open automatically if browser closed with it open; r=jwalker","bugs":[761023],"version":"16.0a1","events":1},
+    {"sha":"f3b5aac92e3535380e27caf7f949d8884ecc32c7","date":"2012-06-15T13:55:33Z","subject":"Bug 761023 - [devtb] Developer Toolbar should re-open automatically if browser closed with it open; r=jwalker","bugs":[761023],"version":"16.0a1","events":1},
+    {"sha":"82d4ff984b7b1f14d127026c4dba8f69c47aab97","date":"2012-06-16T06:16:15Z","subject":"Bug 760732 - Remove all gaiamobile.org prefs from b2g.js [r=vingtetun,cjone]","bugs":[760732],"version":"16.0a1","events":8}
+  ],
+  "events": [
+    {"commit":"29691569e80bb3bc5687574c08f3b3e07755d4f0","flag":"dom.min_background_timeout_value","source":"android-mobile-js","action":"added","after":[{"value":"900000","type":"int","kind":"pref"}]},
+    {"commit":"5e6a35965153c44a29f19d20b3d2faed7dd0068c","flag":"gfx.gralloc.enabled","source":"b2g-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"c1d54b46466bd6b10fb07756569e7852d16398be","flag":"gfx.gralloc.enabled","source":"b2g-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"5e153f7f9db8fb2900554e9ae585272aceaaa7b1","flag":"gfx.gralloc.enabled","source":"b2g-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"17bde67387b39347a7dc4a39300da3360decd947","flag":"accessibility.accessfu.explorebytouch","source":"android-mobile-js","action":"added","after":[{"value":"2","type":"int","kind":"pref"}]},
+    {"commit":"21d1f6cf48c6cbf2503adbb0e5fec6dfad28bbc8","flag":"privacy.donottrackheader.value","source":"all-js","action":"added","after":[{"value":"1","type":"int","kind":"pref"}]},
+    {"commit":"21d1f6cf48c6cbf2503adbb0e5fec6dfad28bbc8","flag":"services.sync.prefs.sync.privacy.donottrackheader.value","source":"firefox-js","action":"added","after":[{"when":"defined(MOZ_SERVICES_SYNC)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"21d1f6cf48c6cbf2503adbb0e5fec6dfad28bbc8","flag":"services.sync.prefs.sync.privacy.donottrackheader.value","source":"xul-mobile-js","action":"added","after":[{"when":"defined(MOZ_SERVICES_SYNC)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"13851516cb5a8f744ac5dba3bcb81bda74258aa8","flag":"devtools.toolbar.visible","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"f3b5aac92e3535380e27caf7f949d8884ecc32c7","flag":"devtools.toolbar.visible","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"82d4ff984b7b1f14d127026c4dba8f69c47aab97","flag":"b2g.privileged.domains","source":"b2g-js","action":"removed","before":[{"value":"\"http://browser.gaiamobile.org,\\n\\t                            http://calculator.gaiamobile.org,\\n\\t                            http://contacts.gaiamobile.org,\\n\\t                            http://camera.gaiamobile.org,\\n\\t                            http://clock.gaiamobile.org,\\n\\t                            http://crystalskull.gaiamobile.org,\\n\\t                            http://cubevid.gaiamobile.org,\\n\\t                            http://dialer.gaiamobile.org,\\n\\t                            http://gallery.gaiamobile.org,\\n\\t                            http://homescreen.gaiamobile.org,\\n\\t                            http://maps.gaiamobile.org,\\n\\t                            http://market.gaiamobile.org,\\n\\t                            http://music.gaiamobile.org,\\n\\t                            http://penguinpop.gaiamobile.org,\\n\\t                            http://settings.gaiamobile.org,\\n\\t                            http://sms.gaiamobile.org,\\n\\t                            http://towerjelly.gaiamobile.org,\\n\\t                            http://video.gaiamobile.org\"","type":"string","kind":"pref"}]},
+    {"commit":"82d4ff984b7b1f14d127026c4dba8f69c47aab97","flag":"browser.homescreenURL","source":"b2g-js","action":"removed","before":[{"when":"!defined(MOZ_OFFICIAL_BRANDING)","value":"\"http://homescreen.gaiamobile.org/\"","type":"string","kind":"pref"},{"when":"defined(MOZ_OFFICIAL_BRANDING)","value":"\"http://homescreen.gaiamobile.org/\"","type":"string","kind":"pref"}]},
+    {"commit":"82d4ff984b7b1f14d127026c4dba8f69c47aab97","flag":"dom.mobileconnection.whitelist","source":"b2g-js","action":"removed","before":[{"value":"\"http://system.gaiamobile.org,http://homescreen.gaiamobile.org,http://dialer.gaiamobile.org\"","type":"string","kind":"pref"}]},
+    {"commit":"82d4ff984b7b1f14d127026c4dba8f69c47aab97","flag":"dom.mozBrowserFramesWhitelist","source":"b2g-js","action":"removed","before":[{"value":"\"http://homescreen.gaiamobile.org,http://browser.gaiamobile.org\"","type":"string","kind":"pref"}]},
+    {"commit":"82d4ff984b7b1f14d127026c4dba8f69c47aab97","flag":"dom.mozContacts.whitelist","source":"b2g-js","action":"removed","before":[{"value":"\"http://dialer.gaiamobile.org,http://sms.gaiamobile.org\"","type":"string","kind":"pref"}]},
+    {"commit":"82d4ff984b7b1f14d127026c4dba8f69c47aab97","flag":"dom.power.whitelist","source":"b2g-js","action":"removed","before":[{"value":"\"http://homescreen.gaiamobile.org,http://settings.gaiamobile.org\"","type":"string","kind":"pref"}]},
+    {"commit":"82d4ff984b7b1f14d127026c4dba8f69c47aab97","flag":"dom.sms.whitelist","source":"b2g-js","action":"removed","before":[{"value":"\"file://,http://homescreen.gaiamobile.org,http://sms.gaiamobile.org\"","type":"string","kind":"pref"}]},
+    {"commit":"82d4ff984b7b1f14d127026c4dba8f69c47aab97","flag":"dom.telephony.app.phone.url","source":"b2g-js","action":"removed","before":[{"value":"\"http://dialer.gaiamobile.org,http://homescreen.gaiamobile.org\"","type":"string","kind":"pref"}]}
+  ]
+}

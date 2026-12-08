@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "1999-W52",
+  "commits": [
+    {"sha":"94e7c450bb4f56ad49bb33735eeb694c7ce86239","date":"1999-12-28T06:09:18Z","subject":"Adding pref for modeless pref window, still modal by default (21698)","bugs":[],"events":1},
+    {"sha":"399dac5e069b750e734d991d4d1a17be26730f5f","date":"1999-12-30T14:37:26Z","subject":"Add search default preferences.","bugs":[],"events":2},
+    {"sha":"f146545a23a4b95e17fd4497768206497a2eee76","date":"1999-12-30T15:18:52Z","subject":"Even better.","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"94e7c450bb4f56ad49bb33735eeb694c7ce86239","flag":"browser.prefs_window.modeless","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"399dac5e069b750e734d991d4d1a17be26730f5f","flag":"browser.search.opensidebarsearchpanel","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"399dac5e069b750e734d991d4d1a17be26730f5f","flag":"browser.search.powermode","source":"all-js","action":"added","after":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"f146545a23a4b95e17fd4497768206497a2eee76","flag":"browser.search.defaulturl","source":"all-js","action":"added","after":[{"value":"\"http://search.netscape.com/cgi-bin/search?search=\"","type":"string","kind":"pref"}]}
+  ]
+}

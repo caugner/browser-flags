@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2013-W27",
+  "commits": [
+    {"sha":"817e4b14294d54ca570cd5b25a5f7413cbfab5f9","date":"2013-07-01T21:46:30Z","subject":"Bug 888836 - Turn off audio channels for non apps. r=mfinkle","bugs":[888836],"version":"25.0a1","events":1},
+    {"sha":"7c3bcbbfd80a4ba02206456522a6aaf851e3ef01","date":"2013-07-01T23:12:12Z","subject":"Bug 889039 - Addon compat for updates on by default. r=rstrong","bugs":[889039],"version":"25.0a1","events":1},
+    {"sha":"d80a6a2f29e62eb1f070741bd94ffbf110970be3","date":"2013-07-02T03:46:48Z","subject":"Bug 855130 - Implement a minimal working subset of the Media Source Extensions API.  r=roc","bugs":[855130],"version":"25.0a1","events":1},
+    {"sha":"09abf1f125a35e08a69fb36fafcc88280ddb344e","date":"2013-07-02T04:23:37Z","subject":"Backed out 5fa1f7715c19:7a300d1d1b23 (bug 855130) for Windows build failures","bugs":[855130],"version":"25.0a1","backout":true,"events":1},
+    {"sha":"3fcc3b180ee119ecacb9c321d824ee4125482dda","date":"2013-07-02T09:36:37Z","subject":"Bug 814581 - Part 2/8: create multiple intances of RadioInterface. r=hsinyi,yoshi","bugs":[814581],"version":"25.0a1","events":1},
+    {"sha":"f64bd628340ac9b825f6d93f4ac3be0c55120bc6","date":"2013-07-02T14:04:27Z","subject":"Bug 878931: Add a FontSizeInflation() method to Element in order to retrieve font size inflation to use during reflow-on-zoom. [r=kats,mounir]","bugs":[878931],"version":"25.0a1","events":1},
+    {"sha":"0aabad7010baf02ad888b3410a183f35567985ff","date":"2013-07-03T14:06:52Z","subject":"Bug 895409 - Enable SkiaGL canvas on Android r=blassey","bugs":[895409],"version":"25.0a1","events":2},
+    {"sha":"884dc7b83e3e851c3daada3a7a8609ed7ef4efb8","date":"2013-07-04T13:02:29Z","subject":"Bug 803207 - Kill GetDevicePixelsPerMetaViewportPixel and use widget scaling correctly on Fennec. r=mbrubeck","bugs":[803207],"version":"25.0a1","events":1},
+    {"sha":"d555170fbcec79940e1a0ea85f0c6f3dc6d9c10c","date":"2013-07-04T13:53:27Z","subject":"Bug 803299 - Respect gfx.android.rgb16.force pref. r=blassey","bugs":[803299],"version":"25.0a1","events":1},
+    {"sha":"7af9f22cf183ad091757a7ff0f20f3b05b855f0a","date":"2013-07-06T16:19:52Z","subject":"Bug 890630 - Port FrameCounter to the compositor API. r=nical","bugs":[890630],"version":"25.0a1","events":1},
+    {"sha":"ffdd4b4922f7a4a1c771e471a577aeb4d481555e","date":"2013-07-07T20:41:55Z","subject":"Bug 889123 - Implement Gecko preference for enabling of pre-installed applications. r=fabrice","bugs":[889123],"version":"25.0a1","events":2}
+  ],
+  "events": [
+    {"commit":"817e4b14294d54ca570cd5b25a5f7413cbfab5f9","flag":"media.useAudioChannelService","source":"android-mobile-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"7c3bcbbfd80a4ba02206456522a6aaf851e3ef01","flag":"app.update.mode","source":"firefox-js","action":"changed","before":[{"value":"0","type":"int","kind":"pref"}],"after":[{"value":"1","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"d80a6a2f29e62eb1f070741bd94ffbf110970be3","flag":"media.mediasource.enabled","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"09abf1f125a35e08a69fb36fafcc88280ddb344e","flag":"media.mediasource.enabled","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"3fcc3b180ee119ecacb9c321d824ee4125482dda","flag":"ril.numRadioInterfaces","source":"all-js","action":"added","after":[{"value":"1","type":"int","kind":"pref"}]},
+    {"commit":"f64bd628340ac9b825f6d93f4ac3be0c55120bc6","flag":"browser.zoom.reflowZoom.minFontSizeTwips","source":"all-js","action":"removed","before":[{"value":"120","type":"int","kind":"pref"}]},
+    {"commit":"0aabad7010baf02ad888b3410a183f35567985ff","flag":"gfx.canvas.azure.accelerated","source":"android-mobile-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"0aabad7010baf02ad888b3410a183f35567985ff","flag":"gfx.canvas.azure.backends","source":"android-mobile-js","action":"added","after":[{"value":"\"skia\"","type":"string","kind":"pref"}]},
+    {"commit":"884dc7b83e3e851c3daada3a7a8609ed7ef4efb8","flag":"browser.viewport.scaleRatio","source":"android-mobile-js","action":"removed","before":[{"value":"-1","type":"int","kind":"pref"}]},
+    {"commit":"d555170fbcec79940e1a0ea85f0c6f3dc6d9c10c","flag":"gfx.android.rgb16.force","source":"android-mobile-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"7af9f22cf183ad091757a7ff0f20f3b05b855f0a","flag":"layers.frame-counter","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"ffdd4b4922f7a4a1c771e471a577aeb4d481555e","flag":"dom.webapps.useCurrentProfile","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"ffdd4b4922f7a4a1c771e471a577aeb4d481555e","flag":"dom.webapps.useCurrentProfile","source":"b2g-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

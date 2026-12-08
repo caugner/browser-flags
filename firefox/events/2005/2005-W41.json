@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2005-W41",
+  "commits": [
+    {"sha":"fb083a2ae200471fca8583b40383913ac910a3f2","date":"2005-10-10T06:05:38Z","subject":"Bug 293503, back/forward behavior is reversed when scrolling horizontally with alt/option.  Fix mousewheel binding.  Includes Camino pref fixage.  r=mano sr=roc","bugs":[293503],"version":"1.6a1","events":2},
+    {"sha":"a1aaf202320414036fcd9aa39d2cd1ee2be379b5","date":"2005-10-10T19:29:47Z","subject":"Bug 311941, tweak mousewheel sysnumlines values to be correct.  r=mano","bugs":[311941],"version":"1.6a1","events":5},
+    {"sha":"030ad7b1c588d1496511ddec7bb89f68b32e92ce","date":"2005-10-11T01:41:51Z","subject":"fixes bug 284474 \"Converting to UTF-8 a url with an unescaped non-ASCII chars in the query part leads to an incompaitbilty with most server-side programs\" r=jshin sr=bzbarsky","bugs":[284474],"version":"1.6a1","events":1}
+  ],
+  "events": [
+    {"commit":"fb083a2ae200471fca8583b40383913ac910a3f2","flag":"mousewheel.horizscroll.withaltkey.numlines","source":"all-js","action":"changed","before":[{"when":"!defined(HORIZSCROLL_AVAILABLE)","value":"-1","type":"int","kind":"pref"},{"when":"defined(HORIZSCROLL_AVAILABLE)","value":"1","type":"int","kind":"pref"}],"after":[{"when":"!defined(HORIZSCROLL_AVAILABLE)","value":"-1","type":"int","kind":"pref"},{"when":"defined(HORIZSCROLL_AVAILABLE)","value":"-1","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"fb083a2ae200471fca8583b40383913ac910a3f2","flag":"mousewheel.horizscroll.withaltkey.sysnumlines","source":"all-js","action":"changed","before":[{"when":"!defined(HORIZSCROLL_AVAILABLE)","value":"false","type":"bool","kind":"pref"},{"when":"defined(HORIZSCROLL_AVAILABLE)","value":"true","type":"bool","kind":"pref"}],"after":[{"when":"!defined(HORIZSCROLL_AVAILABLE)","value":"false","type":"bool","kind":"pref"},{"when":"defined(HORIZSCROLL_AVAILABLE)","value":"false","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"a1aaf202320414036fcd9aa39d2cd1ee2be379b5","flag":"mousewheel.withaltkey.sysnumlines","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"a1aaf202320414036fcd9aa39d2cd1ee2be379b5","flag":"mousewheel.withcontrolkey.sysnumlines","source":"firefox-js","action":"added","after":[{"when":"!defined(XP_MACOSX)","value":"false","type":"bool","kind":"pref"},{"when":"defined(XP_MACOSX)","value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"a1aaf202320414036fcd9aa39d2cd1ee2be379b5","flag":"mousewheel.withmetakey.sysnumlines","source":"firefox-js","action":"added","after":[{"when":"defined(XP_MACOSX)","value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"a1aaf202320414036fcd9aa39d2cd1ee2be379b5","flag":"mousewheel.withshiftkey.action","source":"firefox-js","action":"changed","before":[{"when":"!defined(XP_MACOSX)","value":"2","type":"int","kind":"pref"},{"when":"defined(XP_MACOSX)","value":"0","type":"int","kind":"pref"}],"after":[{"when":"!defined(XP_MACOSX)","value":"2","type":"int","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"a1aaf202320414036fcd9aa39d2cd1ee2be379b5","flag":"mousewheel.withshiftkey.sysnumlines","source":"firefox-js","action":"changed","before":[{"when":"defined(XP_MACOSX)","value":"false","type":"bool","kind":"pref"}],"after":[{"when":"!defined(XP_MACOSX)","value":"false","type":"bool","kind":"pref"}],"changes":["condition"]},
+    {"commit":"030ad7b1c588d1496511ddec7bb89f68b32e92ce","flag":"network.standard-url.encode-utf8","source":"all-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["value"]}
+  ]
+}

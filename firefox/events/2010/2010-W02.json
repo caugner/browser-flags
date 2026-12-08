@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2010-W02",
+  "commits": [
+    {"sha":"7a42a8a424d7b69ea03e5a754f57583f93bcc7d2","date":"2010-01-12T19:22:48Z","subject":"Bug 538682 -  Skip frames during kinetic panning [r=mfinkle, froystig]","bugs":[538682],"events":5},
+    {"sha":"cef518a0d699ebf348991a0a3672783fdce23677","date":"2010-01-13T22:18:24Z","subject":"bug 515433, bug 515437: Content Security Policy (CSP) core","bugs":[515433,515437],"version":"3.7a1pre","events":1},
+    {"sha":"680c5330c0ea0acfd17322c128c426ecac3b6abf","date":"2010-01-14T13:58:27Z","subject":"Bug 539215 - Chunk long tree op queue flushes into multiple runnables in the HTML5 parser. r=bnewman.","bugs":[539215],"version":"3.7a1pre","events":4},
+    {"sha":"e88b6c436b7fa40cbb1e62540e604e9b8a0d3a98","date":"2010-01-15T01:19:11Z","subject":"Backed out changeset a6ce37b09cf5 because of possible Tp4 perf hit","bugs":[],"version":"3.7a1pre","backout":true,"events":1},
+    {"sha":"91f585f8cea4c2576920f737931deb25e7df6df1","date":"2010-01-15T16:40:14Z","subject":"Bug 520165 - Part7: Provide a new preference to toggle history, r=mano ui-r=faaborg","bugs":[520165],"version":"3.7a1pre","events":1},
+    {"sha":"77ba0da49e8865c79a5f6ff9f687e1b624e9a3e9","date":"2010-01-15T16:40:19Z","subject":"Bug 520165 - Part9: remove old expiration code, r=mano","bugs":[520165],"version":"3.7a1pre","events":3},
+    {"sha":"ca58e8065882014f41c6cbd8816f1634609ae571","date":"2010-01-15T16:40:22Z","subject":"Bug 520165 - Part9 (libpref): fix dependancies, r=mano","bugs":[520165],"version":"3.7a1pre","events":1},
+    {"sha":"042f58560515581c021274fd622f6276b96f4af5","date":"2010-01-15T21:44:45Z","subject":"Bug 539023 - update the release notes pref [r=stuart]","bugs":[539023],"events":1},
+    {"sha":"b131e4fd003795be365c72cc7cdeaa4512b11194","date":"2010-01-16T03:55:27Z","subject":"Bug 539863 - Stop setting Mac value for SeaMonkey-only browser.urlbar.clickAtEndSelects pref in all.js, r=bsmedberg","bugs":[539863],"version":"3.7a3pre","events":1}
+  ],
+  "events": [
+    {"commit":"7a42a8a424d7b69ea03e5a754f57583f93bcc7d2","flag":"browser.ui.kinetic.decelerationRate","source":"xul-mobile-js","action":"changed","before":[{"value":"15","type":"int","kind":"pref"}],"after":[{"value":"20","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"7a42a8a424d7b69ea03e5a754f57583f93bcc7d2","flag":"browser.ui.kinetic.ema.alphaValue","source":"xul-mobile-js","action":"removed","before":[{"value":"8","type":"int","kind":"pref"}]},
+    {"commit":"7a42a8a424d7b69ea03e5a754f57583f93bcc7d2","flag":"browser.ui.kinetic.speedSensitivity","source":"xul-mobile-js","action":"added","after":[{"value":"80","type":"int","kind":"pref"}]},
+    {"commit":"7a42a8a424d7b69ea03e5a754f57583f93bcc7d2","flag":"browser.ui.kinetic.swipeLength","source":"xul-mobile-js","action":"added","after":[{"value":"160","type":"int","kind":"pref"}]},
+    {"commit":"7a42a8a424d7b69ea03e5a754f57583f93bcc7d2","flag":"browser.ui.kinetic.updateInterval","source":"xul-mobile-js","action":"changed","before":[{"value":"33","type":"int","kind":"pref"}],"after":[{"value":"30","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"cef518a0d699ebf348991a0a3672783fdce23677","flag":"security.csp.enable","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"680c5330c0ea0acfd17322c128c426ecac3b6abf","flag":"html5.opqueue.initiallengthlimit","source":"all-js","action":"added","after":[{"value":"200","type":"int","kind":"pref"}]},
+    {"commit":"680c5330c0ea0acfd17322c128c426ecac3b6abf","flag":"html5.opqueue.maxlength","source":"all-js","action":"added","after":[{"value":"4500","type":"int","kind":"pref"}]},
+    {"commit":"680c5330c0ea0acfd17322c128c426ecac3b6abf","flag":"html5.opqueue.maxtime","source":"all-js","action":"added","after":[{"value":"100","type":"int","kind":"pref"}]},
+    {"commit":"680c5330c0ea0acfd17322c128c426ecac3b6abf","flag":"html5.opqueue.minlength","source":"all-js","action":"added","after":[{"value":"100","type":"int","kind":"pref"}]},
+    {"commit":"e88b6c436b7fa40cbb1e62540e604e9b8a0d3a98","flag":"security.csp.enable","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"91f585f8cea4c2576920f737931deb25e7df6df1","flag":"places.history.enabled","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"77ba0da49e8865c79a5f6ff9f687e1b624e9a3e9","flag":"browser.history_expire_days","source":"firefox-js","action":"removed","before":[{"when":"!defined(WINCE)","value":"180","type":"int","kind":"pref"},{"when":"defined(WINCE)","value":"90","type":"int","kind":"pref"}]},
+    {"commit":"77ba0da49e8865c79a5f6ff9f687e1b624e9a3e9","flag":"browser.history_expire_days_min","source":"firefox-js","action":"removed","before":[{"when":"!defined(WINCE)","value":"90","type":"int","kind":"pref"},{"when":"defined(WINCE)","value":"45","type":"int","kind":"pref"}]},
+    {"commit":"77ba0da49e8865c79a5f6ff9f687e1b624e9a3e9","flag":"browser.history_expire_sites","source":"firefox-js","action":"removed","before":[{"value":"40000","type":"int","kind":"pref"}]},
+    {"commit":"ca58e8065882014f41c6cbd8816f1634609ae571","flag":"browser.history_expire_days","source":"all-js","action":"removed","before":[{"value":"9","type":"int","kind":"pref"}]},
+    {"commit":"042f58560515581c021274fd622f6276b96f4af5","flag":"app.releaseNotesURL","source":"xul-mobile-js","action":"changed","before":[{"value":"\"http://www.mozilla.org/projects/%APP%/%VERSION%/releasenotes/\"","type":"string","kind":"pref"}],"after":[{"value":"\"http://www.mozilla.com/%LOCALE%/mobile/%VERSION%/releasenotes/\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"b131e4fd003795be365c72cc7cdeaa4512b11194","flag":"browser.urlbar.clickAtEndSelects","source":"all-js","action":"removed","before":[{"when":"defined(XP_MACOSX)","value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

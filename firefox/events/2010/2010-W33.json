@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2010-W33",
+  "commits": [
+    {"sha":"04973c5a6aa763109330a16403ca7bc960b8a1da","date":"2010-08-16T17:47:39Z","subject":"Bug 587719: look for special application/x-moz-keyword-url URL type for keyword searches, to allow keyword-search-specific URLs, r=jrmuizel/Pike, a=beltzner","bugs":[587719],"version":"4.0b4pre","events":1},
+    {"sha":"78d251e76a515a98e436a01b09eecefbf3f1371b","date":"2010-08-19T05:37:23Z","subject":"Bug 588595 - Adjust number of tiles count down [r=stechz]","bugs":[588595],"events":1},
+    {"sha":"a146ee2e1890022568390db5e69d5d46d6dbfb87","date":"2010-08-19T15:22:46Z","subject":"Bug 559613 - Reuse the rendering context for tab previews and drop the cache time to 5 seconds. r=robarnold,jimm sr=vlad","bugs":[559613],"version":"4.0b5pre","events":1},
+    {"sha":"7bb0aa27479c782493b5840343968efedfeadcd1","date":"2010-08-20T23:38:11Z","subject":"[JAEGER] Enable tracejit for chrome by default","bugs":[],"version":"4.0b5pre","events":1},
+    {"sha":"2619952a00975c1a33596aa815d63db93d54c098","date":"2010-08-21T03:43:46Z","subject":"Bug 563088 - Re-enable image discarding.r=joe,a=blocker","bugs":[563088],"version":"4.0b5pre","events":1}
+  ],
+  "events": [
+    {"commit":"04973c5a6aa763109330a16403ca7bc960b8a1da","flag":"keyword.URL","source":"firefox-js","action":"changed","before":[{"value":"\"chrome://browser-region/locale/region.properties\"","type":"string","kind":"pref"}],"after":[{"value":"\"\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"78d251e76a515a98e436a01b09eecefbf3f1371b","flag":"tile.cache.size","source":"xul-mobile-js","action":"changed","before":[{"when":"!defined(WINCE) && !defined(MOZ_PLATFORM_MAEMO)","value":"30","type":"int","kind":"pref"},{"when":"!defined(WINCE) && defined(MOZ_PLATFORM_MAEMO)","value":"-1","type":"int","kind":"pref"},{"when":"defined(WINCE)","value":"15","type":"int","kind":"pref"}],"after":[{"value":"10","type":"int","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"a146ee2e1890022568390db5e69d5d46d6dbfb87","flag":"browser.taskbar.previews.cachetime","source":"firefox-js","action":"changed","before":[{"when":"defined(XP_WIN) && !defined(WINCE)","value":"20","type":"int","kind":"pref"}],"after":[{"when":"defined(XP_WIN) && !defined(WINCE)","value":"5","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"7bb0aa27479c782493b5840343968efedfeadcd1","flag":"javascript.options.tracejit.chrome","source":"all-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"2619952a00975c1a33596aa815d63db93d54c098","flag":"image.mem.discardable","source":"all-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]}
+  ]
+}

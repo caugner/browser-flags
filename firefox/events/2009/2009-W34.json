@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2009-W34",
+  "commits": [
+    {"sha":"1531a3d3dd29be6ab61fb3ffa6b734859e022e3f","date":"2009-08-17T14:32:22Z","subject":"Bug 436668: Localize name and description for the default theme. r=dtownsend","bugs":[436668],"version":"3.7a1pre","events":2}
+  ],
+  "events": [
+    {"commit":"1531a3d3dd29be6ab61fb3ffa6b734859e022e3f","flag":"extensions.{972ce4c6-7e08-4474-a285-3208198ce6fd}.description","source":"firefox-js","action":"added","after":[{"value":"\"chrome://browser/locale/browser.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"1531a3d3dd29be6ab61fb3ffa6b734859e022e3f","flag":"extensions.{972ce4c6-7e08-4474-a285-3208198ce6fd}.name","source":"firefox-js","action":"added","after":[{"value":"\"chrome://browser/locale/browser.properties\"","type":"string","kind":"pref"}]}
+  ]
+}

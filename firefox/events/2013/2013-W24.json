@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2013-W24",
+  "commits": [
+    {"sha":"1ed5a6a91856bbdd39a7badda7978a7f320f6313","date":"2013-06-11T12:19:00Z","subject":"Bug 881939 - Enable source maps by default; r=past","bugs":[881939],"version":"24.0a1","events":1},
+    {"sha":"4a7d9542c42e8750ada35c34384ffe015cb3ab55","date":"2013-06-11T15:23:13Z","subject":"Bug 654550 - Add a preference to disable media statistics. r = padenot,jaws","bugs":[654550],"version":"25.0a1","events":1},
+    {"sha":"745178822433287f5695dccfc0aef04f74ab8c20","date":"2013-06-12T13:44:56Z","subject":"Bug 856410 - Implement futures - Part 5: Put futures behind a pref. r=mounir","bugs":[856410],"version":"24.0a1","events":2},
+    {"sha":"42da390b5b09f6266c13248640ae132d4b1719ea","date":"2013-06-12T14:31:09Z","subject":"Bug 866229 - Change - Add a preference for not doing updates in Metro. r=jimm","bugs":[866229],"version":"24.0a1","events":2},
+    {"sha":"99e8fd3b70b9815b96d7736770a5edd92936ead3","date":"2013-06-13T02:20:07Z","subject":"Bug 882485 - Add API keys support for Google Location Service API. r=gps, jdm, gavin. sr=brendan","bugs":[882485],"version":"24.0a1","events":1},
+    {"sha":"bbfb5aac68df20347d1323a70a9e48a32e9b2065","date":"2013-06-13T10:52:24Z","subject":"Backed out changeset 94e5027d22a4 (bug 791670); r=talos-bustage","bugs":[791670],"version":"24.0a1","backout":true,"events":1},
+    {"sha":"fecafc03193b9cc7ee5c99bdb03efe38db4341d6","date":"2013-06-13T22:00:23Z","subject":"Bug 877302 - [Dialer] when searching for a number in contacts, display partial matches (matching the end of the number). r=bent, reuben","bugs":[877302],"version":"24.0a1","events":3},
+    {"sha":"81449d1276204dd791b5a53864115dd0b27dd189","date":"2013-06-13T22:54:30Z","subject":"Bug 882959 - Initialize app.geo.reportdata pref to avoid annoying nsIPrefBranch.getCharPref() exceptions. r=blassey","bugs":[882959],"version":"24.0a1","events":1}
+  ],
+  "events": [
+    {"commit":"1ed5a6a91856bbdd39a7badda7978a7f320f6313","flag":"devtools.debugger.source-maps-enabled","source":"firefox-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"4a7d9542c42e8750ada35c34384ffe015cb3ab55","flag":"media.video_stats.enabled","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"745178822433287f5695dccfc0aef04f74ab8c20","flag":"dom.future.enabled","source":"all-js","action":"added","after":[{"when":"!defined(RELEASE_BUILD)","value":"true","type":"bool","kind":"pref"},{"when":"defined(RELEASE_BUILD)","value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"745178822433287f5695dccfc0aef04f74ab8c20","flag":"dom.future.enabled","source":"b2g-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"42da390b5b09f6266c13248640ae132d4b1719ea","flag":"app.update.metro.enabled","source":"firefox-js","action":"added","after":[{"when":"defined(XP_WIN) && defined(MOZ_METRO)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"42da390b5b09f6266c13248640ae132d4b1719ea","flag":"app.update.mode","source":"firefox-js","action":"changed","before":[{"value":"1","type":"int","kind":"pref"}],"after":[{"value":"0","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"99e8fd3b70b9815b96d7736770a5edd92936ead3","flag":"geo.wifi.uri","source":"firefox-js","action":"added","after":[{"value":"\"https://www.googleapis.com/geolocation/v1/geolocate?key=%GOOGLE_API_KEY%\"","type":"string","kind":"pref"}]},
+    {"commit":"bbfb5aac68df20347d1323a70a9e48a32e9b2065","flag":"browser.newtab.preload","source":"firefox-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"fecafc03193b9cc7ee5c99bdb03efe38db4341d6","flag":"dom.phonenumber.substringmatching.BR","source":"b2g-js","action":"added","after":[{"value":"8","type":"int","kind":"pref"}]},
+    {"commit":"fecafc03193b9cc7ee5c99bdb03efe38db4341d6","flag":"dom.phonenumber.substringmatching.CO","source":"b2g-js","action":"added","after":[{"value":"10","type":"int","kind":"pref"}]},
+    {"commit":"fecafc03193b9cc7ee5c99bdb03efe38db4341d6","flag":"dom.phonenumber.substringmatching.VE","source":"b2g-js","action":"added","after":[{"value":"7","type":"int","kind":"pref"}]},
+    {"commit":"81449d1276204dd791b5a53864115dd0b27dd189","flag":"app.geo.reportdata","source":"android-mobile-js","action":"added","after":[{"value":"0","type":"int","kind":"pref"}]}
+  ]
+}

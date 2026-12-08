@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2001-W02",
+  "commits": [
+    {"sha":"b4c12dbe066e6e99cc84351dc1b2158c308ba6a5","date":"2001-01-09T23:55:27Z","subject":"17686: Add a pref to control image animation. r=tor, sr=buster","bugs":[],"events":1},
+    {"sha":"9bedbf57efc9edd319e55d80ae02a8c7fc72cbbc","date":"2001-01-10T22:16:19Z","subject":"57317: move \"middle click on content area loads URL\" behavior from","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"b4c12dbe066e6e99cc84351dc1b2158c308ba6a5","flag":"image.animation_mode","source":"all-js","action":"added","after":[{"value":"\"normal\"","type":"string","kind":"pref"}]},
+    {"commit":"9bedbf57efc9edd319e55d80ae02a8c7fc72cbbc","flag":"middlemouse.contentLoadURL","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

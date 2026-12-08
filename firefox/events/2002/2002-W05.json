@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2002-W05",
+  "commits": [
+    {"sha":"be40bdf0581701ac53d6f11da4a698905e06f1f6","date":"2002-01-31T14:30:22Z","subject":"This does the following:","bugs":[],"events":1},
+    {"sha":"cd7099615aeb806d0fc2f4ae65d2af7e5070d4b2","date":"2002-02-01T15:31:15Z","subject":"enable a margin like gap specification for printing on unix","bugs":[],"events":4}
+  ],
+  "events": [
+    {"commit":"be40bdf0581701ac53d6f11da4a698905e06f1f6","flag":"print.whileInPrintPreview","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"cd7099615aeb806d0fc2f4ae65d2af7e5070d4b2","flag":"print.print_edge_bottom","source":"all-js","action":"added","after":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"cd7099615aeb806d0fc2f4ae65d2af7e5070d4b2","flag":"print.print_edge_left","source":"all-js","action":"added","after":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"cd7099615aeb806d0fc2f4ae65d2af7e5070d4b2","flag":"print.print_edge_right","source":"all-js","action":"added","after":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"cd7099615aeb806d0fc2f4ae65d2af7e5070d4b2","flag":"print.print_edge_top","source":"all-js","action":"added","after":[{"value":"0","type":"int","kind":"pref"}]}
+  ]
+}

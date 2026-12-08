@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2009-W20",
+  "commits": [
+    {"sha":"2271f10244c4f92e0fa97c4457efe1386301f02f","date":"2009-05-17T22:09:53Z","subject":"Bug 493202. Add a layout.css.devPixelsPerPx hidden pref to control that ratio if desired. r=vlad","bugs":[493202],"version":"3.6a1pre","events":2}
+  ],
+  "events": [
+    {"commit":"2271f10244c4f92e0fa97c4457efe1386301f02f","flag":"layout.css.devPixelsPerPx","source":"all-js","action":"added","after":[{"value":"-1","type":"int","kind":"pref"}]},
+    {"commit":"2271f10244c4f92e0fa97c4457efe1386301f02f","flag":"layout.css.dpi","source":"all-js","action":"changed","before":[{"when":"!defined(XP_MACOSX) && defined(XP_UNIX)","value":"-1","type":"int","kind":"pref"},{"when":"defined(XP_BEOS)","value":"-1","type":"int","kind":"pref"},{"when":"defined(XP_OS2)","value":"-1","type":"int","kind":"pref"}],"after":[{"value":"-1","type":"int","kind":"pref"}],"changes":["condition"]}
+  ]
+}

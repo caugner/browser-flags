@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2009-W38",
+  "commits": [
+    {"sha":"308bba3c6fddc386b46a393f0abcf2328df96d01","date":"2009-09-14T22:53:41Z","subject":"Bug 515452: default bookmarks should appear in the awesomebar on first run, r=mfinkle","bugs":[515452],"events":2},
+    {"sha":"5b5c4ee05f1f152161559f24c4867c99c1d49fde","date":"2009-09-15T18:04:19Z","subject":"Bug 489941: Rework the Update Add-ons dialog (fennec update), r=gavin","bugs":[489941],"events":2},
+    {"sha":"53c24f1f161692871e0e4eef12e11ceced176f17","date":"2009-09-17T13:04:08Z","subject":"Bug 482985 - add hidden pref for activity cursor. r=bz","bugs":[482985],"version":"3.7a1pre","events":1},
+    {"sha":"07e4c61aff08389e070d05e93683979381a348c8","date":"2009-09-17T15:29:01Z","subject":"Bug 515424: on htc touch pro, the mozilla-central builds of fennec are all fuzzy and hard to read, r=gavin","bugs":[515424],"events":1},
+    {"sha":"17ca877c1d7189b00371d02a4a16fcc419f34abf","date":"2009-09-18T06:01:12Z","subject":"b=516213; Freshen WebGL implementation and enable on trunk (part 2); r=mwsteele,roc","bugs":[516213],"version":"3.7a1pre","events":1},
+    {"sha":"f54931682b5f1d8f5bcc9e9ce65c7d6f06f84f5a","date":"2009-09-20T19:05:23Z","subject":"b=517729; rename more canvas3d prefs to webgl; r=mwsteele","bugs":[517729],"version":"3.7a1pre","events":2}
+  ],
+  "events": [
+    {"commit":"308bba3c6fddc386b46a393f0abcf2328df96d01","flag":"browser.urlbar.default.behavior","source":"xul-mobile-js","action":"added","after":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"308bba3c6fddc386b46a393f0abcf2328df96d01","flag":"browser.urlbar.default.behavior.emptyRestriction","source":"xul-mobile-js","action":"added","after":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"5b5c4ee05f1f152161559f24c4867c99c1d49fde","flag":"extensions.disabledAddons.showUI","source":"xul-mobile-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"5b5c4ee05f1f152161559f24c4867c99c1d49fde","flag":"extensions.showMismatchUI","source":"xul-mobile-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"53c24f1f161692871e0e4eef12e11ceced176f17","flag":"ui.use_activity_cursor","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"07e4c61aff08389e070d05e93683979381a348c8","flag":"layout.css.devPixelsPerPx","source":"xul-mobile-js","action":"changed","before":[{"when":"defined(WINCE)","value":"1","type":"int","kind":"pref"}],"after":[{"when":"defined(WINCE)","value":"\"1\"","type":"string","kind":"pref"}],"changes":["value","type"]},
+    {"commit":"17ca877c1d7189b00371d02a4a16fcc419f34abf","flag":"webgl.enabled_for_all_sites","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"f54931682b5f1d8f5bcc9e9ce65c7d6f06f84f5a","flag":"webgl.osmesalib","source":"all-js","action":"added","after":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"f54931682b5f1d8f5bcc9e9ce65c7d6f06f84f5a","flag":"webgl.software_render","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

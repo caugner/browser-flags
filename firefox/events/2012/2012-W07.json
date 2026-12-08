@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2012-W07",
+  "commits": [
+    {"sha":"1323c338fce17a0723c64ebe471f36dadcbcf80d","date":"2012-02-13T18:06:26Z","subject":"Bug 542938: add a pref to control whether oncopy/oncut/onpaste events are fired, r=smaug","bugs":[542938],"version":"13.0a1","events":1},
+    {"sha":"d238a07e944cf6d5de751b2266e59bce3bee6eac","date":"2012-02-15T01:50:40Z","subject":"Bug 727131: add pref to control whether searches from the context menu open in the background, r=dao","bugs":[727131],"version":"13.0a1","events":1},
+    {"sha":"15beecfc678bd70472f0fa916bf59c26f2ddc030","date":"2012-02-16T03:24:38Z","subject":"Bug 651192 - Part 4: Allow setting different drawing models across all platforms. r=roc","bugs":[651192],"version":"13.0a1","events":1},
+    {"sha":"a96c36361e785a29ae6b1e7d56c7a6526fa337af","date":"2012-02-16T18:20:23Z","subject":"Bug 727728 - Support volume change [r=vingtetun,cjones]","bugs":[727728],"version":"13.0a1","events":1},
+    {"sha":"4345da6dbd3f1953559f18753643f05e28d7272a","date":"2012-02-17T13:24:58Z","subject":"Bug 720258 - Inline autocomplete should only autocomplete URLs you've typed.","bugs":[720258],"version":"13.0a1","events":1},
+    {"sha":"384c7de80f7fe653e0294b5472f02738a04006f1","date":"2012-02-17T15:24:31Z","subject":"Bug 452781 - Allow specifying wildcard that matches all simple netbiosnames in network.automatic-ntlm-auth.trusted-uris, r=honzab","bugs":[452781],"version":"13.0a1","events":2},
+    {"sha":"8e7c7273ba658ab1782734b3d5af50cd543cd69a","date":"2012-02-17T21:37:53Z","subject":"Bug 723391 - Add a simple remote JS console to b2g. r=vingtetun","bugs":[723391],"version":"13.0a1","events":2},
+    {"sha":"ca293fdba620501f953d135be31e6ec1f05366b5","date":"2012-02-17T22:35:20Z","subject":"Bug 641025 - Incremental GC (r=igor,smaug,roc,cdleary,gregor)","bugs":[641025],"version":"13.0a1","events":2},
+    {"sha":"5934958021a24d79ff58222ee96d616d69c5ef27","date":"2012-02-19T02:23:06Z","subject":"Bug 721489 - Older Adreno 200 drivers intermittently crash when uploading RGB565 textures with glTexImage2D - r=jrmuizel","bugs":[721489],"version":"13.0a1","events":1}
+  ],
+  "events": [
+    {"commit":"1323c338fce17a0723c64ebe471f36dadcbcf80d","flag":"dom.event.clipboardevents.enabled","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"d238a07e944cf6d5de751b2266e59bce3bee6eac","flag":"browser.search.context.loadInBackground","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"15beecfc678bd70472f0fa916bf59c26f2ddc030","flag":"plugin.allow.asyncdrawing","source":"all-js","action":"added","after":[{"when":"defined(XP_WIN)","value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"a96c36361e785a29ae6b1e7d56c7a6526fa337af","flag":"media.volume.steps","source":"b2g-js","action":"added","after":[{"value":"10","type":"int","kind":"pref"}]},
+    {"commit":"4345da6dbd3f1953559f18753643f05e28d7272a","flag":"browser.urlbar.autoFill.typed","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"384c7de80f7fe653e0294b5472f02738a04006f1","flag":"network.automatic-ntlm-auth.allow-non-fqdn","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"384c7de80f7fe653e0294b5472f02738a04006f1","flag":"network.negotiate-auth.allow-non-fqdn","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"8e7c7273ba658ab1782734b3d5af50cd543cd69a","flag":"b2g.remote-js.enabled","source":"b2g-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"8e7c7273ba658ab1782734b3d5af50cd543cd69a","flag":"b2g.remote-js.port","source":"b2g-js","action":"added","after":[{"value":"9999","type":"int","kind":"pref"}]},
+    {"commit":"ca293fdba620501f953d135be31e6ec1f05366b5","flag":"javascript.options.mem.gc_incremental","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"ca293fdba620501f953d135be31e6ec1f05366b5","flag":"javascript.options.mem.gc_incremental_slice_ms","source":"all-js","action":"added","after":[{"value":"10","type":"int","kind":"pref"}]},
+    {"commit":"5934958021a24d79ff58222ee96d616d69c5ef27","flag":"gfx.textures.poweroftwo.force-enabled","source":"all-js","action":"added","after":[{"when":"defined(ANDROID)","value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

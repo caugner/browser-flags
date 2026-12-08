@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2007-W28",
+  "commits": [
+    {"sha":"ecabdaa2243f4df2f81c8b15a99657c36e0215c7","date":"2007-07-10T08:05:54Z","subject":"Bug 385872 - Strict warnings should only be enabled for chrome by default (in debug builds). r=jst, sr=brendan.","bugs":[385872],"version":"3.0a7pre","events":1}
+  ],
+  "events": [
+    {"commit":"ecabdaa2243f4df2f81c8b15a99657c36e0215c7","flag":"javascript.options.strict","source":"firefox-js","action":"removed","before":[{"when":"defined(DEBUG)","value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

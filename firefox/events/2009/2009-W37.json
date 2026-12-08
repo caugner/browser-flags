@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2009-W37",
+  "commits": [
+    {"sha":"f949c9c6b9efd3edb9ed483db492f5d83ccbfe28","date":"2009-09-09T18:30:15Z","subject":"Bug 515424 - canvas is fuzzy on touch pro, css dev pixels pref needs to be set as a float in a string now r=gavin","bugs":[515424],"events":1},
+    {"sha":"425cd1010024e4e258e0cfaa082cb1e0cb7cdb41","date":"2009-09-10T03:21:26Z","subject":"Bug 469848: Add bad certificate exceptions without showing a separate UI (cert error page part), r=gavin","bugs":[469848],"events":1},
+    {"sha":"9aeae673e884e8b5bea18d4cedcf53b1bffae05f","date":"2009-09-10T16:38:39Z","subject":"backing out changeset efcb617d1d3d because it caused the regression in bug 515661","bugs":[515661],"backout":true,"events":1},
+    {"sha":"e6138e3a573033dcaddf41592cb5b6bd29d4c206","date":"2009-09-10T18:50:41Z","subject":"Bug 392180: updateURL should have variable indicating the context of the check. r=robstrong, sr=bsmedberg","bugs":[392180],"version":"3.7a1pre","events":1},
+    {"sha":"ac591aeda655e705d6c8ec77d71bd73f7bcb7f38","date":"2009-09-11T20:53:21Z","subject":"Bug 489941: Rework the Update Add-ons dialog (fennec part), r=gavin","bugs":[489941],"events":1},
+    {"sha":"cf93d67e68b66b1f0c844fc6f314cdb51c53c117","date":"2009-09-13T20:26:31Z","subject":"Bug 499808 - Long pause before first awesomebar results. r=vladimir","bugs":[499808],"version":"3.7a1pre","events":1}
+  ],
+  "events": [
+    {"commit":"f949c9c6b9efd3edb9ed483db492f5d83ccbfe28","flag":"layout.css.devPixelsPerPx","source":"xul-mobile-js","action":"changed","before":[{"when":"defined(WINCE)","value":"1","type":"int","kind":"pref"}],"after":[{"when":"defined(WINCE)","value":"\"1\"","type":"string","kind":"pref"}],"changes":["value","type"]},
+    {"commit":"425cd1010024e4e258e0cfaa082cb1e0cb7cdb41","flag":"security.alternate_certificate_error_page","source":"xul-mobile-js","action":"added","after":[{"value":"\"certerror\"","type":"string","kind":"pref"}]},
+    {"commit":"9aeae673e884e8b5bea18d4cedcf53b1bffae05f","flag":"layout.css.devPixelsPerPx","source":"xul-mobile-js","action":"changed","before":[{"when":"defined(WINCE)","value":"\"1\"","type":"string","kind":"pref"}],"after":[{"when":"defined(WINCE)","value":"1","type":"int","kind":"pref"}],"changes":["value","type"]},
+    {"commit":"e6138e3a573033dcaddf41592cb5b6bd29d4c206","flag":"extensions.update.url","source":"firefox-js","action":"changed","before":[{"value":"\"https://versioncheck.addons.mozilla.org/update/VersionCheck.php?reqVersion=%REQ_VERSION%&id=%ITEM_ID%&version=%ITEM_VERSION%&maxAppVersion=%ITEM_MAXAPPVERSION%&status=%ITEM_STATUS%&appID=%APP_ID%&appVersion=%APP_VERSION%&appOS=%APP_OS%&appABI=%APP_ABI%&locale=%APP_LOCALE%&currentAppVersion=%CURRENT_APP_VERSION%\"","type":"string","kind":"pref"}],"after":[{"value":"\"https://versioncheck.addons.mozilla.org/update/VersionCheck.php?reqVersion=%REQ_VERSION%&id=%ITEM_ID%&version=%ITEM_VERSION%&maxAppVersion=%ITEM_MAXAPPVERSION%&status=%ITEM_STATUS%&appID=%APP_ID%&appVersion=%APP_VERSION%&appOS=%APP_OS%&appABI=%APP_ABI%&locale=%APP_LOCALE%&currentAppVersion=%CURRENT_APP_VERSION%&updateType=%UPDATE_TYPE%\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"ac591aeda655e705d6c8ec77d71bd73f7bcb7f38","flag":"extensions.disabledAddons.showUI","source":"xul-mobile-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"cf93d67e68b66b1f0c844fc6f314cdb51c53c117","flag":"browser.urlbar.delay","source":"firefox-js","action":"changed","before":[{"value":"50","type":"int","kind":"pref"},{"when":"defined(WINCE)","value":"1000","type":"int","kind":"pref"}],"after":[{"value":"50","type":"int","kind":"pref"},{"when":"defined(WINCE)","value":"250","type":"int","kind":"pref"}],"changes":["value"]}
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2015-W26",
+  "commits": [
+    {"sha":"327e3aca15bda161d5a3b08273829f874432a7cf","date":"2015-06-24T20:03:02Z","subject":"Backed out changeset 257dc5010bad (bug 1176205) for browser_privacypane_5.js failures.","bugs":[1176205],"version":"41.0a1","backout":true,"events":1},
+    {"sha":"4a1c09a50314ae7174f2740abc75d6f008847bc8","date":"2015-06-24T21:09:59Z","subject":"Bug 1176205: Disable search suggestions by default and hide the UI on non-nightly builds. r=adw, r=mak","bugs":[1176205],"version":"41.0a1","events":1},
+    {"sha":"b153c5bf798c55fd090da7b14818e5e05a6cd106","date":"2015-06-25T21:52:57Z","subject":"Bug 1153504 - Add per-origin push quotas. r=nsm,mt,markh","bugs":[1153504],"version":"42.0a1","events":1},
+    {"sha":"a5d00c8797dcbb5a5951f5777be97a62eb7f2c8f","date":"2015-06-26T01:07:56Z","subject":"Bug 1173754 - Add a restrict token for search suggestions in the awesomebar. r=mak","bugs":[1173754],"version":"41.0a1","events":1},
+    {"sha":"cd10b7c6f849e42153692be9cf52cca2b4be2b01","date":"2015-06-26T01:50:25Z","subject":"Bug 1114554 - Patch 3 - Fire notificationclick event on ServiceWorkerGlobalScope. r=wchen,baku","bugs":[1114554],"version":"42.0a1","events":1},
+    {"sha":"e558457a2e15e49684f9bb0b3ccd36621cb5779e","date":"2015-06-27T01:47:31Z","subject":"Bug 1149381 - Enable the Font Loading API in release builds. r=jdaggett","bugs":[1149381],"version":"41.0a1","events":1},
+    {"sha":"c848f7cd5f52d55b844baadedd6de6d5354b345e","date":"2015-06-27T22:32:23Z","subject":"Bug 1138384 - Enable CSS writing-mode support for all channels. r=dbaron,dholbert","bugs":[1138384],"version":"41.0a1","events":1},
+    {"sha":"cf48952a0acc4d9ff2dafd933749f2805c5fcf5c","date":"2015-06-28T03:19:24Z","subject":"Bug 1110144 Enable Cache API in release builds. r=ehsan","bugs":[1110144],"version":"41.0a1","events":1},
+    {"sha":"0ca8c3a73f64eb8c6c12bf6dde0dfe480abba24a","date":"2015-06-28T17:36:48Z","subject":"Bug 1171942 - Enable text chat by default for Loop. r=andreio","bugs":[1171942],"version":"41.0a1","events":1}
+  ],
+  "events": [
+    {"commit":"327e3aca15bda161d5a3b08273829f874432a7cf","flag":"browser.urlbar.suggest.searches","source":"firefox-js","action":"changed","before":[{"when":"!defined(NIGHTLY_BUILD)","value":"false","type":"bool","kind":"pref"},{"when":"defined(NIGHTLY_BUILD)","value":"true","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"4a1c09a50314ae7174f2740abc75d6f008847bc8","flag":"browser.urlbar.suggest.searches","source":"firefox-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"when":"!defined(NIGHTLY_BUILD)","value":"false","type":"bool","kind":"pref"},{"when":"defined(NIGHTLY_BUILD)","value":"true","type":"bool","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"b153c5bf798c55fd090da7b14818e5e05a6cd106","flag":"dom.push.maxQuotaPerSubscription","source":"all-js","action":"added","after":[{"value":"16","type":"int","kind":"pref"}]},
+    {"commit":"a5d00c8797dcbb5a5951f5777be97a62eb7f2c8f","flag":"browser.urlbar.restrict.searches","source":"firefox-js","action":"added","after":[{"value":"\"$\"","type":"string","kind":"pref"}]},
+    {"commit":"cd10b7c6f849e42153692be9cf52cca2b4be2b01","flag":"dom.popup_allowed_events","source":"all-js","action":"changed","before":[{"value":"\"change click dblclick mouseup reset submit touchend\"","type":"string","kind":"pref"}],"after":[{"value":"\"change click dblclick mouseup notificationclick reset submit touchend\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"e558457a2e15e49684f9bb0b3ccd36621cb5779e","flag":"layout.css.font-loading-api.enabled","source":"all-js","action":"changed","before":[{"when":"!defined(RELEASE_BUILD)","value":"true","type":"bool","kind":"pref"},{"when":"defined(RELEASE_BUILD)","value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"c848f7cd5f52d55b844baadedd6de6d5354b345e","flag":"layout.css.vertical-text.enabled","source":"all-js","action":"changed","before":[{"when":"!defined(RELEASE_BUILD)","value":"true","type":"bool","kind":"pref"},{"when":"defined(RELEASE_BUILD)","value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"cf48952a0acc4d9ff2dafd933749f2805c5fcf5c","flag":"dom.caches.enabled","source":"all-js","action":"changed","before":[{"when":"!defined(RELEASE_BUILD)","value":"true","type":"bool","kind":"pref"},{"when":"defined(RELEASE_BUILD)","value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"0ca8c3a73f64eb8c6c12bf6dde0dfe480abba24a","flag":"loop.textChat.enabled","source":"firefox-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]}
+  ]
+}

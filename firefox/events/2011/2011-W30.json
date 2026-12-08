@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2011-W30",
+  "commits": [
+    {"sha":"2dee6579f4b61ff8afc3d6303bb898506fa4b86d","date":"2011-07-26T09:47:36Z","subject":"bug 672955 - prefer harfbuzz to core text backend for Thai OT fonts on OS X. r=jdaggett","bugs":[672955],"version":"8.0a1","events":1},
+    {"sha":"824ac48ef135ff01c5e493cbf487d6d5927334a7","date":"2011-07-26T10:54:32Z","subject":"bug 672320 pt 9.1 - add hyphenation patterns for French. rs=smontagu","bugs":[672320],"version":"8.0a1","events":1},
+    {"sha":"c86d8fde13b60f3f16c06d08d1badef457acebe4","date":"2011-07-26T10:54:32Z","subject":"bug 672320 pt 11.1 - hyphenation patterns for Russian. rs=smontagu","bugs":[672320],"version":"8.0a1","events":1},
+    {"sha":"0244473887484c41a5767a32aa9c9ad2cd3341d9","date":"2011-07-26T10:54:36Z","subject":"bug 672320 pt 14.1 - hyphenation patterns for Finnish. rs=smontagu","bugs":[672320],"version":"8.0a1","events":1},
+    {"sha":"03d1a1492cf7c423f74a2fd6d12413ddd482eb78","date":"2011-07-26T10:54:36Z","subject":"bug 672320 pt 13.1 - hyphenation patterns for Lithuanian. rs=smontagu","bugs":[672320],"version":"8.0a1","events":1},
+    {"sha":"eb02cb441764182be09585e7bef4ed1044169504","date":"2011-07-26T10:54:36Z","subject":"bug 672320 pt 12.1 - hyphenation patterns for Norwegian Bokmål & Nynorsk. rs=smontagu","bugs":[672320],"version":"8.0a1","events":4},
+    {"sha":"fc8811e724ad221961df4cea56233f58982621d1","date":"2011-07-27T17:56:22Z","subject":"Bug 674230 - Add 'Add gfx.color_management.force_v4' pref; r=jmuizelaar","bugs":[674230],"version":"8.0a1","events":1},
+    {"sha":"7f7e4cfe6f19ff3b991358a30992eb3f474e0413","date":"2011-07-27T20:09:27Z","subject":"Bug 674230 - Rename qcms pref; r=jmuizelaar","bugs":[674230],"version":"8.0a1","events":2}
+  ],
+  "events": [
+    {"commit":"2dee6579f4b61ff8afc3d6303bb898506fa4b86d","flag":"gfx.font_rendering.harfbuzz.scripts","source":"all-js","action":"changed","before":[{"when":"!defined(XP_MACOSX)","value":"3","type":"int","kind":"pref"},{"when":"defined(XP_MACOSX)","value":"7","type":"int","kind":"pref"}],"after":[{"when":"!defined(XP_MACOSX)","value":"3","type":"int","kind":"pref"},{"when":"defined(XP_MACOSX)","value":"71","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"824ac48ef135ff01c5e493cbf487d6d5927334a7","flag":"intl.hyphenation-alias.fr-*","source":"all-js","action":"added","after":[{"value":"\"fr\"","type":"string","kind":"pref"}]},
+    {"commit":"c86d8fde13b60f3f16c06d08d1badef457acebe4","flag":"intl.hyphenation-alias.ru-*","source":"all-js","action":"added","after":[{"value":"\"ru\"","type":"string","kind":"pref"}]},
+    {"commit":"0244473887484c41a5767a32aa9c9ad2cd3341d9","flag":"intl.hyphenation-alias.fi-*","source":"all-js","action":"added","after":[{"value":"\"fi\"","type":"string","kind":"pref"}]},
+    {"commit":"03d1a1492cf7c423f74a2fd6d12413ddd482eb78","flag":"intl.hyphenation-alias.lt-*","source":"all-js","action":"added","after":[{"value":"\"lt\"","type":"string","kind":"pref"}]},
+    {"commit":"eb02cb441764182be09585e7bef4ed1044169504","flag":"intl.hyphenation-alias.nb-*","source":"all-js","action":"added","after":[{"value":"\"nb\"","type":"string","kind":"pref"}]},
+    {"commit":"eb02cb441764182be09585e7bef4ed1044169504","flag":"intl.hyphenation-alias.nn-*","source":"all-js","action":"added","after":[{"value":"\"nn\"","type":"string","kind":"pref"}]},
+    {"commit":"eb02cb441764182be09585e7bef4ed1044169504","flag":"intl.hyphenation-alias.no","source":"all-js","action":"added","after":[{"value":"\"nb\"","type":"string","kind":"pref"}]},
+    {"commit":"eb02cb441764182be09585e7bef4ed1044169504","flag":"intl.hyphenation-alias.no-*","source":"all-js","action":"added","after":[{"value":"\"nb\"","type":"string","kind":"pref"}]},
+    {"commit":"fc8811e724ad221961df4cea56233f58982621d1","flag":"gfx.color_management.force_v4","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"7f7e4cfe6f19ff3b991358a30992eb3f474e0413","flag":"gfx.color_management.enablev4","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"7f7e4cfe6f19ff3b991358a30992eb3f474e0413","flag":"gfx.color_management.force_v4","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

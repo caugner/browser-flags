@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2000-W21",
+  "commits": [
+    {"sha":"c49cfe4c1bfbca01c0989826e971dd12cc657e0f","date":"2000-05-26T23:28:40Z","subject":"Fixed bug in DOM security checks, fixes bug 37907, 23516. Added security check for htmlelement.innerhtml, fixes 39083. Added location check to BASE HREF=, fixes 35859. r=vidur. Added check to style= tag, fixes 16858, r=pierre.","bugs":[37907],"events":1}
+  ],
+  "events": [
+    {"commit":"c49cfe4c1bfbca01c0989826e971dd12cc657e0f","flag":"security.policy.default.htmlelement.innerhtml","source":"all-js","action":"added","after":[{"value":"\"sameOrigin\"","type":"string","kind":"pref"}]}
+  ]
+}

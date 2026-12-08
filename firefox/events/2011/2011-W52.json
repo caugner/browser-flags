@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2011-W52",
+  "commits": [
+    {"sha":"fff70ec7fec4f99c2876f25bd248853d971b2609","date":"2011-12-28T10:37:43Z","subject":"Bug 711693 - Send the compatibility mode when loading the Discovery pane. r=dtownsend","bugs":[711693],"version":"12.0a1","events":1},
+    {"sha":"aaab74620c31a56b5a287e3d32f70b5e528dc50f","date":"2011-12-30T17:35:39Z","subject":"Bug 713747 - Remove UniversalFoo from all.js. r=bz","bugs":[713747],"version":"12.0a1","events":5},
+    {"sha":"6d9a240d8029c255c642b3399ef2d42b6216a696","date":"2011-12-31T04:10:32Z","subject":"Bug 714035 - Remove applications.(telnet|tn3270|rlogin). r=bsmedberg","bugs":[714035],"version":"12.0a1","events":6}
+  ],
+  "events": [
+    {"commit":"fff70ec7fec4f99c2876f25bd248853d971b2609","flag":"extensions.webservice.discoverURL","source":"firefox-js","action":"changed","before":[{"value":"\"https://services.addons.mozilla.org/%LOCALE%/firefox/discovery/pane/%VERSION%/%OS%\"","type":"string","kind":"pref"}],"after":[{"value":"\"https://services.addons.mozilla.org/%LOCALE%/firefox/discovery/pane/%VERSION%/%OS%/%COMPATIBILITY_MODE%\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"aaab74620c31a56b5a287e3d32f70b5e528dc50f","flag":"capability.policy.default.History.current","source":"all-js","action":"changed","before":[{"value":"\"UniversalBrowserRead\"","type":"string","kind":"pref"}],"after":[{"value":"\"UniversalXPConnect\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"aaab74620c31a56b5a287e3d32f70b5e528dc50f","flag":"capability.policy.default.History.item","source":"all-js","action":"changed","before":[{"value":"\"UniversalBrowserRead\"","type":"string","kind":"pref"}],"after":[{"value":"\"UniversalXPConnect\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"aaab74620c31a56b5a287e3d32f70b5e528dc50f","flag":"capability.policy.default.History.next","source":"all-js","action":"changed","before":[{"value":"\"UniversalBrowserRead\"","type":"string","kind":"pref"}],"after":[{"value":"\"UniversalXPConnect\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"aaab74620c31a56b5a287e3d32f70b5e528dc50f","flag":"capability.policy.default.History.previous","source":"all-js","action":"changed","before":[{"value":"\"UniversalBrowserRead\"","type":"string","kind":"pref"}],"after":[{"value":"\"UniversalXPConnect\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"aaab74620c31a56b5a287e3d32f70b5e528dc50f","flag":"capability.policy.default.History.toString","source":"all-js","action":"changed","before":[{"value":"\"UniversalBrowserRead\"","type":"string","kind":"pref"}],"after":[{"value":"\"UniversalXPConnect\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"6d9a240d8029c255c642b3399ef2d42b6216a696","flag":"applications.rlogin","source":"all-js","action":"removed","before":[{"when":"!defined(ANDROID) && !defined(XP_MACOSX) && defined(XP_UNIX)","value":"\"xterm -e rlogin %h\"","type":"string","kind":"pref"},{"when":"defined(ANDROID)","value":"\"xterm -e rlogin %h\"","type":"string","kind":"pref"}]},
+    {"commit":"6d9a240d8029c255c642b3399ef2d42b6216a696","flag":"applications.rlogin_with_user","source":"all-js","action":"removed","before":[{"when":"!defined(ANDROID) && !defined(XP_MACOSX) && defined(XP_UNIX)","value":"\"xterm -e rlogin %h -l %u\"","type":"string","kind":"pref"},{"when":"defined(ANDROID)","value":"\"xterm -e rlogin %h -l %u\"","type":"string","kind":"pref"}]},
+    {"commit":"6d9a240d8029c255c642b3399ef2d42b6216a696","flag":"applications.telnet","source":"all-js","action":"removed","before":[{"when":"!defined(ANDROID) && !defined(XP_MACOSX) && defined(XP_UNIX)","value":"\"xterm -e telnet %h %p\"","type":"string","kind":"pref"},{"when":"defined(ANDROID)","value":"\"xterm -e telnet %h %p\"","type":"string","kind":"pref"},{"when":"defined(XP_OS2)","value":"\"telnetpm.exe\"","type":"string","kind":"pref"}]},
+    {"commit":"6d9a240d8029c255c642b3399ef2d42b6216a696","flag":"applications.telnet.host","source":"all-js","action":"removed","before":[{"when":"defined(XP_OS2)","value":"\"%host%\"","type":"string","kind":"pref"}]},
+    {"commit":"6d9a240d8029c255c642b3399ef2d42b6216a696","flag":"applications.telnet.port","source":"all-js","action":"removed","before":[{"when":"defined(XP_OS2)","value":"\"-p %port%\"","type":"string","kind":"pref"}]},
+    {"commit":"6d9a240d8029c255c642b3399ef2d42b6216a696","flag":"applications.tn3270","source":"all-js","action":"removed","before":[{"when":"!defined(ANDROID) && !defined(XP_MACOSX) && defined(XP_UNIX)","value":"\"xterm -e tn3270 %h\"","type":"string","kind":"pref"},{"when":"defined(ANDROID)","value":"\"xterm -e tn3270 %h\"","type":"string","kind":"pref"}]}
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2009-W04",
+  "commits": [
+    {"sha":"377da962648ee1190ad7151a1975d4a7b23b6c44","date":"2009-01-19T17:37:11Z","subject":"Bug 455508 - Investigating 20% Tp regression on fast Talos machines. Up the image cache to 50 MB and turn off time-based expiry. CLOSED TREE for perf testing.","bugs":[455508],"version":"3.2a1pre","events":1},
+    {"sha":"e1988b260a9abb2a313280e085d606e271fa8aad","date":"2009-01-19T18:22:59Z","subject":"Backed out changeset 84c6254be42a; pushing into CLOSED TREE","bugs":[],"version":"3.2a1pre","backout":true,"events":1},
+    {"sha":"ee4a641c1c45616af5f90541781d8bf796da0c5b","date":"2009-01-20T15:59:49Z","subject":"Expose site-specific settings in CRH dialog. b=380852, r=gavin","bugs":[380852],"version":"3.2a1pre","events":2},
+    {"sha":"a71a77e3f63c1726db4a09b59ef4f5b19d3c69d1","date":"2009-01-21T08:00:04Z","subject":"Bug 471903 - pref urlbar.autocomplete.enabled is no longer implemented. r=dietrich","bugs":[471903],"version":"3.2a1pre","events":2},
+    {"sha":"0ea848a64d4b1df0924a675e64198dae7f2abca6","date":"2009-01-23T03:13:19Z","subject":"Bug 451958. Support Access-Controls for media loads. r+sr=roc","bugs":[451958],"version":"3.2a1pre","events":1},
+    {"sha":"a8083256259b4dbe25fddcd6541e5187ef693f21","date":"2009-01-23T04:39:45Z","subject":"Backed out changeset a87563d6594e","bugs":[],"version":"3.2a1pre","backout":true,"events":1},
+    {"sha":"26fa39a33792a3ac4a565f0d0b9ce078f953aecb","date":"2009-01-24T11:00:17Z","subject":"Bug 451958. Support Access-Controls for media loads. r+sr=roc","bugs":[451958],"version":"3.2a1pre","events":1}
+  ],
+  "events": [
+    {"commit":"377da962648ee1190ad7151a1975d4a7b23b6c44","flag":"image.cache.size","source":"all-js","action":"changed","before":[{"value":"5242880","type":"int","kind":"pref"}],"after":[{"value":"52428800","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"e1988b260a9abb2a313280e085d606e271fa8aad","flag":"image.cache.size","source":"all-js","action":"changed","before":[{"value":"52428800","type":"int","kind":"pref"}],"after":[{"value":"5242880","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"ee4a641c1c45616af5f90541781d8bf796da0c5b","flag":"privacy.item.siteSettings","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"ee4a641c1c45616af5f90541781d8bf796da0c5b","flag":"privacy.item.siteprefs","source":"firefox-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"a71a77e3f63c1726db4a09b59ef4f5b19d3c69d1","flag":"browser.urlbar.autocomplete.enabled","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"a71a77e3f63c1726db4a09b59ef4f5b19d3c69d1","flag":"browser.urlbar.search.sources","source":"firefox-js","action":"removed","before":[{"value":"3","type":"int","kind":"pref"}]},
+    {"commit":"0ea848a64d4b1df0924a675e64198dae7f2abca6","flag":"media.enforce_same_site_origin","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"a8083256259b4dbe25fddcd6541e5187ef693f21","flag":"media.enforce_same_site_origin","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"26fa39a33792a3ac4a565f0d0b9ce078f953aecb","flag":"media.enforce_same_site_origin","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

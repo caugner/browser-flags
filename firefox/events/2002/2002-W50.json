@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2002-W50",
+  "commits": [
+    {"sha":"edd59ca5f9e22dfe40a75e5f84948543981648d6","date":"2002-12-10T01:12:02Z","subject":"Reinstating popup-blocking UI previously removed for the 1.2 release. Removing new privacy.popups preferences. bug 166442 r=brendan,dveditz,jag a=asa","bugs":[166442],"events":2}
+  ],
+  "events": [
+    {"commit":"edd59ca5f9e22dfe40a75e5f84948543981648d6","flag":"privacy.popups.policy","source":"all-js","action":"removed","before":[{"value":"1","type":"int","kind":"pref"}]},
+    {"commit":"edd59ca5f9e22dfe40a75e5f84948543981648d6","flag":"privacy.popups.usecustom","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

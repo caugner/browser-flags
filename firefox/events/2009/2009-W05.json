@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2009-W05",
+  "commits": [
+    {"sha":"1a71ec06bbed8d7b33d1d0c75fee811b524a9ab6","date":"2009-01-28T02:01:33Z","subject":"Bug 449406 - bookmarks of TRANSITION_DOWNLOAD and TRANSITION_EMBED don't show up in the location bar if they've been visited","bugs":[449406],"version":"3.2a1pre","events":1},
+    {"sha":"1c7fa26b726c3a0de579d2bf4358e73df4df7486","date":"2009-01-29T00:00:14Z","subject":"Bug 384068 - [10.5] Firefox should download files to Leopard's Download Stack by default","bugs":[384068],"version":"3.2a1pre","events":1},
+    {"sha":"2b4ccaf46c15a396726bb2898c4460fb3fd933a1","date":"2009-01-29T05:32:10Z","subject":"Bug 467890 - Support automatic updates for app-shipped search plugins. r=gavin","bugs":[467890],"version":"3.2a1pre","events":1},
+    {"sha":"da60cf2ea573376041021e0cd010506fbe959047","date":"2009-01-29T20:39:19Z","subject":"Remove default value for gfx.downloadable_fonts.enforce_same_site_origin pref, which is no longer implemented.  (Bug 457825)  r=jdaggett","bugs":[457825],"version":"3.2a1pre","events":1}
+  ],
+  "events": [
+    {"commit":"1a71ec06bbed8d7b33d1d0c75fee811b524a9ab6","flag":"places.frecency.bookmarkVisitBonus","source":"firefox-js","action":"changed","before":[{"value":"150","type":"int","kind":"pref"}],"after":[{"value":"75","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"1c7fa26b726c3a0de579d2bf4358e73df4df7486","flag":"browser.download.folderList","source":"firefox-js","action":"changed","before":[{"value":"0","type":"int","kind":"pref"}],"after":[{"value":"1","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"2b4ccaf46c15a396726bb2898c4460fb3fd933a1","flag":"browser.search.cache.enabled","source":"firefox-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"da60cf2ea573376041021e0cd010506fbe959047","flag":"gfx.downloadable_fonts.enforce_same_site_origin","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

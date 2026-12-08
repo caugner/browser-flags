@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2006-W28",
+  "commits": [
+    {"sha":"396d3d7e7d2be9561d3b8c926e26432ca5fa41a9","date":"2006-07-10T20:14:56Z","subject":"fix for bug #344048.  better defaults for the min tab width and tab clip width prefs.","bugs":[344048],"version":"3.0a1","events":2},
+    {"sha":"e44f485778e651a1c0a6375c7dc888fb46794e7d","date":"2006-07-12T04:15:42Z","subject":"Bug 312831 scroll wheel scrolls page after reaching end of a <select> box r=mats, sr=roc","bugs":[312831],"version":"3.0a1","events":2},
+    {"sha":"26bce204ce3f838a3cdf8c79828410c735fb69c5","date":"2006-07-13T10:18:12Z","subject":"Bug 340902: Split ui.key.generalAccessKey into prefs for content and chrome, patch by Simon B�nzli <[email]>, r=mats.palmgren, sr=roc","bugs":[340902],"version":"3.0a1","events":3}
+  ],
+  "events": [
+    {"commit":"396d3d7e7d2be9561d3b8c926e26432ca5fa41a9","flag":"browser.tabs.tabClipWidth","source":"firefox-js","action":"changed","before":[{"value":"115","type":"int","kind":"pref"}],"after":[{"value":"140","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"396d3d7e7d2be9561d3b8c926e26432ca5fa41a9","flag":"browser.tabs.tabMinWidth","source":"firefox-js","action":"changed","before":[{"value":"125","type":"int","kind":"pref"}],"after":[{"value":"60","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"e44f485778e651a1c0a6375c7dc888fb46794e7d","flag":"mousewheel.transaction.ignoremovedelay","source":"all-js","action":"added","after":[{"value":"500","type":"int","kind":"pref"}]},
+    {"commit":"e44f485778e651a1c0a6375c7dc888fb46794e7d","flag":"mousewheel.transaction.timeout","source":"all-js","action":"added","after":[{"value":"3000","type":"int","kind":"pref"}]},
+    {"commit":"26bce204ce3f838a3cdf8c79828410c735fb69c5","flag":"ui.key.chromeAccess","source":"all-js","action":"added","after":[{"value":"4","type":"int","kind":"pref"},{"when":"XP_BEOS","value":"2","type":"int","kind":"pref"},{"when":"defined(XP_MACOSX)","value":"2","type":"int","kind":"pref"}]},
+    {"commit":"26bce204ce3f838a3cdf8c79828410c735fb69c5","flag":"ui.key.contentAccess","source":"all-js","action":"added","after":[{"value":"5","type":"int","kind":"pref"},{"when":"XP_BEOS","value":"3","type":"int","kind":"pref"},{"when":"defined(XP_MACOSX)","value":"3","type":"int","kind":"pref"}]},
+    {"commit":"26bce204ce3f838a3cdf8c79828410c735fb69c5","flag":"ui.key.generalAccessKey","source":"all-js","action":"changed","before":[{"value":"18","type":"int","kind":"pref"},{"when":"XP_BEOS","value":"17","type":"int","kind":"pref"},{"when":"defined(XP_MACOSX)","value":"17","type":"int","kind":"pref"}],"after":[{"value":"-1","type":"int","kind":"pref"},{"when":"XP_BEOS","value":"-1","type":"int","kind":"pref"},{"when":"defined(XP_MACOSX)","value":"-1","type":"int","kind":"pref"}],"changes":["value"]}
+  ]
+}

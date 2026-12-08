@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2012-W14",
+  "commits": [
+    {"sha":"6bbad8f5f3acef0b2cb95b841b355726f7657a87","date":"2012-04-02T14:37:04Z","subject":"Bug 738011 - Separate \"detached\" from \"ghost\" windows in about:memory. r=njn,mccr8","bugs":[738011],"version":"14.0a1","events":1},
+    {"sha":"9de3488b77c78362b305b33ddd75963591fd290a","date":"2012-04-02T19:44:31Z","subject":"Back out bug 738011, bug 738624, and bug 737857 because of WinXP debug reftest log errors","bugs":[738011,738624,737857],"version":"14.0a1","backout":true,"events":1},
+    {"sha":"c1eee4327d0f8f5acd79992c679743c325d89a63","date":"2012-04-02T20:49:56Z","subject":"Bug 711552 - Click to play plugins for desktop Firefox. r=felipe","bugs":[711552],"version":"14.0a1","events":1},
+    {"sha":"bb00de36ad5336cac11fc5d74252d07a306c05bd","date":"2012-04-03T00:36:11Z","subject":"bug 739617 - cannot upload large files r=honzab","bugs":[739617],"version":"14.0a1","events":1},
+    {"sha":"87198a806f2c2bf62bd4d3e3ce1a7d14164972f7","date":"2012-04-03T02:28:04Z","subject":"Bug 738011 - Separate \"detached\" from \"ghost\" windows in about:memory. r=njn,mccr8","bugs":[738011],"version":"14.0a1","events":1},
+    {"sha":"f66743752de0adb25343d40e40ef54c0dd3a191b","date":"2012-04-03T05:51:00Z","subject":"Bug 710135 - Move screen.enabled/brightness to mozPower. r=jlebar,mounir sr=cjones,sicking","bugs":[710135],"version":"14.0a1","events":3},
+    {"sha":"4d09e6665e9fc42f39c71cf4d74b22c2560c660f","date":"2012-04-03T14:16:05Z","subject":"Bug 738366 - Default styleWithCSS to false; r=ehsan","bugs":[738366],"version":"14.0a1","events":1},
+    {"sha":"d9708e5b4e5aa8c6d33cb850af259ae85de50e74","date":"2012-04-05T16:15:19Z","subject":"Bug 741837 - Hook up OMTC for Gonk [r=gal]","bugs":[741837],"version":"14.0a1","events":1}
+  ],
+  "events": [
+    {"commit":"6bbad8f5f3acef0b2cb95b841b355726f7657a87","flag":"memory.ghost_window_timeout_seconds","source":"all-js","action":"added","after":[{"value":"60","type":"int","kind":"pref"}]},
+    {"commit":"9de3488b77c78362b305b33ddd75963591fd290a","flag":"memory.ghost_window_timeout_seconds","source":"all-js","action":"removed","before":[{"value":"60","type":"int","kind":"pref"}]},
+    {"commit":"c1eee4327d0f8f5acd79992c679743c325d89a63","flag":"plugins.click_to_play","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"bb00de36ad5336cac11fc5d74252d07a306c05bd","flag":"network.http.pipelining.read-timeout","source":"all-js","action":"changed","before":[{"value":"10000","type":"int","kind":"pref"}],"after":[{"value":"30000","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"87198a806f2c2bf62bd4d3e3ce1a7d14164972f7","flag":"memory.ghost_window_timeout_seconds","source":"all-js","action":"added","after":[{"value":"60","type":"int","kind":"pref"}]},
+    {"commit":"f66743752de0adb25343d40e40ef54c0dd3a191b","flag":"dom.mozScreenWhitelist","source":"b2g-js","action":"removed","before":[{"value":"\"http://homescreen.gaiamobile.org,http://settings.gaiamobile.org\"","type":"string","kind":"pref"}]},
+    {"commit":"f66743752de0adb25343d40e40ef54c0dd3a191b","flag":"dom.screenBrightnessProperty.enabled","source":"b2g-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"f66743752de0adb25343d40e40ef54c0dd3a191b","flag":"dom.screenEnabledProperty.enabled","source":"b2g-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"4d09e6665e9fc42f39c71cf4d74b22c2560c660f","flag":"editor.use_css","source":"all-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"d9708e5b4e5aa8c6d33cb850af259ae85de50e74","flag":"layers.offmainthreadcomposition.enabled","source":"b2g-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

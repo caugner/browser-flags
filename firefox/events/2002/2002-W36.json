@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2002-W36",
+  "commits": [
+    {"sha":"50d511ab9e74fe3292b7648a92b198e605f1fbc1","date":"2002-09-02T00:17:46Z","subject":"pref changes for link prefetching (b=12274) r=dougt sr=rpotts","bugs":[12274],"events":1},
+    {"sha":"f23284af669d9a5e2aa088f4ed7d172a7b18f9a6","date":"2002-09-05T23:27:30Z","subject":"bug 163086, update user agent string, a=asa","bugs":[163086],"events":1},
+    {"sha":"8185ace4ec4047eb3bc77422b33f3c32ed475f2b","date":"2002-09-06T06:36:17Z","subject":"fixes bug 166396 \"embedders should be able to override the default socket","bugs":[166396],"events":1}
+  ],
+  "events": [
+    {"commit":"50d511ab9e74fe3292b7648a92b198e605f1fbc1","flag":"network.prefetch-next","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"f23284af669d9a5e2aa088f4ed7d172a7b18f9a6","flag":"general.useragent.misc","source":"all-js","action":"changed","before":[{"value":"\"rv:1.1b\"","type":"string","kind":"pref"}],"after":[{"value":"\"rv:1.2a\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"8185ace4ec4047eb3bc77422b33f3c32ed475f2b","flag":"network.http.default-socket-type","source":"all-js","action":"added","after":[{"value":"\"\"","type":"string","kind":"pref"}]}
+  ]
+}

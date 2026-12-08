@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2002-W12",
+  "commits": [
+    {"sha":"2df0c863ab28a2096eac3cce0d19d169782df988","date":"2002-03-19T01:46:55Z","subject":"part of bug 129101, enhanced p3p/cookie-management, r=sgehani, sr=hyatt, a=asa","bugs":[129101],"events":1},
+    {"sha":"cb32d600826af6f72995e177feff5ef6e3dae27b","date":"2002-03-19T22:12:27Z","subject":"131762 - can open multiple occurrences of download manager.","bugs":[],"events":1},
+    {"sha":"b1ad8fbcd7ad5650e04098e2db2fab52f8f0f607","date":"2002-03-20T12:43:13Z","subject":"Besides turning on the pref, I needed to move the initialization code for","bugs":[],"events":1},
+    {"sha":"1d51e59145eee6b6932c95ccb6fc38853efc0f77","date":"2002-03-20T19:50:43Z","subject":"back out fix for bug 129101, caused performance regression on txul (window open), bug 132201","bugs":[129101,132201],"backout":true,"events":1},
+    {"sha":"2f60c9afead4ffa6891347535cbc6a53cf9a1963","date":"2002-03-20T21:49:18Z","subject":"131762 - can open multiple occurrences of download manager. reversal. r=hewitt sr=ben a=asa","bugs":[],"events":1},
+    {"sha":"2539beb3cbfb04a85e6e8879dfe41d658a712b11","date":"2002-03-22T14:29:52Z","subject":"Make appending www. & .com during fixup more controllable via prefs. b=34943 r=[email] sr=[email] a=[email]","bugs":[34943],"events":3},
+    {"sha":"85df42d0923f2fe791fbf81e99dcc43515e8405a","date":"2002-03-22T19:26:28Z","subject":"Bug #132643 --> add default prefs for controlling the behavior of the animated alert.","bugs":[132643],"events":4}
+  ],
+  "events": [
+    {"commit":"2df0c863ab28a2096eac3cce0d19d169782df988","flag":"network.cookie.cookieBehavior","source":"all-js","action":"changed","before":[{"value":"0","type":"int","kind":"pref"}],"after":[{"value":"3","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"cb32d600826af6f72995e177feff5ef6e3dae27b","flag":"browser.downloadmanager.behavior","source":"all-js","action":"added","after":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"b1ad8fbcd7ad5650e04098e2db2fab52f8f0f607","flag":"print.use_global_printsettings","source":"all-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"1d51e59145eee6b6932c95ccb6fc38853efc0f77","flag":"network.cookie.cookieBehavior","source":"all-js","action":"changed","before":[{"value":"3","type":"int","kind":"pref"}],"after":[{"value":"0","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"2f60c9afead4ffa6891347535cbc6a53cf9a1963","flag":"browser.downloadmanager.behavior","source":"all-js","action":"removed","before":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"2539beb3cbfb04a85e6e8879dfe41d658a712b11","flag":"browser.fixup.alternate.enabled","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"2539beb3cbfb04a85e6e8879dfe41d658a712b11","flag":"browser.fixup.alternate.prefix","source":"all-js","action":"added","after":[{"value":"\"www.\"","type":"string","kind":"pref"}]},
+    {"commit":"2539beb3cbfb04a85e6e8879dfe41d658a712b11","flag":"browser.fixup.alternate.suffix","source":"all-js","action":"added","after":[{"value":"\".com\"","type":"string","kind":"pref"}]},
+    {"commit":"85df42d0923f2fe791fbf81e99dcc43515e8405a","flag":"alerts.height","source":"all-js","action":"added","after":[{"value":"50","type":"int","kind":"pref"}]},
+    {"commit":"85df42d0923f2fe791fbf81e99dcc43515e8405a","flag":"alerts.slideIncrement","source":"all-js","action":"added","after":[{"value":"1","type":"int","kind":"pref"}]},
+    {"commit":"85df42d0923f2fe791fbf81e99dcc43515e8405a","flag":"alerts.slideIncrementTime","source":"all-js","action":"added","after":[{"value":"10","type":"int","kind":"pref"}]},
+    {"commit":"85df42d0923f2fe791fbf81e99dcc43515e8405a","flag":"alerts.totalOpenTime","source":"all-js","action":"added","after":[{"value":"4000","type":"int","kind":"pref"}]}
+  ]
+}

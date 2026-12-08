@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2014-W02",
+  "commits": [
+    {"sha":"7de41007d19655d93e626729cbe1618529a63dfc","date":"2014-01-06T22:13:57Z","subject":"Bug 939962: set pref to enable willReadFrequently software canvas option","bugs":[939962],"version":"29.0a1","events":1},
+    {"sha":"6d16eeb42ab1ccda8edfbe4488a93aba45542b6e","date":"2014-01-08T23:27:29Z","subject":"Bug 967693 - Temporarily turn on HTTP cache v2 on Desktop Firefox Nightly, r=jduell","bugs":[967693],"version":"30.0a1","events":1},
+    {"sha":"a9536bd3a0b2836117058fbde43ca2f6b5be6fa7","date":"2014-01-09T18:18:55Z","subject":"bug 934756 - implement install/launch/uninstall flows for webapps on Android using synthetic APKs; r=wesj, fabrice","bugs":[934756],"version":"29.0a1","events":1},
+    {"sha":"cb23c4c416e8c4baad1ceb7478ae14c944f63aa7","date":"2014-01-09T18:20:59Z","subject":"Bug 957704: Switch from apikey to key for browser.safebrowsing.updateURL (r=gcp,dougt)","bugs":[957704],"version":"29.0a1","events":2},
+    {"sha":"bf4c713d9676967d4300f97ad6cda3b756a1860e","date":"2014-01-09T21:50:04Z","subject":"Bug 957759 - Remove SRV experiment code (helps prevent crashes). r=mcmanus","bugs":[957759],"version":"29.0a1","events":1},
+    {"sha":"413339d2f0dd73e0499c1edaebe35701ce31786a","date":"2014-01-10T13:40:48Z","subject":"Bug 925416 - Report on memory used by blob URLs. r=khuey","bugs":[925416],"version":"29.0a1","events":1},
+    {"sha":"b912e43474c2afbec98a2c8cf0529d708aa75171","date":"2014-01-10T13:56:59Z","subject":"Backed out changeset 8ce9e632939e (bug 925416) for bustage.","bugs":[925416],"version":"29.0a1","backout":true,"events":1},
+    {"sha":"aa8a24772ad8e3731b9a1d13df1e6364ab6d7274","date":"2014-01-12T08:05:28Z","subject":"Bug 952961 - Remove our own executable check and pref check, and added a regitry check when downloading a file. r=paolo","bugs":[952961],"version":"29.0a1","events":1},
+    {"sha":"66ffa156b209067c9c5689a2d460fd748b02aef1","date":"2014-01-12T19:57:40Z","subject":"Bug 958577 - Add Uyghur to the list of RTL languages; r=smontagu","bugs":[958577],"version":"29.0a1","events":1}
+  ],
+  "events": [
+    {"commit":"7de41007d19655d93e626729cbe1618529a63dfc","flag":"gfx.canvas.willReadFrequently.enable","source":"b2g-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"6d16eeb42ab1ccda8edfbe4488a93aba45542b6e","flag":"browser.cache.use_new_backend","source":"firefox-js","action":"added","after":[{"value":"1","type":"int","kind":"pref"}]},
+    {"commit":"a9536bd3a0b2836117058fbde43ca2f6b5be6fa7","flag":"browser.webapps.apkFactoryUrl","source":"android-mobile-js","action":"added","after":[{"when":"defined(MOZ_ANDROID_SYNTHAPKS)","value":"\"http://107.22.148.17:8080/application.apk\"","type":"string","kind":"pref"}]},
+    {"commit":"cb23c4c416e8c4baad1ceb7478ae14c944f63aa7","flag":"browser.safebrowsing.appRepURL","source":"firefox-js","action":"changed","before":[{"when":"defined(MOZ_SAFE_BROWSING) && !defined(MOZILLA_OFFICIAL)","value":"\"https://sb-ssl.google.com/safebrowsing/clientreport/download&apikey=%GOOGLE_API_KEY%\"","type":"string","kind":"pref"}],"after":[{"when":"defined(MOZ_SAFE_BROWSING) && !defined(MOZILLA_OFFICIAL)","value":"\"https://sb-ssl.google.com/safebrowsing/clientreport/download&key=%GOOGLE_API_KEY%\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"cb23c4c416e8c4baad1ceb7478ae14c944f63aa7","flag":"browser.safebrowsing.updateURL","source":"firefox-js","action":"changed","before":[{"when":"defined(MOZ_SAFE_BROWSING)","value":"\"http://safebrowsing.clients.google.com/safebrowsing/downloads?client=SAFEBROWSING_ID&appver=%VERSION%&pver=2.2&apikey=%GOOGLE_API_KEY%\"","type":"string","kind":"pref"}],"after":[{"when":"defined(MOZ_SAFE_BROWSING)","value":"\"http://safebrowsing.clients.google.com/safebrowsing/downloads?client=SAFEBROWSING_ID&appver=%VERSION%&pver=2.2&key=%GOOGLE_API_KEY%\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"bf4c713d9676967d4300f97ad6cda3b756a1860e","flag":"network.dns.allow-srv-experiment","source":"all-js","action":"removed","before":[{"when":"!defined(EARLY_BETA_OR_EARLIER)","value":"false","type":"bool","kind":"pref"},{"when":"defined(EARLY_BETA_OR_EARLIER)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"413339d2f0dd73e0499c1edaebe35701ce31786a","flag":"memory.blob_report.stack_frames","source":"all-js","action":"added","after":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"b912e43474c2afbec98a2c8cf0529d708aa75171","flag":"memory.blob_report.stack_frames","source":"all-js","action":"removed","before":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"aa8a24772ad8e3731b9a1d13df1e6364ab6d7274","flag":"browser.download.saveZoneInformation","source":"all-js","action":"removed","before":[{"when":"defined(XP_WIN)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"66ffa156b209067c9c5689a2d460fd748b02aef1","flag":"intl.uidirection.ug","source":"all-js","action":"added","after":[{"value":"\"rtl\"","type":"string","kind":"pref"}]}
+  ]
+}

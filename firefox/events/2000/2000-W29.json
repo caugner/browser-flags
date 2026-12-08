@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2000-W29",
+  "commits": [
+    {"sha":"cc91c557edd08f42c206c54b832c3a3f9f671841","date":"2000-07-19T06:24:47Z","subject":"*** empty log message ***","bugs":[],"events":2},
+    {"sha":"26b8045b35efffc422379f828862ec5552b3a026","date":"2000-07-20T21:09:11Z","subject":"more fix for 39790 which we forget. change intl.charset.default to navigator.properties","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"cc91c557edd08f42c206c54b832c3a3f9f671841","flag":"intl.charsetmenu.browser.static","source":"all-js","action":"changed","before":[{"value":"\"iso-8859-1\"","type":"string","kind":"pref"}],"after":[{"value":"\"chrome://navigator/locale/navigator.properties\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"cc91c557edd08f42c206c54b832c3a3f9f671841","flag":"intl.charsetmenu.mailedit","source":"all-js","action":"changed","before":[{"value":"\"iso-8859-1, iso-8859-15, armscii-8, iso-8859-4, iso-8859-14, iso-8859-2, gb2312, big5, koi8-r, windows-1251, koi8-u, iso-8859-7, iso-2022-jp, euc-kr, iso-8859-10, iso-8859-3, tis-620, iso-8859-9, utf-8, viscii\"","type":"string","kind":"pref"}],"after":[{"value":"\"chrome://navigator/locale/navigator.properties\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"26b8045b35efffc422379f828862ec5552b3a026","flag":"intl.charset.default","source":"all-js","action":"added","after":[{"value":"\"chrome://navigator/locale/navigator.properties\"","type":"string","kind":"pref"}]}
+  ]
+}

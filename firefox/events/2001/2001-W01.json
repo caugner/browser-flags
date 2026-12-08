@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2001-W01",
+  "commits": [
+    {"sha":"0b573bcc621a40a383203d6dac8f841696bc7bb2","date":"2001-01-01T04:25:06Z","subject":"Fix 60005: prefs UI for showing and hiding tooltips. r=timeless sr=alecf","bugs":[],"events":1},
+    {"sha":"f0ab67e35fdccad43fcc668a0b29e895c82f25a4","date":"2001-01-02T23:15:34Z","subject":"cleanout unused wallet references","bugs":[],"events":1},
+    {"sha":"bb6c45d15a0ca35c4a71e12b6ffefd5cee02ebab","date":"2001-01-06T00:26:58Z","subject":"bug 62972 - block location and other sensitive properties in mail messages. r=rginda, sr=mscott","bugs":[62972],"events":7}
+  ],
+  "events": [
+    {"commit":"0b573bcc621a40a383203d6dac8f841696bc7bb2","flag":"browser.chrome.toolbar_tips","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"f0ab67e35fdccad43fcc668a0b29e895c82f25a4","flag":"wallet.TutorialFromPrefs","source":"all-js","action":"removed","before":[{"value":"\"chrome://navigator/locale/navigator.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"bb6c45d15a0ca35c4a71e12b6ffefd5cee02ebab","flag":"capability.policy.mailnews.domexception.tostring","source":"all-js","action":"added","after":[{"value":"\"noAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"bb6c45d15a0ca35c4a71e12b6ffefd5cee02ebab","flag":"capability.policy.mailnews.htmldocument.domain","source":"all-js","action":"added","after":[{"value":"\"noAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"bb6c45d15a0ca35c4a71e12b6ffefd5cee02ebab","flag":"capability.policy.mailnews.htmldocument.url","source":"all-js","action":"added","after":[{"value":"\"noAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"bb6c45d15a0ca35c4a71e12b6ffefd5cee02ebab","flag":"capability.policy.mailnews.nsdocument.location","source":"all-js","action":"added","after":[{"value":"\"noAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"bb6c45d15a0ca35c4a71e12b6ffefd5cee02ebab","flag":"capability.policy.mailnews.window.name","source":"all-js","action":"removed","before":[{"value":"\"noAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"bb6c45d15a0ca35c4a71e12b6ffefd5cee02ebab","flag":"capability.policy.mailnews.window.name.write","source":"all-js","action":"added","after":[{"value":"\"noAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"bb6c45d15a0ca35c4a71e12b6ffefd5cee02ebab","flag":"capability.policy.mailnews.windowinternal.location","source":"all-js","action":"added","after":[{"value":"\"noAccess\"","type":"string","kind":"pref"}]}
+  ]
+}

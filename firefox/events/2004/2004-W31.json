@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2004-W31",
+  "commits": [
+    {"sha":"3d070a16da52c700ec684a8630953ed24680629d","date":"2004-08-01T18:42:37Z","subject":"Bug 253259: Remove obsolete pref \"backups.number_of_prefs_copies\" from all.js","bugs":[253259],"version":"0.9.1+","events":1}
+  ],
+  "events": [
+    {"commit":"3d070a16da52c700ec684a8630953ed24680629d","flag":"backups.number_of_prefs_copies","source":"all-js","action":"removed","before":[{"value":"1","type":"int","kind":"pref"}]}
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2015-W36",
+  "commits": [
+    {"sha":"22cb4eaaa7678aa1aae0726fe3da9a7668b04bcc","date":"2015-09-01T05:09:00Z","subject":"Bug 1198387 - Remove use-cache preference and its references. r=mcmanus","bugs":[1198387],"version":"43.0a1","events":1},
+    {"sha":"f10555e7437e98b0d593759fea6f1675f1776a43","date":"2015-09-02T16:12:55Z","subject":"Bug 1140495 - Remove support for windowed preferences. r=ttaubert","bugs":[1140495],"version":"43.0a1","events":1},
+    {"sha":"8ff38114893b69d9bb18e129ec7b5c418333d7c4","date":"2015-09-03T17:36:00Z","subject":"Bug 1154435 - [Stumbler] FxOS Geo Stumbling for Mozilla Location Service. r=jdm","bugs":[1154435],"version":"43.0a1","events":1},
+    {"sha":"d1e3fa6e3afdcf30db1bf3c182ca5b032c7b203a","date":"2015-09-04T09:50:49Z","subject":"Bug 1169459 - remove the loadFromJars/jarURIs prefs, r=Mossop.","bugs":[1169459],"version":"43.0a1","events":4},
+    {"sha":"71a5384ccc894480d2202a54da8ff955109fa0bf","date":"2015-09-04T11:55:09Z","subject":"Bug 1199997 TSFTextStore::QueryInsert() should return specified range if the TIP is one of buggy Chinese TIPs of Microsoft r=emk","bugs":[1199997],"version":"43.0a1","events":2},
+    {"sha":"d19259f5a7d67ca5675ca07383edc28df59af80c","date":"2015-09-04T15:49:48Z","subject":"Bug 1201539 - Remove Fennec front-end code to deal with reflow-on-zoom. r=mfinkle","bugs":[1201539],"version":"43.0a1","events":3},
+    {"sha":"c2cf806d0ad609de8c3812d1403544db3fd755f7","date":"2015-09-04T16:35:46Z","subject":"Bug 571294 - Part 1: Implement selection events behind the dom.select_events.enabled pref, r=smaug","bugs":[571294],"version":"43.0a1","events":1},
+    {"sha":"707e7cb1e90f1f7d04a95d35e27ff07cce9bec96","date":"2015-09-04T17:18:30Z","subject":"Bug 1155137 - Disable spammy layout warnings by default. r=roc","bugs":[1155137],"version":"43.0a1","events":1},
+    {"sha":"1b200a1d4ee9e41f41d5fa6bbbc9bb12a6d79c06","date":"2015-09-04T18:29:48Z","subject":"Backed out 4 changesets (bug 571294, bug 1196479) for W(2) failure on Linux 64 opt. r=backout on a CLOSED TREE","bugs":[571294,1196479],"version":"43.0a1","backout":true,"events":1},
+    {"sha":"2367c257dffca37abd07ef44665bcd9ae874c33a","date":"2015-09-04T20:54:27Z","subject":"Bug 1119250 - remove old searchbar UI - part 1 - remove the browser.search.showOneOffButtons pref, r=Mossop.","bugs":[1119250],"version":"43.0a1","events":1},
+    {"sha":"2e9e76493e78ceccf93f9b49d488ed8ceae18751","date":"2015-09-05T00:47:49Z","subject":"Remove a pref that forces directwrite on when D2D is blocked. (bug 1193641, r=milan)","bugs":[1193641],"version":"43.0a1","events":1}
+  ],
+  "events": [
+    {"commit":"22cb4eaaa7678aa1aae0726fe3da9a7668b04bcc","flag":"network.http.use-cache","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"f10555e7437e98b0d593759fea6f1675f1776a43","flag":"browser.preferences.inContent","source":"firefox-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"8ff38114893b69d9bb18e129ec7b5c418333d7c4","flag":"geo.stumbler.url","source":"b2g-js","action":"added","after":[{"value":"\"https://location.services.mozilla.com/v1/geosubmit?key=%MOZILLA_API_KEY%\"","type":"string","kind":"pref"}]},
+    {"commit":"d1e3fa6e3afdcf30db1bf3c182ca5b032c7b203a","flag":"browser.search.jarURIs","source":"android-mobile-js","action":"removed","before":[{"value":"\"chrome://browser/locale/searchplugins/\"","type":"string","kind":"pref"}]},
+    {"commit":"d1e3fa6e3afdcf30db1bf3c182ca5b032c7b203a","flag":"browser.search.jarURIs","source":"firefox-js","action":"removed","before":[{"value":"\"chrome://browser/locale/searchplugins/\"","type":"string","kind":"pref"}]},
+    {"commit":"d1e3fa6e3afdcf30db1bf3c182ca5b032c7b203a","flag":"browser.search.loadFromJars","source":"android-mobile-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"d1e3fa6e3afdcf30db1bf3c182ca5b032c7b203a","flag":"browser.search.loadFromJars","source":"firefox-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"71a5384ccc894480d2202a54da8ff955109fa0bf","flag":"intl.tsf.hack.ms_simplified_chinese.query_insert_result","source":"all-js","action":"added","after":[{"when":"defined(XP_WIN) && defined(NS_ENABLE_TSF)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"71a5384ccc894480d2202a54da8ff955109fa0bf","flag":"intl.tsf.hack.ms_traditional_chinese.query_insert_result","source":"all-js","action":"added","after":[{"when":"defined(XP_WIN) && defined(NS_ENABLE_TSF)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"d19259f5a7d67ca5675ca07383edc28df59af80c","flag":"browser.zoom.reflowOnZoom","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"d19259f5a7d67ca5675ca07383edc28df59af80c","flag":"browser.zoom.reflowZoom.reflowTextOnPageLoad","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"d19259f5a7d67ca5675ca07383edc28df59af80c","flag":"browser.zoom.reflowZoom.reflowTimeout","source":"all-js","action":"removed","before":[{"value":"500","type":"int","kind":"pref"}]},
+    {"commit":"c2cf806d0ad609de8c3812d1403544db3fd755f7","flag":"dom.select_events.enabled","source":"all-js","action":"added","after":[{"when":"!defined(NIGHTLY_BUILD)","value":"false","type":"bool","kind":"pref"},{"when":"defined(NIGHTLY_BUILD)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"707e7cb1e90f1f7d04a95d35e27ff07cce9bec96","flag":"layout.spammy_warnings.enabled","source":"all-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"1b200a1d4ee9e41f41d5fa6bbbc9bb12a6d79c06","flag":"dom.select_events.enabled","source":"all-js","action":"removed","before":[{"when":"!defined(NIGHTLY_BUILD)","value":"false","type":"bool","kind":"pref"},{"when":"defined(NIGHTLY_BUILD)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"2367c257dffca37abd07ef44665bcd9ae874c33a","flag":"browser.search.showOneOffButtons","source":"firefox-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"2e9e76493e78ceccf93f9b49d488ed8ceae18751","flag":"gfx.font_rendering.directwrite.enabled","source":"all-js","action":"removed","before":[{"when":"defined(XP_WIN)","value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

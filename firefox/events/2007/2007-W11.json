@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2007-W11",
+  "commits": [
+    {"sha":"1783e8d07cd36a1d335af531792d7ac61846683e","date":"2007-03-14T01:52:07Z","subject":"Bug 367447. Support <link rel=\"offline-resource\">. Patch by Dave Camp, r+sr=biesi","bugs":[367447],"version":"3.0a3pre","events":2}
+  ],
+  "events": [
+    {"commit":"1783e8d07cd36a1d335af531792d7ac61846683e","flag":"browser.cache.offline.capacity","source":"all-js","action":"added","after":[{"value":"51200","type":"int","kind":"pref"}]},
+    {"commit":"1783e8d07cd36a1d335af531792d7ac61846683e","flag":"browser.cache.offline.enable","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

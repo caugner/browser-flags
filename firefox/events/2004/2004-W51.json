@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2004-W51",
+  "commits": [
+    {"sha":"11459b5a93eee1a97a323823bf0a7654e7479232","date":"2004-12-16T02:46:12Z","subject":"landing backend changes for bug 134105 \"SOCKS5: DNS lookups should occur on proxy, not client side.\" (remote dns pref disabled by default) patch by [email], r=biesi, sr=darin","bugs":[134105],"version":"1.0+","events":1},
+    {"sha":"624b1b9c2acc0cf75543ddd57b9f8bc1ab42a8c1","date":"2004-12-16T09:10:23Z","subject":"Fix for bug 271473: decouples the app update service, plugin finder service, and extension/theme directory (umo) from each other by moving them to different domain names (aus.mozilla.org, pfs.mozilla.org, and addons.mozilla.org, respectively, but that last URL will redirect to addons.update.mozilla.","bugs":[271473],"version":"1.0+","events":1}
+  ],
+  "events": [
+    {"commit":"11459b5a93eee1a97a323823bf0a7654e7479232","flag":"network.proxy.socks_remote_dns","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"624b1b9c2acc0cf75543ddd57b9f8bc1ab42a8c1","flag":"xpinstall.whitelist.add","source":"firefox-js","action":"changed","before":[{"value":"\"update.mozilla.org\"","type":"string","kind":"pref"}],"after":[{"value":"\"update.mozilla.org,addons.mozilla.org\"","type":"string","kind":"pref"}],"changes":["value"]}
+  ]
+}

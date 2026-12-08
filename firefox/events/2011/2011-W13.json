@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2011-W13",
+  "commits": [
+    {"sha":"1229c0fc4dc4f82cd5ae5b75b2f6c7560afc004f","date":"2011-03-30T06:35:34Z","subject":"Remove UTF-32 encoder and decoder. Bug 604317, r=emk","bugs":[604317],"version":"4.2a1pre","events":1},
+    {"sha":"7d680452d33251b93d56265916f1a5a20785e340","date":"2011-03-30T06:35:36Z","subject":"Change x-gbk to gbk in charset titles. Bug 369403, r=emk","bugs":[369403],"version":"4.2a1pre","events":1},
+    {"sha":"373d98fad71f04a8299e3436926052bc61a0b6c7","date":"2011-03-31T19:29:44Z","subject":"Bug 610077.  Drop the default timeout clamp to 4ms.  r=jst","bugs":[610077],"version":"4.2a1pre","events":1},
+    {"sha":"0a5c32765a785228219ded6b5a835374d8368ff0","date":"2011-03-31T19:38:30Z","subject":"bug 623948 - Accelerate TCP connection retries in HTTP r=honzab","bugs":[623948],"version":"4.2a1pre","events":1},
+    {"sha":"c8ecb7eec911b516e89887a0e99a7f63950a2e76","date":"2011-03-31T19:38:30Z","subject":"bug 623948 - Accelerate TCP connection retries in HTTP r=honzab","bugs":[623948],"version":"4.2a1pre","events":1},
+    {"sha":"a37a42a15ac9ad4505b39ad2fb3d012920733286","date":"2011-04-01T16:23:48Z","subject":"Backout the latest cedar merge wholesale until I test the correctness of the merge locally.  This commit takes the tree state back to changeset 8d3f6093c425 (the last known good changeset before the merge)","bugs":[],"version":"4.2a1pre","backout":true,"events":1},
+    {"sha":"9014e25ac74de6ec16aee107d12e820a4df4e16b","date":"2011-04-03T02:14:00Z","subject":"Bug 639754 - Remove MOZ_IPC checks since IPC is always built now; r=bsmedberg","bugs":[639754],"version":"4.2a1pre","events":1}
+  ],
+  "events": [
+    {"commit":"1229c0fc4dc4f82cd5ae5b75b2f6c7560afc004f","flag":"intl.charsetmenu.browser.unicode","source":"all-js","action":"changed","before":[{"value":"\"UTF-8, UTF-16LE, UTF-16BE, UTF-32, UTF-32LE, UTF-32BE\"","type":"string","kind":"pref"}],"after":[{"value":"\"UTF-8, UTF-16LE, UTF-16BE\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"7d680452d33251b93d56265916f1a5a20785e340","flag":"intl.charsetmenu.browser.more3","source":"all-js","action":"changed","before":[{"value":"\"GB2312, x-gbk, gb18030, HZ-GB-2312, ISO-2022-CN, Big5, Big5-HKSCS, x-euc-tw, EUC-JP, ISO-2022-JP, Shift_JIS, EUC-KR, x-windows-949, x-johab, ISO-2022-KR\"","type":"string","kind":"pref"}],"after":[{"value":"\"GB2312, gbk, gb18030, HZ-GB-2312, ISO-2022-CN, Big5, Big5-HKSCS, x-euc-tw, EUC-JP, ISO-2022-JP, Shift_JIS, EUC-KR, x-windows-949, x-johab, ISO-2022-KR\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"373d98fad71f04a8299e3436926052bc61a0b6c7","flag":"dom.min_timeout_value","source":"all-js","action":"changed","before":[{"value":"10","type":"int","kind":"pref"}],"after":[{"value":"4","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"0a5c32765a785228219ded6b5a835374d8368ff0","flag":"network.http.connection-retry-timeout","source":"all-js","action":"added","after":[{"value":"250","type":"int","kind":"pref"}]},
+    {"commit":"c8ecb7eec911b516e89887a0e99a7f63950a2e76","flag":"network.http.connection-retry-timeout","source":"all-js","action":"added","after":[{"value":"250","type":"int","kind":"pref"}]},
+    {"commit":"a37a42a15ac9ad4505b39ad2fb3d012920733286","flag":"network.http.connection-retry-timeout","source":"all-js","action":"removed","before":[{"value":"250","type":"int","kind":"pref"}]},
+    {"commit":"9014e25ac74de6ec16aee107d12e820a4df4e16b","flag":"dom.ipc.plugins.enabled","source":"firefox-js","action":"changed","before":[{"when":"!defined(XP_MACOSX) && !defined(MOZ_IPC)","value":"false","type":"bool","kind":"pref"},{"when":"!defined(XP_MACOSX) && defined(MOZ_IPC)","value":"true","type":"bool","kind":"pref"}],"after":[{"when":"!defined(XP_MACOSX)","value":"true","type":"bool","kind":"pref"}],"changes":["condition","value"]}
+  ]
+}

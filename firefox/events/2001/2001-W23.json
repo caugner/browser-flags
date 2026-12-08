@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2001-W23",
+  "commits": [
+    {"sha":"ffecf5e8bed4c0f0c144daf0bea31991cb86e79e","date":"2001-06-05T23:05:32Z","subject":"update user agent and mac version, r=jj, a=asa bug 83999","bugs":[83999],"events":1},
+    {"sha":"fb1cc4357b93d338cdc2952a0bdf71c2649b6f66","date":"2001-06-06T08:17:39Z","subject":"Ability to force always asking before opening a helper app.","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"ffecf5e8bed4c0f0c144daf0bea31991cb86e79e","flag":"general.useragent.misc","source":"all-js","action":"changed","before":[{"value":"\"rv:0.9+\"","type":"string","kind":"pref"}],"after":[{"value":"\"rv:0.9.1+\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"fb1cc4357b93d338cdc2952a0bdf71c2649b6f66","flag":"browser.helperApps.alwaysAsk.force","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

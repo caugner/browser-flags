@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2004-W20",
+  "commits": [
+    {"sha":"74b52949734d81eef773431c088bd0fe20f2ea87","date":"2004-05-11T05:09:57Z","subject":"170006 - theme switching","bugs":[],"version":"0.8.0+","events":2},
+    {"sha":"ad3c8e6763f3034a6e9cadd6e3f5c81cb2a84dc8","date":"2004-05-12T21:45:25Z","subject":"Bug 191578 \"Close Other Tabs\" confirmation dialog p=[email] r=me sr=jag","bugs":[191578],"version":"0.8.0+","events":1}
+  ],
+  "events": [
+    {"commit":"74b52949734d81eef773431c088bd0fe20f2ea87","flag":"extensions.getMoreExtensionsURL","source":"firefox-js","action":"added","after":[{"value":"\"chrome://mozapps/locale/extensions/extensions.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"74b52949734d81eef773431c088bd0fe20f2ea87","flag":"extensions.getMoreThemesURL","source":"firefox-js","action":"added","after":[{"value":"\"chrome://mozapps/locale/extensions/extensions.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"ad3c8e6763f3034a6e9cadd6e3f5c81cb2a84dc8","flag":"browser.tabs.warnOnCloseOther","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2009-W13",
+  "commits": [
+    {"sha":"ff7fa8b3f841da0902f7b1bae2ad461b47918378","date":"2009-03-26T15:34:54Z","subject":"bug 485608. Turn on the chrome jit by default. r=mfinkle","bugs":[485608],"events":2},
+    {"sha":"a8b5c4c89f5dd4575537fc55152ffbbc139e55ed","date":"2009-03-26T15:36:02Z","subject":"bug 485610. Increase script timeouts. r=mfinkle","bugs":[485610],"events":2},
+    {"sha":"dc3a269f8349bfef967ff2d62bd00c16cfefec5a","date":"2009-03-27T17:18:35Z","subject":"Add Core Text backend, will eventually replace ATSUI. Turned off for 32-bit Mac OS X builds right now due to Mac OS X 10.4 not supporting Core Text. b=389074 r=jdaggett","bugs":[389074],"version":"3.6a1pre","events":1},
+    {"sha":"7be33065f66964a4dc16f8770a3ff87017bc9f3b","date":"2009-03-27T21:32:49Z","subject":"Backed out changeset e413694940b3","bugs":[],"version":"3.6a1pre","backout":true,"events":1}
+  ],
+  "events": [
+    {"commit":"ff7fa8b3f841da0902f7b1bae2ad461b47918378","flag":"javascript.options.jit.chrome","source":"xul-mobile-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"ff7fa8b3f841da0902f7b1bae2ad461b47918378","flag":"javascript.options.jit.content","source":"xul-mobile-js","action":"changed","before":[{"when":"defined(WINCE)","value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"},{"when":"defined(WINCE)","value":"false","type":"bool","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"a8b5c4c89f5dd4575537fc55152ffbbc139e55ed","flag":"dom.max_chrome_script_run_time","source":"xul-mobile-js","action":"added","after":[{"value":"30","type":"int","kind":"pref"}]},
+    {"commit":"a8b5c4c89f5dd4575537fc55152ffbbc139e55ed","flag":"dom.max_script_run_time","source":"xul-mobile-js","action":"added","after":[{"value":"20","type":"int","kind":"pref"}]},
+    {"commit":"dc3a269f8349bfef967ff2d62bd00c16cfefec5a","flag":"gfx.force_atsui_text","source":"all-js","action":"added","after":[{"when":"defined(XP_MACOSX) && !defined(__LP64__)","value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"7be33065f66964a4dc16f8770a3ff87017bc9f3b","flag":"gfx.force_atsui_text","source":"all-js","action":"removed","before":[{"when":"defined(XP_MACOSX) && !defined(__LP64__)","value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

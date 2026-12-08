@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2007-W36",
+  "commits": [
+    {"sha":"57348aa4dbefe68efba841545c29689219590b44","date":"2007-09-04T00:03:41Z","subject":"Bug 392084 - Add a get plugins link to the add-ons mgr. r=dtownsend","bugs":[392084],"version":"3.0a8pre","events":1},
+    {"sha":"0994da7062a9983f8b24931ec3f69b3f1177a09a","date":"2007-09-05T13:47:22Z","subject":"Bug 394545 - Remove intl.collationOption, r+moa=smontagu, a1.9=dsicore","bugs":[394545],"version":"3.0a8pre","events":2},
+    {"sha":"13741236a64eb5d5711850db69aa2df239eccf1a","date":"2007-09-05T23:21:55Z","subject":"Bug 377395 - \"remove .doubleclick.net from network.dns.ipv4OnlyDomains\" [p=[email] (Jo Hermans) r+sr+a1.9=bsmedberg]","bugs":[377395],"version":"3.0a8pre","events":1},
+    {"sha":"27506864a999be3cb7ee93822a3bcea4447b95df","date":"2007-09-06T07:02:57Z","subject":"bugs 230606 and 209234: add options to restrict file: URI same-origin policies, r+sr=jst, blocking+=pavlov","bugs":[],"version":"3.0a8pre","events":1},
+    {"sha":"5519f7347bcd830d81be91dfb66644cdd89205e3","date":"2007-09-06T09:00:48Z","subject":"loosen restrictions introduced by bug 230606 to \"subdir\" to unbreak the automated tests.","bugs":[230606],"version":"3.0a8pre","events":1},
+    {"sha":"a859ef118dff973324063add9c47c0546d97d747","date":"2007-09-06T22:20:52Z","subject":"Inject default web-based protocol handlers into mimeTypes.rdf (bug 392978), r=myk, sr=biesi, a=mconnor","bugs":[392978],"version":"3.0a8pre","events":3}
+  ],
+  "events": [
+    {"commit":"57348aa4dbefe68efba841545c29689219590b44","flag":"extensions.getMorePluginsURL","source":"firefox-js","action":"added","after":[{"value":"\"https://%LOCALE%.add-ons.mozilla.com/%LOCALE%/%APP%/%VERSION%/plugins/\"","type":"string","kind":"pref"}]},
+    {"commit":"0994da7062a9983f8b24931ec3f69b3f1177a09a","flag":"intl.collationOption","source":"all-js","action":"removed","before":[{"value":"\"chrome://navigator-platform/locale/navigator.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"0994da7062a9983f8b24931ec3f69b3f1177a09a","flag":"intl.collationOption","source":"firefox-js","action":"removed","before":[{"value":"\"chrome://global-platform/locale/intl.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"13741236a64eb5d5711850db69aa2df239eccf1a","flag":"network.dns.ipv4OnlyDomains","source":"all-js","action":"changed","before":[{"value":"\".doubleclick.net\"","type":"string","kind":"pref"}],"after":[{"value":"\"\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"27506864a999be3cb7ee93822a3bcea4447b95df","flag":"security.fileuri.origin_policy","source":"all-js","action":"added","after":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"5519f7347bcd830d81be91dfb66644cdd89205e3","flag":"security.fileuri.origin_policy","source":"all-js","action":"changed","before":[{"value":"0","type":"int","kind":"pref"}],"after":[{"value":"2","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"a859ef118dff973324063add9c47c0546d97d747","flag":"gecko.handlerService.defaultHandlersVersion","source":"firefox-js","action":"added","after":[{"value":"\"0\"","type":"string","kind":"pref"}]},
+    {"commit":"a859ef118dff973324063add9c47c0546d97d747","flag":"gecko.handlerService.schemes.webcal.0.name","source":"firefox-js","action":"added","after":[{"value":"\"WebCal Test Handler\"","type":"string","kind":"pref"}]},
+    {"commit":"a859ef118dff973324063add9c47c0546d97d747","flag":"gecko.handlerService.schemes.webcal.0.uriTemplate","source":"firefox-js","action":"added","after":[{"value":"\"http://handler-test.mozilla.org/webcal?url=%s\"","type":"string","kind":"pref"}]}
+  ]
+}

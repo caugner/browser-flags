@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2012-W06",
+  "commits": [
+    {"sha":"59e7078de749de9f5f9696fd4830d1eb27bc1185","date":"2012-02-06T21:32:32Z","subject":"Bug 707037 - Revert the update check frequency increase (bug 707020); r=bbondy","bugs":[707037,707020],"version":"17.0a1","events":2},
+    {"sha":"8751e4a636faf0b0ea148b50714b7fb8e91067bf","date":"2012-02-07T06:48:50Z","subject":"Bug 708484 - Add camera capture stream provider for gonk (temporary solution) - get camera working in webpages [r=bz]","bugs":[708484],"version":"13.0a1","events":2},
+    {"sha":"aa271e493a1e016c3bad7eadac81064d08eae87a","date":"2012-02-07T15:55:21Z","subject":"bug 724563 network.http.spdy.enabled = true r=jduell","bugs":[724563],"version":"13.0a1","events":1},
+    {"sha":"c829da62d249c59c03259d9c6cf4275fa276f2ab","date":"2012-02-07T17:22:30Z","subject":"Bug 697762 - Land the debugger in m-c; r=msucan,rcampbell; sr=dtownsend","bugs":[697762],"version":"13.0a1","events":2},
+    {"sha":"352659a60c15802bde1dbce9e0eab5322bd2d561","date":"2012-02-07T20:35:14Z","subject":"Kevin Brosnan - Bug 714123 - Update app.support.baseURL to point to support.mozilla.org [r=mbrubeck]","bugs":[714123],"version":"13.0a1","events":4},
+    {"sha":"fa69286b18ee308f5c47206bdf42275028551b0e","date":"2012-02-07T22:52:59Z","subject":"Bug 334411. Add nglayout.debug.paint_flashing to all.js. r=bas","bugs":[334411],"version":"13.0a1","events":1},
+    {"sha":"e3b6f1362bc252662c8ba62d99aaf71582ea0b53","date":"2012-02-12T08:08:58Z","subject":"Bug 721711: Enable DOM full-screen API for b2g. r=gal (npotb)","bugs":[721711],"version":"13.0a1","events":1}
+  ],
+  "events": [
+    {"commit":"59e7078de749de9f5f9696fd4830d1eb27bc1185","flag":"app.update.interval","source":"branding-nightly-js","action":"changed","before":[{"value":"3600","type":"int","kind":"pref"}],"after":[{"value":"7200","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"59e7078de749de9f5f9696fd4830d1eb27bc1185","flag":"app.update.promptWaitTime","source":"branding-nightly-js","action":"changed","before":[{"value":"3600","type":"int","kind":"pref"}],"after":[{"value":"43200","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"8751e4a636faf0b0ea148b50714b7fb8e91067bf","flag":"device.camera.enabled","source":"b2g-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"8751e4a636faf0b0ea148b50714b7fb8e91067bf","flag":"media.realtime_decoder.enabled","source":"b2g-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"aa271e493a1e016c3bad7eadac81064d08eae87a","flag":"network.http.spdy.enabled","source":"all-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"c829da62d249c59c03259d9c6cf4275fa276f2ab","flag":"devtools.debugger.enabled","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"c829da62d249c59c03259d9c6cf4275fa276f2ab","flag":"devtools.debugger.ui.height","source":"firefox-js","action":"added","after":[{"value":"250","type":"int","kind":"pref"}]},
+    {"commit":"352659a60c15802bde1dbce9e0eab5322bd2d561","flag":"app.support.baseURL","source":"android-mobile-js","action":"changed","before":[{"value":"\"http://support.mozilla.com/mobile\"","type":"string","kind":"pref"}],"after":[{"value":"\"http://support.mozilla.org/mobile\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"352659a60c15802bde1dbce9e0eab5322bd2d561","flag":"app.support.baseURL","source":"xul-mobile-js","action":"changed","before":[{"value":"\"http://support.mozilla.com/mobile\"","type":"string","kind":"pref"}],"after":[{"value":"\"http://support.mozilla.org/mobile\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"352659a60c15802bde1dbce9e0eab5322bd2d561","flag":"app.sync.tutorialURL","source":"android-mobile-js","action":"removed","before":[{"value":"\"https://support.mozilla.com/kb/sync-firefox-between-desktop-and-mobile\"","type":"string","kind":"pref"}]},
+    {"commit":"352659a60c15802bde1dbce9e0eab5322bd2d561","flag":"app.sync.tutorialURL","source":"xul-mobile-js","action":"changed","before":[{"value":"\"https://support.mozilla.com/kb/sync-firefox-between-desktop-and-mobile\"","type":"string","kind":"pref"}],"after":[{"value":"\"https://support.mozilla.org/kb/sync-firefox-between-desktop-and-mobile\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"fa69286b18ee308f5c47206bdf42275028551b0e","flag":"nglayout.debug.paint_flashing","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"e3b6f1362bc252662c8ba62d99aaf71582ea0b53","flag":"full-screen-api.enabled","source":"b2g-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

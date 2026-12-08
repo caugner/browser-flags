@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2007-W50",
+  "commits": [
+    {"sha":"20eea4792c3ab24739dfdd93ad2febcd72e3efa7","date":"2007-12-13T08:33:08Z","subject":"Bug 402802. Try reducing browser.display.auto_quality_min_font_size so that fonts 20px or greater in size get kerning and ligaturization. Hopefully this won't hurt performance... r+sr=vlad,a=vlad based on discussion","bugs":[402802],"version":"3.0b3pre","events":1},
+    {"sha":"f796e170cd55d0954ff89c29f2fa63c545762f1a","date":"2007-12-15T00:20:48Z","subject":"Bug 407193: Restore animateFadeIn behavior for Mac prefpanes (revert fix for bug 394881). r=mconnor, a=blocking-firefox3+","bugs":[407193,394881],"version":"3.0b3pre","events":1},
+    {"sha":"1b233ee169b2c5ab0a30521f321c6f9ffd1b9314","date":"2007-12-16T01:35:38Z","subject":"Bug 392097 - only showing 7 days of download history, until I search, then I see more items. r=sdwilsh, b-ff3=beltzner","bugs":[392097],"version":"3.0b3pre","events":1}
+  ],
+  "events": [
+    {"commit":"20eea4792c3ab24739dfdd93ad2febcd72e3efa7","flag":"browser.display.auto_quality_min_font_size","source":"all-js","action":"changed","before":[{"value":"60","type":"int","kind":"pref"}],"after":[{"value":"20","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"f796e170cd55d0954ff89c29f2fa63c545762f1a","flag":"browser.preferences.animateFadeIn","source":"firefox-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"when":"!defined(XP_MACOSX)","value":"false","type":"bool","kind":"pref"},{"when":"defined(XP_MACOSX)","value":"true","type":"bool","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"1b233ee169b2c5ab0a30521f321c6f9ffd1b9314","flag":"browser.download.manager.displayedHistoryDays","source":"firefox-js","action":"removed","before":[{"value":"7","type":"int","kind":"pref"}]}
+  ]
+}

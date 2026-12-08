@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2010-W22",
+  "commits": [
+    {"sha":"0ca1608b61457df5b81cd07fa2b06e478b6712ef","date":"2010-06-03T02:25:01Z","subject":"Bug 529921 browser part.  Implement core support for RFC-2597/2598/3168 Quality-of-Service (DSCP) marking.  r=biesi","bugs":[529921],"version":"3.7a5pre","events":4}
+  ],
+  "events": [
+    {"commit":"0ca1608b61457df5b81cd07fa2b06e478b6712ef","flag":"network.ftp.control.qos","source":"all-js","action":"added","after":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"0ca1608b61457df5b81cd07fa2b06e478b6712ef","flag":"network.ftp.data.qos","source":"all-js","action":"added","after":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"0ca1608b61457df5b81cd07fa2b06e478b6712ef","flag":"network.gopher.qos","source":"all-js","action":"added","after":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"0ca1608b61457df5b81cd07fa2b06e478b6712ef","flag":"network.http.qos","source":"all-js","action":"added","after":[{"value":"0","type":"int","kind":"pref"}]}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2001-W51",
+  "commits": [
+    {"sha":"32ebf7f11f79dd237f700c1d3c6ef72f078eff05","date":"2001-12-19T00:12:41Z","subject":"nsIComponentManager API Changes (bug 98553)","bugs":[98553],"events":1},
+    {"sha":"eeb83f3c01b266f92c5e50bafb2cac8e9e24878f","date":"2001-12-19T23:10:04Z","subject":"bug #114686: bumping user agent to 0.9.7+ (trunk)","bugs":[114686],"events":1},
+    {"sha":"5dad44388597f6e5099485dfabf535b82b8e9c5c","date":"2001-12-20T23:31:55Z","subject":"bug 114895, repeatedly asks for master password, r=sgehani, sr=alecf","bugs":[114895],"events":1}
+  ],
+  "events": [
+    {"commit":"32ebf7f11f79dd237f700c1d3c6ef72f078eff05","flag":"network.dir.generate_html","source":"all-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"eeb83f3c01b266f92c5e50bafb2cac8e9e24878f","flag":"general.useragent.misc","source":"all-js","action":"changed","before":[{"value":"\"rv:0.9.6+\"","type":"string","kind":"pref"}],"after":[{"value":"\"rv:0.9.7+\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"5dad44388597f6e5099485dfabf535b82b8e9c5c","flag":"signon.expireMasterPassword","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

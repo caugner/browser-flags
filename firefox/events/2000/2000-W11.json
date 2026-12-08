@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2000-W11",
+  "commits": [
+    {"sha":"ed7a87e34b82af4eeb65067730bb6267194c768b","date":"2000-03-14T02:56:48Z","subject":"6085, middle mouse should load link in new window (r=alecf,[email]);","bugs":[],"events":3},
+    {"sha":"2a8de78a3e216ef2feec13187c35b11d69a0ea0a","date":"2000-03-16T15:34:52Z","subject":"turn on image management, r=norris","bugs":[],"events":1},
+    {"sha":"9f3ccec0f4b32c8677e633d12988e8cf66dffab1","date":"2000-03-18T17:48:12Z","subject":"Fix a number of security bugs. (I can't see the numbers at home because","bugs":[],"events":10}
+  ],
+  "events": [
+    {"commit":"ed7a87e34b82af4eeb65067730bb6267194c768b","flag":"browser.prefWindowModal","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"ed7a87e34b82af4eeb65067730bb6267194c768b","flag":"middlemouse.openNewWindow","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"ed7a87e34b82af4eeb65067730bb6267194c768b","flag":"middlemouse.paste","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"2a8de78a3e216ef2feec13187c35b11d69a0ea0a","flag":"imageblocker.enabled","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"9f3ccec0f4b32c8677e633d12988e8cf66dffab1","flag":"security.policy.default.element.getattribute","source":"all-js","action":"added","after":[{"value":"\"sameOrigin\"","type":"string","kind":"pref"}]},
+    {"commit":"9f3ccec0f4b32c8677e633d12988e8cf66dffab1","flag":"security.policy.default.element.getattributenode","source":"all-js","action":"added","after":[{"value":"\"sameOrigin\"","type":"string","kind":"pref"}]},
+    {"commit":"9f3ccec0f4b32c8677e633d12988e8cf66dffab1","flag":"security.policy.default.element.getelementsbytagname","source":"all-js","action":"added","after":[{"value":"\"sameOrigin\"","type":"string","kind":"pref"}]},
+    {"commit":"9f3ccec0f4b32c8677e633d12988e8cf66dffab1","flag":"security.policy.default.element.normalize","source":"all-js","action":"added","after":[{"value":"\"sameOrigin\"","type":"string","kind":"pref"}]},
+    {"commit":"9f3ccec0f4b32c8677e633d12988e8cf66dffab1","flag":"security.policy.default.element.removeattribute","source":"all-js","action":"added","after":[{"value":"\"sameOrigin\"","type":"string","kind":"pref"}]},
+    {"commit":"9f3ccec0f4b32c8677e633d12988e8cf66dffab1","flag":"security.policy.default.element.removeattributenode","source":"all-js","action":"added","after":[{"value":"\"sameOrigin\"","type":"string","kind":"pref"}]},
+    {"commit":"9f3ccec0f4b32c8677e633d12988e8cf66dffab1","flag":"security.policy.default.element.setattribute","source":"all-js","action":"added","after":[{"value":"\"sameOrigin\"","type":"string","kind":"pref"}]},
+    {"commit":"9f3ccec0f4b32c8677e633d12988e8cf66dffab1","flag":"security.policy.default.element.setattributenode","source":"all-js","action":"added","after":[{"value":"\"sameOrigin\"","type":"string","kind":"pref"}]},
+    {"commit":"9f3ccec0f4b32c8677e633d12988e8cf66dffab1","flag":"security.policy.default.element.tagname","source":"all-js","action":"added","after":[{"value":"\"sameOrigin\"","type":"string","kind":"pref"}]},
+    {"commit":"9f3ccec0f4b32c8677e633d12988e8cf66dffab1","flag":"security.policy.default.nshtmlformelement.nameditem","source":"all-js","action":"added","after":[{"value":"\"sameOrigin\"","type":"string","kind":"pref"}]}
+  ]
+}

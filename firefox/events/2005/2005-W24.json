@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2005-W24",
+  "commits": [
+    {"sha":"31f4f1130ae32b059b12b2f3e372b59620ee2c47","date":"2005-06-14T01:54:18Z","subject":"Construct update URL using RegExps per suggestion from Ben.","bugs":[],"version":"1.0+","events":2},
+    {"sha":"60b7832ee133b818ee981054d0236a5b809d80b9","date":"2005-06-16T18:24:34Z","subject":"Bug 289076 - plugin finder URL should not be localizable. r/a=bsmedberg","bugs":[289076],"version":"1.0+","events":1},
+    {"sha":"897c70334c4f6114c07b39c9e5a678f723ed3058","date":"2005-06-18T06:06:45Z","subject":"Fixing bug 176079. Provide an API for plugins to control whether popups are enabled or not. Disable popups by default from plugins, but enable/disable popups while handling user input events (mouse click, keydown etc) on the platforms where it's possible (Win32 and Mac), but do that only if the plug","bugs":[176079],"version":"1.0+","events":1}
+  ],
+  "events": [
+    {"commit":"31f4f1130ae32b059b12b2f3e372b59620ee2c47","flag":"app.update.url","source":"firefox-js","action":"added","after":[{"value":"\"chrome://mozapps/locale/update/updates.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"31f4f1130ae32b059b12b2f3e372b59620ee2c47","flag":"app.update.url.base","source":"firefox-js","action":"removed","before":[{"value":"\"https://aus.mozilla.org/update/\"","type":"string","kind":"pref"}]},
+    {"commit":"60b7832ee133b818ee981054d0236a5b809d80b9","flag":"pfs.datasource.url","source":"firefox-js","action":"changed","before":[{"value":"\"chrome://mozapps/locale/plugins/plugins.properties\"","type":"string","kind":"pref"}],"after":[{"value":"\"https://pfs.mozilla.org/plugins/PluginFinderService.php?mimetype=%PLUGIN_MIMETYPE%&appID=%APP_ID%&appVersion=%APP_VERSION%&clientOS=%CLIENT_OS%&chromeLocale=%CHROME_LOCALE%\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"897c70334c4f6114c07b39c9e5a678f723ed3058","flag":"privacy.popups.disable_from_plugins","source":"all-js","action":"added","after":[{"value":"2","type":"int","kind":"pref"}]}
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2001-W24",
+  "commits": [
+    {"sha":"b84c353c27849ae87a59023d4dacac8c289df05f","date":"2001-06-11T21:49:30Z","subject":"Fix misnamed referer pref. (Sadly, we can't correct the misspelling of \"referrer\" <sigh>.) Bug 83229. r=bbaetz, sr=darin, a=asa.","bugs":[83229],"events":2}
+  ],
+  "events": [
+    {"commit":"b84c353c27849ae87a59023d4dacac8c289df05f","flag":"network.http.sendRefererHeader","source":"all-js","action":"added","after":[{"value":"2","type":"int","kind":"pref"}]},
+    {"commit":"b84c353c27849ae87a59023d4dacac8c289df05f","flag":"network.sendRefererHeader","source":"all-js","action":"removed","before":[{"value":"2","type":"int","kind":"pref"}]}
+  ]
+}

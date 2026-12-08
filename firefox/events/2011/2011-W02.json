@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2011-W02",
+  "commits": [
+    {"sha":"969243cba24c596228851ef36a9c955e070c1db0","date":"2011-01-10T06:57:21Z","subject":"Add API to enable/disable per-compartment GCs (bug 624229, r=shaver).","bugs":[624229],"version":"4.0b9pre","events":1},
+    {"sha":"01963aa276bb89e56a04080fa5d01816e9d85469","date":"2011-01-11T22:01:37Z","subject":"Bug 623446. Turn the layer acceleration prefs into a tri-state. r=joe,a=b","bugs":[623446],"version":"4.0b10pre","events":4},
+    {"sha":"77ee7d55b4983e00774ea4517692764a82dd1ffe","date":"2011-01-12T03:35:18Z","subject":"Bug 617860: Disable GPU rendering for fennec-on-windows. r=mfinkle a=b","bugs":[617860],"events":2},
+    {"sha":"e69b5c948258f8002b4341080b09c049ac7e51d9","date":"2011-01-12T17:41:52Z","subject":"Bug 623316 - fallout.  Adding a pref to disable indexedDB","bugs":[623316],"events":1},
+    {"sha":"a0797112a00480a996807b7f016a5cdc8878cd9c","date":"2011-01-13T04:48:27Z","subject":"Bug 624894 - Enable pref syncing for fennec [r=mfinkle]","bugs":[624894],"events":15},
+    {"sha":"101b206047c034181eb9ee5ddbd9f5b0d494d130","date":"2011-01-14T16:39:16Z","subject":"Bug 609940 - caret (cursor) can hide underneath the formfill helper [r=mfinkle]","bugs":[609940],"events":1},
+    {"sha":"1615455e74262fd88858a889901e1a742f07bb06","date":"2011-01-14T21:29:27Z","subject":"Bug 620837 - Modify blocklist pingCount parameter to track pingCount for profile and for version. r=mossop, a=approval2.0","bugs":[620837],"version":"4.0b10pre","events":1},
+    {"sha":"cb1e4dc09ab4e9edd38c7c533a8bb33657cfc5d2","date":"2011-01-15T02:14:41Z","subject":"Bug 625256.  Make the DOM timeout clamp a pref, but enforce that it's nonnegative.  r=jst, a=jst","bugs":[625256],"version":"4.0b10pre","events":1}
+  ],
+  "events": [
+    {"commit":"969243cba24c596228851ef36a9c955e070c1db0","flag":"javascript.options.mem.gc_per_compartment","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"01963aa276bb89e56a04080fa5d01816e9d85469","flag":"layers.accelerate-all","source":"all-js","action":"removed","before":[{"when":"!defined(XP_WIN) && !defined(XP_MACOSX)","value":"false","type":"bool","kind":"pref"},{"when":"!defined(XP_WIN) && defined(XP_MACOSX)","value":"true","type":"bool","kind":"pref"},{"when":"defined(XP_WIN)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"01963aa276bb89e56a04080fa5d01816e9d85469","flag":"layers.accelerate-none","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"01963aa276bb89e56a04080fa5d01816e9d85469","flag":"layers.acceleration.disabled","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"01963aa276bb89e56a04080fa5d01816e9d85469","flag":"layers.acceleration.force-enabled","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"77ee7d55b4983e00774ea4517692764a82dd1ffe","flag":"layers.accelerate-all","source":"xul-mobile-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"77ee7d55b4983e00774ea4517692764a82dd1ffe","flag":"layers.acceleration.disabled","source":"xul-mobile-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"e69b5c948258f8002b4341080b09c049ac7e51d9","flag":"indexedDB.feature.enabled","source":"xul-mobile-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"a0797112a00480a996807b7f016a5cdc8878cd9c","flag":"browser.sync.enabled","source":"xul-mobile-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"when":"defined(MOZ_SERVICES_SYNC)","value":"true","type":"bool","kind":"pref"}],"changes":["condition"]},
+    {"commit":"a0797112a00480a996807b7f016a5cdc8878cd9c","flag":"services.sync.autoconnectDelay","source":"xul-mobile-js","action":"changed","before":[{"value":"5","type":"int","kind":"pref"}],"after":[{"when":"defined(MOZ_SERVICES_SYNC)","value":"5","type":"int","kind":"pref"}],"changes":["condition"]},
+    {"commit":"a0797112a00480a996807b7f016a5cdc8878cd9c","flag":"services.sync.client.type","source":"xul-mobile-js","action":"changed","before":[{"value":"\"mobile\"","type":"string","kind":"pref"}],"after":[{"when":"defined(MOZ_SERVICES_SYNC)","value":"\"mobile\"","type":"string","kind":"pref"}],"changes":["condition"]},
+    {"commit":"a0797112a00480a996807b7f016a5cdc8878cd9c","flag":"services.sync.prefs.sync.browser.startup.homepage","source":"xul-mobile-js","action":"added","after":[{"when":"defined(MOZ_SERVICES_SYNC)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"a0797112a00480a996807b7f016a5cdc8878cd9c","flag":"services.sync.prefs.sync.browser.startup.homepage.title","source":"xul-mobile-js","action":"added","after":[{"when":"defined(MOZ_SERVICES_SYNC)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"a0797112a00480a996807b7f016a5cdc8878cd9c","flag":"services.sync.prefs.sync.browser.tabs.warnOnClose","source":"xul-mobile-js","action":"added","after":[{"when":"defined(MOZ_SERVICES_SYNC)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"a0797112a00480a996807b7f016a5cdc8878cd9c","flag":"services.sync.prefs.sync.browser.ui.zoom.reflow","source":"xul-mobile-js","action":"added","after":[{"when":"defined(MOZ_SERVICES_SYNC)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"a0797112a00480a996807b7f016a5cdc8878cd9c","flag":"services.sync.prefs.sync.devtools.errorconsole.enabled","source":"xul-mobile-js","action":"added","after":[{"when":"defined(MOZ_SERVICES_SYNC)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"a0797112a00480a996807b7f016a5cdc8878cd9c","flag":"services.sync.prefs.sync.javascript.enabled","source":"xul-mobile-js","action":"added","after":[{"when":"defined(MOZ_SERVICES_SYNC)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"a0797112a00480a996807b7f016a5cdc8878cd9c","flag":"services.sync.prefs.sync.lightweightThemes.isThemeSelected","source":"xul-mobile-js","action":"added","after":[{"when":"defined(MOZ_SERVICES_SYNC)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"a0797112a00480a996807b7f016a5cdc8878cd9c","flag":"services.sync.prefs.sync.lightweightThemes.usedThemes","source":"xul-mobile-js","action":"added","after":[{"when":"defined(MOZ_SERVICES_SYNC)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"a0797112a00480a996807b7f016a5cdc8878cd9c","flag":"services.sync.prefs.sync.network.cookie.cookieBehavior","source":"xul-mobile-js","action":"added","after":[{"when":"defined(MOZ_SERVICES_SYNC)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"a0797112a00480a996807b7f016a5cdc8878cd9c","flag":"services.sync.prefs.sync.permissions.default.image","source":"xul-mobile-js","action":"added","after":[{"when":"defined(MOZ_SERVICES_SYNC)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"a0797112a00480a996807b7f016a5cdc8878cd9c","flag":"services.sync.prefs.sync.signon.rememberSignons","source":"xul-mobile-js","action":"added","after":[{"when":"defined(MOZ_SERVICES_SYNC)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"a0797112a00480a996807b7f016a5cdc8878cd9c","flag":"services.sync.registerEngines","source":"xul-mobile-js","action":"changed","before":[{"value":"\"Tab,Bookmarks,Form,History,Password\"","type":"string","kind":"pref"}],"after":[{"when":"defined(MOZ_SERVICES_SYNC)","value":"\"Tab,Bookmarks,Form,History,Password,Prefs\"","type":"string","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"101b206047c034181eb9ee5ddbd9f5b0d494d130","flag":"formhelper.autozoom.caret","source":"xul-mobile-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"1615455e74262fd88858a889901e1a742f07bb06","flag":"extensions.blocklist.url","source":"firefox-js","action":"changed","before":[{"value":"\"https://addons.mozilla.org/blocklist/3/%APP_ID%/%APP_VERSION%/%PRODUCT%/%BUILD_ID%/%BUILD_TARGET%/%LOCALE%/%CHANNEL%/%OS_VERSION%/%DISTRIBUTION%/%DISTRIBUTION_VERSION%/%PING_COUNT%/\"","type":"string","kind":"pref"}],"after":[{"value":"\"https://addons.mozilla.org/blocklist/3/%APP_ID%/%APP_VERSION%/%PRODUCT%/%BUILD_ID%/%BUILD_TARGET%/%LOCALE%/%CHANNEL%/%OS_VERSION%/%DISTRIBUTION%/%DISTRIBUTION_VERSION%/%PING_COUNT%/%TOTAL_PING_COUNT%/%DAYS_SINCE_LAST_PING%/\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"cb1e4dc09ab4e9edd38c7c533a8bb33657cfc5d2","flag":"dom.min_timeout_value","source":"all-js","action":"added","after":[{"value":"10","type":"int","kind":"pref"}]}
+  ]
+}

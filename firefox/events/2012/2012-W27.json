@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2012-W27",
+  "commits": [
+    {"sha":"b8a18a817ddef83613bd345b7e8f700eb30a8f66","date":"2012-07-03T11:49:23Z","subject":"Bug 769048 part F - Add the final bits to PluginModuleParent which watch for new Flash processes and inject a crashreporter into them, r=jimm","bugs":[769048],"version":"16.0a1","events":1},
+    {"sha":"de527b94103d475d64dc3927b8ba1c98689c8bcb","date":"2012-07-03T13:40:12Z","subject":"Bug 651942 - Add a list of recently-opened files to the file menu of the Scratchpad. r=harth","bugs":[651942],"version":"16.0a1","events":1},
+    {"sha":"c7465eaec601bfc0f3e3d439d5aad3438a70b11a","date":"2012-07-04T00:27:47Z","subject":"Backout changeset 2c411daf6633 (bug 539356) because of performance and correctness regressions","bugs":[539356],"version":"16.0a1","backout":true,"events":1},
+    {"sha":"f2e8c77582e9d2a6d9fa460a1779778a16a1c5e9","date":"2012-07-04T22:37:25Z","subject":"Bug 768150 - The developer toolbar should be preffed on by default for testing on nightly only; r=ttaubert","bugs":[768150],"version":"16.0a1","events":1},
+    {"sha":"901f8d6c2890d6dd12c3f7ca1ddc158fc207190a","date":"2012-07-05T15:49:12Z","subject":"Bug 767864 - armv6 builds of Native Fennec need to use unique %BUILD_TARGET% in update queries r=mfinkle,rstrong","bugs":[767864],"version":"16.0a1","events":1},
+    {"sha":"3b06b0eaa65158f5ecb70d75e8a2969548f1ebb1","date":"2012-07-06T13:19:27Z","subject":"b=767064; use 4444/565 GL context format for WebGL on mobile; r=jgilbert,r=bjacob","bugs":[767064],"version":"17.0a1","events":2}
+  ],
+  "events": [
+    {"commit":"b8a18a817ddef83613bd345b7e8f700eb30a8f66","flag":"dom.ipc.plugins.flash.subprocess.crashreporter.enabled","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"de527b94103d475d64dc3927b8ba1c98689c8bcb","flag":"devtools.scratchpad.recentFilesMax","source":"firefox-js","action":"added","after":[{"value":"10","type":"int","kind":"pref"}]},
+    {"commit":"c7465eaec601bfc0f3e3d439d5aad3438a70b11a","flag":"nglayout.debug.widget_update_flashing","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"f2e8c77582e9d2a6d9fa460a1779778a16a1c5e9","flag":"devtools.toolbar.enabled","source":"firefox-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"901f8d6c2890d6dd12c3f7ca1ddc158fc207190a","flag":"app.update.url","source":"android-mobile-js","action":"changed","before":[{"when":"defined(MOZ_UPDATER)","value":"\"https://aus2.mozilla.org/update/4/%PRODUCT%/%VERSION%/%BUILD_ID%/%BUILD_TARGET%/%LOCALE%/%CHANNEL%/%OS_VERSION%/%DISTRIBUTION%/%DISTRIBUTION_VERSION%/%PLATFORM_VERSION%/update.xml\"","type":"string","kind":"pref"}],"after":[{"when":"defined(MOZ_UPDATER) && !defined(MOZ_PKG_SPECIAL)","value":"\"https://aus2.mozilla.org/update/4/%PRODUCT%/%VERSION%/%BUILD_ID%/%BUILD_TARGET%/%LOCALE%/%CHANNEL%/%OS_VERSION%/%DISTRIBUTION%/%DISTRIBUTION_VERSION%/%PLATFORM_VERSION%/update.xml\"","type":"string","kind":"pref"},{"when":"defined(MOZ_UPDATER) && defined(MOZ_PKG_SPECIAL)","value":"\"https://aus2.mozilla.org/update/4/%PRODUCT%/%VERSION%/%BUILD_ID%/%BUILD_TARGET%-@MOZ_PKG_SPECIAL@/%LOCALE%/%CHANNEL%/%OS_VERSION%/%DISTRIBUTION%/%DISTRIBUTION_VERSION%/%PLATFORM_VERSION%/update.xml\"","type":"string","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"3b06b0eaa65158f5ecb70d75e8a2969548f1ebb1","flag":"webgl.default-no-alpha","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"3b06b0eaa65158f5ecb70d75e8a2969548f1ebb1","flag":"webgl.prefer-16bpp","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

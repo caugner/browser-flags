@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2009-W45",
+  "commits": [
+    {"sha":"e18bf8fdd952ab1071646ad1c122cadcb5f6b9dd","date":"2009-11-05T18:42:50Z","subject":"Bug 526808: set DPI for desktop builds to match hildon devices for better testability, r=mfinkle","bugs":[526808],"events":1}
+  ],
+  "events": [
+    {"commit":"e18bf8fdd952ab1071646ad1c122cadcb5f6b9dd","flag":"layout.css.dpi","source":"xul-mobile-js","action":"added","after":[{"when":"!(MOZ_PLATFORM_HILDON) && !defined(WINCE)","value":"265","type":"int","kind":"pref"}]}
+  ]
+}

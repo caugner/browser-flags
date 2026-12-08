@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2013-W46",
+  "commits": [
+    {"sha":"d9e16e633fff74f81186e0eb2a251fd678a1843d","date":"2013-11-11T17:00:07Z","subject":"Bug 722267 - Option to enable/disable timestamps for messages in the console; r=msucan","bugs":[722267],"version":"28.0a1","events":1},
+    {"sha":"be39a40508d3e38fcd492cf0d562ade4b341e2c8","date":"2013-11-12T07:47:46Z","subject":"Backed out changeset a0737b57f233 (bug 912891) for browser chrome failures","bugs":[912891],"version":"28.0a1","backout":true,"events":2},
+    {"sha":"89d78514c75aded9f04fba17c7c3a25a809e209d","date":"2013-11-12T16:44:54Z","subject":"Bug 876741 - Scrollbars are not draw on b2g with mozilla-central. r=ochameau","bugs":[876741],"version":"28.0a1","events":1},
+    {"sha":"dd94f275e6ce42d194ad3ba93d42e78d64cba43f","date":"2013-11-12T20:06:47Z","subject":"Backed out changeset 276e2868ea2a (bug 876741) for B2G reftest failures.","bugs":[876741],"version":"28.0a1","backout":true,"events":1},
+    {"sha":"3e44d85cffedb47045844a5e99078f9d2c1b6e8e","date":"2013-11-15T16:55:55Z","subject":"Bug 935672 - Only use accelerated skia on gonk. r=mwoodrow","bugs":[935672],"version":"28.0a1","events":2},
+    {"sha":"754f799dd0f8352fb99f4f37bc04042a81211991","date":"2013-11-15T20:30:49Z","subject":"Backed out changeset c9b9eb9d31a8 (bug 935672) for B2G desktop M1 failures.","bugs":[935672],"version":"28.0a1","backout":true,"events":2},
+    {"sha":"595ced3038cbbafe2b493aa274ef31c5e09a5178","date":"2013-11-16T02:46:37Z","subject":"Bug 822869 - Expand user options and limit default behavior for sending of HTTP referers. r=jduell","bugs":[822869],"version":"28.0a1","events":3},
+    {"sha":"d6dc02a2b2c68c4cb20ca8193fc3ff89910dbfe0","date":"2013-11-16T02:47:00Z","subject":"Bug 912891 - [app manager] Open the toolbox in the app manager. r=ochameau","bugs":[912891],"version":"28.0a1","events":2},
+    {"sha":"6794ac6321c4dd7ee94101a0bfd1b9e6cd1f2519","date":"2013-11-17T20:16:45Z","subject":"Bug 935377 - Firefox should fix common scheme typos, r=bz","bugs":[935377],"version":"28.0a1","events":6},
+    {"sha":"64d7fffdfdf448ec0d9cfc8a962fa9e13b49ac56","date":"2013-11-17T21:47:40Z","subject":"Bug 936511 - Add layers.dump to dump layer tree. r=bas,nrc","bugs":[936511],"version":"28.0a1","events":1}
+  ],
+  "events": [
+    {"commit":"d9e16e633fff74f81186e0eb2a251fd678a1843d","flag":"devtools.webconsole.timestampMessages","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"be39a40508d3e38fcd492cf0d562ade4b341e2c8","flag":"devtools.appmanager.firstrun","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"be39a40508d3e38fcd492cf0d562ade4b341e2c8","flag":"devtools.appmanager.lastTab","source":"firefox-js","action":"removed","before":[{"value":"\"help\"","type":"string","kind":"pref"}]},
+    {"commit":"89d78514c75aded9f04fba17c7c3a25a809e209d","flag":"ui.useOverlayScrollbars","source":"b2g-js","action":"added","after":[{"value":"1","type":"int","kind":"pref"}]},
+    {"commit":"dd94f275e6ce42d194ad3ba93d42e78d64cba43f","flag":"ui.useOverlayScrollbars","source":"b2g-js","action":"removed","before":[{"value":"1","type":"int","kind":"pref"}]},
+    {"commit":"3e44d85cffedb47045844a5e99078f9d2c1b6e8e","flag":"gfx.canvas.azure.accelerated","source":"b2g-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"when":"defined(MOZ_WIDGET_GONK)","value":"true","type":"bool","kind":"pref"}],"changes":["condition"]},
+    {"commit":"3e44d85cffedb47045844a5e99078f9d2c1b6e8e","flag":"gfx.canvas.azure.backends","source":"b2g-js","action":"changed","before":[{"value":"\"skia\"","type":"string","kind":"pref"}],"after":[{"when":"defined(MOZ_WIDGET_GONK)","value":"\"skia\"","type":"string","kind":"pref"}],"changes":["condition"]},
+    {"commit":"754f799dd0f8352fb99f4f37bc04042a81211991","flag":"gfx.canvas.azure.accelerated","source":"b2g-js","action":"changed","before":[{"when":"defined(MOZ_WIDGET_GONK)","value":"true","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["condition"]},
+    {"commit":"754f799dd0f8352fb99f4f37bc04042a81211991","flag":"gfx.canvas.azure.backends","source":"b2g-js","action":"changed","before":[{"when":"defined(MOZ_WIDGET_GONK)","value":"\"skia\"","type":"string","kind":"pref"}],"after":[{"value":"\"skia\"","type":"string","kind":"pref"}],"changes":["condition"]},
+    {"commit":"595ced3038cbbafe2b493aa274ef31c5e09a5178","flag":"network.http.referer.XOriginPolicy","source":"all-js","action":"added","after":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"595ced3038cbbafe2b493aa274ef31c5e09a5178","flag":"network.http.referer.spoofSource","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"595ced3038cbbafe2b493aa274ef31c5e09a5178","flag":"network.http.referer.trimmingPolicy","source":"all-js","action":"added","after":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"d6dc02a2b2c68c4cb20ca8193fc3ff89910dbfe0","flag":"devtools.appmanager.firstrun","source":"firefox-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"d6dc02a2b2c68c4cb20ca8193fc3ff89910dbfe0","flag":"devtools.appmanager.lastTab","source":"firefox-js","action":"added","after":[{"value":"\"help\"","type":"string","kind":"pref"}]},
+    {"commit":"6794ac6321c4dd7ee94101a0bfd1b9e6cd1f2519","flag":"network.protocol-handler.external.ile","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"6794ac6321c4dd7ee94101a0bfd1b9e6cd1f2519","flag":"network.protocol-handler.external.le","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"6794ac6321c4dd7ee94101a0bfd1b9e6cd1f2519","flag":"network.protocol-handler.external.ps","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"6794ac6321c4dd7ee94101a0bfd1b9e6cd1f2519","flag":"network.protocol-handler.external.tps","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"6794ac6321c4dd7ee94101a0bfd1b9e6cd1f2519","flag":"network.protocol-handler.external.ttp","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"6794ac6321c4dd7ee94101a0bfd1b9e6cd1f2519","flag":"network.protocol-handler.external.ttps","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"64d7fffdfdf448ec0d9cfc8a962fa9e13b49ac56","flag":"layers.dump","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

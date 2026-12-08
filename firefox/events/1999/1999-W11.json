@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "1999-W11",
+  "commits": [
+    {"sha":"745aa7ba27744a0c0e33bc46a556cdc71ad619fe","date":"1999-03-17T06:24:58Z","subject":"add prefs for wallet","bugs":[],"events":2}
+  ],
+  "events": [
+    {"commit":"745aa7ba27744a0c0e33bc46a556cdc71ad619fe","flag":"wallet.captureForms","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"745aa7ba27744a0c0e33bc46a556cdc71ad619fe","flag":"wallet.useDialogs","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

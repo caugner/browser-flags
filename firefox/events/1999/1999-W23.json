@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "1999-W23",
+  "commits": [
+    {"sha":"1f98c6b3cc2bdeca33babcd157da80e0684e43f4","date":"1999-06-12T18:38:53Z","subject":"set the default nntp server to \"news.mozilla.org\".  I'll change it back to \"news\" before beta. (see bug #8053)","bugs":[8053],"events":1}
+  ],
+  "events": [
+    {"commit":"1f98c6b3cc2bdeca33babcd157da80e0684e43f4","flag":"network.hosts.nntp_server","source":"all-js","action":"changed","before":[{"value":"\"news\"","type":"string","kind":"pref"}],"after":[{"value":"\"news.mozilla.org\"","type":"string","kind":"pref"}],"changes":["value"]}
+  ]
+}

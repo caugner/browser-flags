@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2010-W27",
+  "commits": [
+    {"sha":"abd9449c6738f9a695f4c432e0b57a0ecd1d120a","date":"2010-07-05T09:40:54Z","subject":"Bug 574654 - Remove browser.tabs.tabMinWidth and browser.tabs.tabMaxWidth in favor of CSS. r=mano","bugs":[574654],"version":"4.0b2pre","events":2},
+    {"sha":"5a7ed388da73ec81cfd64fad4a0535ad56df5d1b","date":"2010-07-09T08:17:58Z","subject":"Bug 575999  - Context menu pops up when clicking on links (missed a nit) [r=me]","bugs":[575999],"events":1}
+  ],
+  "events": [
+    {"commit":"abd9449c6738f9a695f4c432e0b57a0ecd1d120a","flag":"browser.tabs.tabMaxWidth","source":"firefox-js","action":"removed","before":[{"value":"250","type":"int","kind":"pref"}]},
+    {"commit":"abd9449c6738f9a695f4c432e0b57a0ecd1d120a","flag":"browser.tabs.tabMinWidth","source":"firefox-js","action":"removed","before":[{"value":"100","type":"int","kind":"pref"}]},
+    {"commit":"5a7ed388da73ec81cfd64fad4a0535ad56df5d1b","flag":"ui.click_hold_context_menus","source":"xul-mobile-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["value"]}
+  ]
+}

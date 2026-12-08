@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2010-W41",
+  "commits": [
+    {"sha":"3b6d6c819b6c3a9ec8b047641dae6fc47434393a","date":"2010-10-13T21:06:44Z","subject":"Bug 604149 - Render pages at 100% scale by default in landscape mode [r=mfinkle]","bugs":[604149],"events":1},
+    {"sha":"598441aa1cec071276e20a55592e20e7e8d87737","date":"2010-10-14T08:46:38Z","subject":"Bug 598229 (part 2) - Increase performance of Win7 JumpList favorites queries. r=sdwilsh,jimm sr=rstrong a=blocking","bugs":[598229],"version":"4.0b8pre","events":1},
+    {"sha":"9a739b63f6447c3e130fed8f451543d9ade1b1c6","date":"2010-10-14T19:07:38Z","subject":"Bug 586584: Enable OOPP testing for x86_64 Mac OS X. r=bsmedberg a=blocking2.0beta8+","bugs":[586584],"version":"4.0b8pre","events":1},
+    {"sha":"ebfb62ad3af6d0e766743c44cfb433d978a285ea","date":"2010-10-15T16:04:39Z","subject":"Bug 603417 - Disable oopp for java on windows. r=bsmedberg, josh, a=final.","bugs":[603417],"version":"4.0b8pre","events":1},
+    {"sha":"a72bf7be6bf24b6c937ac56ac621c5b620192cb8","date":"2010-10-15T21:14:26Z","subject":"Bug 558624 - Improve page load performance by adjusting content sink preferences. r=mfinkle. a=blocking fennec","bugs":[558624],"events":9},
+    {"sha":"67a1f87a48cd9896d1757d8cc69194aff98a400b","date":"2010-10-16T01:14:02Z","subject":"Bug 604820 - Add dot-iran to IDN whitelist; r=gerv a=jst","bugs":[604820],"version":"4.0b8pre","events":2}
+  ],
+  "events": [
+    {"commit":"3b6d6c819b6c3a9ec8b047641dae6fc47434393a","flag":"browser.ui.zoom.pageFitGranularity","source":"xul-mobile-js","action":"changed","before":[{"value":"9","type":"int","kind":"pref"}],"after":[{"value":"5","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"598441aa1cec071276e20a55592e20e7e8d87737","flag":"browser.taskbar.lists.refreshInSeconds","source":"firefox-js","action":"changed","before":[{"when":"defined(XP_WIN) && !defined(WINCE)","value":"30","type":"int","kind":"pref"}],"after":[{"when":"defined(XP_WIN) && !defined(WINCE)","value":"120","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"9a739b63f6447c3e130fed8f451543d9ade1b1c6","flag":"dom.ipc.plugins.enabled.x86_64.test.plugin","source":"firefox-js","action":"removed","before":[{"when":"defined(XP_MACOSX)","value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"ebfb62ad3af6d0e766743c44cfb433d978a285ea","flag":"dom.ipc.plugins.java.enabled","source":"all-js","action":"added","after":[{"when":"defined(XP_WIN)","value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"a72bf7be6bf24b6c937ac56ac621c5b620192cb8","flag":"content.sink.enable_perf_mode","source":"xul-mobile-js","action":"changed","before":[{"value":"1","type":"int","kind":"pref"}],"after":[{"value":"2","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"a72bf7be6bf24b6c937ac56ac621c5b620192cb8","flag":"content.sink.event_probe_rate","source":"xul-mobile-js","action":"removed","before":[{"value":"5","type":"int","kind":"pref"}]},
+    {"commit":"a72bf7be6bf24b6c937ac56ac621c5b620192cb8","flag":"content.sink.initial_perf_time","source":"xul-mobile-js","action":"removed","before":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"a72bf7be6bf24b6c937ac56ac621c5b620192cb8","flag":"content.sink.interactive_deflect_count","source":"xul-mobile-js","action":"removed","before":[{"value":"1000","type":"int","kind":"pref"}]},
+    {"commit":"a72bf7be6bf24b6c937ac56ac621c5b620192cb8","flag":"content.sink.interactive_parse_time","source":"xul-mobile-js","action":"removed","before":[{"value":"5000","type":"int","kind":"pref"}]},
+    {"commit":"a72bf7be6bf24b6c937ac56ac621c5b620192cb8","flag":"content.sink.interactive_time","source":"xul-mobile-js","action":"removed","before":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"a72bf7be6bf24b6c937ac56ac621c5b620192cb8","flag":"content.sink.pending_event_mode","source":"xul-mobile-js","action":"changed","before":[{"value":"2","type":"int","kind":"pref"}],"after":[{"value":"0","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"a72bf7be6bf24b6c937ac56ac621c5b620192cb8","flag":"content.sink.perf_deflect_count","source":"xul-mobile-js","action":"changed","before":[{"value":"10","type":"int","kind":"pref"}],"after":[{"value":"1000000","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"a72bf7be6bf24b6c937ac56ac621c5b620192cb8","flag":"content.sink.perf_parse_time","source":"xul-mobile-js","action":"changed","before":[{"value":"5000","type":"int","kind":"pref"}],"after":[{"value":"50000000","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"67a1f87a48cd9896d1757d8cc69194aff98a400b","flag":"network.IDN.whitelist.xn--mgba3a4f16a","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"67a1f87a48cd9896d1757d8cc69194aff98a400b","flag":"network.IDN.whitelist.xn--mgba3a4fra","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

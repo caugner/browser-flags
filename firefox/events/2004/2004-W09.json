@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2004-W09",
+  "commits": [
+    {"sha":"d4619a23489d4e8e91c7a32fd018497746faf3cd","date":"2004-02-23T20:26:15Z","subject":"","bugs":[],"version":"0.8.0+","events":6},
+    {"sha":"42e4ffd637b659be0c80eb506a2c8311ace7c7d1","date":"2004-02-24T15:14:13Z","subject":"","bugs":[],"version":"0.8.0+","events":6},
+    {"sha":"f9f1121bb6f7d331233b6d7412479f02d4e554b1","date":"2004-02-26T04:16:23Z","subject":"Bug 231357 Remove universal image mimetypes from accept header r=darin sr=brendan","bugs":[231357],"version":"0.8.0+","events":1}
+  ],
+  "events": [
+    {"commit":"d4619a23489d4e8e91c7a32fd018497746faf3cd","flag":"network.protocol-handler.app.http","source":"all-js","action":"added","after":[{"when":"MOZ_WIDGET_TOOLKIT==photon","value":"\"/opt/Mozilla/thunderbird/spawn_helper\"","type":"string","kind":"pref"}]},
+    {"commit":"d4619a23489d4e8e91c7a32fd018497746faf3cd","flag":"network.protocol-handler.app.imap","source":"all-js","action":"added","after":[{"when":"MOZ_WIDGET_TOOLKIT==photon","value":"\"/opt/Mozilla/firefox/spawn_helper\"","type":"string","kind":"pref"}]},
+    {"commit":"d4619a23489d4e8e91c7a32fd018497746faf3cd","flag":"network.protocol-handler.app.mailto","source":"all-js","action":"added","after":[{"when":"MOZ_WIDGET_TOOLKIT==photon","value":"\"/opt/Mozilla/firefox/spawn_helper\"","type":"string","kind":"pref"}]},
+    {"commit":"d4619a23489d4e8e91c7a32fd018497746faf3cd","flag":"network.protocol-handler.app.news","source":"all-js","action":"added","after":[{"when":"MOZ_WIDGET_TOOLKIT==photon","value":"\"/opt/Mozilla/firefox/spawn_helper\"","type":"string","kind":"pref"}]},
+    {"commit":"d4619a23489d4e8e91c7a32fd018497746faf3cd","flag":"network.protocol-handler.app.nntp","source":"all-js","action":"added","after":[{"when":"MOZ_WIDGET_TOOLKIT==photon","value":"\"/opt/Mozilla/firefox/spawn_helper\"","type":"string","kind":"pref"}]},
+    {"commit":"d4619a23489d4e8e91c7a32fd018497746faf3cd","flag":"network.protocol-handler.app.snews","source":"all-js","action":"added","after":[{"when":"MOZ_WIDGET_TOOLKIT==photon","value":"\"/opt/Mozilla/firefox/spawn_helper\"","type":"string","kind":"pref"}]},
+    {"commit":"42e4ffd637b659be0c80eb506a2c8311ace7c7d1","flag":"network.protocol-handler.app.http","source":"all-js","action":"removed","before":[{"when":"MOZ_WIDGET_TOOLKIT==photon","value":"\"/opt/Mozilla/thunderbird/spawn_helper\"","type":"string","kind":"pref"}]},
+    {"commit":"42e4ffd637b659be0c80eb506a2c8311ace7c7d1","flag":"network.protocol-handler.app.imap","source":"all-js","action":"removed","before":[{"when":"MOZ_WIDGET_TOOLKIT==photon","value":"\"/opt/Mozilla/firefox/spawn_helper\"","type":"string","kind":"pref"}]},
+    {"commit":"42e4ffd637b659be0c80eb506a2c8311ace7c7d1","flag":"network.protocol-handler.app.mailto","source":"all-js","action":"removed","before":[{"when":"MOZ_WIDGET_TOOLKIT==photon","value":"\"/opt/Mozilla/firefox/spawn_helper\"","type":"string","kind":"pref"}]},
+    {"commit":"42e4ffd637b659be0c80eb506a2c8311ace7c7d1","flag":"network.protocol-handler.app.news","source":"all-js","action":"removed","before":[{"when":"MOZ_WIDGET_TOOLKIT==photon","value":"\"/opt/Mozilla/firefox/spawn_helper\"","type":"string","kind":"pref"}]},
+    {"commit":"42e4ffd637b659be0c80eb506a2c8311ace7c7d1","flag":"network.protocol-handler.app.nntp","source":"all-js","action":"removed","before":[{"when":"MOZ_WIDGET_TOOLKIT==photon","value":"\"/opt/Mozilla/firefox/spawn_helper\"","type":"string","kind":"pref"}]},
+    {"commit":"42e4ffd637b659be0c80eb506a2c8311ace7c7d1","flag":"network.protocol-handler.app.snews","source":"all-js","action":"removed","before":[{"when":"MOZ_WIDGET_TOOLKIT==photon","value":"\"/opt/Mozilla/firefox/spawn_helper\"","type":"string","kind":"pref"}]},
+    {"commit":"f9f1121bb6f7d331233b6d7412479f02d4e554b1","flag":"network.http.accept.default","source":"all-js","action":"changed","before":[{"value":"\"text/xml,application/xml,application/xhtml+xml,text/html;q=0.9,text/plain;q=0.8,image/png,image/jpeg,image/gif;q=0.2,*/*;q=0.1\"","type":"string","kind":"pref"}],"after":[{"value":"\"text/xml,application/xml,application/xhtml+xml,text/html;q=0.9,text/plain;q=0.8,image/png,*/*;q=0.5\"","type":"string","kind":"pref"}],"changes":["value"]}
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2007-W45",
+  "commits": [
+    {"sha":"9e98509c1f6f3df8a7a70ec1adf2201996e38610","date":"2007-11-05T01:10:37Z","subject":"Bug 332748  Figure out how much history we can show by default (browser.history_expire_days now set to 180 days) (r=sspitzer)","bugs":[332748],"version":"3.0a9pre","events":1},
+    {"sha":"402762466e47de5530741b6c225ac66860bbfb4d","date":"2007-11-06T05:31:22Z","subject":"fix for bug #399664: In location bar autocomplete, indicate which part of the result matches the query (and make sure it is visible) r=gavin, parts r=neil deakin a=m9 blocker","bugs":[399664],"version":"3.0a9pre","events":1},
+    {"sha":"c20b197a55c79e2762491e4ee8e48181ae20a42c","date":"2007-11-06T08:43:53Z","subject":"backing out my fix for bug #399664, due to 2% Ts regression (see bug #402668 for details)","bugs":[399664,402668],"version":"3.0a9pre","backout":true,"events":1},
+    {"sha":"bed3dfd83a29788b77b5bbbff12fbbb0c57ffa84","date":"2007-11-09T02:19:30Z","subject":"Bug 392870 - \"Easy discoverability of Tabbed Browsing for new users\" [p=dao r=mconnor r=Neil a=blocking-firefox3+]","bugs":[392870],"version":"3.0b2pre","events":9},
+    {"sha":"e90449f82e07df01c29bcdd21d56633522dfca6e","date":"2007-11-09T04:18:27Z","subject":"Back out Dão's patch from bug 392870 as a possible cause of the Ts regression.","bugs":[392870],"version":"3.0b2pre","backout":true,"events":9},
+    {"sha":"160c1129aec37d5859dca98d2f5b94f202299500","date":"2007-11-09T20:11:12Z","subject":"fix for bug #381216: prevent bookmarks dataloss when a user goes from Firefox 2, Firefox 3 beta, Firefox 2 and then back to Firefox 3. r=dietrich, a=schrep/beltzner","bugs":[381216],"version":"3.0b2pre","events":1}
+  ],
+  "events": [
+    {"commit":"9e98509c1f6f3df8a7a70ec1adf2201996e38610","flag":"browser.history_expire_visits","source":"firefox-js","action":"added","after":[{"value":"20000","type":"int","kind":"pref"}]},
+    {"commit":"402762466e47de5530741b6c225ac66860bbfb4d","flag":"browser.urlbar.maxResults","source":"firefox-js","action":"added","after":[{"value":"50","type":"int","kind":"pref"}]},
+    {"commit":"c20b197a55c79e2762491e4ee8e48181ae20a42c","flag":"browser.urlbar.maxResults","source":"firefox-js","action":"removed","before":[{"value":"50","type":"int","kind":"pref"}]},
+    {"commit":"bed3dfd83a29788b77b5bbbff12fbbb0c57ffa84","flag":"browser.tabs.autoHide","source":"firefox-js","action":"moved","from":"all-js","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"bed3dfd83a29788b77b5bbbff12fbbb0c57ffa84","flag":"browser.tabs.forceHide","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"bed3dfd83a29788b77b5bbbff12fbbb0c57ffa84","flag":"browser.tabs.loadGroup","source":"all-js","action":"removed","before":[{"value":"1","type":"int","kind":"pref"}]},
+    {"commit":"bed3dfd83a29788b77b5bbbff12fbbb0c57ffa84","flag":"browser.tabs.loadOnNewTab","source":"all-js","action":"removed","before":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"bed3dfd83a29788b77b5bbbff12fbbb0c57ffa84","flag":"browser.tabs.maxOpenBeforeWarn","source":"firefox-js","action":"moved","from":"all-js","before":[{"value":"15","type":"int","kind":"pref"}],"after":[{"value":"15","type":"int","kind":"pref"}],"changes":[]},
+    {"commit":"bed3dfd83a29788b77b5bbbff12fbbb0c57ffa84","flag":"browser.tabs.warnOnClose","source":"firefox-js","action":"moved","from":"all-js","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":[]},
+    {"commit":"bed3dfd83a29788b77b5bbbff12fbbb0c57ffa84","flag":"browser.tabs.warnOnCloseOther","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"bed3dfd83a29788b77b5bbbff12fbbb0c57ffa84","flag":"browser.tabs.warnOnOpen","source":"firefox-js","action":"moved","from":"all-js","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":[]},
+    {"commit":"bed3dfd83a29788b77b5bbbff12fbbb0c57ffa84","flag":"browser.windows.loadOnNewWindow","source":"all-js","action":"removed","before":[{"value":"1","type":"int","kind":"pref"}]},
+    {"commit":"e90449f82e07df01c29bcdd21d56633522dfca6e","flag":"browser.tabs.autoHide","source":"all-js","action":"moved","from":"firefox-js","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"e90449f82e07df01c29bcdd21d56633522dfca6e","flag":"browser.tabs.forceHide","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"e90449f82e07df01c29bcdd21d56633522dfca6e","flag":"browser.tabs.loadGroup","source":"all-js","action":"added","after":[{"value":"1","type":"int","kind":"pref"}]},
+    {"commit":"e90449f82e07df01c29bcdd21d56633522dfca6e","flag":"browser.tabs.loadOnNewTab","source":"all-js","action":"added","after":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"e90449f82e07df01c29bcdd21d56633522dfca6e","flag":"browser.tabs.maxOpenBeforeWarn","source":"all-js","action":"moved","from":"firefox-js","before":[{"value":"15","type":"int","kind":"pref"}],"after":[{"value":"15","type":"int","kind":"pref"}],"changes":[]},
+    {"commit":"e90449f82e07df01c29bcdd21d56633522dfca6e","flag":"browser.tabs.warnOnClose","source":"all-js","action":"moved","from":"firefox-js","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":[]},
+    {"commit":"e90449f82e07df01c29bcdd21d56633522dfca6e","flag":"browser.tabs.warnOnCloseOther","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"e90449f82e07df01c29bcdd21d56633522dfca6e","flag":"browser.tabs.warnOnOpen","source":"all-js","action":"moved","from":"firefox-js","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":[]},
+    {"commit":"e90449f82e07df01c29bcdd21d56633522dfca6e","flag":"browser.windows.loadOnNewWindow","source":"all-js","action":"added","after":[{"value":"1","type":"int","kind":"pref"}]},
+    {"commit":"160c1129aec37d5859dca98d2f5b94f202299500","flag":"browser.bookmarks.overwrite","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

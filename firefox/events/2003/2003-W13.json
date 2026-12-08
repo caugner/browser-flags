@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2003-W13",
+  "commits": [
+    {"sha":"c9d5b745d9a3aa58b55a601f863a6771503e20cd","date":"2003-03-25T02:53:40Z","subject":"Patch provided by [email] - Make wsdl/proxy noAccess in mailnews. b=198526, r=[email], sr=[email]","bugs":[198526],"events":8},
+    {"sha":"42a672d517853632778a98ff715b7540e4c71dec","date":"2003-03-25T16:23:46Z","subject":"fixes bug 196406 \"Mozilla is sending an Accept-encoding for compress but doesn't support it.\" patch=[email] r+sr=darin","bugs":[196406],"events":1},
+    {"sha":"161bd0be91ddc29770523be75b72f7dfb33bf65e","date":"2003-03-26T02:03:13Z","subject":"195924, 195921, 195928 - popup blocking changes to use whitelisting only and provide info dlg when popup first encountered. r=danm, sr=jag.","bugs":[],"events":2}
+  ],
+  "events": [
+    {"commit":"c9d5b745d9a3aa58b55a601f863a6771503e20cd","flag":"capability.policy.mailnews.WSDLLoader.load","source":"all-js","action":"added","after":[{"value":"\"noAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"c9d5b745d9a3aa58b55a601f863a6771503e20cd","flag":"capability.policy.mailnews.WSDLLoader.loadAsync","source":"all-js","action":"added","after":[{"value":"\"noAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"c9d5b745d9a3aa58b55a601f863a6771503e20cd","flag":"capability.policy.mailnews.WSDLLoader.onError","source":"all-js","action":"added","after":[{"value":"\"noAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"c9d5b745d9a3aa58b55a601f863a6771503e20cd","flag":"capability.policy.mailnews.WSDLLoader.onLoad","source":"all-js","action":"added","after":[{"value":"\"noAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"c9d5b745d9a3aa58b55a601f863a6771503e20cd","flag":"capability.policy.mailnews.WebServiceProxyFactory.createProxy","source":"all-js","action":"added","after":[{"value":"\"noAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"c9d5b745d9a3aa58b55a601f863a6771503e20cd","flag":"capability.policy.mailnews.WebServiceProxyFactory.createProxyAsync","source":"all-js","action":"added","after":[{"value":"\"noAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"c9d5b745d9a3aa58b55a601f863a6771503e20cd","flag":"capability.policy.mailnews.WebServiceProxyFactory.onError","source":"all-js","action":"added","after":[{"value":"\"noAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"c9d5b745d9a3aa58b55a601f863a6771503e20cd","flag":"capability.policy.mailnews.WebServiceProxyFactory.onLoad","source":"all-js","action":"added","after":[{"value":"\"noAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"42a672d517853632778a98ff715b7540e4c71dec","flag":"network.http.accept-encoding","source":"all-js","action":"changed","before":[{"value":"\"gzip,deflate,compress;q=0.9\"","type":"string","kind":"pref"}],"after":[{"value":"\"gzip,deflate\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"161bd0be91ddc29770523be75b72f7dfb33bf65e","flag":"privacy.popups.first_popup","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"161bd0be91ddc29770523be75b72f7dfb33bf65e","flag":"privacy.popups.remove_blacklist","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

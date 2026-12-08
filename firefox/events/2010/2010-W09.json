@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2010-W09",
+  "commits": [
+    {"sha":"339a5d3dbabc1fff47fd9bc3ba3021845838c913","date":"2010-03-02T19:14:09Z","subject":"Bug 548219 - autodial prefs should depend on libconic instead of maemo. r=dougt","bugs":[548219],"events":1},
+    {"sha":"ab14a5bd06d79690bbd4cce0055827778eb40a3a","date":"2010-03-03T06:57:41Z","subject":"Bug 549272: Initialize the mozilla.widget.render-mode pref in all.js. r=vlad","bugs":[549272],"version":"3.7a3pre","events":1},
+    {"sha":"bb95faf61352d7bdc4154502c427eec9bc9409e6","date":"2010-03-03T08:18:59Z","subject":"Backed out changeset a258698d412f","bugs":[],"version":"3.7a3pre","backout":true,"events":1},
+    {"sha":"d573e97b744eadc00014361509b064ce2846c1e3","date":"2010-03-03T09:29:57Z","subject":"Bug 549272: Initialize the mozilla.widget.render-mode pref in all.js. r=vlad","bugs":[549272],"version":"3.7a3pre","events":1},
+    {"sha":"9581620aa0cec2fb44bfb92609d5eec3eae3bec7","date":"2010-03-04T08:55:53Z","subject":"Add Tibetan to font selection UI. Bug 441110, r=emk","bugs":[441110],"version":"3.7a3pre","events":10},
+    {"sha":"c4866dc3188062565ca24b79104edc4199ebf27b","date":"2010-03-07T18:03:58Z","subject":"Bug 536296 - Fonts on webpages arent rendering properly [r=vingtetun]","bugs":[536296],"events":6}
+  ],
+  "events": [
+    {"commit":"339a5d3dbabc1fff47fd9bc3ba3021845838c913","flag":"network.autodial-helper.enabled","source":"xul-mobile-js","action":"changed","before":[{"when":"defined(MOZ_PLATFORM_MAEMO)","value":"true","type":"bool","kind":"pref"}],"after":[{"when":"defined(MOZ_ENABLE_LIBCONIC)","value":"true","type":"bool","kind":"pref"}],"changes":["condition"]},
+    {"commit":"ab14a5bd06d79690bbd4cce0055827778eb40a3a","flag":"mozilla.widget.render-mode","source":"all-js","action":"added","after":[{"value":"-1","type":"int","kind":"pref"}]},
+    {"commit":"bb95faf61352d7bdc4154502c427eec9bc9409e6","flag":"mozilla.widget.render-mode","source":"all-js","action":"removed","before":[{"value":"-1","type":"int","kind":"pref"}]},
+    {"commit":"d573e97b744eadc00014361509b064ce2846c1e3","flag":"mozilla.widget.render-mode","source":"all-js","action":"added","after":[{"value":"-1","type":"int","kind":"pref"}]},
+    {"commit":"9581620aa0cec2fb44bfb92609d5eec3eae3bec7","flag":"font.default.x-tibt","source":"all-js","action":"added","after":[{"when":"!defined(XP_MACOSX) && defined(XP_UNIX)","value":"\"serif\"","type":"string","kind":"pref"},{"when":"defined(XP_MACOSX)","value":"\"serif\"","type":"string","kind":"pref"},{"when":"defined(XP_WIN)","value":"\"serif\"","type":"string","kind":"pref"}]},
+    {"commit":"9581620aa0cec2fb44bfb92609d5eec3eae3bec7","flag":"font.minimum-size.x-tibt","source":"all-js","action":"added","after":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"9581620aa0cec2fb44bfb92609d5eec3eae3bec7","flag":"font.name-list.monospace.x-tibt","source":"all-js","action":"added","after":[{"when":"defined(XP_MACOSX)","value":"\"Kailasa\"","type":"string","kind":"pref"},{"when":"defined(XP_WIN)","value":"\"Tibetan Machine Uni, Jomolhari, Microsoft Himalaya\"","type":"string","kind":"pref"}]},
+    {"commit":"9581620aa0cec2fb44bfb92609d5eec3eae3bec7","flag":"font.name-list.sans-serif.x-tibt","source":"all-js","action":"added","after":[{"when":"defined(XP_MACOSX)","value":"\"Kailasa\"","type":"string","kind":"pref"},{"when":"defined(XP_WIN)","value":"\"Tibetan Machine Uni, Jomolhari, Microsoft Himalaya\"","type":"string","kind":"pref"}]},
+    {"commit":"9581620aa0cec2fb44bfb92609d5eec3eae3bec7","flag":"font.name-list.serif.x-tibt","source":"all-js","action":"added","after":[{"when":"defined(XP_MACOSX)","value":"\"Kailasa\"","type":"string","kind":"pref"},{"when":"defined(XP_WIN)","value":"\"Tibetan Machine Uni, Jomolhari, Microsoft Himalaya\"","type":"string","kind":"pref"}]},
+    {"commit":"9581620aa0cec2fb44bfb92609d5eec3eae3bec7","flag":"font.name.monospace.x-tibt","source":"all-js","action":"added","after":[{"when":"defined(XP_MACOSX)","value":"\"Kailasa\"","type":"string","kind":"pref"},{"when":"defined(XP_WIN)","value":"\"Tibetan Machine Uni\"","type":"string","kind":"pref"}]},
+    {"commit":"9581620aa0cec2fb44bfb92609d5eec3eae3bec7","flag":"font.name.sans-serif.x-tibt","source":"all-js","action":"added","after":[{"when":"defined(XP_MACOSX)","value":"\"Kailasa\"","type":"string","kind":"pref"},{"when":"defined(XP_WIN)","value":"\"Tibetan Machine Uni\"","type":"string","kind":"pref"}]},
+    {"commit":"9581620aa0cec2fb44bfb92609d5eec3eae3bec7","flag":"font.name.serif.x-tibt","source":"all-js","action":"added","after":[{"when":"defined(XP_MACOSX)","value":"\"Kailasa\"","type":"string","kind":"pref"},{"when":"defined(XP_WIN)","value":"\"Tibetan Machine Uni\"","type":"string","kind":"pref"}]},
+    {"commit":"9581620aa0cec2fb44bfb92609d5eec3eae3bec7","flag":"font.size.fixed.x-tibt","source":"all-js","action":"added","after":[{"when":"!defined(XP_MACOSX) && defined(XP_UNIX)","value":"13","type":"int","kind":"pref"},{"when":"defined(XP_MACOSX)","value":"13","type":"int","kind":"pref"},{"when":"defined(XP_WIN)","value":"13","type":"int","kind":"pref"}]},
+    {"commit":"9581620aa0cec2fb44bfb92609d5eec3eae3bec7","flag":"font.size.variable.x-tibt","source":"all-js","action":"added","after":[{"when":"!defined(XP_MACOSX) && defined(XP_UNIX)","value":"16","type":"int","kind":"pref"},{"when":"defined(XP_MACOSX)","value":"16","type":"int","kind":"pref"},{"when":"defined(XP_WIN)","value":"16","type":"int","kind":"pref"}]},
+    {"commit":"c4866dc3188062565ca24b79104edc4199ebf27b","flag":"font.default.x-baltic","source":"xul-mobile-js","action":"added","after":[{"when":"defined(MOZ_PLATFORM_MAEMO)","value":"\"SwissA\"","type":"string","kind":"pref"}]},
+    {"commit":"c4866dc3188062565ca24b79104edc4199ebf27b","flag":"font.default.x-central-euro","source":"xul-mobile-js","action":"added","after":[{"when":"defined(MOZ_PLATFORM_MAEMO)","value":"\"SwissA\"","type":"string","kind":"pref"}]},
+    {"commit":"c4866dc3188062565ca24b79104edc4199ebf27b","flag":"font.default.x-cyrillic","source":"xul-mobile-js","action":"added","after":[{"when":"defined(MOZ_PLATFORM_MAEMO)","value":"\"SwissA\"","type":"string","kind":"pref"}]},
+    {"commit":"c4866dc3188062565ca24b79104edc4199ebf27b","flag":"font.default.x-unicode","source":"xul-mobile-js","action":"added","after":[{"when":"defined(MOZ_PLATFORM_MAEMO)","value":"\"SwissA\"","type":"string","kind":"pref"}]},
+    {"commit":"c4866dc3188062565ca24b79104edc4199ebf27b","flag":"font.default.x-user-def","source":"xul-mobile-js","action":"added","after":[{"when":"defined(MOZ_PLATFORM_MAEMO)","value":"\"SwissA\"","type":"string","kind":"pref"}]},
+    {"commit":"c4866dc3188062565ca24b79104edc4199ebf27b","flag":"font.default.x-western","source":"xul-mobile-js","action":"added","after":[{"when":"defined(MOZ_PLATFORM_MAEMO)","value":"\"SwissA\"","type":"string","kind":"pref"}]}
+  ]
+}

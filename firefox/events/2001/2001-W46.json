@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2001-W46",
+  "commits": [
+    {"sha":"3b9fccf77d88ef0ee41882fa5dc346bb5ea63bb7","date":"2001-11-13T08:55:23Z","subject":"Turn on favicons in Mozilla. r=glazou, bryner, sr=ben,hewitt, bug 109843","bugs":[109843],"events":1},
+    {"sha":"7e85fece5f52b0f3410320e29de026aeaff033b8","date":"2001-11-17T02:15:52Z","subject":"Bump version to 0.9.6+.  Bug 110229, patch from Doron Rosenberg","bugs":[110229],"events":1}
+  ],
+  "events": [
+    {"commit":"3b9fccf77d88ef0ee41882fa5dc346bb5ea63bb7","flag":"browser.chrome.favicons","source":"all-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"7e85fece5f52b0f3410320e29de026aeaff033b8","flag":"general.useragent.misc","source":"all-js","action":"changed","before":[{"value":"\"rv:0.9.5+\"","type":"string","kind":"pref"}],"after":[{"value":"\"rv:0.9.6+\"","type":"string","kind":"pref"}],"changes":["value"]}
+  ]
+}

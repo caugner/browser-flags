@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2002-W17",
+  "commits": [
+    {"sha":"f0c6d8d83dabacf469b549c7eadfd19d97de2e99","date":"2002-04-24T02:20:40Z","subject":"Improve sidebar discoverability.","bugs":[],"events":1},
+    {"sha":"ac815f1398a052d074fe398e999ad236c083ec79","date":"2002-04-24T23:52:08Z","subject":"Turn sidebar personal toolbar icon off till all parties come to a consensus.","bugs":[],"events":1},
+    {"sha":"9f3358772978378c9d84b6012d98bb92663f8c26","date":"2002-04-25T22:49:19Z","subject":"Add charset fallback mechanism to nsISaveAsCharset and use it for message headers and plain text body,","bugs":[],"events":1},
+    {"sha":"1d815817e10a55b32c1c559864fe3d43a487fd43","date":"2002-04-26T01:37:04Z","subject":"fix for #137886.  Detect defunct previously migrated profiles and offer to re-migrate.","bugs":[],"events":1},
+    {"sha":"5f6d3fbbf37ecabf0513ed53e8b6fcc15ebfd05e","date":"2002-04-26T14:59:15Z","subject":"Backing out sidebar personal toolbar button.","bugs":[],"backout":true,"events":1},
+    {"sha":"0fba99296a95472cd23d48f6eea0b2a6bb754cf1","date":"2002-04-27T00:09:53Z","subject":"Updating user agent string for 1.0, bug 133797.","bugs":[133797],"events":1},
+    {"sha":"364c47dab6344b2730573fe63c14d1f564a78484","date":"2002-04-28T23:26:49Z","subject":"137440 - download manager should appear by default, rather than separate progress dialogs. r=hixie sr=ben","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"f0c6d8d83dabacf469b549c7eadfd19d97de2e99","flag":"browser.toolbars.showbutton.sidebar","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"ac815f1398a052d074fe398e999ad236c083ec79","flag":"browser.toolbars.showbutton.sidebar","source":"all-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"9f3358772978378c9d84b6012d98bb92663f8c26","flag":"intl.fallbackCharsetList.ISO-8859-1","source":"all-js","action":"added","after":[{"value":"\"windows-1252\"","type":"string","kind":"pref"}]},
+    {"commit":"1d815817e10a55b32c1c559864fe3d43a487fd43","flag":"profile.seconds_until_defunct","source":"all-js","action":"added","after":[{"value":"-1","type":"int","kind":"pref"}]},
+    {"commit":"5f6d3fbbf37ecabf0513ed53e8b6fcc15ebfd05e","flag":"browser.toolbars.showbutton.sidebar","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"0fba99296a95472cd23d48f6eea0b2a6bb754cf1","flag":"general.useragent.misc","source":"all-js","action":"changed","before":[{"value":"\"rv:0.9.9+\"","type":"string","kind":"pref"}],"after":[{"value":"\"rv:1.0.0+\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"364c47dab6344b2730573fe63c14d1f564a78484","flag":"browser.downloadmanager.behavior","source":"all-js","action":"added","after":[{"value":"0","type":"int","kind":"pref"}]}
+  ]
+}

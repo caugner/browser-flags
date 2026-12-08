@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2008-W39",
+  "commits": [
+    {"sha":"d2c81c6b62c68371d4e2589eff346d87cbbf64cb","date":"2008-09-22T13:56:51Z","subject":"Bug 455852 - Add a hidden pref for not closing the window with the last tab. r=gavin","bugs":[455852],"version":"3.1b1pre","events":1},
+    {"sha":"01d0845d0fa14a78a8c96df1dc711c6c6fa00979","date":"2008-09-23T15:19:11Z","subject":"bug 436077 - Preferences, implement a pref that turns plugins on or off","bugs":[436077],"events":1},
+    {"sha":"09afde7fd637fa09c22c277f54c00a227f837fb0","date":"2008-09-23T23:39:29Z","subject":"re-enable kinetic scrolling","bugs":[],"events":1},
+    {"sha":"f495f5c947950e4f70a137812d20736bd4acef86","date":"2008-09-24T16:14:06Z","subject":"Bug 456083, open new windows in tabs","bugs":[456083],"events":2}
+  ],
+  "events": [
+    {"commit":"d2c81c6b62c68371d4e2589eff346d87cbbf64cb","flag":"browser.tabs.closeWindowWithLastTab","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"01d0845d0fa14a78a8c96df1dc711c6c6fa00979","flag":"plugins.enabled","source":"xul-mobile-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"09afde7fd637fa09c22c277f54c00a227f837fb0","flag":"browser.ui.panning.kinetic","source":"xul-mobile-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"f495f5c947950e4f70a137812d20736bd4acef86","flag":"browser.link.open_external","source":"xul-mobile-js","action":"added","after":[{"value":"3","type":"int","kind":"pref"}]},
+    {"commit":"f495f5c947950e4f70a137812d20736bd4acef86","flag":"browser.link.open_newwindow","source":"xul-mobile-js","action":"added","after":[{"value":"3","type":"int","kind":"pref"}]}
+  ]
+}

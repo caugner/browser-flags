@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2006-W31",
+  "commits": [
+    {"sha":"9574a55c0475cd12ada561b55fd00972d79ca878","date":"2006-08-01T21:48:03Z","subject":"Protect document.open and document.close against some potential problems. bug 343168, r+sr=bzbarsky","bugs":[343168],"version":"3.0a1","events":1},
+    {"sha":"c14cc99e24996beaf603dc731f19c3eb283f0859","date":"2006-08-04T18:14:03Z","subject":"Bug 347286 r=mscott a=bryner Increase max number of misspelled words now that it is fast enough","bugs":[347286],"version":"3.0a1","events":1}
+  ],
+  "events": [
+    {"commit":"9574a55c0475cd12ada561b55fd00972d79ca878","flag":"capability.policy.default.HTMLDocument.close.get","source":"all-js","action":"removed","before":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"c14cc99e24996beaf603dc731f19c3eb283f0859","flag":"extensions.spellcheck.inline.max-misspellings","source":"all-js","action":"changed","before":[{"value":"250","type":"int","kind":"pref"}],"after":[{"value":"500","type":"int","kind":"pref"}],"changes":["value"]}
+  ]
+}

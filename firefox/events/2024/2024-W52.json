@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2024-W52",
+  "commits": [
+    {"sha":"0dd29ac77c1949e787ef7c6e95f2f7bb64f1a001","date":"2024-12-24T00:20:30Z","subject":"Bug 1938528 - Enable new mouse and pointer boundary event behavior in the release channel r=smaug","bugs":[1938528],"revision":"D232822","version":"135.0a1","events":1},
+    {"sha":"3ca49404c5aa801679b0dc918868f94e9a29210d","date":"2024-12-24T00:20:30Z","subject":"Bug 1833963 - Ship fractional coordinates of `PointerEvent` r=smaug","bugs":[1833963],"revision":"D232823","version":"135.0a1","events":1},
+    {"sha":"9495d0e04bf1607d6dc18d434a4b415f9403f12f","date":"2024-12-24T01:49:50Z","subject":"Bug 1922724 - Ship `contenteditable=\"plaintext-only\"` in early beta builds r=m_kato","bugs":[1922724],"revision":"D231667","version":"135.0a1","events":1},
+    {"sha":"575c551ee420f0acfc349ab3f876cd2c5d23615b","date":"2024-12-24T04:02:26Z","subject":"Bug 1937363: Use Unified Search Button full name r=desktop-theme-reviewers,dao,daleharvey","bugs":[1937363],"revision":"D232454","version":"135.0a1","events":2},
+    {"sha":"71a3fa7153b35d298da644c7a8bef16b6e8388f4","date":"2024-12-25T23:49:32Z","subject":"Bug 1819938 - Enable dom.forms.fieldset_disable_only_descendants.enabled by default; r=smaug,masayuki,dom-core","bugs":[1819938],"revision":"D232709","version":"135.0a1","events":1},
+    {"sha":"d79841400427a559f3dbe8b4b9cc637080b55e32","date":"2024-12-27T18:11:23Z","subject":"Bug 1938517 - Implement new \"simplest\" weather suggestion UI. r=fluent-reviewers,desktop-theme-reviewers,urlbar-reviewers,emilio,bolsson,daisuke","bugs":[1938517],"revision":"D232703","version":"135.0a1","events":1}
+  ],
+  "events": [
+    {"commit":"0dd29ac77c1949e787ef7c6e95f2f7bb64f1a001","flag":"dom.events.mouse-pointer-boundary.keep-enter-targets-after-over-target-removed","source":"static-prefs","action":"changed","before":[{"value":"@IS_EARLY_BETA_OR_EARLIER@","type":"bool","mirror":"always"}],"after":[{"value":"true","type":"bool","mirror":"always"}],"changes":["value"]},
+    {"commit":"3ca49404c5aa801679b0dc918868f94e9a29210d","flag":"dom.event.pointer.fractional_coordinates.enabled","source":"static-prefs","action":"changed","before":[{"value":"@IS_NIGHTLY_BUILD@","type":"bool","mirror":"always"}],"after":[{"value":"true","type":"bool","mirror":"always"}],"changes":["value"]},
+    {"commit":"9495d0e04bf1607d6dc18d434a4b415f9403f12f","flag":"dom.element.contenteditable.plaintext-only.enabled","source":"static-prefs","action":"changed","before":[{"value":"@IS_NIGHTLY_BUILD@","type":"bool","mirror":"always"}],"after":[{"value":"@IS_EARLY_BETA_OR_EARLIER@","type":"bool","mirror":"always"}],"changes":["value"]},
+    {"commit":"575c551ee420f0acfc349ab3f876cd2c5d23615b","flag":"browser.urlbar.unifiedSearchButton.always","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"575c551ee420f0acfc349ab3f876cd2c5d23615b","flag":"browser.urlbar.usb.dynamic","source":"firefox-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"71a3fa7153b35d298da644c7a8bef16b6e8388f4","flag":"dom.forms.fieldset_disable_only_descendants.enabled","source":"static-prefs","action":"changed","before":[{"value":"@IS_EARLY_BETA_OR_EARLIER@","type":"bool","mirror":"always"}],"after":[{"value":"true","type":"bool","mirror":"always"}],"changes":["value"]},
+    {"commit":"d79841400427a559f3dbe8b4b9cc637080b55e32","flag":"browser.urlbar.weather.uiTreatment","source":"firefox-js","action":"added","after":[{"value":"0","type":"int","kind":"pref"}]}
+  ]
+}

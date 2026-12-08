@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2005-W21",
+  "commits": [
+    {"sha":"260deeb8be68bbaac786741c03f8b42bc23bbfda","date":"2005-05-26T20:58:56Z","subject":"fixes bug 295538 \"Bump app.extensions.version to 1.0+ for pre-1.1 releases\" r=mconnor,bsmedberg a=asa","bugs":[295538],"version":"1.0+","events":1}
+  ],
+  "events": [
+    {"commit":"260deeb8be68bbaac786741c03f8b42bc23bbfda","flag":"app.extensions.version","source":"firefox-js","action":"changed","before":[{"value":"\"1.0\"","type":"string","kind":"pref"}],"after":[{"value":"\"1.0+\"","type":"string","kind":"pref"}],"changes":["value"]}
+  ]
+}

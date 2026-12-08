@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2000-W30",
+  "commits": [
+    {"sha":"e554f1af434a4270a80f8aa9f3064794cf9fe56c","date":"2000-07-26T02:55:39Z","subject":"fix bugs 45096 and 42434, host wallet interview and samples on netcenter for commercial product","bugs":[],"events":1},
+    {"sha":"9924d6c53c106baf3b265c0505bd82f5daac944c","date":"2000-07-26T04:53:01Z","subject":"Fixing 40159, nasty infinite recursion on startup. r&a=beard","bugs":[],"events":12},
+    {"sha":"13d2d4a9e0a0cbeaefe7ed9fc14ad6b8dc157d50","date":"2000-07-27T00:47:23Z","subject":"bug 42678. Disabling JS in mailnews by default; it can be reactivated from prefs. Lots of people asked for this. a=brendan, r=rginda.","bugs":[42678],"events":1},
+    {"sha":"2f024d986d8e2bc51b8d4da070c11c6792501749","date":"2000-07-27T14:28:48Z","subject":"fix for bug 40084 - [CRASH] Crash in disk cache code, r/a=gagan","bugs":[40084],"events":1},
+    {"sha":"23ee9cd1b9ce978a57b8131b8131c18cb9334782","date":"2000-07-27T20:57:43Z","subject":"changing milestone from M17 to M18 for useragent and about page.","bugs":[],"events":1},
+    {"sha":"60599af5ceac0ecb5ffdfaee2b904128b520cbd4","date":"2000-07-28T23:18:12Z","subject":"44439: Support headers (3 modes), <dd>/<dt>, <q>, <code>, <th>.","bugs":[],"events":2},
+    {"sha":"5cb4b10aaa86bae963fbb18d33225cd6e2e86492","date":"2000-07-29T02:30:30Z","subject":"fix for bug 40084, [CRASH] Crash in disk cache code, backed out changes made on 7/27, put new fix","bugs":[40084],"events":1}
+  ],
+  "events": [
+    {"commit":"e554f1af434a4270a80f8aa9f3064794cf9fe56c","flag":"wallet.Samples","source":"all-js","action":"added","after":[{"value":"\"chrome://navigator/locale/navigator.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"9924d6c53c106baf3b265c0505bd82f5daac944c","flag":"capability.policy.default.barprop.visible.write","source":"all-js","action":"added","after":[{"value":"\"UniversalBrowserWrite\"","type":"string","kind":"pref"}]},
+    {"commit":"9924d6c53c106baf3b265c0505bd82f5daac944c","flag":"capability.policy.default.history.current.read","source":"all-js","action":"added","after":[{"value":"\"UniversalBrowserRead\"","type":"string","kind":"pref"}]},
+    {"commit":"9924d6c53c106baf3b265c0505bd82f5daac944c","flag":"capability.policy.default.history.next.read","source":"all-js","action":"added","after":[{"value":"\"UniversalBrowserRead\"","type":"string","kind":"pref"}]},
+    {"commit":"9924d6c53c106baf3b265c0505bd82f5daac944c","flag":"capability.policy.default.history.previous.read","source":"all-js","action":"added","after":[{"value":"\"UniversalBrowserRead\"","type":"string","kind":"pref"}]},
+    {"commit":"9924d6c53c106baf3b265c0505bd82f5daac944c","flag":"capability.policy.default.navigator.preference.read","source":"all-js","action":"added","after":[{"value":"\"UniversalPreferencesRead\"","type":"string","kind":"pref"}]},
+    {"commit":"9924d6c53c106baf3b265c0505bd82f5daac944c","flag":"capability.policy.default.navigator.preference.write","source":"all-js","action":"added","after":[{"value":"\"UniversalPreferencesWrite\"","type":"string","kind":"pref"}]},
+    {"commit":"9924d6c53c106baf3b265c0505bd82f5daac944c","flag":"security.policy.default.barprop.visible.write","source":"all-js","action":"removed","before":[{"value":"\"UniversalBrowserWrite\"","type":"string","kind":"pref"}]},
+    {"commit":"9924d6c53c106baf3b265c0505bd82f5daac944c","flag":"security.policy.default.history.current.read","source":"all-js","action":"removed","before":[{"value":"\"UniversalBrowserRead\"","type":"string","kind":"pref"}]},
+    {"commit":"9924d6c53c106baf3b265c0505bd82f5daac944c","flag":"security.policy.default.history.next.read","source":"all-js","action":"removed","before":[{"value":"\"UniversalBrowserRead\"","type":"string","kind":"pref"}]},
+    {"commit":"9924d6c53c106baf3b265c0505bd82f5daac944c","flag":"security.policy.default.history.previous.read","source":"all-js","action":"removed","before":[{"value":"\"UniversalBrowserRead\"","type":"string","kind":"pref"}]},
+    {"commit":"9924d6c53c106baf3b265c0505bd82f5daac944c","flag":"security.policy.default.navigator.preference.read","source":"all-js","action":"removed","before":[{"value":"\"UniversalPreferencesRead\"","type":"string","kind":"pref"}]},
+    {"commit":"9924d6c53c106baf3b265c0505bd82f5daac944c","flag":"security.policy.default.navigator.preference.write","source":"all-js","action":"removed","before":[{"value":"\"UniversalPreferencesWrite\"","type":"string","kind":"pref"}]},
+    {"commit":"13d2d4a9e0a0cbeaefe7ed9fc14ad6b8dc157d50","flag":"javascript.allow.mailnews","source":"all-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"2f024d986d8e2bc51b8d4da070c11c6792501749","flag":"browser.cache.num.accessed.limit","source":"all-js","action":"added","after":[{"value":"100","type":"int","kind":"pref"}]},
+    {"commit":"23ee9cd1b9ce978a57b8131b8131c18cb9334782","flag":"general.useragent.misc","source":"all-js","action":"changed","before":[{"value":"\"m17\"","type":"string","kind":"pref"}],"after":[{"value":"\"m18\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"60599af5ceac0ecb5ffdfaee2b904128b520cbd4","flag":"converter.html2txt.header_strategy","source":"all-js","action":"added","after":[{"value":"1","type":"int","kind":"pref"}]},
+    {"commit":"60599af5ceac0ecb5ffdfaee2b904128b520cbd4","flag":"converter.html2txt.structs","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"5cb4b10aaa86bae963fbb18d33225cd6e2e86492","flag":"browser.cache.num.accessed.limit","source":"all-js","action":"removed","before":[{"value":"100","type":"int","kind":"pref"}]}
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2004-W18",
+  "commits": [
+    {"sha":"7e4880826fff5fcb11e190b9dcd75d7bf8651621","date":"2004-04-26T22:50:13Z","subject":"update the google urls to correctly attribute search source","bugs":[],"version":"0.8.0+","events":1},
+    {"sha":"16de03b457cfc6537fe15d310b7fed5cc53f4f30","date":"2004-04-29T07:01:50Z","subject":"Bug 241646 Shift+Mousewheel (scrollwheel) behavior backwards, unintuitive not correctable with configuration","bugs":[241646],"version":"0.8.0+","events":7},
+    {"sha":"895399a2679dec6776df8b4e8cbe40cba3cc52aa","date":"2004-04-29T21:10:05Z","subject":"Backing out content-location support.  See bug 238654 and dependencies/dups for","bugs":[238654],"version":"0.8.0+","backout":true,"events":1},
+    {"sha":"9e02812e073be140fc82be89eff711c86fd0e1e1","date":"2004-04-30T01:45:11Z","subject":"make update checking web service localizable","bugs":[],"version":"0.8.0+","events":1}
+  ],
+  "events": [
+    {"commit":"7e4880826fff5fcb11e190b9dcd75d7bf8651621","flag":"keyword.URL","source":"firefox-js","action":"changed","before":[{"value":"\"http://www.google.com/search?btnI=I%27m+Feeling+Lucky&ie=UTF-8&oe=UTF-8&q=\"","type":"string","kind":"pref"}],"after":[{"value":"\"http://www.google.com/search?btnI=I%27m+Feeling+Lucky&ie=UTF-8&oe=UTF-8&sourceid=mozilla-search&q=\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"16de03b457cfc6537fe15d310b7fed5cc53f4f30","flag":"mousewheel.horizscroll.withcontrolkey.action","source":"all-js","action":"changed","before":[{"value":"0","type":"int","kind":"pref"}],"after":[{"value":"2","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"16de03b457cfc6537fe15d310b7fed5cc53f4f30","flag":"mousewheel.horizscroll.withcontrolkey.numlines","source":"all-js","action":"changed","before":[{"value":"1","type":"int","kind":"pref"}],"after":[{"value":"-1","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"16de03b457cfc6537fe15d310b7fed5cc53f4f30","flag":"mousewheel.horizscroll.withcontrolkey.sysnumlines","source":"all-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"16de03b457cfc6537fe15d310b7fed5cc53f4f30","flag":"mousewheel.horizscroll.withnokey.sysnumlines","source":"all-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"16de03b457cfc6537fe15d310b7fed5cc53f4f30","flag":"mousewheel.horizscroll.withshiftkey.action","source":"all-js","action":"changed","before":[{"value":"0","type":"int","kind":"pref"}],"after":[{"value":"2","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"16de03b457cfc6537fe15d310b7fed5cc53f4f30","flag":"mousewheel.horizscroll.withshiftkey.numlines","source":"all-js","action":"changed","before":[{"value":"1","type":"int","kind":"pref"}],"after":[{"value":"-1","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"16de03b457cfc6537fe15d310b7fed5cc53f4f30","flag":"mousewheel.withshiftkey.sysnumlines","source":"all-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"895399a2679dec6776df8b4e8cbe40cba3cc52aa","flag":"browser.content-location.bogus-servers","source":"all-js","action":"removed","before":[{"value":"\"Microsoft-IIS/4.0,Microsoft-IIS/5.0,Microsoft-IIS/6.0,Oracle9iAS/9.0.2,Oracle9iAS (1.0.2.2.1)\"","type":"string","kind":"pref"}]},
+    {"commit":"9e02812e073be140fc82be89eff711c86fd0e1e1","flag":"update.extensions.wsdl","source":"firefox-js","action":"added","after":[{"value":"\"chrome://mozapps/locale/extensions/extensions.properties\"","type":"string","kind":"pref"}]}
+  ]
+}

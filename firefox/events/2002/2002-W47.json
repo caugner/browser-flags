@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2002-W47",
+  "commits": [
+    {"sha":"e88e9e0e3f2c739125bfba8092a50284a9aee52a","date":"2002-11-18T07:13:24Z","subject":"fixes bug 176626 \"Mozilla sends text/css in Accept: header for non-style","bugs":[176626],"events":1},
+    {"sha":"3199305f608eebfc6f4177b2a1bca966370cb32c","date":"2002-11-20T20:51:12Z","subject":"fixes bug 181046 \"trim unnecessary bytes from standard request headers.\"","bugs":[181046],"events":1}
+  ],
+  "events": [
+    {"commit":"e88e9e0e3f2c739125bfba8092a50284a9aee52a","flag":"network.http.accept.default","source":"all-js","action":"changed","before":[{"value":"\"text/xml,application/xml,application/xhtml+xml,text/html;q=0.9,text/plain;q=0.8,video/x-mng,image/png,image/jpeg,image/gif;q=0.2,text/css,*/*;q=0.1\"","type":"string","kind":"pref"}],"after":[{"value":"\"text/xml,application/xml,application/xhtml+xml,text/html;q=0.9,text/plain;q=0.8,video/x-mng,image/png,image/jpeg,image/gif;q=0.2,*/*;q=0.1\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"3199305f608eebfc6f4177b2a1bca966370cb32c","flag":"network.http.accept-encoding","source":"all-js","action":"changed","before":[{"value":"\"gzip, deflate, compress;q=0.9\"","type":"string","kind":"pref"}],"after":[{"value":"\"gzip,deflate,compress;q=0.9\"","type":"string","kind":"pref"}],"changes":["value"]}
+  ]
+}

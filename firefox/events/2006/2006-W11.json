@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2006-W11",
+  "commits": [
+    {"sha":"40d262af4cf0bfcea9ca6a3c97be5f4288bd935f","date":"2006-03-17T07:16:00Z","subject":"Bug 317107: new search service, r=mconnor, sr=ben","bugs":[317107],"version":"1.6a1","events":3}
+  ],
+  "events": [
+    {"commit":"40d262af4cf0bfcea9ca6a3c97be5f4288bd935f","flag":"browser.search.basic.min_ver","source":"firefox-js","action":"removed","before":[{"value":"\"0.0\"","type":"string","kind":"pref"}]},
+    {"commit":"40d262af4cf0bfcea9ca6a3c97be5f4288bd935f","flag":"browser.search.defaulturl","source":"firefox-js","action":"removed","before":[{"value":"\"chrome://browser-region/locale/region.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"40d262af4cf0bfcea9ca6a3c97be5f4288bd935f","flag":"browser.search.log","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

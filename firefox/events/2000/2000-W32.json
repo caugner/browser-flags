@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2000-W32",
+  "commits": [
+    {"sha":"9b094923ae3fd8e197e36a49287fe1f0824227a9","date":"2000-08-08T22:45:36Z","subject":"Fix for bug #28104. r=nhotta, a=ftang.","bugs":[28104],"events":1},
+    {"sha":"5e90b36aec119ac7f62cc29e994f8ceae7147304","date":"2000-08-09T05:31:28Z","subject":"Turning on new DOM Level 2 behavior by default. (bug 48161). a=[email], r=[email].","bugs":[48161],"events":1}
+  ],
+  "events": [
+    {"commit":"9b094923ae3fd8e197e36a49287fe1f0824227a9","flag":"intl.charsetmenu.browser.cache.size","source":"all-js","action":"added","after":[{"value":"5","type":"int","kind":"pref"}]},
+    {"commit":"5e90b36aec119ac7f62cc29e994f8ceae7147304","flag":"temp.DOMLevel2update.enabled","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

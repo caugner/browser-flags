@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2004-W13",
+  "commits": [
+    {"sha":"403602ff24101e27589b7bd02635c2cf50dd24c3","date":"2004-03-25T22:27:29Z","subject":"Fixing bug 86028. Only allow getting these functions across domains, not setting them. r=[email], sr=[email], a=[email]","bugs":[86028],"version":"0.8.0+","events":22},
+    {"sha":"18d7eab4f8177ba40f14386eff74e37594cd2ceb","date":"2004-03-26T12:28:38Z","subject":"bug 129726 : add a pref. entry for always sending URLs in UTF-8 (r=darin, sr=bzbarsky, a=asa)","bugs":[129726],"version":"0.8.0+","events":1}
+  ],
+  "events": [
+    {"commit":"403602ff24101e27589b7bd02635c2cf50dd24c3","flag":"capability.policy.default.DOMException.toString","source":"all-js","action":"removed","before":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"403602ff24101e27589b7bd02635c2cf50dd24c3","flag":"capability.policy.default.DOMException.toString.get","source":"all-js","action":"added","after":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"403602ff24101e27589b7bd02635c2cf50dd24c3","flag":"capability.policy.default.HTMLDocument.close","source":"all-js","action":"removed","before":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"403602ff24101e27589b7bd02635c2cf50dd24c3","flag":"capability.policy.default.HTMLDocument.close.get","source":"all-js","action":"added","after":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"403602ff24101e27589b7bd02635c2cf50dd24c3","flag":"capability.policy.default.HTMLDocument.open","source":"all-js","action":"removed","before":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"403602ff24101e27589b7bd02635c2cf50dd24c3","flag":"capability.policy.default.HTMLDocument.open.get","source":"all-js","action":"added","after":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"403602ff24101e27589b7bd02635c2cf50dd24c3","flag":"capability.policy.default.History.back","source":"all-js","action":"removed","before":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"403602ff24101e27589b7bd02635c2cf50dd24c3","flag":"capability.policy.default.History.back.get","source":"all-js","action":"added","after":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"403602ff24101e27589b7bd02635c2cf50dd24c3","flag":"capability.policy.default.History.forward","source":"all-js","action":"removed","before":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"403602ff24101e27589b7bd02635c2cf50dd24c3","flag":"capability.policy.default.History.forward.get","source":"all-js","action":"added","after":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"403602ff24101e27589b7bd02635c2cf50dd24c3","flag":"capability.policy.default.History.go","source":"all-js","action":"removed","before":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"403602ff24101e27589b7bd02635c2cf50dd24c3","flag":"capability.policy.default.History.go.get","source":"all-js","action":"added","after":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"403602ff24101e27589b7bd02635c2cf50dd24c3","flag":"capability.policy.default.Location.reload","source":"all-js","action":"removed","before":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"403602ff24101e27589b7bd02635c2cf50dd24c3","flag":"capability.policy.default.Location.reload.get","source":"all-js","action":"added","after":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"403602ff24101e27589b7bd02635c2cf50dd24c3","flag":"capability.policy.default.Location.replace","source":"all-js","action":"removed","before":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"403602ff24101e27589b7bd02635c2cf50dd24c3","flag":"capability.policy.default.Location.replace.get","source":"all-js","action":"added","after":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"403602ff24101e27589b7bd02635c2cf50dd24c3","flag":"capability.policy.default.Window.blur","source":"all-js","action":"removed","before":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"403602ff24101e27589b7bd02635c2cf50dd24c3","flag":"capability.policy.default.Window.blur.get","source":"all-js","action":"added","after":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"403602ff24101e27589b7bd02635c2cf50dd24c3","flag":"capability.policy.default.Window.close","source":"all-js","action":"removed","before":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"403602ff24101e27589b7bd02635c2cf50dd24c3","flag":"capability.policy.default.Window.close.get","source":"all-js","action":"added","after":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"403602ff24101e27589b7bd02635c2cf50dd24c3","flag":"capability.policy.default.Window.focus","source":"all-js","action":"removed","before":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"403602ff24101e27589b7bd02635c2cf50dd24c3","flag":"capability.policy.default.Window.focus.get","source":"all-js","action":"added","after":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"18d7eab4f8177ba40f14386eff74e37594cd2ceb","flag":"network.standard-url.encode-utf8","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

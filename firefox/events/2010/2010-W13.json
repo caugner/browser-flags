@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2010-W13",
+  "commits": [
+    {"sha":"f34b9ecb167e0eea1e2a71d03f1b516a7d76afed","date":"2010-03-30T17:56:06Z","subject":"Bug 538700 - Add preferences to control form fill assistant behavior [r=mark.finkle]","bugs":[538700],"events":3},
+    {"sha":"03eb2a7579f8eb3e7b35b05beaf7780a187c5296","date":"2010-04-01T02:50:06Z","subject":"Bug 556087 - reftests fail when scrollbar shows up [r=vingtetun]","bugs":[556087],"events":1},
+    {"sha":"af303a543672fd3c62e4bfd402451d41b539f102","date":"2010-04-01T20:13:07Z","subject":"Bug 549094 - Change the value of editor.singleLine.pasteNewlines to match the Firefox value across all Gecko based applications; r=bzbarsky","bugs":[549094],"version":"3.7a4pre","events":2}
+  ],
+  "events": [
+    {"commit":"f34b9ecb167e0eea1e2a71d03f1b516a7d76afed","flag":"formhelper.autozoom","source":"xul-mobile-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"f34b9ecb167e0eea1e2a71d03f1b516a7d76afed","flag":"formhelper.enabled","source":"xul-mobile-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"f34b9ecb167e0eea1e2a71d03f1b516a7d76afed","flag":"formhelper.restore","source":"xul-mobile-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"03eb2a7579f8eb3e7b35b05beaf7780a187c5296","flag":"browser.ui.cursor","source":"xul-mobile-js","action":"removed","before":[{"when":"!(MOZ_PLATFORM_MAEMO) && !defined(WINCE)","value":"true","type":"bool","kind":"pref"},{"when":"!(MOZ_PLATFORM_MAEMO) && defined(WINCE)","value":"false","type":"bool","kind":"pref"},{"when":"MOZ_PLATFORM_MAEMO","value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"af303a543672fd3c62e4bfd402451d41b539f102","flag":"editor.singleLine.pasteNewlines","source":"all-js","action":"changed","before":[{"value":"1","type":"int","kind":"pref"},{"when":"!defined(XP_MACOSX) && defined(XP_UNIX)","value":"0","type":"int","kind":"pref"}],"after":[{"value":"2","type":"int","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"af303a543672fd3c62e4bfd402451d41b539f102","flag":"editor.singleLine.pasteNewlines","source":"firefox-js","action":"removed","before":[{"value":"2","type":"int","kind":"pref"}]}
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2000-W19",
+  "commits": [
+    {"sha":"565ce2796853efcea4ca2e40e3983ecb8719ecbb","date":"2000-05-09T22:34:28Z","subject":"Changed default order for Mail Compose Charset Menu. bug #25372","bugs":[25372],"events":1},
+    {"sha":"7bfea25e60b0330bcd3cda1ff4cfe62d33358627","date":"2000-05-09T23:28:18Z","subject":"pref for skin switching.","bugs":[],"events":1},
+    {"sha":"86390e9bed2e607f104cb8edf01ade5ca91527fb","date":"2000-05-11T03:01:36Z","subject":"THROW THE SWITCH.  woo hoo.","bugs":[],"events":1},
+    {"sha":"53537a212fc767c55b1c16799be980de5e335c68","date":"2000-05-11T05:19:21Z","subject":"no longer a pref, it is hard coded to be on and set to modern.","bugs":[],"events":1},
+    {"sha":"f7624f8e200354b509e643fb0573bbc3b480c274","date":"2000-05-14T03:00:30Z","subject":"fix 38785 (throbber url is invalid url)","bugs":[],"events":1},
+    {"sha":"ec4deefb464f53870d5825a2d6b16501e415e46d","date":"2000-05-14T10:12:08Z","subject":"Set \"browser.search.mode\" initial value to zero.","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"565ce2796853efcea4ca2e40e3983ecb8719ecbb","flag":"intl.charsetmenu.mailedit","source":"all-js","action":"changed","before":[{"value":"\"iso-8859-1, iso-8859-2, iso-8859-3, iso-8859-4, iso-8859-9, iso-8859-10, iso-8859-14, iso-8859-15, iso-2022-jp, big5, gb2312, euc-kr, utf-8, koi8-r, windows-1251, koi8-u, iso-8859-7, viscii, tis-620, armscii-8\"","type":"string","kind":"pref"}],"after":[{"value":"\"iso-8859-1, iso-8859-15, armscii-8, iso-8859-4, iso-8859-14, iso-8859-2, gb2312, big5, koi8-r, windows-1251, koi8-u, iso-8859-7, iso-2022-jp, euc-kr, iso-8859-10, iso-8859-3, tis-620, iso-8859-9, utf-8, viscii\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"7bfea25e60b0330bcd3cda1ff4cfe62d33358627","flag":"skins.enable.switching","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"86390e9bed2e607f104cb8edf01ade5ca91527fb","flag":"skins.enable.switching","source":"all-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"53537a212fc767c55b1c16799be980de5e335c68","flag":"skins.enable.switching","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"f7624f8e200354b509e643fb0573bbc3b480c274","flag":"browser.throbber.url","source":"all-js","action":"changed","before":[{"value":"\"http://www.mozilla.org\"","type":"string","kind":"pref"}],"after":[{"value":"\"http://www.mozilla.org/\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"ec4deefb464f53870d5825a2d6b16501e415e46d","flag":"browser.search.mode","source":"all-js","action":"added","after":[{"value":"0","type":"int","kind":"pref"}]}
+  ]
+}

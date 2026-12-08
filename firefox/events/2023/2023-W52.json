@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2023-W52",
+  "commits": [
+    {"sha":"4a7d5fe2a0e7fc6c6be7fff7ca22488b6801ba5d","date":"2023-12-25T01:59:14Z","subject":"Bug 1847659 - Use the new MimeType parser to parse content-types for response headers; r=kershaw,necko-reviewers","bugs":[1847659],"revision":"D195692","version":"123.0a1","events":1},
+    {"sha":"10db555aee67949f5ab6af9b5bea9d04dca6d922","date":"2023-12-27T21:49:35Z","subject":"Bug 1867144 - Part 3: Add Nimbus feature to allow rollback to C++ do-task implementation. r=nalexander,mhughes","bugs":[1867144],"revision":"D197032","version":"123.0a1","events":1}
+  ],
+  "events": [
+    {"commit":"4a7d5fe2a0e7fc6c6be7fff7ca22488b6801ba5d","flag":"network.standard_content_type_parsing.response_headers","source":"static-prefs","action":"added","after":[{"value":"true","type":"RelaxedAtomicBool","mirror":"always"}]},
+    {"commit":"10db555aee67949f5ab6af9b5bea9d04dca6d922","flag":"defaultAgent.cppFallback.enabled","source":"backgroundtasks-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

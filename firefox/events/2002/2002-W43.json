@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2002-W43",
+  "commits": [
+    {"sha":"aeae6328ac472c90581dc845ae2487690cef843c","date":"2002-10-22T19:10:34Z","subject":"Enable marquee.","bugs":[],"events":1},
+    {"sha":"59fd4ff9a3ddfd1ab7b71307fad869a10554f1e9","date":"2002-10-27T23:19:06Z","subject":"Up the version to 0.4","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"aeae6328ac472c90581dc845ae2487690cef843c","flag":"browser.display.enable_marquee","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"59fd4ff9a3ddfd1ab7b71307fad869a10554f1e9","flag":"general.useragent.vendorSub","source":"firefox-js","action":"changed","before":[{"value":"\"0.3\"","type":"string","kind":"pref"}],"after":[{"value":"\"0.4\"","type":"string","kind":"pref"}],"changes":["value"]}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2000-W18",
+  "commits": [
+    {"sha":"f6ddefcd77b07211779731212680dfca931bc2ce","date":"2000-05-04T21:31:14Z","subject":"Added an option to use charset code point as collation key controlled by a pref, bug 18338.","bugs":[18338],"events":1},
+    {"sha":"1a9c6dcac42caa81d597828d36219ff52b7e825e","date":"2000-05-07T06:54:27Z","subject":"Set initial/default search category.","bugs":[],"events":1},
+    {"sha":"20607d660c9169d33654c25be1709244c867e16d","date":"2000-05-07T22:47:35Z","subject":"allow for storing both encrypted and obscurred values","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"f6ddefcd77b07211779731212680dfca931bc2ce","flag":"intl.collationKeyAsCodePoint","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"1a9c6dcac42caa81d597828d36219ff52b7e825e","flag":"browser.search.last_search_category","source":"all-js","action":"added","after":[{"value":"\"NC:SearchCategory?category=urn:search:category:1\"","type":"string","kind":"pref"}]},
+    {"commit":"20607d660c9169d33654c25be1709244c867e16d","flag":"wallet.crypto","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

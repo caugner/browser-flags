@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2005-W11",
+  "commits": [
+    {"sha":"49e2982d5a830e9e9c7b59139f2913c2681c1ff2","date":"2005-03-16T21:57:10Z","subject":"#285849","bugs":[],"version":"1.0+","events":1}
+  ],
+  "events": [
+    {"commit":"49e2982d5a830e9e9c7b59139f2913c2681c1ff2","flag":"browser.display.screen_resolution","source":"firefox-js","action":"changed","before":[{"value":"96","type":"int","kind":"pref"}],"after":[{"when":"!defined(XP_OS2)","value":"96","type":"int","kind":"pref"}],"changes":["condition"]}
+  ]
+}

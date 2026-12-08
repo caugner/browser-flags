@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2004-W25",
+  "commits": [
+    {"sha":"7a1a6c162073577bcce9756a7c5c7be63ebdcf46","date":"2004-06-17T21:23:51Z","subject":"Bug 239929 - Porting semi-single-profile from the aviary1.0 branch to the trunk. This is using the argv-restart method right now (a child process). This will be changing to an xpcom-restart process soon. Code by me, Ben Goodger, Darin, Scott M., M. Kaply, and others. xpfe/appshell code r=danm sr=bre","bugs":[239929,244106],"version":"0.8.0+","events":2}
+  ],
+  "events": [
+    {"commit":"7a1a6c162073577bcce9756a7c5c7be63ebdcf46","flag":"app.build_id","source":"firefox-js","action":"added","after":[{"value":"__BUILD_ID__","type":"expr","kind":"pref"}]},
+    {"commit":"7a1a6c162073577bcce9756a7c5c7be63ebdcf46","flag":"update.app.updatesAvailable","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

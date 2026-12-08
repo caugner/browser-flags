@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2007-W49",
+  "commits": [
+    {"sha":"bd68920480e782b8c4ead5ce60469a5e15a54568","date":"2007-12-03T06:35:47Z","subject":"Bug 397828: Make window.document and document.open no longer be allAccess","bugs":[397828],"version":"3.0b2pre","events":2},
+    {"sha":"e57fb5f6ed28d0068cd05ce5ed2b719e406a0804","date":"2007-12-04T08:31:07Z","subject":"fix for bug #405231:  create the \"Smart Bookmarks\" folder and queries for existing profiles fix for bug #399477:  determine better wording for \"Places\" folder and pre-defined queries r=dietrich, a=blocking-firefox3+","bugs":[405231,399477],"version":"3.0b2pre","events":2},
+    {"sha":"4b8f2331c5ee6f0156dabb27b6e9596a77b1cf7f","date":"2007-12-04T18:34:44Z","subject":"Bug 398914  Creating an additional bookmark with \"Add a keyword for this search\" overwrites the POST_DATA of existing bookmark(s) with the same location (r=sspitzer)","bugs":[398914],"version":"3.0b2pre","events":1},
+    {"sha":"8c07fc7c0777290ce89281b3f95d733df74eac01","date":"2007-12-04T19:44:46Z","subject":"Backing out bug 398914","bugs":[398914],"version":"3.0b2pre","backout":true,"events":1},
+    {"sha":"8abca0966496f0e8818b4459600eda40581acac9","date":"2007-12-05T01:56:55Z","subject":"Bug 398914  Creating an additional bookmark with \"Add a keyword for this search\" overwrites the POST_DATA of existing bookmark(s) with the same location (r=sspitzer)","bugs":[398914],"version":"3.0b2pre","events":1},
+    {"sha":"1c0974c97307138a538cc553ee5e2d2b0cce254c","date":"2007-12-05T03:58:09Z","subject":"Bug 400938 - make MathML work with Unicode fonts r=pavlov, sr=roc (on code)","bugs":[400938],"version":"3.0b2pre","events":1},
+    {"sha":"dfccbc006fa33f0a447d4e5b656dc64fe4069b9b","date":"2007-12-05T07:40:49Z","subject":"Bug 402880  figure out pref UI for history expiration / limiting visits (r=sspitzer)","bugs":[402880],"version":"3.0b2pre","events":3},
+    {"sha":"92c2243c0bb7e9021a37bb417e38e19b91e68c09","date":"2007-12-05T08:01:13Z","subject":"Backing out bug 402880","bugs":[402880],"version":"3.0b2pre","backout":true,"events":3},
+    {"sha":"7c529824bd877cf2e25b6e0e1444bf88870d0cee","date":"2007-12-05T08:30:07Z","subject":"Bug 402880  figure out pref UI for history expiration / limiting visits (r=sspitzer, take 2)","bugs":[402880],"version":"3.0b2pre","events":3},
+    {"sha":"7f227616640485fc4dde46ed281bf1f68be3fd97","date":"2007-12-05T21:16:33Z","subject":"Bug 396316 - update format of stored login manager entries. r=gavin, blocking-ff3+","bugs":[396316],"version":"3.0b2pre","events":1}
+  ],
+  "events": [
+    {"commit":"bd68920480e782b8c4ead5ce60469a5e15a54568","flag":"capability.policy.default.HTMLDocument.open.get","source":"all-js","action":"removed","before":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"bd68920480e782b8c4ead5ce60469a5e15a54568","flag":"capability.policy.default.Window.document.get","source":"all-js","action":"removed","before":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"e57fb5f6ed28d0068cd05ce5ed2b719e406a0804","flag":"browser.places.createdDefaultQueries","source":"firefox-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"e57fb5f6ed28d0068cd05ce5ed2b719e406a0804","flag":"browser.places.createdSmartBookmarks","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"4b8f2331c5ee6f0156dabb27b6e9596a77b1cf7f","flag":"browser.places.migratePostDataAnnotations","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"8c07fc7c0777290ce89281b3f95d733df74eac01","flag":"browser.places.migratePostDataAnnotations","source":"firefox-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"8abca0966496f0e8818b4459600eda40581acac9","flag":"browser.places.migratePostDataAnnotations","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"1c0974c97307138a538cc553ee5e2d2b0cce254c","flag":"font.mathfont-family","source":"all-js","action":"added","after":[{"value":"\"STIXNonUnicode, STIXSize1, STIXGeneral, Cambria Math, Standard Symbols L, DejaVu Sans\"","type":"string","kind":"pref"},{"when":"defined(XP_MACOSX)","value":"\"STIXNonUnicode, STIXSize1, STIXGeneral, Cambria Math, Symbol, DejaVu Sans\"","type":"string","kind":"pref"}]},
+    {"commit":"dfccbc006fa33f0a447d4e5b656dc64fe4069b9b","flag":"browser.history_expire_days_min","source":"firefox-js","action":"added","after":[{"value":"90","type":"int","kind":"pref"}]},
+    {"commit":"dfccbc006fa33f0a447d4e5b656dc64fe4069b9b","flag":"browser.history_expire_sites","source":"firefox-js","action":"added","after":[{"value":"40000","type":"int","kind":"pref"}]},
+    {"commit":"dfccbc006fa33f0a447d4e5b656dc64fe4069b9b","flag":"browser.history_expire_visits","source":"firefox-js","action":"removed","before":[{"value":"20000","type":"int","kind":"pref"}]},
+    {"commit":"92c2243c0bb7e9021a37bb417e38e19b91e68c09","flag":"browser.history_expire_days_min","source":"firefox-js","action":"removed","before":[{"value":"90","type":"int","kind":"pref"}]},
+    {"commit":"92c2243c0bb7e9021a37bb417e38e19b91e68c09","flag":"browser.history_expire_sites","source":"firefox-js","action":"removed","before":[{"value":"40000","type":"int","kind":"pref"}]},
+    {"commit":"92c2243c0bb7e9021a37bb417e38e19b91e68c09","flag":"browser.history_expire_visits","source":"firefox-js","action":"added","after":[{"value":"20000","type":"int","kind":"pref"}]},
+    {"commit":"7c529824bd877cf2e25b6e0e1444bf88870d0cee","flag":"browser.history_expire_days_min","source":"firefox-js","action":"added","after":[{"value":"90","type":"int","kind":"pref"}]},
+    {"commit":"7c529824bd877cf2e25b6e0e1444bf88870d0cee","flag":"browser.history_expire_sites","source":"firefox-js","action":"added","after":[{"value":"40000","type":"int","kind":"pref"}]},
+    {"commit":"7c529824bd877cf2e25b6e0e1444bf88870d0cee","flag":"browser.history_expire_visits","source":"firefox-js","action":"removed","before":[{"value":"20000","type":"int","kind":"pref"}]},
+    {"commit":"7f227616640485fc4dde46ed281bf1f68be3fd97","flag":"signon.SignonFileName3","source":"all-js","action":"added","after":[{"value":"\"signons3.txt\"","type":"string","kind":"pref"}]}
+  ]
+}

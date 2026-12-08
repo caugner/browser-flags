@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "1998-W28",
+  "commits": [
+    {"sha":"cd46f30851940332da590af1a300c243fce177c3","date":"1998-07-09T04:59:31Z","subject":"Prefs for full circle crash-reporting (5.0). r=donm","bugs":[],"events":2}
+  ],
+  "events": [
+    {"commit":"cd46f30851940332da590af1a300c243fce177c3","flag":"general.fullcircle_collect_ns_data","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"cd46f30851940332da590af1a300c243fce177c3","flag":"general.fullcircle_enable","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2003-W49",
+  "commits": [
+    {"sha":"2dd01113a20fb2cf2695b7e0b2550a8cbcb2eeb2","date":"2003-12-01T01:54:41Z","subject":"Add the shortcut key to the download menuitem","bugs":[],"events":1},
+    {"sha":"bb63c29896058e9189ad90037e5d538e6c57252b","date":"2003-12-01T03:48:13Z","subject":"Add some prefs.","bugs":[],"events":2}
+  ],
+  "events": [
+    {"commit":"2dd01113a20fb2cf2695b7e0b2550a8cbcb2eeb2","flag":"browser.download.manager.useWindow","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"bb63c29896058e9189ad90037e5d538e6c57252b","flag":"browser.download.manager.showAlertInterval","source":"firefox-js","action":"added","after":[{"value":"2000","type":"int","kind":"pref"}]},
+    {"commit":"bb63c29896058e9189ad90037e5d538e6c57252b","flag":"browser.download.manager.showAlertOnComplete","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

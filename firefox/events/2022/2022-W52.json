@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2022-W52",
+  "commits": [
+    {"sha":"43cd003e3e083ec8f74eafc3bca2512e355a7c35","date":"2022-12-26T04:22:19Z","subject":"Bug 1807515 - Enable video overlay of software decoded video until early beta on Windows r=gfx-reviewers,lsalzman","bugs":[1807515],"revision":"D165512","version":"110.0a1","events":1},
+    {"sha":"759a70423d94ede063cdbc4d83b136321fcaa68d","date":"2022-12-28T09:58:53Z","subject":"Bug 1521631 - Implement overflow: overlay as an alias on auto, and enable on Nightly. r=boris","bugs":[1521631],"revision":"D165058","version":"110.0a1","events":1},
+    {"sha":"34ed482ffcb7e05d8f4c261d9d442cdf68e44186","date":"2022-12-28T20:12:25Z","subject":"Bug 1532644 - Implement the initial version of the Javascript Validator for ORB r=farre,smaug","bugs":[1532644],"revision":"D163283","version":"110.0a1","events":1},
+    {"sha":"48d24d15f80f65f8323921a89b09a8f90a2ec087","date":"2022-12-29T00:36:49Z","subject":"Backed out 4 changesets (bug 1532644) for causing wpt failures in /fetch/api/abort/general.any.serviceworker.html CLOSED TREE","bugs":[1532644],"version":"110.0a1","backout":true,"events":1}
+  ],
+  "events": [
+    {"commit":"43cd003e3e083ec8f74eafc3bca2512e355a7c35","flag":"gfx.webrender.dcomp-video-sw-overlay-win","source":"static-prefs","action":"changed","before":[{"when":"defined(XP_WIN)","value":"@IS_NIGHTLY_BUILD@","type":"bool","mirror":"once"}],"after":[{"when":"defined(XP_WIN)","value":"@IS_EARLY_BETA_OR_EARLIER@","type":"bool","mirror":"once"}],"changes":["value"]},
+    {"commit":"759a70423d94ede063cdbc4d83b136321fcaa68d","flag":"layout.css.overflow-overlay.enabled","source":"static-prefs","action":"added","after":[{"value":"@IS_NIGHTLY_BUILD@","type":"RelaxedAtomicBool","mirror":"always","meta":{"rust":"true"}}]},
+    {"commit":"34ed482ffcb7e05d8f4c261d9d442cdf68e44186","flag":"browser.opaqueResponseBlocking.javascriptValidator","source":"static-prefs","action":"added","after":[{"value":"@IS_NIGHTLY_BUILD@","type":"bool","mirror":"always"}]},
+    {"commit":"48d24d15f80f65f8323921a89b09a8f90a2ec087","flag":"browser.opaqueResponseBlocking.javascriptValidator","source":"static-prefs","action":"removed","before":[{"value":"@IS_NIGHTLY_BUILD@","type":"bool","mirror":"always"}]}
+  ]
+}

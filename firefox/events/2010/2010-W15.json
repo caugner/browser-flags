@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2010-W15",
+  "commits": [
+    {"sha":"6ba3a134854edba5298d6092d4760462a1003fc4","date":"2010-04-12T14:58:38Z","subject":"Bug 557642 - An option should be added to disable auto-rotation [r=vingtetun]","bugs":[557642],"events":1},
+    {"sha":"5c89ee5ab10a6d902a5521144b5abe74279b5656","date":"2010-04-13T03:38:42Z","subject":"Bug 558877 - In portrait mode you can see more awesmebar results, so let's show more [r=vingtetun]","bugs":[558877],"events":1},
+    {"sha":"1347ac34f957637ac15f359d863fd0275834c0d2","date":"2010-04-16T10:52:06Z","subject":"Bug 551344 part 4 - Address more review comments from sicking in the C++ parts of the HTML5 parser. r=jonas.","bugs":[551344],"version":"3.7a5pre","events":5},
+    {"sha":"2530aac06085d14cc46b504e2432ff5737f99328","date":"2010-04-16T21:05:47Z","subject":"Bug 388195 - Remove gopher support. r=jduell,gavin sr=bz","bugs":[388195],"version":"3.7a6pre","events":3}
+  ],
+  "events": [
+    {"commit":"6ba3a134854edba5298d6092d4760462a1003fc4","flag":"toolkit.screen.lock","source":"xul-mobile-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"5c89ee5ab10a6d902a5521144b5abe74279b5656","flag":"browser.urlbar.maxRichResults","source":"xul-mobile-js","action":"changed","before":[{"value":"12","type":"int","kind":"pref"}],"after":[{"value":"24","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"1347ac34f957637ac15f359d863fd0275834c0d2","flag":"html5.flushtimer.continuedelay","source":"all-js","action":"removed","before":[{"value":"150","type":"int","kind":"pref"}]},
+    {"commit":"1347ac34f957637ac15f359d863fd0275834c0d2","flag":"html5.flushtimer.initialdelay","source":"all-js","action":"added","after":[{"value":"200","type":"int","kind":"pref"}]},
+    {"commit":"1347ac34f957637ac15f359d863fd0275834c0d2","flag":"html5.flushtimer.interval","source":"all-js","action":"removed","before":[{"value":"120","type":"int","kind":"pref"}]},
+    {"commit":"1347ac34f957637ac15f359d863fd0275834c0d2","flag":"html5.flushtimer.startdelay","source":"all-js","action":"removed","before":[{"value":"200","type":"int","kind":"pref"}]},
+    {"commit":"1347ac34f957637ac15f359d863fd0275834c0d2","flag":"html5.flushtimer.subsequentdelay","source":"all-js","action":"added","after":[{"value":"120","type":"int","kind":"pref"}]},
+    {"commit":"2530aac06085d14cc46b504e2432ff5737f99328","flag":"network.gopher.qos","source":"all-js","action":"removed","before":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"2530aac06085d14cc46b504e2432ff5737f99328","flag":"network.proxy.gopher","source":"all-js","action":"removed","before":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"2530aac06085d14cc46b504e2432ff5737f99328","flag":"network.proxy.gopher_port","source":"all-js","action":"removed","before":[{"value":"0","type":"int","kind":"pref"}]}
+  ]
+}

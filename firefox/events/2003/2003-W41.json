@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2003-W41",
+  "commits": [
+    {"sha":"89e6d9b47ed6a36d847c9299d3aa62d5ed0719df","date":"2003-10-07T07:04:10Z","subject":"fixing the two network.enableIDN prefs in all.js. r+sr=darin, b=221437","bugs":[221437],"events":1}
+  ],
+  "events": [
+    {"commit":"89e6d9b47ed6a36d847c9299d3aa62d5ed0719df","flag":"network.enableIDN","source":"all-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"},{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value","type","attrs","meta"]}
+  ]
+}

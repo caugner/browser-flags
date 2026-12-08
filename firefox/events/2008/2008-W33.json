@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2008-W33",
+  "commits": [
+    {"sha":"f5fbfb9cdf5b90213ef23a7b115e329a73498bd4","date":"2008-08-12T04:55:36Z","subject":"Bug 449681 – switch color_management pref from off/on bool to off/on/taggedonly int. r=vlad","bugs":[449681],"version":"3.1a2pre","events":2}
+  ],
+  "events": [
+    {"commit":"f5fbfb9cdf5b90213ef23a7b115e329a73498bd4","flag":"gfx.color_management.enabled","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"f5fbfb9cdf5b90213ef23a7b115e329a73498bd4","flag":"gfx.color_management.mode","source":"all-js","action":"added","after":[{"value":"0","type":"int","kind":"pref"}]}
+  ]
+}

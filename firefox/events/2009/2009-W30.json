@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2009-W30",
+  "commits": [
+    {"sha":"805dccddaf8685d98633d230aad7b6c8b72bf6af","date":"2009-07-21T04:25:59Z","subject":"Bug 465076 - Ctrl+Tab / All Tabs design revision (pref'd off). r=enn","bugs":[465076],"version":"3.6a1pre","events":2},
+    {"sha":"52917b2eb49715a0090c3c7ecc9b546bf9d932c0","date":"2009-07-22T00:05:01Z","subject":"Bug 500710: double clicking in the url bar should select all, r=vingtetun","bugs":[500710],"events":1},
+    {"sha":"a15a49179d79fed492b3d69f608ed3541278d72a","date":"2009-07-24T00:35:49Z","subject":"Bug 504953 - Clean up firefox branding in the build system. r=benjamin","bugs":[504953],"version":"3.6a1pre","events":10},
+    {"sha":"07aa9da2ac68c4397b4e6bdf9cff1cdd2a34e841","date":"2009-07-24T22:21:07Z","subject":"Allow out of process tabs and plugins to be disabled via prefs or environment variables, and disable them both by default so that unit tests go green.","bugs":[],"version":"3.6a1pre","events":2},
+    {"sha":"1fd655a90f2fda5ac5edd1e9c1e2bfca3995d742","date":"2009-07-25T20:05:03Z","subject":"Bug 370117 - form autocomplete should sort by frequency of use. r=dolske","bugs":[370117],"version":"3.6a1pre","events":4}
+  ],
+  "events": [
+    {"commit":"805dccddaf8685d98633d230aad7b6c8b72bf6af","flag":"browser.allTabs.previews","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"805dccddaf8685d98633d230aad7b6c8b72bf6af","flag":"browser.ctrlTab.previews","source":"firefox-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"52917b2eb49715a0090c3c7ecc9b546bf9d932c0","flag":"browser.urlbar.doubleClickSelectsAll","source":"xul-mobile-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"a15a49179d79fed492b3d69f608ed3541278d72a","flag":"app.releaseNotesURL","source":"branding-nightly-js","action":"added","after":[{"value":"\"http://www.mozilla.org/projects/%APP%/%VERSION%/releasenotes/\"","type":"string","kind":"pref"}]},
+    {"commit":"a15a49179d79fed492b3d69f608ed3541278d72a","flag":"app.update.download.backgroundInterval","source":"branding-nightly-js","action":"added","after":[{"value":"60","type":"int","kind":"pref"}]},
+    {"commit":"a15a49179d79fed492b3d69f608ed3541278d72a","flag":"app.update.interval","source":"branding-nightly-js","action":"added","after":[{"value":"28800","type":"int","kind":"pref"}]},
+    {"commit":"a15a49179d79fed492b3d69f608ed3541278d72a","flag":"app.update.url.details","source":"branding-nightly-js","action":"added","after":[{"value":"\"http://www.mozilla.org/projects/%APP%/\"","type":"string","kind":"pref"}]},
+    {"commit":"a15a49179d79fed492b3d69f608ed3541278d72a","flag":"app.update.url.manual","source":"branding-nightly-js","action":"added","after":[{"value":"\"http://www.mozilla.org/products/%APP%/\"","type":"string","kind":"pref"}]},
+    {"commit":"a15a49179d79fed492b3d69f608ed3541278d72a","flag":"browser.search.param.yahoo-f-CN","source":"branding-nightly-js","action":"added","after":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"a15a49179d79fed492b3d69f608ed3541278d72a","flag":"browser.search.param.yahoo-fr","source":"branding-nightly-js","action":"added","after":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"a15a49179d79fed492b3d69f608ed3541278d72a","flag":"browser.search.param.yahoo-fr-cjkt","source":"branding-nightly-js","action":"added","after":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"a15a49179d79fed492b3d69f608ed3541278d72a","flag":"startup.homepage_override_url","source":"branding-nightly-js","action":"added","after":[{"value":"\"http://www.mozilla.org/projects/%APP%/%VERSION%/whatsnew/\"","type":"string","kind":"pref"}]},
+    {"commit":"a15a49179d79fed492b3d69f608ed3541278d72a","flag":"startup.homepage_welcome_url","source":"branding-nightly-js","action":"added","after":[{"value":"\"http://www.mozilla.org/projects/%APP%/%VERSION%/firstrun/\"","type":"string","kind":"pref"}]},
+    {"commit":"07aa9da2ac68c4397b4e6bdf9cff1cdd2a34e841","flag":"dom.ipc.plugins.enabled","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"07aa9da2ac68c4397b4e6bdf9cff1cdd2a34e841","flag":"dom.ipc.tabs.enabled","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"1fd655a90f2fda5ac5edd1e9c1e2bfca3995d742","flag":"browser.formfill.agedWeight","source":"all-js","action":"added","after":[{"value":"2","type":"int","kind":"pref"}]},
+    {"commit":"1fd655a90f2fda5ac5edd1e9c1e2bfca3995d742","flag":"browser.formfill.bucketSize","source":"all-js","action":"added","after":[{"value":"5","type":"int","kind":"pref"}]},
+    {"commit":"1fd655a90f2fda5ac5edd1e9c1e2bfca3995d742","flag":"browser.formfill.maxTimeGroupings","source":"all-js","action":"added","after":[{"value":"25","type":"int","kind":"pref"}]},
+    {"commit":"1fd655a90f2fda5ac5edd1e9c1e2bfca3995d742","flag":"browser.formfill.timeGroupingSize","source":"all-js","action":"added","after":[{"value":"604800","type":"int","kind":"pref"}]}
+  ]
+}

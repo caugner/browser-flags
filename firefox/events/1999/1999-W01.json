@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "1999-W01",
+  "commits": [
+    {"sha":"09eeda7e4b6e4a9a3d6262d8c88f0e6ec3282495","date":"1999-01-09T01:18:11Z","subject":"Added SilentDownload Preferences.  Remove unused autoupdt.backgro*","bugs":[],"events":8}
+  ],
+  "events": [
+    {"commit":"09eeda7e4b6e4a9a3d6262d8c88f0e6ec3282495","flag":"autoupdate.background_download_byte_range","source":"all-js","action":"removed","before":[{"value":"3000","type":"int","kind":"pref"}]},
+    {"commit":"09eeda7e4b6e4a9a3d6262d8c88f0e6ec3282495","flag":"autoupdate.background_download_directory","source":"all-js","action":"removed","before":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"09eeda7e4b6e4a9a3d6262d8c88f0e6ec3282495","flag":"autoupdate.background_download_enabled","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"09eeda7e4b6e4a9a3d6262d8c88f0e6ec3282495","flag":"autoupdate.background_download_interval","source":"all-js","action":"removed","before":[{"value":"10000","type":"int","kind":"pref"}]},
+    {"commit":"09eeda7e4b6e4a9a3d6262d8c88f0e6ec3282495","flag":"silentdownload.directory","source":"all-js","action":"added","after":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"09eeda7e4b6e4a9a3d6262d8c88f0e6ec3282495","flag":"silentdownload.enabled","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"09eeda7e4b6e4a9a3d6262d8c88f0e6ec3282495","flag":"silentdownload.interval","source":"all-js","action":"added","after":[{"value":"10000","type":"int","kind":"pref"}]},
+    {"commit":"09eeda7e4b6e4a9a3d6262d8c88f0e6ec3282495","flag":"silentdownload.range","source":"all-js","action":"added","after":[{"value":"3000","type":"int","kind":"pref"}]}
+  ]
+}

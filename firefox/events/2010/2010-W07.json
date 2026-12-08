@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2010-W07",
+  "commits": [
+    {"sha":"c8cb0f001f6eca4ed50a1eddb7651ce951f8be7b","date":"2010-02-17T02:27:31Z","subject":"Bug 536857 - It's possible to insert more than one line into a single line input field but only last line is shown [r=mark.finkle]","bugs":[536857],"events":1},
+    {"sha":"fc33a85e6082af32a5f9f8ef5ea995d350a84531","date":"2010-02-17T04:42:13Z","subject":"bug 546554 - use %PRODUCT% and %PLATFORM_VERSION% instead of %APP_ID% and %GRE_MILESTONE% r=mfinkle,morgamic","bugs":[546554],"events":1},
+    {"sha":"6cd11dd35be25572c21876ba8759378bc4ef9c79","date":"2010-02-20T15:27:58Z","subject":"Bug 543802 - blacklist common Xt plugins on Linux (VLC and Acrobat) so they are in-process, until we implement OOPP for Xt plugins, r=karlt","bugs":[543802],"version":"3.7a2pre","events":2}
+  ],
+  "events": [
+    {"commit":"c8cb0f001f6eca4ed50a1eddb7651ce951f8be7b","flag":"editor.singleLine.pasteNewlines","source":"xul-mobile-js","action":"added","after":[{"value":"2","type":"int","kind":"pref"}]},
+    {"commit":"fc33a85e6082af32a5f9f8ef5ea995d350a84531","flag":"app.update.url","source":"xul-mobile-js","action":"changed","before":[{"when":"defined(MOZ_UPDATER)","value":"\"https://aus2.mozilla.org/update/3/%APP_ID%/%VERSION%/%GRE_MILESTONE%/%BUILD_ID%/%BUILD_TARGET%/%LOCALE%/%CHANNEL%/%OS_VERSION%/%DISTRIBUTION%/%DISTRIBUTION_VERSION%/update.xml\"","type":"string","kind":"pref"}],"after":[{"when":"defined(MOZ_UPDATER)","value":"\"https://aus2.mozilla.org/update/4/%PRODUCT%/%VERSION%/%BUILD_ID%/%BUILD_TARGET%/%LOCALE%/%CHANNEL%/%OS_VERSION%/%DISTRIBUTION%/%DISTRIBUTION_VERSION%/%PLATFORM_VERSION%/update.xml\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"6cd11dd35be25572c21876ba8759378bc4ef9c79","flag":"dom.ipc.plugins.enabled.libvlcplugin.so","source":"all-js","action":"added","after":[{"when":"!defined(XP_MACOSX) && defined(XP_UNIX)","value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"6cd11dd35be25572c21876ba8759378bc4ef9c79","flag":"dom.ipc.plugins.enabled.nppdf.so","source":"all-js","action":"added","after":[{"when":"!defined(XP_MACOSX) && defined(XP_UNIX)","value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

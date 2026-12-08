@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2005-W20",
+  "commits": [
+    {"sha":"dd917ff85b44c98c243e407f71da216379d36297","date":"2005-05-20T22:42:50Z","subject":"bug 294399 - rebrand firefox for deer park, r=bsmedberg, a=brendan","bugs":[294399],"version":"1.0+","events":2}
+  ],
+  "events": [
+    {"commit":"dd917ff85b44c98c243e407f71da216379d36297","flag":"browser.startup.homepage_reset","source":"firefox-js","action":"removed","before":[{"value":"\"resource:/browserconfig.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"dd917ff85b44c98c243e407f71da216379d36297","flag":"browser.update.resetHomepage","source":"firefox-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2004-W30",
+  "commits": [
+    {"sha":"e40311aaf25f2752d916779dd1715ea965fb4335","date":"2004-07-20T17:06:55Z","subject":"update interval to 24 hours to allow us to broadcast security updates more quickly and to fix the tinderboxes","bugs":[],"version":"0.9.1+","events":1},
+    {"sha":"3cc8451165553d67d80c9667425ab3b7c257eb90","date":"2004-07-25T18:40:03Z","subject":"252549 - Better Update Handling for identical versions, also fixes numerous software update glitches","bugs":[],"version":"0.9.1+","events":7}
+  ],
+  "events": [
+    {"commit":"e40311aaf25f2752d916779dd1715ea965fb4335","flag":"update.interval","source":"firefox-js","action":"changed","before":[{"value":"604800000","type":"int","kind":"pref"}],"after":[{"value":"86400000","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"3cc8451165553d67d80c9667425ab3b7c257eb90","flag":"update.app.interval","source":"firefox-js","action":"added","after":[{"value":"86400000","type":"int","kind":"pref"}]},
+    {"commit":"3cc8451165553d67d80c9667425ab3b7c257eb90","flag":"update.app.lastUpdateDate","source":"firefox-js","action":"added","after":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"3cc8451165553d67d80c9667425ab3b7c257eb90","flag":"update.extensions.interval","source":"firefox-js","action":"added","after":[{"value":"604800000","type":"int","kind":"pref"}]},
+    {"commit":"3cc8451165553d67d80c9667425ab3b7c257eb90","flag":"update.extensions.lastUpdateDate","source":"firefox-js","action":"added","after":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"3cc8451165553d67d80c9667425ab3b7c257eb90","flag":"update.extensions.severity.threshold","source":"firefox-js","action":"added","after":[{"value":"5","type":"int","kind":"pref"}]},
+    {"commit":"3cc8451165553d67d80c9667425ab3b7c257eb90","flag":"update.interval","source":"firefox-js","action":"changed","before":[{"value":"86400000","type":"int","kind":"pref"}],"after":[{"value":"3600000","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"3cc8451165553d67d80c9667425ab3b7c257eb90","flag":"update.lastUpdateDate","source":"firefox-js","action":"removed","before":[{"value":"0","type":"int","kind":"pref"}]}
+  ]
+}

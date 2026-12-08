@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2017-W50",
+  "commits": [
+    {"sha":"2832b42b839f4c5623335b4e83e47ce9173e1058","date":"2017-12-11T10:34:23Z","subject":"Backed out bug 1423923 for crashes, requested by drno. r=backout a=backout","bugs":[1423923],"version":"59.0a1","backout":true,"events":1},
+    {"sha":"2a8c288101fbecbce66869d24d43e01d341eec7a","date":"2017-12-12T09:34:12Z","subject":"Bug 1409449 - Do not show auth-dialog for triggeringPrincipal==SystemPrincipal. r=ckerschb r=valentin r=francois","bugs":[1409449],"version":"59.0a1","events":1},
+    {"sha":"4f5803b883e952480600c1c731f58964a5afcb28","date":"2017-12-12T20:44:47Z","subject":"Bug 1293277 P3 Remove the dom.serviceWorkers.openWindow.enabled pref. r=baku","bugs":[1293277],"version":"59.0a1","events":2},
+    {"sha":"75de03144efd9f2455c8863f8fc0e95cbc7b22d1","date":"2017-12-13T04:37:41Z","subject":"Bug 1424669 - Enable negative line numbers in the grid inspector. r=pbro","bugs":[1424669],"version":"59.0a1","events":1},
+    {"sha":"39f884d439a30424882533ac6c4cd002358a97c8","date":"2017-12-13T05:05:44Z","subject":"Backed out changeset f37177d85efe (bug 1424669) for ES failure in /builds/worker/checkouts/gecko/devtools/server/actors/highlighters/css-grid.js:7:7 r=backout on a CLOSED TREE","bugs":[1424669],"version":"59.0a1","backout":true,"events":1},
+    {"sha":"7f873950e057541bc3df1244653af615fb5dc808","date":"2017-12-13T14:54:34Z","subject":"Bug 1424669 - Enable negative line numbers in the grid inspector. r=pbro","bugs":[1424669],"version":"59.0a1","events":1},
+    {"sha":"636a7a8469cb9567306e1e30d2d8da0d53ca2944","date":"2017-12-13T15:07:28Z","subject":"Bug 1422263 - turn on fullscreen video orientation lock for all channels. r=jwwang","bugs":[1422263],"version":"59.0a1","events":1},
+    {"sha":"129e3eb6811df535ada7f144c1328168263e7dea","date":"2017-12-13T20:33:52Z","subject":"Bug 1356331 Remove hotfix code from addons manager and related tests r=rhelmer","bugs":[1356331],"version":"60.0a1","events":7},
+    {"sha":"d6118d9f3f8d2a13f87b6f03886d83383b04e55e","date":"2017-12-13T21:38:18Z","subject":"Bug 1425088 - (Part 1) Add new pref to enable content-select. r=mats","bugs":[1425088],"version":"59.0a1","events":1},
+    {"sha":"923da92b80687d4ca9358c1ee17000226e6fffb4","date":"2017-12-14T00:18:50Z","subject":"Bug 1423158 - Update Debugger Frontend (12-5) r=jdescottes","bugs":[1423158],"version":"59.0a1","events":3},
+    {"sha":"5370cc604f0a3a8715a4bd93348265f436ca35bc","date":"2017-12-15T17:48:07Z","subject":"Bug 1425196 - Turn on the TLS1.3 early-data. r=mcmanus","bugs":[1425196],"version":"59.0a1","events":1},
+    {"sha":"bc59fba0704b185230ee154879b45e4551b11919","date":"2017-12-16T23:04:35Z","subject":"Bug 1398492: Remove the grid pref. r=mats","bugs":[1398492],"version":"59.0a1","events":1}
+  ],
+  "events": [
+    {"commit":"2832b42b839f4c5623335b4e83e47ce9173e1058","flag":"media.getusermedia.agc","source":"all-js","action":"changed","before":[{"when":"defined(MOZ_WEBRTC)","value":"3","type":"int","kind":"pref"}],"after":[{"when":"defined(MOZ_WEBRTC)","value":"1","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"2a8c288101fbecbce66869d24d43e01d341eec7a","flag":"network.auth.non-web-content-triggered-resources-http-auth-allow","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"4f5803b883e952480600c1c731f58964a5afcb28","flag":"dom.serviceWorkers.openWindow.enabled","source":"android-mobile-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"4f5803b883e952480600c1c731f58964a5afcb28","flag":"dom.serviceWorkers.openWindow.enabled","source":"firefox-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"75de03144efd9f2455c8863f8fc0e95cbc7b22d1","flag":"devtools.gridinspector.showNegativeLineNumbers","source":"devtools-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"39f884d439a30424882533ac6c4cd002358a97c8","flag":"devtools.gridinspector.showNegativeLineNumbers","source":"devtools-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"7f873950e057541bc3df1244653af615fb5dc808","flag":"devtools.gridinspector.showNegativeLineNumbers","source":"devtools-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"636a7a8469cb9567306e1e30d2d8da0d53ca2944","flag":"media.videocontrols.lock-video-orientation","source":"android-mobile-js","action":"changed","before":[{"when":"defined(NIGHTLY_BUILD)","value":"true","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["condition"]},
+    {"commit":"129e3eb6811df535ada7f144c1328168263e7dea","flag":"extensions.hotfix.cert.checkAttributes","source":"android-mobile-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"129e3eb6811df535ada7f144c1328168263e7dea","flag":"extensions.hotfix.cert.checkAttributes","source":"firefox-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"129e3eb6811df535ada7f144c1328168263e7dea","flag":"extensions.hotfix.certs.1.sha1Fingerprint","source":"android-mobile-js","action":"removed","before":[{"value":"\"91:53:98:0C:C1:86:DF:47:8F:35:22:9E:11:C9:A7:31:04:49:A1:AA\"","type":"string","kind":"pref"}]},
+    {"commit":"129e3eb6811df535ada7f144c1328168263e7dea","flag":"extensions.hotfix.certs.1.sha1Fingerprint","source":"firefox-js","action":"removed","before":[{"value":"\"91:53:98:0C:C1:86:DF:47:8F:35:22:9E:11:C9:A7:31:04:49:A1:AA\"","type":"string","kind":"pref"}]},
+    {"commit":"129e3eb6811df535ada7f144c1328168263e7dea","flag":"extensions.hotfix.certs.2.sha1Fingerprint","source":"firefox-js","action":"removed","before":[{"value":"\"39:E7:2B:7A:5B:CF:37:78:F9:5D:4A:E0:53:2D:2F:3D:68:53:C5:60\"","type":"string","kind":"pref"}]},
+    {"commit":"129e3eb6811df535ada7f144c1328168263e7dea","flag":"extensions.hotfix.id","source":"android-mobile-js","action":"removed","before":[{"value":"\"firefox-android-hotfix@mozilla.org\"","type":"string","kind":"pref"}]},
+    {"commit":"129e3eb6811df535ada7f144c1328168263e7dea","flag":"extensions.hotfix.id","source":"firefox-js","action":"removed","before":[{"value":"\"firefox-hotfix@mozilla.org\"","type":"string","kind":"pref"}]},
+    {"commit":"d6118d9f3f8d2a13f87b6f03886d83383b04e55e","flag":"dom.select_popup_in_content.enabled","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"923da92b80687d4ca9358c1ee17000226e6fffb4","flag":"devtools.debugger.features.breakpoints-dropdown","source":"devtools-debugger-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"923da92b80687d4ca9358c1ee17000226e6fffb4","flag":"devtools.debugger.features.map-scopes","source":"devtools-debugger-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"923da92b80687d4ca9358c1ee17000226e6fffb4","flag":"devtools.debugger.features.remove-command-bar-options","source":"devtools-debugger-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"5370cc604f0a3a8715a4bd93348265f436ca35bc","flag":"security.tls.enable_0rtt_data","source":"all-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"bc59fba0704b185230ee154879b45e4551b11919","flag":"layout.css.grid.enabled","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

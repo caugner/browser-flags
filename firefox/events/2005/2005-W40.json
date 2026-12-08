@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2005-W40",
+  "commits": [
+    {"sha":"a08a7ad09a2dc15a470deeaea81aed0c3e1f177f","date":"2005-10-03T16:34:49Z","subject":"305226 - details link in software update is broken. make sure there's a fallback url if the update.xml file does not provide one. r=darin, mscott a=mscott","bugs":[],"version":"1.6a1","events":1},
+    {"sha":"7af13aa518e689f34df86d1dae2f79f0f69fbc6c","date":"2005-10-07T23:56:31Z","subject":"Bug 308862: Remove unused preference \"browser.tabs.opentabfor.urlbar\", patch by Hans-Andreas Engel <[email]>, r=mano","bugs":[308862],"version":"1.6a1","events":1}
+  ],
+  "events": [
+    {"commit":"a08a7ad09a2dc15a470deeaea81aed0c3e1f177f","flag":"app.update.url.details","source":"firefox-js","action":"added","after":[{"value":"\"chrome://browser-region/locale/region.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"7af13aa518e689f34df86d1dae2f79f0f69fbc6c","flag":"browser.tabs.opentabfor.urlbar","source":"firefox-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

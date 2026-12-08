@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2005-W19",
+  "commits": [
+    {"sha":"720dcda46f7559fa4e056e11b78b486de9abdc15","date":"2005-05-15T17:38:58Z","subject":"fixes bug 250691 \"Disable LMv1 hash by default\" r=cneberg, sr=bryner, a=asa","bugs":[250691],"version":"1.0+","events":1}
+  ],
+  "events": [
+    {"commit":"720dcda46f7559fa4e056e11b78b486de9abdc15","flag":"network.ntlm.send-lm-response","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

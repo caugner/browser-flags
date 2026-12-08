@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2010-W23",
+  "commits": [
+    {"sha":"d6f1373adfc1869bb0d850803999ff64642c2289","date":"2010-06-08T23:31:27Z","subject":"Bug 566245 - HTMLMediaElement.canPlayType support for WebM. r=roc","bugs":[566245],"version":"3.7a5pre","events":1},
+    {"sha":"88513140ea1deba5a041e84050a5c8ced7e8dd4b","date":"2010-06-08T23:43:54Z","subject":"Bug 570630  - Change default to allow third party session cookies. r=sdwilsh","bugs":[570630],"version":"3.7a5pre","events":1},
+    {"sha":"99675343ed3634953661824467e97fd97526d335","date":"2010-06-10T22:15:43Z","subject":"Bug 569195 - Add support for STIX Fonts 1.0. r=karlt","bugs":[569195],"version":"3.7a6pre","events":1},
+    {"sha":"72bafa14dd1fd1fe40df7a7f2b8854228a7fbdba","date":"2010-06-11T02:46:51Z","subject":"Bug 569709 - Figure out the max number of entries we should store in the disk cache, and bump the default size of the disk cache to 250MB; r=jduell","bugs":[569709],"version":"3.7a6pre","events":1}
+  ],
+  "events": [
+    {"commit":"d6f1373adfc1869bb0d850803999ff64642c2289","flag":"media.webm.enabled","source":"all-js","action":"added","after":[{"when":"defined(MOZ_WEBM)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"88513140ea1deba5a041e84050a5c8ced7e8dd4b","flag":"network.cookie.thirdparty.sessionOnly","source":"all-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"99675343ed3634953661824467e97fd97526d335","flag":"font.mathfont-family","source":"all-js","action":"changed","before":[{"value":"\"STIXNonUnicode, STIXSize1, STIXGeneral, Standard Symbols L, DejaVu Sans, Cambria Math\"","type":"string","kind":"pref"},{"when":"defined(XP_MACOSX)","value":"\"STIXNonUnicode, STIXSize1, STIXGeneral, Symbol, DejaVu Sans, Cambria Math\"","type":"string","kind":"pref"},{"when":"defined(XP_OS2)","value":"\"STIXNonUnicode, STIXSize1, STIXGeneral, DejaVu Sans\"","type":"string","kind":"pref"},{"when":"defined(XP_WIN)","value":"\"STIXNonUnicode, STIXSize1, STIXGeneral, Symbol, DejaVu Sans, Cambria Math\"","type":"string","kind":"pref"}],"after":[{"value":"\"STIXNonUnicode, STIXSizeOneSym, STIXSize1, STIXGeneral, Standard Symbols L, DejaVu Sans, Cambria Math\"","type":"string","kind":"pref"},{"when":"defined(XP_MACOSX)","value":"\"STIXNonUnicode, STIXSizeOneSym, STIXSize1, STIXGeneral, Symbol, DejaVu Sans, Cambria Math\"","type":"string","kind":"pref"},{"when":"defined(XP_OS2)","value":"\"STIXNonUnicode, STIXSizeOneSym, STIXSize1, STIXGeneral, DejaVu Sans\"","type":"string","kind":"pref"},{"when":"defined(XP_WIN)","value":"\"STIXNonUnicode, STIXSizeOneSym, STIXSize1, STIXGeneral, Symbol, DejaVu Sans, Cambria Math\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"72bafa14dd1fd1fe40df7a7f2b8854228a7fbdba","flag":"browser.cache.disk.capacity","source":"all-js","action":"changed","before":[{"when":"!defined(WINCE)","value":"51200","type":"int","kind":"pref"},{"when":"OS_ARCH==OpenVMS","value":"4096","type":"int","kind":"pref"},{"when":"defined(WINCE)","value":"20000","type":"int","kind":"pref"}],"after":[{"when":"!defined(WINCE)","value":"256000","type":"int","kind":"pref"},{"when":"OS_ARCH==OpenVMS","value":"4096","type":"int","kind":"pref"},{"when":"defined(WINCE)","value":"20000","type":"int","kind":"pref"}],"changes":["value"]}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2006-W35",
+  "commits": [
+    {"sha":"f04fe1e3620fa06505a3767725a023162e104a1e","date":"2006-08-28T19:36:26Z","subject":"Bug 350453: move branding-specific prefs to a special branding prefs file, to avoid ifdef OFFICIAL_BRANDING in firefox.js, r=bsmedberg","bugs":[350453],"version":"3.0a1","events":5}
+  ],
+  "events": [
+    {"commit":"f04fe1e3620fa06505a3767725a023162e104a1e","flag":"app.releaseNotesURL","source":"firefox-js","action":"removed","before":[{"when":"!defined(OFFICIAL_BRANDING)","value":"\"http://www.mozilla.org/projects/%APP%/%VERSION%/releasenotes/\"","type":"string","kind":"pref"},{"when":"defined(OFFICIAL_BRANDING)","value":"\"http://%LOCALE%.www.mozilla.com/%LOCALE%/%APP%/%VERSION%/releasenotes/\"","type":"string","kind":"pref"}]},
+    {"commit":"f04fe1e3620fa06505a3767725a023162e104a1e","flag":"app.update.url.details","source":"firefox-js","action":"removed","before":[{"when":"!defined(OFFICIAL_BRANDING)","value":"\"http://www.mozilla.org/projects/%APP%/\"","type":"string","kind":"pref"},{"when":"defined(OFFICIAL_BRANDING)","value":"\"http://%LOCALE%.www.mozilla.com/%LOCALE%/%APP%/releases/\"","type":"string","kind":"pref"}]},
+    {"commit":"f04fe1e3620fa06505a3767725a023162e104a1e","flag":"app.update.url.manual","source":"firefox-js","action":"removed","before":[{"when":"!defined(OFFICIAL_BRANDING)","value":"\"http://www.mozilla.org/products/%APP%/\"","type":"string","kind":"pref"},{"when":"defined(OFFICIAL_BRANDING)","value":"\"http://%LOCALE%.www.mozilla.com/%LOCALE%/products/%APP%/\"","type":"string","kind":"pref"}]},
+    {"commit":"f04fe1e3620fa06505a3767725a023162e104a1e","flag":"startup.homepage_override_url","source":"firefox-js","action":"removed","before":[{"when":"!defined(OFFICIAL_BRANDING)","value":"\"http://www.mozilla.org/projects/%APP%/%VERSION%/whatsnew/\"","type":"string","kind":"pref"},{"when":"defined(OFFICIAL_BRANDING)","value":"\"http://%LOCALE%.www.mozilla.com/%LOCALE%/%APP%/%VERSION%/whatsnew/\"","type":"string","kind":"pref"}]},
+    {"commit":"f04fe1e3620fa06505a3767725a023162e104a1e","flag":"startup.homepage_welcome_url","source":"firefox-js","action":"removed","before":[{"when":"!defined(OFFICIAL_BRANDING)","value":"\"http://www.mozilla.org/projects/%APP%/%VERSION%/firstrun/\"","type":"string","kind":"pref"},{"when":"defined(OFFICIAL_BRANDING)","value":"\"http://%LOCALE%.www.mozilla.com/%LOCALE%/%APP%/%VERSION%/firstrun/\"","type":"string","kind":"pref"}]}
+  ]
+}

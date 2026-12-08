@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2001-W08",
+  "commits": [
+    {"sha":"97b0aff2a34971f7bd881f108ee5a494c16b2f81","date":"2001-02-23T03:31:46Z","subject":"Forced reload, stop button, ability to use bookmark keywords in Open Web Location dialog, persist window choice, .8 -> .9, moving things to more appropriate places (60498, 62078, 49773, others). r=timeless/jag sr=alecf","bugs":[],"events":2},
+    {"sha":"e4d20239e40ef5e354e2446fd6b8bc1e3f5146e2","date":"2001-02-23T08:34:10Z","subject":"62171: \"Separate content from UI\". Split langenus.xpi into regus.xpi.","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"97b0aff2a34971f7bd881f108ee5a494c16b2f81","flag":"general.open_location.last_window_choice","source":"all-js","action":"added","after":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"97b0aff2a34971f7bd881f108ee5a494c16b2f81","flag":"general.useragent.misc","source":"all-js","action":"changed","before":[{"value":"\"0.8\"","type":"string","kind":"pref"}],"after":[{"value":"\"0.9\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"e4d20239e40ef5e354e2446fd6b8bc1e3f5146e2","flag":"browser.throbber.url","source":"all-js","action":"changed","before":[{"value":"\"chrome://navigator/locale/navigator.properties\"","type":"string","kind":"pref"}],"after":[{"value":"\"chrome://navigator-region/locale/region.properties\"","type":"string","kind":"pref"}],"changes":["value"]}
+  ]
+}

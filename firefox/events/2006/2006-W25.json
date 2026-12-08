@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2006-W25",
+  "commits": [
+    {"sha":"eb5289464e304d956125697c2630e3bee3983d9d","date":"2006-06-20T00:38:16Z","subject":"342081 Default finding to case-insensitive.  r=ben sr=ben a/1.8.1=darin","bugs":[],"version":"3.0a1","events":1}
+  ],
+  "events": [
+    {"commit":"eb5289464e304d956125697c2630e3bee3983d9d","flag":"accessibility.typeaheadfind.casesensitive","source":"all-js","action":"changed","before":[{"value":"-1","type":"int","kind":"pref"}],"after":[{"value":"0","type":"int","kind":"pref"}],"changes":["value"]}
+  ]
+}

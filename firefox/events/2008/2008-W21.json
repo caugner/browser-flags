@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2008-W21",
+  "commits": [
+    {"sha":"57c39fadfe3fd569cd792459d90f6c6552dea751","date":"2008-05-22T23:58:27Z","subject":"Add some highlighting to the links when we click on them","bugs":[],"events":3}
+  ],
+  "events": [
+    {"commit":"57c39fadfe3fd569cd792459d90f6c6552dea751","flag":"browser.display.focus_background_color","source":"xul-mobile-js","action":"added","after":[{"value":"\"#ffffa0\"","type":"string","kind":"pref"}]},
+    {"commit":"57c39fadfe3fd569cd792459d90f6c6552dea751","flag":"browser.display.focus_text_color","source":"xul-mobile-js","action":"added","after":[{"value":"\"#00000\"","type":"string","kind":"pref"}]},
+    {"commit":"57c39fadfe3fd569cd792459d90f6c6552dea751","flag":"browser.display.use_focus_colors","source":"xul-mobile-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

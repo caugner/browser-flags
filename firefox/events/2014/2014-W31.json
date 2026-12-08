@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2014-W31",
+  "commits": [
+    {"sha":"5ea678ebc0b0e6beff41a08ebd373444e13adf10","date":"2014-07-28T19:28:20Z","subject":"Bug 1029620 P5 Create dom.fetch.enabled pref, defaulted to false. r=ehsan","bugs":[1029620],"version":"34.0a1","events":1},
+    {"sha":"93a9e6fb96660eabef83a2214c860bfe65c70b99","date":"2014-07-28T20:54:41Z","subject":"Bug 974550 - Add a preference to optionally persist split console state;r=msucan,jwalker","bugs":[974550],"version":"34.0a1","events":1},
+    {"sha":"4707f71dceac0e45fea06dd5d6262b6ab13e79c8","date":"2014-07-29T14:26:37Z","subject":"Bug 1035586 - allow snippets in about:home to highlight sync in the firefox menu. r=Unfocused","bugs":[1035586],"version":"34.0a1","events":1},
+    {"sha":"62869cb3bc8b1b7fb8b51b6e117c1dba60f8ff08","date":"2014-07-30T21:03:20Z","subject":"Bug 1037424 - Part 1: Implement prefs-based screenshare domain whitelist in MediaManager. r=mt","bugs":[1037424],"version":"34.0a1","events":1},
+    {"sha":"acd943c9d30f8b9d97c6ad72d451e5700bfc5ada","date":"2014-07-30T21:37:22Z","subject":"Bug 994782 - Remove the old Content Security Policy parser, CSPUtils.jsm and tie-in logic. (r=ckerschb,jst)","bugs":[994782],"version":"34.0a1","events":1},
+    {"sha":"ba7d58ef008a32dafab242a77b890498cf52ce1d","date":"2014-07-31T05:37:32Z","subject":"Backed out changesets 3ab31cfb6837 (bug 1024965), 5cebb1e06e25 (bug 1029654), acd333921065 (bug 1024073). r=backout","bugs":[1024965,1029654,1024073],"version":"34.0a1","backout":true,"events":7},
+    {"sha":"7ed947fa55fe5f0d8813b5733ac8a4010253ce87","date":"2014-07-31T17:29:30Z","subject":"Backed out 9 changesets (bug 1016184) for frequent OSX Gip timeouts.","bugs":[1016184],"version":"34.0a1","backout":true,"events":1},
+    {"sha":"fe448e0beaaf3f6bb9e8a7da538d37542449bd93","date":"2014-07-31T17:33:23Z","subject":"Bug 996778 - Remember split console height;r=msucan","bugs":[996778],"version":"34.0a1","events":1},
+    {"sha":"11cb67758c6ae1deaadb3b37f0ac98e7f0c0e53b","date":"2014-08-02T17:42:08Z","subject":"bug 1037424 - follow up to allow browser from privileged content r=jesup","bugs":[1037424],"version":"34.0a1","events":1},
+    {"sha":"550b44efdcca9763e5485fe507368905903370e1","date":"2014-08-03T15:30:06Z","subject":"Bug 1048017: pref on WebRTC screensharing - whitelist blocks access by default rs=jesup","bugs":[1048017],"version":"34.0a1","events":1}
+  ],
+  "events": [
+    {"commit":"5ea678ebc0b0e6beff41a08ebd373444e13adf10","flag":"dom.fetch.enabled","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"93a9e6fb96660eabef83a2214c860bfe65c70b99","flag":"devtools.toolbox.splitconsoleEnabled","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"4707f71dceac0e45fea06dd5d6262b6ab13e79c8","flag":"browser.uitour.whitelist.add.340","source":"firefox-js","action":"added","after":[{"value":"\"about:home\"","type":"string","kind":"pref"}]},
+    {"commit":"62869cb3bc8b1b7fb8b51b6e117c1dba60f8ff08","flag":"media.getusermedia.screensharing.allowed_domains","source":"all-js","action":"added","after":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"acd943c9d30f8b9d97c6ad72d451e5700bfc5ada","flag":"security.csp.newbackend.enable","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"ba7d58ef008a32dafab242a77b890498cf52ce1d","flag":"plugin.state.nprobloxproxy","source":"firefox-js","action":"removed","before":[{"when":"defined(XP_WIN)","value":"2","type":"int","kind":"pref"}]},
+    {"commit":"ba7d58ef008a32dafab242a77b890498cf52ce1d","flag":"plugins.state.box edit","source":"firefox-js","action":"removed","before":[{"when":"defined(XP_MACOSX)","value":"2","type":"int","kind":"pref"}]},
+    {"commit":"ba7d58ef008a32dafab242a77b890498cf52ce1d","flag":"plugins.state.libplugins","source":"firefox-js","action":"removed","before":[{"when":"defined(UNIX_BUT_NOT_MAC)","value":"2","type":"int","kind":"pref"}]},
+    {"commit":"ba7d58ef008a32dafab242a77b890498cf52ce1d","flag":"plugins.state.np_prsnl","source":"firefox-js","action":"removed","before":[{"when":"defined(XP_WIN)","value":"2","type":"int","kind":"pref"}]},
+    {"commit":"ba7d58ef008a32dafab242a77b890498cf52ce1d","flag":"plugins.state.npboxedit","source":"firefox-js","action":"removed","before":[{"when":"defined(XP_WIN)","value":"2","type":"int","kind":"pref"}]},
+    {"commit":"ba7d58ef008a32dafab242a77b890498cf52ce1d","flag":"plugins.state.nproblox","source":"firefox-js","action":"removed","before":[{"when":"defined(XP_MACOSX)","value":"2","type":"int","kind":"pref"}]},
+    {"commit":"ba7d58ef008a32dafab242a77b890498cf52ce1d","flag":"plugins.state.personalplugin","source":"firefox-js","action":"removed","before":[{"when":"defined(XP_MACOSX)","value":"2","type":"int","kind":"pref"}]},
+    {"commit":"7ed947fa55fe5f0d8813b5733ac8a4010253ce87","flag":"touchcaret.enabled","source":"b2g-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"fe448e0beaaf3f6bb9e8a7da538d37542449bd93","flag":"devtools.toolbox.splitconsoleHeight","source":"firefox-js","action":"added","after":[{"value":"100","type":"int","kind":"pref"}]},
+    {"commit":"11cb67758c6ae1deaadb3b37f0ac98e7f0c0e53b","flag":"media.getusermedia.browser.enabled","source":"all-js","action":"added","after":[{"when":"defined(MOZ_WEBRTC) && !defined(MOZ_WIDGET_GONK)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"550b44efdcca9763e5485fe507368905903370e1","flag":"media.getusermedia.screensharing.enabled","source":"all-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]}
+  ]
+}

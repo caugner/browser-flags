@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2014-W41",
+  "commits": [
+    {"sha":"34c5e16bcb4e59350c49cce5c4c99d843934ab95","date":"2014-10-06T20:25:04Z","subject":"Bug 1017257 - Attach Loop CSP Policy r=sstamm,dmose","bugs":[1017257],"version":"35.0a1","events":1},
+    {"sha":"0001f5c78d7d61f602f690f1e3ba0794004ccd22","date":"2014-10-08T14:43:47Z","subject":"Bug 1045958 - Use raw ICU instead of CoreServices API in Unicode collation on Mac OS X r=josh.","bugs":[1045958],"version":"35.0a1","events":1},
+    {"sha":"65f183baec929c418d9310e629f5cfa0970815bb","date":"2014-10-08T21:05:46Z","subject":"Bug 1053434 - Add listeners for devedition prefs in browser.js and stub CSS files;r=Gijs","bugs":[1053434],"version":"35.0a1","events":1},
+    {"sha":"21e8234b824e3f6847bb73896db3a694791eeb75","date":"2014-10-08T23:59:56Z","subject":"Bug 1074672 Part 1 - Implement a room list view for Loop, r=mikedeboer.","bugs":[1074672],"version":"35.0a1","events":1},
+    {"sha":"d4d26c541a68cc941cfef473d63075da7b36574c","date":"2014-10-09T00:49:47Z","subject":"Bug 1047133 - Persist FxA OAuth token between browser sessions. r=MattN","bugs":[1047133],"version":"35.0a1","events":2},
+    {"sha":"02938597875ec997f2b8797441a2aba094b79d1c","date":"2014-10-09T12:27:00Z","subject":"Bug 1077523 - Enable CSS source maps by default. r=bgrins","bugs":[1077523],"version":"35.0a1","events":1},
+    {"sha":"951441027e81337c06b417b71d8e7c0f993d9c47","date":"2014-10-09T15:45:04Z","subject":"Bug 1079430 - Land the new Loop strings for Firefox 35. r=Standard8","bugs":[1079430],"version":"35.0a1","events":1},
+    {"sha":"c4f3cd71629166262332d93f7317e82778e6d9f1","date":"2014-10-09T19:01:39Z","subject":"Bug 1014332 new about:providerdirectory page that appears in share panel, r=jaws","bugs":[1014332],"version":"35.0a1","events":2},
+    {"sha":"e4a5ee625c756cc24d292565f7118f4e35827fc7","date":"2014-10-10T14:04:53Z","subject":"Bug 1071769 - Use the tiled DrawTarget on B2G. r=Bas","bugs":[1071769],"version":"35.0a1","events":1},
+    {"sha":"592fad49a9042e280ca32a6261bf310a5379cb77","date":"2014-10-11T03:13:20Z","subject":"Bug 715876 - Start using the maintenance service for x64 updates and enable verifying signatures. r=rstrong","bugs":[715876],"version":"35.0a1","events":1}
+  ],
+  "events": [
+    {"commit":"34c5e16bcb4e59350c49cce5c4c99d843934ab95","flag":"loop.CSP","source":"firefox-js","action":"added","after":[{"when":"!defined(DEBUG)","value":"\"default-src 'self' about: file: chrome:; img-src 'self' data: http://www.gravatar.com/ about: file: chrome:; font-src 'none'; connect-src wss://*.tokbox.com https://*.opentok.com https://*.tokbox.com wss://*.mozilla.com https://*.mozilla.org wss://*.mozaws.net\"","type":"string","kind":"pref"},{"when":"defined(DEBUG)","value":"\"default-src 'self' about: file: chrome: http://localhost:*; img-src 'self' data: http://www.gravatar.com/ about: file: chrome:; font-src 'none'; connect-src wss://*.tokbox.com https://*.opentok.com https://*.tokbox.com wss://*.mozilla.com https://*.mozilla.org wss://*.mozaws.net http://localhost:* ws://localhost:*\"","type":"string","kind":"pref"}]},
+    {"commit":"0001f5c78d7d61f602f690f1e3ba0794004ccd22","flag":"intl.collation.mac.use_icu","source":"all-js","action":"added","after":[{"when":"defined(XP_MACOSX)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"65f183baec929c418d9310e629f5cfa0970815bb","flag":"browser.devedition.theme.enabled","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"21e8234b824e3f6847bb73896db3a694791eeb75","flag":"loop.rooms.enabled","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"d4d26c541a68cc941cfef473d63075da7b36574c","flag":"loop.fxa_oauth.profile","source":"firefox-js","action":"added","after":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"d4d26c541a68cc941cfef473d63075da7b36574c","flag":"loop.fxa_oauth.tokendata","source":"firefox-js","action":"added","after":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"02938597875ec997f2b8797441a2aba094b79d1c","flag":"devtools.styleeditor.source-maps-enabled","source":"firefox-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"951441027e81337c06b417b71d8e7c0f993d9c47","flag":"loop.learnMoreUrl","source":"firefox-js","action":"added","after":[{"value":"\"https://www.firefox.com/hello/\"","type":"string","kind":"pref"}]},
+    {"commit":"c4f3cd71629166262332d93f7317e82778e6d9f1","flag":"social.share.activationPanelEnabled","source":"firefox-js","action":"added","after":[{"when":"!defined(EARLY_BETA_OR_EARLIER)","value":"false","type":"bool","kind":"pref"},{"when":"defined(EARLY_BETA_OR_EARLIER)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"c4f3cd71629166262332d93f7317e82778e6d9f1","flag":"social.shareDirectory","source":"firefox-js","action":"added","after":[{"value":"\"https://activations.cdn.mozilla.net/sharePanel.html\"","type":"string","kind":"pref"}]},
+    {"commit":"e4a5ee625c756cc24d292565f7118f4e35827fc7","flag":"layers.tiled-drawtarget.enabled","source":"all-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"},{"when":"defined(XP_MACOSX)","value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"},{"when":"defined(MOZ_WIDGET_GONK)","value":"true","type":"bool","kind":"pref"},{"when":"defined(XP_MACOSX)","value":"true","type":"bool","kind":"pref"}],"changes":["condition"]},
+    {"commit":"592fad49a9042e280ca32a6261bf310a5379cb77","flag":"app.update.service.enabled","source":"firefox-js","action":"changed","before":[{"when":"defined(MOZ_MAINTENANCE_SERVICE) && !defined(HAVE_64BIT_BUILD)","value":"true","type":"bool","kind":"pref"}],"after":[{"when":"defined(MOZ_MAINTENANCE_SERVICE)","value":"true","type":"bool","kind":"pref"}],"changes":["condition"]}
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2002-W08",
+  "commits": [
+    {"sha":"4778b8e1f345b2175ac94384e68e112943532972","date":"2002-02-18T23:30:56Z","subject":"97157: New find on by default for browser. r=brade sr=kin","bugs":[],"events":1},
+    {"sha":"7d183d2cde9ce001fde0f9419496a7247e1e8398","date":"2002-02-19T01:09:45Z","subject":"Bug 105050 - return null window.opener to scripts if opener is a mail window.","bugs":[105050],"events":1},
+    {"sha":"34a6605a27cb11e2e2b9810678798b5a1b650369","date":"2002-02-19T02:24:14Z","subject":"80805: new find (pref'ed out by default), r=cmanske","bugs":[],"events":1},
+    {"sha":"0a172a43682325401eb5be47ae09fdf24a0eef40","date":"2002-02-19T04:06:53Z","subject":"Backing out mstoltz. r=dbaron,jrgm","bugs":[],"backout":true,"events":1},
+    {"sha":"1c81cd50335ffb84a750c9851d9e47cc64d1b96a","date":"2002-02-19T05:55:08Z","subject":"Fix for bug 98476. Add safe save and redundant backup support for preferences. r=sfraser, sr=alecf.","bugs":[98476],"events":1},
+    {"sha":"5503fbae1a3fed2f606fee23c0257cc099667aa2","date":"2002-02-19T21:23:34Z","subject":"The rest of the fix for 77935 that I forgot last night. r=hewitt sr=alecf","bugs":[],"events":1},
+    {"sha":"c11d6a1f7dca33575571a0da13a7388efaed32f2","date":"2002-02-20T02:14:17Z","subject":"Bug 110760 - directory listings shouldn't reuly on libappcomps.","bugs":[110760],"events":2},
+    {"sha":"d6640b8074d4a98c56ba0537eced01f13f1e8c10","date":"2002-02-20T03:33:52Z","subject":"68136 - Mozilla should have a Full-screen mode, r=ben, sr=jst/jag","bugs":[],"events":1},
+    {"sha":"b39f366261f91d620eb1613f73b4e9ed1375cd8f","date":"2002-02-20T04:01:34Z","subject":"Land update notifications.","bugs":[],"events":3},
+    {"sha":"2d0a35a9fb9cbd7d60cde669e6d4145da665bb11","date":"2002-02-20T07:17:45Z","subject":"Land tab overflow implementation.","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"4778b8e1f345b2175ac94384e68e112943532972","flag":"browser.new_find","source":"all-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"7d183d2cde9ce001fde0f9419496a7247e1e8398","flag":"dom.allow_scripts_to_close_windows","source":"all-js","action":"added","after":[{"value":"1","type":"int","kind":"pref"}]},
+    {"commit":"34a6605a27cb11e2e2b9810678798b5a1b650369","flag":"editor.new_find","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"0a172a43682325401eb5be47ae09fdf24a0eef40","flag":"dom.allow_scripts_to_close_windows","source":"all-js","action":"removed","before":[{"value":"1","type":"int","kind":"pref"}]},
+    {"commit":"1c81cd50335ffb84a750c9851d9e47cc64d1b96a","flag":"backups.number_of_prefs_copies","source":"all-js","action":"added","after":[{"value":"1","type":"int","kind":"pref"}]},
+    {"commit":"5503fbae1a3fed2f606fee23c0257cc099667aa2","flag":"browser.urlbar.matchOnlyTyped","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"c11d6a1f7dca33575571a0da13a7388efaed32f2","flag":"network.dir.format","source":"all-js","action":"added","after":[{"value":"2","type":"int","kind":"pref"}]},
+    {"commit":"c11d6a1f7dca33575571a0da13a7388efaed32f2","flag":"network.dir.generate_html","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"d6640b8074d4a98c56ba0537eced01f13f1e8c10","flag":"capability.policy.default.Window.fullScreen","source":"all-js","action":"added","after":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"b39f366261f91d620eb1613f73b4e9ed1375cd8f","flag":"update_notifications.enabled","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"b39f366261f91d620eb1613f73b4e9ed1375cd8f","flag":"update_notifications.provider.0.datasource","source":"all-js","action":"added","after":[{"value":"\"chrome://communicator-region/locale/region.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"b39f366261f91d620eb1613f73b4e9ed1375cd8f","flag":"update_notifications.provider.0.frequency","source":"all-js","action":"added","after":[{"value":"7","type":"int","kind":"pref"}]},
+    {"commit":"2d0a35a9fb9cbd7d60cde669e6d4145da665bb11","flag":"sidebar.num_tabs_in_view","source":"all-js","action":"added","after":[{"value":"8","type":"int","kind":"pref"}]}
+  ]
+}

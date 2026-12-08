@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2002-W49",
+  "commits": [
+    {"sha":"0d381101212b1aaa2923af4161984c58fc2ca637","date":"2002-12-03T06:08:08Z","subject":"178291 - using window.fullScreen causes scripts to stop.","bugs":[],"events":1},
+    {"sha":"0c9c677c5d6962df9891b11fd610a2f06820dc2c","date":"2002-12-03T23:51:10Z","subject":"179784: go back to beep by default for typeahead find \"not found\",","bugs":[],"events":2},
+    {"sha":"2270a89c32c9b878c7fac267a205cc9ad2351eee","date":"2002-12-04T01:55:56Z","subject":"Bug 32571 - add disabling pref and JS console message to window.close security check. r=heikki, sr=jst.","bugs":[32571],"events":1},
+    {"sha":"d8d3715ea722a2bb0f50c37724da657b753ae215","date":"2002-12-04T03:52:07Z","subject":"Bug 91043: Make document.write(ln) same-origin-access only to prevent inserting content into a third-party page. r=pavlov, sr=dveditz","bugs":[91043],"events":2},
+    {"sha":"3dbfced2ad7ec726c92d0653ad21558d9ec561c5","date":"2002-12-07T03:55:14Z","subject":"update homepage","bugs":[],"events":2},
+    {"sha":"1a373737a6c399899e7e03e41230b6932c5ecfb9","date":"2002-12-07T04:22:15Z","subject":"Revert homepage change; port over some trunk fixes.","bugs":[],"backout":true,"events":11}
+  ],
+  "events": [
+    {"commit":"0d381101212b1aaa2923af4161984c58fc2ca637","flag":"capability.policy.default.Window.fullScreen","source":"all-js","action":"removed","before":[{"value":"\"noAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"0c9c677c5d6962df9891b11fd610a2f06820dc2c","flag":"accessibility.typeaheadfind.enablesound","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"0c9c677c5d6962df9891b11fd610a2f06820dc2c","flag":"accessibility.typeaheadfind.soundURL","source":"all-js","action":"added","after":[{"value":"\"default\"","type":"string","kind":"pref"}]},
+    {"commit":"2270a89c32c9b878c7fac267a205cc9ad2351eee","flag":"dom.allow_scripts_to_close_windows","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"d8d3715ea722a2bb0f50c37724da657b753ae215","flag":"capability.policy.default.HTMLDocument.write","source":"all-js","action":"removed","before":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"d8d3715ea722a2bb0f50c37724da657b753ae215","flag":"capability.policy.default.HTMLDocument.writeln","source":"all-js","action":"removed","before":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"3dbfced2ad7ec726c92d0653ad21558d9ec561c5","flag":"browser.startup.homepage","source":"firefox-js","action":"changed","before":[{"value":"\"chrome://navigator-region/locale/region.properties\"","type":"string","kind":"pref"}],"after":[{"value":"\"http://texturizer.net/phoenix/index.html\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"3dbfced2ad7ec726c92d0653ad21558d9ec561c5","flag":"browser.startup.homepage_override.1","source":"firefox-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"1a373737a6c399899e7e03e41230b6932c5ecfb9","flag":"accessibility.typeaheadfind.soundURL","source":"firefox-js","action":"added","after":[{"value":"\"default\"","type":"string","kind":"pref"}]},
+    {"commit":"1a373737a6c399899e7e03e41230b6932c5ecfb9","flag":"accessibility.typeaheadfind.timeout","source":"firefox-js","action":"changed","before":[{"value":"5000","type":"int","kind":"pref"}],"after":[{"value":"4000","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"1a373737a6c399899e7e03e41230b6932c5ecfb9","flag":"browser.startup.homepage","source":"firefox-js","action":"changed","before":[{"value":"\"http://texturizer.net/phoenix/index.html\"","type":"string","kind":"pref"}],"after":[{"value":"\"chrome://navigator-region/locale/region.properties\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"1a373737a6c399899e7e03e41230b6932c5ecfb9","flag":"browser.startup.homepage_override.1","source":"firefox-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"1a373737a6c399899e7e03e41230b6932c5ecfb9","flag":"capability.policy.default.HTMLDocument.write","source":"firefox-js","action":"removed","before":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"1a373737a6c399899e7e03e41230b6932c5ecfb9","flag":"capability.policy.default.HTMLDocument.writeln","source":"firefox-js","action":"removed","before":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"1a373737a6c399899e7e03e41230b6932c5ecfb9","flag":"capability.policy.default.Window.fullScreen","source":"firefox-js","action":"removed","before":[{"value":"\"noAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"1a373737a6c399899e7e03e41230b6932c5ecfb9","flag":"dom.allow_scripts_to_close_windows","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"1a373737a6c399899e7e03e41230b6932c5ecfb9","flag":"general.useragent.vendorSub","source":"firefox-js","action":"changed","before":[{"value":"\"0.4\"","type":"string","kind":"pref"}],"after":[{"value":"\"0.5\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"1a373737a6c399899e7e03e41230b6932c5ecfb9","flag":"network.http.accept-encoding","source":"firefox-js","action":"changed","before":[{"value":"\"gzip, deflate, compress;q=0.9\"","type":"string","kind":"pref"}],"after":[{"value":"\"gzip,deflate,compress;q=0.9\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"1a373737a6c399899e7e03e41230b6932c5ecfb9","flag":"network.http.accept.default","source":"firefox-js","action":"changed","before":[{"value":"\"text/xml,application/xml,application/xhtml+xml,text/html;q=0.9,text/plain;q=0.8,video/x-mng,image/png,image/jpeg,image/gif;q=0.2,text/css,*/*;q=0.1\"","type":"string","kind":"pref"}],"after":[{"value":"\"text/xml,application/xml,application/xhtml+xml,text/html;q=0.9,text/plain;q=0.8,video/x-mng,image/png,image/jpeg,image/gif;q=0.2,*/*;q=0.1\"","type":"string","kind":"pref"}],"changes":["value"]}
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2005-W26",
+  "commits": [
+    {"sha":"69500b1cd2659aff8bc9235473a441ee8e330f45","date":"2005-06-28T15:49:37Z","subject":"bug 216466 - followup, remove duplicate pref entry in firefox.js, patch by [email], r+a=bsmedberg","bugs":[216466],"version":"1.0+","events":1},
+    {"sha":"056f6ca3c1a65d6f293bab2a8e9544b0e56292be","date":"2005-06-28T18:56:40Z","subject":"unify preference handling, fix update history not to show redundant entries","bugs":[],"version":"1.0+","events":4},
+    {"sha":"0bd1c39d3b9c51446d812c1fb64f220817bb3972","date":"2005-06-29T01:34:36Z","subject":"clean up on restart","bugs":[],"version":"1.0+","events":1},
+    {"sha":"73bd167fb9f30b1aafb3ef9fdeb17f94c4c65131","date":"2005-06-29T03:57:49Z","subject":"Enable fastback (saving 3 content viewers).  Bug 298293, r+sr=darin, a=bsmedberg","bugs":[298293],"version":"1.0+","events":1},
+    {"sha":"13d1473f5298a216d583a54e8ff19999a2c826eb","date":"2005-06-30T00:19:18Z","subject":"fixes bug 295109 \"support pr-loading gssapi libraries for negotiateauth\" patch by [email], r=darin, a=bsmedberg","bugs":[295109],"version":"1.0+","events":2},
+    {"sha":"474478647b33c1f93b2580fda6650de1a80e9937","date":"2005-06-30T01:35:45Z","subject":"make install notification work on subsequent start after install - not done yet","bugs":[],"version":"1.0+","events":7},
+    {"sha":"fa74a498faf45329f886b4de220c0500efedc0b1","date":"2005-07-01T12:32:15Z","subject":"Bug 271802 - nsPrintDialogUtil uses a localizable string for a preference with no apparent reason, patch by dbaron, r=bsmedberg, a=asa","bugs":[271802],"version":"1.0+","events":1}
+  ],
+  "events": [
+    {"commit":"69500b1cd2659aff8bc9235473a441ee8e330f45","flag":"browser.xul.error_pages.enabled","source":"firefox-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"},{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value","type","attrs","meta"]},
+    {"commit":"056f6ca3c1a65d6f293bab2a8e9544b0e56292be","flag":"app.update.autoInstallEnabled","source":"firefox-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"056f6ca3c1a65d6f293bab2a8e9544b0e56292be","flag":"app.update.autoInstallMode","source":"firefox-js","action":"removed","before":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"056f6ca3c1a65d6f293bab2a8e9544b0e56292be","flag":"app.update.mode","source":"firefox-js","action":"added","after":[{"value":"1","type":"int","kind":"pref"}]},
+    {"commit":"056f6ca3c1a65d6f293bab2a8e9544b0e56292be","flag":"app.update.silent","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"0bd1c39d3b9c51446d812c1fb64f220817bb3972","flag":"app.update.auto","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"73bd167fb9f30b1aafb3ef9fdeb17f94c4c65131","flag":"browser.sessionhistory.max_viewers","source":"firefox-js","action":"added","after":[{"value":"3","type":"int","kind":"pref"}]},
+    {"commit":"13d1473f5298a216d583a54e8ff19999a2c826eb","flag":"network.negotiate-auth.gsslib","source":"all-js","action":"added","after":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"13d1473f5298a216d583a54e8ff19999a2c826eb","flag":"network.negotiate-auth.using-native-gsslib","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"474478647b33c1f93b2580fda6650de1a80e9937","flag":"app.update.logEnabled","source":"firefox-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"474478647b33c1f93b2580fda6650de1a80e9937","flag":"app.update.showInstalledUI","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"474478647b33c1f93b2580fda6650de1a80e9937","flag":"browser.startup.homepage_override.1","source":"firefox-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"474478647b33c1f93b2580fda6650de1a80e9937","flag":"startup.homepage_override_url","source":"firefox-js","action":"added","after":[{"value":"\"chrome://browser-region/locale/region.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"474478647b33c1f93b2580fda6650de1a80e9937","flag":"update_notifications.enabled","source":"firefox-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"474478647b33c1f93b2580fda6650de1a80e9937","flag":"update_notifications.provider.0.datasource","source":"firefox-js","action":"removed","before":[{"value":"\"chrome://browser-region/locale/region.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"474478647b33c1f93b2580fda6650de1a80e9937","flag":"update_notifications.provider.0.frequency","source":"firefox-js","action":"removed","before":[{"value":"7","type":"int","kind":"pref"}]},
+    {"commit":"fa74a498faf45329f886b4de220c0500efedc0b1","flag":"print.extend_native_print_dialog","source":"all-js","action":"added","after":[{"when":"defined(XP_WIN)","value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2013-W28",
+  "commits": [
+    {"sha":"efa24e41bc5ca845ae13717a1f7a73c328a4b0b6","date":"2013-07-08T15:17:35Z","subject":"Bug 890636 - Remove JSOPTION_PCCOUNT, r=jandem.","bugs":[890636],"version":"25.0a1","events":2},
+    {"sha":"b9cfae7f206f6b24243c6d57220f3a4daef8e49c","date":"2013-07-09T14:45:56Z","subject":"Bug 887273 - web console: mixed content warnings show even when all logging is disabled; r=robcee","bugs":[887273],"version":"25.0a1","events":2},
+    {"sha":"5280229c20bf0ffa3acf706f4c0743755d7b5554","date":"2013-07-09T20:58:53Z","subject":"Bug 833495 - Add an option to show Gecko platform data in the Profiler; r=robcee","bugs":[833495],"version":"25.0a1","events":1},
+    {"sha":"d43fe152e78610481e6816a210223ba1b95f94bc","date":"2013-07-10T14:25:57Z","subject":"Bug 874474 - [AccessFu] Making description last the default utterance order. r=eeejay","bugs":[874474],"version":"25.0a1","events":2},
+    {"sha":"2bc78c2dc44f45161f05919f4df7542abd55a2ec","date":"2013-07-11T08:28:28Z","subject":"Bug 891161 - Fix marketplace link in about:apps page on FxAndroid. r=mfinkle","bugs":[891161],"version":"25.0a1","events":1},
+    {"sha":"84ca191bc576f3aa9c7f4fcc4b52fc3df89e745e","date":"2013-07-11T15:39:36Z","subject":"bug 888268 - wifi tickler for mitigating 802.11 psp mode on android r=dougt","bugs":[888268],"version":"25.0a1","events":4},
+    {"sha":"201cec1916bf937b4b464d80d72bd4b9e8696e9f","date":"2013-07-11T20:40:36Z","subject":"Bug 884279 - Rename Future to Promise. r=mounir","bugs":[884279],"version":"25.0a1","events":4},
+    {"sha":"0266100264ab3621bc8a9f57e11de20d11db20e5","date":"2013-07-11T20:42:11Z","subject":"Bug 892491 - [AccessFu] Add landmark quick navigation, r=eeejay","bugs":[892491],"version":"25.0a1","events":2},
+    {"sha":"85274375385bbe473f300403d7bf5f8ede80878e","date":"2013-07-12T06:39:38Z","subject":"Bug 879659 - Add a pref for SVG 2 marker improvements. r=longsonr","bugs":[879659],"version":"25.0a1","events":1},
+    {"sha":"01e67db911338859dcd1d3bafd1e45cfd603d77e","date":"2013-07-12T07:12:56Z","subject":"Bug 861101 - Stop adding getpersonas.com to the xpinstall whitelist. r=bmcbride","bugs":[861101],"version":"25.0a1","events":1}
+  ],
+  "events": [
+    {"commit":"efa24e41bc5ca845ae13717a1f7a73c328a4b0b6","flag":"javascript.options.pccounts.chrome","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"efa24e41bc5ca845ae13717a1f7a73c328a4b0b6","flag":"javascript.options.pccounts.content","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"b9cfae7f206f6b24243c6d57220f3a4daef8e49c","flag":"devtools.browserconsole.filter.netwarn","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"b9cfae7f206f6b24243c6d57220f3a4daef8e49c","flag":"devtools.webconsole.filter.netwarn","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"5280229c20bf0ffa3acf706f4c0743755d7b5554","flag":"devtools.profiler.ui.show-platform-data","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"d43fe152e78610481e6816a210223ba1b95f94bc","flag":"accessibility.accessfu.utterance","source":"android-mobile-js","action":"changed","before":[{"value":"0","type":"int","kind":"pref"}],"after":[{"value":"1","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"d43fe152e78610481e6816a210223ba1b95f94bc","flag":"accessibility.accessfu.utterance","source":"b2g-js","action":"added","after":[{"value":"1","type":"int","kind":"pref"}]},
+    {"commit":"2bc78c2dc44f45161f05919f4df7542abd55a2ec","flag":"app.marketplaceURL","source":"android-mobile-js","action":"changed","before":[{"value":"\"https://marketplace.mozilla.org/\"","type":"string","kind":"pref"}],"after":[{"value":"\"https://marketplace.firefox.com/\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"84ca191bc576f3aa9c7f4fcc4b52fc3df89e745e","flag":"network.tickle-wifi.delay","source":"all-js","action":"added","after":[{"value":"16","type":"int","kind":"pref"}]},
+    {"commit":"84ca191bc576f3aa9c7f4fcc4b52fc3df89e745e","flag":"network.tickle-wifi.duration","source":"all-js","action":"added","after":[{"value":"400","type":"int","kind":"pref"}]},
+    {"commit":"84ca191bc576f3aa9c7f4fcc4b52fc3df89e745e","flag":"network.tickle-wifi.enabled","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"84ca191bc576f3aa9c7f4fcc4b52fc3df89e745e","flag":"network.tickle-wifi.enabled","source":"android-mobile-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"201cec1916bf937b4b464d80d72bd4b9e8696e9f","flag":"dom.future.enabled","source":"all-js","action":"removed","before":[{"when":"!defined(RELEASE_BUILD)","value":"true","type":"bool","kind":"pref"},{"when":"defined(RELEASE_BUILD)","value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"201cec1916bf937b4b464d80d72bd4b9e8696e9f","flag":"dom.future.enabled","source":"b2g-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"201cec1916bf937b4b464d80d72bd4b9e8696e9f","flag":"dom.promise.enabled","source":"all-js","action":"added","after":[{"when":"!defined(RELEASE_BUILD)","value":"true","type":"bool","kind":"pref"},{"when":"defined(RELEASE_BUILD)","value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"201cec1916bf937b4b464d80d72bd4b9e8696e9f","flag":"dom.promise.enabled","source":"b2g-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"0266100264ab3621bc8a9f57e11de20d11db20e5","flag":"accessibility.accessfu.quicknav_modes","source":"android-mobile-js","action":"changed","before":[{"value":"\"Link,Heading,FormElement,ListItem\"","type":"string","kind":"pref"}],"after":[{"value":"\"Link,Heading,FormElement,Landmark,ListItem\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"0266100264ab3621bc8a9f57e11de20d11db20e5","flag":"accessibility.accessfu.quicknav_modes","source":"b2g-js","action":"added","after":[{"value":"\"Link,Heading,FormElement,Landmark,ListItem\"","type":"string","kind":"pref"}]},
+    {"commit":"85274375385bbe473f300403d7bf5f8ede80878e","flag":"svg.marker-improvements.enabled","source":"all-js","action":"added","after":[{"when":"!defined(RELEASE_BUILD)","value":"true","type":"bool","kind":"pref"},{"when":"defined(RELEASE_BUILD)","value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"01e67db911338859dcd1d3bafd1e45cfd603d77e","flag":"xpinstall.whitelist.add.36","source":"firefox-js","action":"removed","before":[{"value":"\"getpersonas.com\"","type":"string","kind":"pref"}]}
+  ]
+}

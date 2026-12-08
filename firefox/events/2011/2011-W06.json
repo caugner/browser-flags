@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2011-W06",
+  "commits": [
+    {"sha":"1fc71d36987d8ee188fed3c224d34eab0ed63188","date":"2011-02-08T01:50:37Z","subject":"Bug 629485 - Show close window warning when closing the last window [r=gavin, a=blocking2.0:betaN+]","bugs":[629485],"version":"4.0b12pre","events":2},
+    {"sha":"043751301893b63d457559a1be5bf6577551547e","date":"2011-02-08T19:16:37Z","subject":"Bug 632366 - Add a hidden pref for the overlink delay duration; r,a=gavin","bugs":[632366],"version":"4.0b12pre","events":1},
+    {"sha":"d234e4bbc69d58609762f8093d5ebe8203a407ba","date":"2011-02-09T05:05:43Z","subject":"Backing out Elantech patches (bug 593372) because they broke scroll wheel functionality. a=backout","bugs":[593372],"version":"4.0b12pre","backout":true,"events":1},
+    {"sha":"ce98714d6adfbf9760f44f2de6e36efef6e01cd4","date":"2011-02-09T19:50:23Z","subject":"Bug 630364 - Do not warn when opening youtube. r=blassey. a=blocking-fennec","bugs":[630364],"events":1},
+    {"sha":"6976ad9e677bfbbb28944640d5a3f9cf16f5c32a","date":"2011-02-11T15:12:47Z","subject":"Bug 630932, change CC/GC scheduling, r=smaug, a=blocker","bugs":[630932],"version":"4.0b12pre","events":1},
+    {"sha":"68d16cb93b530f65077564835426621d5387ad38","date":"2011-02-11T16:33:50Z","subject":"Backout Bug 630932, a=backout, we need Bug 614347","bugs":[630932,614347],"version":"4.0b12pre","backout":true,"events":1},
+    {"sha":"be059c10117c7b989adb0c994aa288106b9200c8","date":"2011-02-12T00:31:32Z","subject":"Bug 631951 - Shrink methodjit memory usage by interpreting a few times before compiling (r=dvander)","bugs":[631951],"version":"4.0b12pre","events":1},
+    {"sha":"5186c8deec4328d79e90fdba1fe273bb34152b58","date":"2011-02-12T20:26:51Z","subject":"Bug 633613 - Add and localized Spark game graphic to Start page [r=vingtetun]","bugs":[633613],"events":1}
+  ],
+  "events": [
+    {"commit":"1fc71d36987d8ee188fed3c224d34eab0ed63188","flag":"browser.showQuitWarning","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"1fc71d36987d8ee188fed3c224d34eab0ed63188","flag":"browser.warnOnQuit","source":"firefox-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"043751301893b63d457559a1be5bf6577551547e","flag":"browser.overlink-delay","source":"firefox-js","action":"added","after":[{"value":"70","type":"int","kind":"pref"}]},
+    {"commit":"d234e4bbc69d58609762f8093d5ebe8203a407ba","flag":"ui.elantech_gesture_hacks.enabled","source":"all-js","action":"removed","before":[{"when":"defined(XP_WIN)","value":"-1","type":"int","kind":"pref"}]},
+    {"commit":"ce98714d6adfbf9760f44f2de6e36efef6e01cd4","flag":"network.protocol-handler.warn-external.vnd.youtube","source":"xul-mobile-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"6976ad9e677bfbbb28944640d5a3f9cf16f5c32a","flag":"javascript.options.mem.log","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"68d16cb93b530f65077564835426621d5387ad38","flag":"javascript.options.mem.log","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"be059c10117c7b989adb0c994aa288106b9200c8","flag":"javascript.options.methodjit_always","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"5186c8deec4328d79e90fdba1fe273bb34152b58","flag":"app.promo.spark.endDate","source":"xul-mobile-js","action":"added","after":[{"value":"\"2011-01-01\"","type":"string","kind":"pref"}]}
+  ]
+}

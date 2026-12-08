@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2018-W23",
+  "commits": [
+    {"sha":"a4209838a340617b5507266eb25c52d898a257ab","date":"2018-06-04T12:48:28Z","subject":"Bug 1465017 - Revert commit b5415b0216c7 (bug 1452604) for broken \"See Details\" button on the blocked site page.","bugs":[1465017,1452604],"version":"62.0a1","events":1},
+    {"sha":"b97d9f4ed62af3509e15113b8efb74be1055781c","date":"2018-06-04T13:55:58Z","subject":"Bug 1288572: Hide -moz- display values from content behind a pref. r=xidorn","bugs":[1288572],"version":"62.0a1","events":1},
+    {"sha":"e6cce6de216fb68cc1a125e55342348f89336a41","date":"2018-06-04T19:53:55Z","subject":"Bug 1453751: Load favicons in the content process. r=mak, r=gijs, r=aswan","bugs":[1453751],"revision":"D1674","version":"63.0a1","events":1},
+    {"sha":"693e2e0e4d101fd8d241bc364f1ebdfe1f4f954d","date":"2018-06-04T23:18:13Z","subject":"Bug 1462725 - Init Savant module at Firefox startup with study pref; r=rhelmer","bugs":[1462725],"version":"62.0a1","events":2},
+    {"sha":"48417955a510c232cf4cadb098adfab7bc15bcd4","date":"2018-06-04T23:20:25Z","subject":"Bug 1462725 - Rename study module; r=rhelmer","bugs":[1462725],"version":"62.0a1","events":1},
+    {"sha":"f2e2c8d5531a21cde8be1741816adb71306d18d9","date":"2018-06-05T09:09:39Z","subject":"Bug 1466656: Make ErrorReporter a smaller Rust type. r=heycam","bugs":[1466656],"version":"62.0a1","events":1},
+    {"sha":"29d8ad23ada9d970c51b0980930ccbf3a8c0a793","date":"2018-06-05T12:57:13Z","subject":"Bug 1469540 - Remove option to disable Array.prototype.values. r=jandem","bugs":[1469540],"version":"62.0a1","events":1},
+    {"sha":"3a7b654b81b1301eed70c637179dd04859598946","date":"2018-06-07T01:07:55Z","subject":"Bug 1405528 - Sideloaded XPIs should be disabled by default on Fennec as they are on Firefox Desktop. r=aswan","bugs":[1405528],"version":"63.0a1","events":1},
+    {"sha":"eefb8f3a4a60590e579bc8885cad6106736dd9ab","date":"2018-06-07T16:45:53Z","subject":"Bug 1192642 - Add a left host type for the toolbox. r=pbro","bugs":[1192642],"version":"62.0a1","events":1},
+    {"sha":"723759fe28ee6e3314b38f971ebf8cfe9e8a9f19","date":"2018-06-07T22:07:28Z","subject":"Bug 356831 - Proxy autodiscovery doesn't check DHCP (option 252) r=bagder,valentin","bugs":[356831],"version":"63.0a1","events":1},
+    {"sha":"6d0feebabd83015a38aab2c5060b7db87ad45ef2","date":"2018-06-08T12:51:59Z","subject":"Bug 1467564 - Only show the 3 pane tooltip in release or beta. r=pbro","bugs":[1467564],"version":"62.0a1","events":1},
+    {"sha":"171debbc538a0a6f8eeb4aae7d86d39589475b30","date":"2018-06-08T21:31:26Z","subject":"Bug 1436409 - Remove gecko/APZ hit-test codepath from WebRenderCommandBuilder. r=botond","bugs":[1436409],"version":"62.0a1","events":1},
+    {"sha":"b90ec76f345ddfc9d4e512bb925c4df28c71e039","date":"2018-06-08T21:31:27Z","subject":"Bug 1436409 - Remove the layout.event-regions.enabled pref and bake it in as false everywhere. r=tnikkel","bugs":[1436409],"version":"62.0a1","events":1}
+  ],
+  "events": [
+    {"commit":"a4209838a340617b5507266eb25c52d898a257ab","flag":"csp.content_privileged_about_uris_without_csp","source":"all-js","action":"changed","before":[{"when":"defined(DEBUG) && !defined(ANDROID)","value":"\"blank,home,newtab,printpreview,srcdoc,welcome\"","type":"string","kind":"pref"}],"after":[{"when":"defined(DEBUG) && !defined(ANDROID)","value":"\"blank,blocked,home,newtab,printpreview,srcdoc,welcome\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"b97d9f4ed62af3509e15113b8efb74be1055781c","flag":"layout.css.xul-display-values.content.enabled","source":"static-prefs","action":"added","after":[{"value":"false","type":"bool","mirror":"always"}]},
+    {"commit":"e6cce6de216fb68cc1a125e55342348f89336a41","flag":"browser.chrome.favicons","source":"firefox-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"693e2e0e4d101fd8d241bc364f1ebdfe1f4f954d","flag":"shield.savant.enabled","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"693e2e0e4d101fd8d241bc364f1ebdfe1f4f954d","flag":"shield.savant.loglevel","source":"firefox-js","action":"added","after":[{"value":"\"debug\"","type":"string","kind":"pref"}]},
+    {"commit":"48417955a510c232cf4cadb098adfab7bc15bcd4","flag":"shield.savant.loglevel","source":"firefox-js","action":"changed","before":[{"value":"\"debug\"","type":"string","kind":"pref"}],"after":[{"value":"\"warn\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"f2e2c8d5531a21cde8be1741816adb71306d18d9","flag":"layout.css.report_errors","source":"static-prefs","action":"added","after":[{"value":"true","type":"bool","mirror":"always"}]},
+    {"commit":"29d8ad23ada9d970c51b0980930ccbf3a8c0a793","flag":"javascript.options.array_prototype_values","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"3a7b654b81b1301eed70c637179dd04859598946","flag":"extensions.autoDisableScopes","source":"android-mobile-js","action":"added","after":[{"value":"15","type":"int","kind":"pref"}]},
+    {"commit":"eefb8f3a4a60590e579bc8885cad6106736dd9ab","flag":"devtools.toolbox.previousHost","source":"devtools-js","action":"changed","before":[{"value":"\"side\"","type":"string","kind":"pref"}],"after":[{"value":"\"right\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"723759fe28ee6e3314b38f971ebf8cfe9e8a9f19","flag":"network.proxy.enable_wpad_over_dhcp","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"6d0feebabd83015a38aab2c5060b7db87ad45ef2","flag":"devtools.inspector.show-three-pane-tooltip","source":"devtools-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"when":"!defined(RELEASE_OR_BETA)","value":"false","type":"bool","kind":"pref"},{"when":"defined(RELEASE_OR_BETA)","value":"true","type":"bool","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"171debbc538a0a6f8eeb4aae7d86d39589475b30","flag":"gfx.webrender.hit-test","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"b90ec76f345ddfc9d4e512bb925c4df28c71e039","flag":"layout.event-regions.enabled","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

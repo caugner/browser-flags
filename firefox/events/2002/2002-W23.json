@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2002-W23",
+  "commits": [
+    {"sha":"2ae7a8ddd7f11a498555f8c2220a3814c76685c6","date":"2002-06-04T22:24:00Z","subject":"Bug 107949, Allow the user to prevent sites from disabling window features via window.open().  r=danm, sr=jag","bugs":[107949],"events":11},
+    {"sha":"1cbbab94bb917f1062998ff61c784a2a467ce1db","date":"2002-06-06T23:52:04Z","subject":"updating user agent for impending release, bug 149132","bugs":[149132],"events":1}
+  ],
+  "events": [
+    {"commit":"2ae7a8ddd7f11a498555f8c2220a3814c76685c6","flag":"dom.disable_window_open_feature.close","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"2ae7a8ddd7f11a498555f8c2220a3814c76685c6","flag":"dom.disable_window_open_feature.directories","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"2ae7a8ddd7f11a498555f8c2220a3814c76685c6","flag":"dom.disable_window_open_feature.location","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"2ae7a8ddd7f11a498555f8c2220a3814c76685c6","flag":"dom.disable_window_open_feature.menubar","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"2ae7a8ddd7f11a498555f8c2220a3814c76685c6","flag":"dom.disable_window_open_feature.minimizable","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"2ae7a8ddd7f11a498555f8c2220a3814c76685c6","flag":"dom.disable_window_open_feature.personalbar","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"2ae7a8ddd7f11a498555f8c2220a3814c76685c6","flag":"dom.disable_window_open_feature.resizable","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"2ae7a8ddd7f11a498555f8c2220a3814c76685c6","flag":"dom.disable_window_open_feature.scrollbars","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"2ae7a8ddd7f11a498555f8c2220a3814c76685c6","flag":"dom.disable_window_open_feature.status","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"2ae7a8ddd7f11a498555f8c2220a3814c76685c6","flag":"dom.disable_window_open_feature.titlebar","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"2ae7a8ddd7f11a498555f8c2220a3814c76685c6","flag":"dom.disable_window_open_feature.toolbar","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"1cbbab94bb917f1062998ff61c784a2a467ce1db","flag":"general.useragent.misc","source":"all-js","action":"changed","before":[{"value":"\"rv:1.0.0+\"","type":"string","kind":"pref"}],"after":[{"value":"\"rv:1.1a\"","type":"string","kind":"pref"}],"changes":["value"]}
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2003-W22",
+  "commits": [
+    {"sha":"d2f75077a1f02852858e526af4fc3023d52c8f4a","date":"2003-05-27T20:40:38Z","subject":"Updated user agent to 1.5a on trunk - Bug# 205380 ycalonje","bugs":[205380],"events":1}
+  ],
+  "events": [
+    {"commit":"d2f75077a1f02852858e526af4fc3023d52c8f4a","flag":"general.useragent.misc","source":"all-js","action":"changed","before":[{"value":"\"rv:1.4b\"","type":"string","kind":"pref"}],"after":[{"value":"\"rv:1.5a\"","type":"string","kind":"pref"}],"changes":["value"]}
+  ]
+}

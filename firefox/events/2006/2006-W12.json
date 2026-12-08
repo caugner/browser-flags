@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2006-W12",
+  "commits": [
+    {"sha":"3a21e465de5b3c3245527c5e101032e632d4b6d5","date":"2006-03-26T00:48:03Z","subject":"Always use the UI direction for the scrollbar side, which is what we used to do in the most common case, but make it a pref.  b=330863  r=smontagu  sr=roc","bugs":[330863],"version":"1.6a1","events":1}
+  ],
+  "events": [
+    {"commit":"3a21e465de5b3c3245527c5e101032e632d4b6d5","flag":"layout.scrollbar.side","source":"all-js","action":"added","after":[{"value":"0","type":"int","kind":"pref"}]}
+  ]
+}

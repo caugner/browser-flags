@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2001-W20",
+  "commits": [
+    {"sha":"774a072854a1d4961c449b42ad87091551aff340","date":"2001-05-15T04:44:56Z","subject":"*** empty log message ***","bugs":[],"events":2},
+    {"sha":"38def478274842690de486e026b59ab175f0a388","date":"2001-05-17T00:17:34Z","subject":"Checking in for Gerv. Fix for bug 58040; fix Accept headers to do something useful. r=bbaetz, sr=darin","bugs":[58040],"events":1},
+    {"sha":"1df3c73111d75cb238a0f3e2beec3e4f7640835a","date":"2001-05-19T15:47:26Z","subject":"Refactor translation backend to support multiple translation providers. Bug 77207. r=timeless, sr=alecf.","bugs":[77207],"events":2}
+  ],
+  "events": [
+    {"commit":"774a072854a1d4961c449b42ad87091551aff340","flag":"capability.policy.default.Window.openDialog","source":"all-js","action":"added","after":[{"value":"\"noAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"774a072854a1d4961c449b42ad87091551aff340","flag":"capability.policy.default.Window.opendialog","source":"all-js","action":"removed","before":[{"value":"\"noAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"38def478274842690de486e026b59ab175f0a388","flag":"network.http.accept.default","source":"all-js","action":"added","after":[{"value":"\"text/xml;q=1, text/html;q=0.9, image/png;q=1, image/jpeg;q=1, image/gif;q=0.9, text/plain;q=0.8, text/css;q=1, */*;q=0.01\"","type":"string","kind":"pref"}]},
+    {"commit":"1df3c73111d75cb238a0f3e2beec3e4f7640835a","flag":"browser.translation.service","source":"all-js","action":"added","after":[{"value":"\"http://cgi.netscape.com/cgi-bin/translate.cgi?AlisUI=simple_frames/ns_home&AlisTargetURI=\"","type":"string","kind":"pref"}]},
+    {"commit":"1df3c73111d75cb238a0f3e2beec3e4f7640835a","flag":"browser.translation.serviceDomain","source":"all-js","action":"added","after":[{"value":"\"teletranslator.com\"","type":"string","kind":"pref"}]}
+  ]
+}

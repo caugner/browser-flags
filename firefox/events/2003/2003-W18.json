@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2003-W18",
+  "commits": [
+    {"sha":"eeb7f59f56244a24633a52dd4a9f576f3da6b4f5","date":"2003-05-01T21:02:50Z","subject":"Bug 201177: Simplify pref UI for startup/new tab/new window behaviour. Patch by Ian Neal <[email]>, r=Neil, sr=jag, a=sspitzer","bugs":[201177],"events":1}
+  ],
+  "events": [
+    {"commit":"eeb7f59f56244a24633a52dd4a9f576f3da6b4f5","flag":"browser.windows.loadOnNewWindow","source":"all-js","action":"changed","before":[{"value":"-1","type":"int","kind":"pref"}],"after":[{"value":"1","type":"int","kind":"pref"}],"changes":["value"]}
+  ]
+}

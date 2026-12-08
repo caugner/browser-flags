@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2002-W07",
+  "commits": [
+    {"sha":"63df8233ff46197b12c8beef4ec1b8ccd582bd1e","date":"2002-02-12T00:37:45Z","subject":"Moving the default search engine name from the language pack into the content (aka region) pack.","bugs":[],"events":1},
+    {"sha":"988b8b86e0407367319e8065be367312b4ae102f","date":"2002-02-12T20:06:27Z","subject":"Fixing typo in checkin for bug 91984 that broke search.  r=sgehani.","bugs":[91984],"events":1},
+    {"sha":"0aef651827ec439d2c52821d3abdd559ac0350e0","date":"2002-02-13T04:20:46Z","subject":"Bug 119646 - Rewrite of the security manager policy database for improved","bugs":[119646],"events":2},
+    {"sha":"b5847431a012c5bede4def7a5c5bc0b934f20642","date":"2002-02-13T19:13:41Z","subject":"This is the patch related to bug 71394, needing security checks in SOAP.","bugs":[71394],"events":1},
+    {"sha":"f64cc93a092254c328174e1c94548f8588ce192d","date":"2002-02-14T23:14:53Z","subject":"Bug 116227 - added prefs to stop scripts in mail messages from moving or resizing","bugs":[116227],"events":13},
+    {"sha":"29582e63998c08614887bf37ebeafed2fb481f7c","date":"2002-02-16T21:18:38Z","subject":"Fix for bug 98476. Add safe save & redundant backup support for prefs.js. r=sfraser, sr=alecf.","bugs":[98476],"events":1},
+    {"sha":"2757c66330e50ce2c83ff331b5b22da6d88d4a41","date":"2002-02-17T00:23:36Z","subject":"Backing out the BE portion of my checkin to attempt to clear up the orange.","bugs":[],"backout":true,"events":1}
+  ],
+  "events": [
+    {"commit":"63df8233ff46197b12c8beef4ec1b8ccd582bd1e","flag":"browser.search.defaultenginename","source":"all-js","action":"changed","before":[{"value":"\"chrome://navigator/locale/navigator.properties\"","type":"string","kind":"pref"}],"after":[{"value":"\"chrome:/communicator-region/locale/region.properties\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"988b8b86e0407367319e8065be367312b4ae102f","flag":"browser.search.defaultenginename","source":"all-js","action":"changed","before":[{"value":"\"chrome:/communicator-region/locale/region.properties\"","type":"string","kind":"pref"}],"after":[{"value":"\"chrome://communicator-region/locale/region.properties\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"0aef651827ec439d2c52821d3abdd559ac0350e0","flag":"capability.policy.default_policynames","source":"all-js","action":"added","after":[{"value":"\"mailnews\"","type":"string","kind":"pref"}]},
+    {"commit":"0aef651827ec439d2c52821d3abdd559ac0350e0","flag":"capability.policy.policynames","source":"all-js","action":"added","after":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"b5847431a012c5bede4def7a5c5bc0b934f20642","flag":"capability.policy.default.SOAPCall.invokeVerifySourceHeader","source":"all-js","action":"added","after":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"f64cc93a092254c328174e1c94548f8588ce192d","flag":"capability.policy.mailnews.Window.blur","source":"all-js","action":"added","after":[{"value":"\"noAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"f64cc93a092254c328174e1c94548f8588ce192d","flag":"capability.policy.mailnews.Window.focus","source":"all-js","action":"added","after":[{"value":"\"noAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"f64cc93a092254c328174e1c94548f8588ce192d","flag":"capability.policy.mailnews.Window.innerHeight.set","source":"all-js","action":"added","after":[{"value":"\"noAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"f64cc93a092254c328174e1c94548f8588ce192d","flag":"capability.policy.mailnews.Window.innerWidth.set","source":"all-js","action":"added","after":[{"value":"\"noAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"f64cc93a092254c328174e1c94548f8588ce192d","flag":"capability.policy.mailnews.Window.moveBy","source":"all-js","action":"added","after":[{"value":"\"noAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"f64cc93a092254c328174e1c94548f8588ce192d","flag":"capability.policy.mailnews.Window.moveTo","source":"all-js","action":"added","after":[{"value":"\"noAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"f64cc93a092254c328174e1c94548f8588ce192d","flag":"capability.policy.mailnews.Window.outerHeight.set","source":"all-js","action":"added","after":[{"value":"\"noAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"f64cc93a092254c328174e1c94548f8588ce192d","flag":"capability.policy.mailnews.Window.outerWidth.set","source":"all-js","action":"added","after":[{"value":"\"noAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"f64cc93a092254c328174e1c94548f8588ce192d","flag":"capability.policy.mailnews.Window.resizeBy","source":"all-js","action":"added","after":[{"value":"\"noAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"f64cc93a092254c328174e1c94548f8588ce192d","flag":"capability.policy.mailnews.Window.resizeTo","source":"all-js","action":"added","after":[{"value":"\"noAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"f64cc93a092254c328174e1c94548f8588ce192d","flag":"capability.policy.mailnews.Window.screenX.set","source":"all-js","action":"added","after":[{"value":"\"noAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"f64cc93a092254c328174e1c94548f8588ce192d","flag":"capability.policy.mailnews.Window.screenY.set","source":"all-js","action":"added","after":[{"value":"\"noAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"f64cc93a092254c328174e1c94548f8588ce192d","flag":"capability.policy.mailnews.Window.sizeToContent","source":"all-js","action":"added","after":[{"value":"\"noAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"29582e63998c08614887bf37ebeafed2fb481f7c","flag":"backups.number_of_prefs_copies","source":"all-js","action":"added","after":[{"value":"1","type":"int","kind":"pref"}]},
+    {"commit":"2757c66330e50ce2c83ff331b5b22da6d88d4a41","flag":"backups.number_of_prefs_copies","source":"all-js","action":"removed","before":[{"value":"1","type":"int","kind":"pref"}]}
+  ]
+}

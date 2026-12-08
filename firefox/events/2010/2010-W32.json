@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2010-W32",
+  "commits": [
+    {"sha":"37217ea52bb96e7d0509e9e108ffc4dbdcb424cc","date":"2010-08-09T16:15:47Z","subject":"Bug 577316, add preference to allow form elements to be focused when clicked, r=smaug","bugs":[577316],"version":"4.0b4pre","events":1},
+    {"sha":"cb54534fd59d46e27185385016a6309bb6199c97","date":"2010-08-10T21:14:10Z","subject":"Bug 535077 - Fixes hang caused by failure to execute sync launch r=cjones a=blocking2.0","bugs":[535077],"version":"4.0b4pre","events":1},
+    {"sha":"6200bafcd8bbbf5fe9c0cbb720279df02a563a40","date":"2010-08-12T23:19:59Z","subject":"Bug 193911. Increase the disk cache size from 50 megs to 250 megs. This will show a significant increase in talos numbers, and it will thus look like a cpu usage regression since all of talos now fits in the cache. r=[email], sr=[email], a=[email]","bugs":[193911],"version":"4.0b4pre","events":1},
+    {"sha":"7080a8a468552f1d46f7124631e8555b8f3440f8","date":"2010-08-13T09:57:48Z","subject":"Bug 537890. Part 1: Add nsIWidget::GetDPI and nsIWidget::GetDefaultScale and use them to set up device contexts. r=vlad,sr=dbaron","bugs":[537890],"version":"4.0b5pre","events":1}
+  ],
+  "events": [
+    {"commit":"37217ea52bb96e7d0509e9e108ffc4dbdcb424cc","flag":"accessibility.mouse_focuses_formcontrol","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"cb54534fd59d46e27185385016a6309bb6199c97","flag":"dom.ipc.plugins.processLaunchTimeoutSecs","source":"all-js","action":"added","after":[{"when":"!defined(DEBUG)","value":"45","type":"int","kind":"pref"},{"when":"defined(DEBUG)","value":"0","type":"int","kind":"pref"}]},
+    {"commit":"6200bafcd8bbbf5fe9c0cbb720279df02a563a40","flag":"browser.cache.disk.capacity","source":"all-js","action":"changed","before":[{"when":"!defined(WINCE)","value":"51200","type":"int","kind":"pref"},{"when":"OS_ARCH==OpenVMS","value":"4096","type":"int","kind":"pref"},{"when":"defined(WINCE)","value":"20000","type":"int","kind":"pref"}],"after":[{"when":"!defined(WINCE)","value":"256000","type":"int","kind":"pref"},{"when":"OS_ARCH==OpenVMS","value":"4096","type":"int","kind":"pref"},{"when":"defined(WINCE)","value":"20000","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"7080a8a468552f1d46f7124631e8555b8f3440f8","flag":"layout.css.devPixelsPerPx","source":"all-js","action":"changed","before":[{"value":"\"-1\"","type":"string","kind":"pref"}],"after":[{"value":"\"1.0\"","type":"string","kind":"pref"}],"changes":["value"]}
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2005-W14",
+  "commits": [
+    {"sha":"b027fb575d2ea35ebd0a6a796dffa32ae492bf99","date":"2005-04-06T20:13:32Z","subject":"Second fix for bug 271473: whitelists addons.mozilla.org not only for new profiles but for existing profiles too, unblocking server-side architectural improvements that are waiting for a version of Firefox which can install extensions from addons.mozilla.org; r=bsmedberg","bugs":[271473],"version":"1.0+","events":2},
+    {"sha":"4b120703a42aef201eedf6a4ee35b8bc86c06f08","date":"2005-04-07T18:11:59Z","subject":"Make it possible for apps, extensions, and vendors to all add tokens to the User-Agent string (using default preferences) without overwriting each other.  b=274928  r+sr=darin  a=mkaply","bugs":[274928],"version":"1.0+","events":3}
+  ],
+  "events": [
+    {"commit":"b027fb575d2ea35ebd0a6a796dffa32ae492bf99","flag":"xpinstall.whitelist.add","source":"firefox-js","action":"changed","before":[{"value":"\"update.mozilla.org,addons.mozilla.org\"","type":"string","kind":"pref"}],"after":[{"value":"\"update.mozilla.org\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"b027fb575d2ea35ebd0a6a796dffa32ae492bf99","flag":"xpinstall.whitelist.add.103","source":"firefox-js","action":"added","after":[{"value":"\"addons.mozilla.org\"","type":"string","kind":"pref"}]},
+    {"commit":"4b120703a42aef201eedf6a4ee35b8bc86c06f08","flag":"general.useragent.extra.firefox","source":"firefox-js","action":"added","after":[{"value":"\"Firefox/@APP_VERSION@\"","type":"string","kind":"pref"}]},
+    {"commit":"4b120703a42aef201eedf6a4ee35b8bc86c06f08","flag":"general.useragent.vendor","source":"firefox-js","action":"removed","before":[{"value":"\"Firefox\"","type":"string","kind":"pref"}]},
+    {"commit":"4b120703a42aef201eedf6a4ee35b8bc86c06f08","flag":"general.useragent.vendorSub","source":"firefox-js","action":"removed","before":[{"value":"@APP_VERSION@","type":"expr","kind":"pref"}]}
+  ]
+}

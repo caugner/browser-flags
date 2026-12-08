@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2013-W36",
+  "commits": [
+    {"sha":"f4104a94e7139c5d2ecbdb95fa1797b176fbb8bc","date":"2013-09-03T07:15:51Z","subject":"Bug 777972 - [responsive mode] translate click events to touch events.  r=mratcliffe","bugs":[777972],"version":"26.0a1","events":1},
+    {"sha":"c034c93275ada87070c2352c79290ee752a0162b","date":"2013-09-03T11:20:27Z","subject":"Bug 933727 - Split gcli.jsm and use JS directly from gcli project; r=mratcliffe","bugs":[933727],"version":"30.0a1","events":1},
+    {"sha":"59667a40a41ba83fdfeaaf05c7815038dbfc1ea0","date":"2013-09-04T00:51:30Z","subject":"Backed out changeset 5c25126b9c76 (bug 894927) for causing bug 911751 on a CLOSED TREE.","bugs":[894927,911751],"version":"26.0a1","backout":true,"events":1},
+    {"sha":"c481ab0a82e398907ab4b2f1f30171daed3ca7e8","date":"2013-09-04T14:05:21Z","subject":"Bug 899080 - Let all plugins except Flash default to click-to-play. r=bsmedberg","bugs":[899080],"version":"26.0a1","events":2},
+    {"sha":"140f1b6a9aff064621cb4e2ae138d4589f29ae33","date":"2013-09-04T15:43:40Z","subject":"Bug 694019 - we should be able to highlight and inspect a :pseudo element r=mratcliffe","bugs":[694019],"version":"26.0a1","events":1},
+    {"sha":"3e52e9ecce6981900338420e1eed858c70a2057b","date":"2013-09-05T01:58:40Z","subject":"Bug 911510 - Add a pref to override the dead zone threshold. r=bnicholson","bugs":[911510],"version":"26.0a1","events":1},
+    {"sha":"bfe36cfc18f04631becbf24d4f9103eff8901beb","date":"2013-09-05T05:37:00Z","subject":"Bug 912910 - [app manager] add a menuitem to the devtools menu. r=mossop","bugs":[912910],"version":"26.0a1","events":1},
+    {"sha":"ca4ca772a4f27c31fa5409601b84e97cde16930d","date":"2013-09-05T22:47:08Z","subject":"Bug 886646 - Part 1: Support position:sticky in the CSS parser, enabled by a preference. r=heycam","bugs":[886646],"version":"26.0a1","events":1},
+    {"sha":"fc0105b857028fa125130274f7140d291207dcdf","date":"2013-09-06T09:08:55Z","subject":"Bug 907745 - Enable the new textures on B2G","bugs":[907745],"version":"26.0a1","events":1},
+    {"sha":"99bf87763193a40a6102d756b7d299286ddeebcf","date":"2013-09-06T12:02:12Z","subject":"Bug 905227 - Turn on Skia/GL on B2G - r=nical","bugs":[905227],"version":"26.0a1","events":2}
+  ],
+  "events": [
+    {"commit":"f4104a94e7139c5d2ecbdb95fa1797b176fbb8bc","flag":"devtools.responsiveUI.no-reload-notification","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"c034c93275ada87070c2352c79290ee752a0162b","flag":"devtools.gcli.allowSet","source":"firefox-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"59667a40a41ba83fdfeaaf05c7815038dbfc1ea0","flag":"toolkit.defaultChromeURI","source":"b2g-js","action":"changed","before":[{"value":"\"chrome://browser/content/shell.html\"","type":"string","kind":"pref"}],"after":[{"value":"\"chrome://browser/content/shell.xul\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"c481ab0a82e398907ab4b2f1f30171daed3ca7e8","flag":"plugin.default.state","source":"firefox-js","action":"added","after":[{"value":"1","type":"int","kind":"pref"}]},
+    {"commit":"c481ab0a82e398907ab4b2f1f30171daed3ca7e8","flag":"plugin.state.flash","source":"firefox-js","action":"added","after":[{"value":"2","type":"int","kind":"pref"}]},
+    {"commit":"140f1b6a9aff064621cb4e2ae138d4589f29ae33","flag":"devtools.inspector.show_pseudo_elements","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"3e52e9ecce6981900338420e1eed858c70a2057b","flag":"ui.scrolling.gamepad_dead_zone","source":"android-mobile-js","action":"added","after":[{"value":"10","type":"int","kind":"pref"}]},
+    {"commit":"bfe36cfc18f04631becbf24d4f9103eff8901beb","flag":"devtools.appmanager.enabled","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"ca4ca772a4f27c31fa5409601b84e97cde16930d","flag":"layout.css.sticky.enabled","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"fc0105b857028fa125130274f7140d291207dcdf","flag":"layers.use-deprecated-textures","source":"all-js","action":"changed","before":[{"when":"!defined(XP_MACOSX) && !defined(MOZ_WIDGET_GONK)","value":"true","type":"bool","kind":"pref"},{"when":"!defined(XP_MACOSX) && defined(MOZ_WIDGET_GONK)","value":"true","type":"bool","kind":"pref"},{"when":"defined(XP_MACOSX)","value":"false","type":"bool","kind":"pref"}],"after":[{"when":"!defined(XP_MACOSX) && !defined(MOZ_WIDGET_GONK)","value":"true","type":"bool","kind":"pref"},{"when":"!defined(XP_MACOSX) && defined(MOZ_WIDGET_GONK)","value":"false","type":"bool","kind":"pref"},{"when":"defined(XP_MACOSX)","value":"false","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"99bf87763193a40a6102d756b7d299286ddeebcf","flag":"gfx.canvas.azure.accelerated","source":"b2g-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"99bf87763193a40a6102d756b7d299286ddeebcf","flag":"gfx.canvas.azure.backends","source":"b2g-js","action":"added","after":[{"value":"\"skia\"","type":"string","kind":"pref"}]}
+  ]
+}

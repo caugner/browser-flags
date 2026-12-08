@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2005-W44",
+  "commits": [
+    {"sha":"94a4ed253b3780223afdfc0c41b61d7ccb799c9c","date":"2005-11-01T06:59:21Z","subject":"Bug #313490 --> Enable IDN for .org","bugs":[313490],"version":"1.6a1","events":1},
+    {"sha":"50220add1e1a7b7646a2416aae7deb679b57b8a3","date":"2005-11-01T23:59:18Z","subject":"Bug 240262. Change permissions so MARQUEE can function in mailnews. r=mscott, patch by Martijn Wargers","bugs":[240262],"version":"1.6a1","events":1},
+    {"sha":"9bab3edd181611f91b1c1550ccb76a542eab943e","date":"2005-11-04T15:23:03Z","subject":"#300302","bugs":[],"version":"1.6a1","events":1}
+  ],
+  "events": [
+    {"commit":"94a4ed253b3780223afdfc0c41b61d7ccb799c9c","flag":"network.IDN.whitelist.org","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"50220add1e1a7b7646a2416aae7deb679b57b8a3","flag":"capability.policy.mailnews.HTMLDivElement.getAttribute","source":"all-js","action":"added","after":[{"value":"\"sameOrigin\"","type":"string","kind":"pref"}]},
+    {"commit":"9bab3edd181611f91b1c1550ccb76a542eab943e","flag":"network.dns.disableIPv6","source":"all-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"},{"when":"defined(XP_MACOSX)","value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"},{"when":"XP_OS2","value":"true","type":"bool","kind":"pref"},{"when":"defined(XP_MACOSX)","value":"true","type":"bool","kind":"pref"}],"changes":["condition"]}
+  ]
+}

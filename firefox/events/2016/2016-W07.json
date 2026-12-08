@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2016-W07",
+  "commits": [
+    {"sha":"67d6cc2bb4faaa49d7a8f18fa7bd563941854b41","date":"2016-02-15T13:28:49Z","subject":"Bug 1248388 - Use snippets cdn. r=margaret","bugs":[1248388],"version":"47.0a1","events":1},
+    {"sha":"a6215865f216382e7d81c70110fd7cdeb1ac5919","date":"2016-02-15T17:46:19Z","subject":"Back out 7 changesets (bug 1231793) for Windows crashes in mozilla::MediaDecoderReader::~MediaDecoderReader()","bugs":[1231793],"version":"47.0a1","backout":true,"events":1},
+    {"sha":"8a53f0b468db71fe1c6ad978034d107da422fc07","date":"2016-02-16T08:55:28Z","subject":"Bug 1097398 Part 2 - Add preferences to make carets always tilt. r=roc","bugs":[1097398],"version":"47.0a1","events":2},
+    {"sha":"908a12326207a6152624e3dd917b3151bec97547","date":"2016-02-16T08:55:28Z","subject":"Bug 1097398 Part 3 - Use Android L style carets assets on Fennec. r=nalexander","bugs":[1097398],"version":"47.0a1","events":3},
+    {"sha":"0591b9bc6dd5630c726f4f6fb62c761c955113dc","date":"2016-02-16T13:28:49Z","subject":"Bug 1231793: Part 5 - Added Wave Data Demuxer and Decoder. r=jya","bugs":[1231793],"version":"47.0a1","events":1},
+    {"sha":"b2bc7570e483f4c008d460c314eb29963577dd94","date":"2016-02-16T13:28:50Z","subject":"Bug 1231793: Part 6 - Enabled the new Wave Data Decoder in DecoderTraits. r=jya","bugs":[1231793],"version":"47.0a1","events":1},
+    {"sha":"0a16df56f57fc2fcdda7241dc8f017a8621b396c","date":"2016-02-16T14:39:25Z","subject":"Back out cset 156e0990abc8 (bug 1246676) since it's not needed any more. r=backout","bugs":[1246676],"version":"47.0a1","backout":true,"events":1},
+    {"sha":"c4d5971ee753ee1d2a09c1542019c16975e53d88","date":"2016-02-16T15:15:06Z","subject":"Backout f5bd25c789b6 \"Bug 1245121 - Enable JSON Viewer on RELEASE_BUILD\" for Talos regressions.","bugs":[1245121],"version":"47.0a1","backout":true,"events":1},
+    {"sha":"501373151f53e09b503181128acd6e4a9e236581","date":"2016-02-16T20:53:33Z","subject":"Bug 1237691 - Implement Oculus Head Pose Prediction","bugs":[1237691],"version":"47.0a1","events":1},
+    {"sha":"f5f60d7f81b1e62ddc02cce65bd19cf5eb8ee292","date":"2016-02-18T01:32:59Z","subject":"Bug 1248496 - Enable D3D11 DXVA. r=ajones","bugs":[1248496],"version":"47.0a1","events":1},
+    {"sha":"b65a962481bad496a293b132552bcc1ec86c25e0","date":"2016-02-19T19:33:59Z","subject":"Bug 1236969 - remove autodialer r=valentin","bugs":[1236969],"version":"49.0a1","events":1},
+    {"sha":"2a9cd49038167f338b5721e09600a928680be173","date":"2016-02-19T20:08:57Z","subject":"Bug 1247723 - Disable the Font Panel; r=pbro","bugs":[1247723],"version":"47.0a1","events":1},
+    {"sha":"1f49194f14efc607de913399fea3523f07330e11","date":"2016-02-19T21:46:07Z","subject":"Bug 912337 - Make a pref to toggle whether DebuggeeWouldRun is a warning or an error. (r=jimb)","bugs":[912337],"version":"47.0a1","events":2}
+  ],
+  "events": [
+    {"commit":"67d6cc2bb4faaa49d7a8f18fa7bd563941854b41","flag":"browser.snippets.updateUrl","source":"android-mobile-js","action":"changed","before":[{"value":"\"https://snippets.mozilla.com/json/%SNIPPETS_VERSION%/%NAME%/%VERSION%/%APPBUILDID%/%BUILD_TARGET%/%LOCALE%/%CHANNEL%/%OS_VERSION%/%DISTRIBUTION%/%DISTRIBUTION_VERSION%/\"","type":"string","kind":"pref"}],"after":[{"value":"\"https://snippets.cdn.mozilla.net/json/%SNIPPETS_VERSION%/%NAME%/%VERSION%/%APPBUILDID%/%BUILD_TARGET%/%LOCALE%/%CHANNEL%/%OS_VERSION%/%DISTRIBUTION%/%DISTRIBUTION_VERSION%/\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"a6215865f216382e7d81c70110fd7cdeb1ac5919","flag":"media.wave.decoder.enabled","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"8a53f0b468db71fe1c6ad978034d107da422fc07","flag":"layout.accessiblecaret.always_tilt","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"8a53f0b468db71fe1c6ad978034d107da422fc07","flag":"layout.accessiblecaret.always_tilt","source":"android-mobile-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"908a12326207a6152624e3dd917b3151bec97547","flag":"layout.accessiblecaret.height","source":"android-mobile-js","action":"added","after":[{"value":"\"22.0\"","type":"string","kind":"pref"}]},
+    {"commit":"908a12326207a6152624e3dd917b3151bec97547","flag":"layout.accessiblecaret.margin-left","source":"android-mobile-js","action":"added","after":[{"value":"\"-11.5\"","type":"string","kind":"pref"}]},
+    {"commit":"908a12326207a6152624e3dd917b3151bec97547","flag":"layout.accessiblecaret.width","source":"android-mobile-js","action":"added","after":[{"value":"\"22.0\"","type":"string","kind":"pref"}]},
+    {"commit":"0591b9bc6dd5630c726f4f6fb62c761c955113dc","flag":"media.wave.decoder.enabled","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"b2bc7570e483f4c008d460c314eb29963577dd94","flag":"media.wave.decoder.enabled","source":"all-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"0a16df56f57fc2fcdda7241dc8f017a8621b396c","flag":"apz.displayport_expiry_ms","source":"all-js","action":"changed","before":[{"when":"!defined(XP_WIN) && !defined(XP_MACOSX)","value":"15000","type":"int","kind":"pref"},{"when":"!defined(XP_WIN) && defined(XP_MACOSX)","value":"30000","type":"int","kind":"pref"},{"when":"defined(XP_WIN)","value":"0","type":"int","kind":"pref"}],"after":[{"value":"15000","type":"int","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"c4d5971ee753ee1d2a09c1542019c16975e53d88","flag":"devtools.jsonview.enabled","source":"devtools-js","action":"changed","before":[{"when":"!defined(RELEASE_BUILD)","value":"true","type":"bool","kind":"pref"},{"when":"defined(RELEASE_BUILD)","value":"false","type":"bool","kind":"pref"}],"after":[{"when":"!defined(MOZ_DEV_EDITION)","value":"false","type":"bool","kind":"pref"},{"when":"defined(MOZ_DEV_EDITION)","value":"true","type":"bool","kind":"pref"}],"changes":["condition"]},
+    {"commit":"501373151f53e09b503181128acd6e4a9e236581","flag":"dom.vr.poseprediction.enabled","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"f5f60d7f81b1e62ddc02cce65bd19cf5eb8ee292","flag":"media.windows-media-foundation.allow-d3d11-dxva","source":"all-js","action":"added","after":[{"when":"defined(MOZ_WMF)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"b65a962481bad496a293b132552bcc1ec86c25e0","flag":"network.autodial-helper.enabled","source":"all-js","action":"removed","before":[{"when":"defined(XP_WIN)","value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"2a9cd49038167f338b5721e09600a928680be173","flag":"devtools.fontinspector.enabled","source":"devtools-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"1f49194f14efc607de913399fea3523f07330e11","flag":"javascript.options.dump_stack_on_debuggee_would_run","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"1f49194f14efc607de913399fea3523f07330e11","flag":"javascript.options.throw_on_debuggee_would_run","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

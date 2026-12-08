@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2012-W09",
+  "commits": [
+    {"sha":"83ed832d3c603bdfe7474c7484675ae2f2a38a49","date":"2012-02-27T15:32:09Z","subject":"bug 729736 - runtime experiment with different spdy ping thresholds r=honzab","bugs":[729736],"version":"13.0a1","events":1},
+    {"sha":"fed9facb163448b39cb67c078de38e0e972d0b93","date":"2012-02-28T22:01:48Z","subject":"Bug 674720 - WebContacts (or Contacts+). r=fabrice, jonas, bent, tantek","bugs":[674720],"version":"13.0a1","events":4},
+    {"sha":"5c24e45856ae62b60908d58b0b7c719b769ed525","date":"2012-02-28T23:40:38Z","subject":"Bug 701758 - Add stretchy operator table for MathJax fonts. r=karlt","bugs":[701758],"version":"13.0a1","events":1},
+    {"sha":"78e227c6d88b2efcaaf3ac4cedb4f0af93555dec","date":"2012-02-28T23:40:38Z","subject":"Bug 713052 - Add preference for disabling ALT-clicks to save links. r=gavin","bugs":[713052],"version":"13.0a1","events":1},
+    {"sha":"e340b523f4fd8cad8a34704e227d281e58ef2e1a","date":"2012-02-28T23:47:32Z","subject":"Backout bug 713052 (rev 5c84280687df). The checkin-needed flag was removed as a mid-air collision when I committed this.","bugs":[713052],"version":"13.0a1","backout":true,"events":1},
+    {"sha":"3a6cd1288fd34ad2e37ff7173b1677f31c3190fd","date":"2012-03-01T00:18:58Z","subject":"Bug 731635 - Sync the browser.newtabpage.enabled preference [r=dao,ttaubert]","bugs":[731635],"version":"13.0a1","events":1},
+    {"sha":"40821e8f361dea9101cca37aadc5132aef2747cf","date":"2012-03-01T22:08:03Z","subject":"Bug 713052 - Add preference for disabling ALT-clicks to save links. r=gavin","bugs":[713052],"version":"13.0a1","events":1},
+    {"sha":"5fb2f43fa0883b099702aeecad3dfd2a16b57b73","date":"2012-03-02T22:23:01Z","subject":"Bug 368758 - Remove obsolete workaround pref editor.quotesPreformatted. r=ehsan","bugs":[368758],"version":"13.0a1","events":1},
+    {"sha":"ae335d8d56d50f46c8dbb984b1f82b199d89fcc0","date":"2012-03-02T23:32:46Z","subject":"Backed out changeset 39a3044823b0 because of bad interaction with maple.","bugs":[],"version":"13.0a1","backout":true,"events":2}
+  ],
+  "events": [
+    {"commit":"83ed832d3c603bdfe7474c7484675ae2f2a38a49","flag":"network.allow-experiments","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"fed9facb163448b39cb67c078de38e0e972d0b93","flag":"dom.mozContacts.enabled","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"fed9facb163448b39cb67c078de38e0e972d0b93","flag":"dom.mozContacts.enabled","source":"b2g-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"fed9facb163448b39cb67c078de38e0e972d0b93","flag":"dom.mozContacts.whitelist","source":"all-js","action":"added","after":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"fed9facb163448b39cb67c078de38e0e972d0b93","flag":"dom.mozContacts.whitelist","source":"b2g-js","action":"added","after":[{"value":"\"http://localhost:7777\"","type":"string","kind":"pref"}]},
+    {"commit":"5c24e45856ae62b60908d58b0b7c719b769ed525","flag":"font.mathfont-family","source":"all-js","action":"changed","before":[{"value":"\"STIXNonUnicode, STIXSizeOneSym, STIXSize1, STIXGeneral, Asana Math, Standard Symbols L, DejaVu Sans, Cambria Math\"","type":"string","kind":"pref"},{"when":"defined(XP_MACOSX)","value":"\"STIXNonUnicode, STIXSizeOneSym, STIXSize1, STIXGeneral, Asana Math, Symbol, DejaVu Sans, Cambria Math\"","type":"string","kind":"pref"},{"when":"defined(XP_OS2)","value":"\"STIXNonUnicode, STIXSizeOneSym, STIXSize1, STIXGeneral, Asana Math, DejaVu Sans\"","type":"string","kind":"pref"},{"when":"defined(XP_WIN)","value":"\"STIXNonUnicode, STIXSizeOneSym, STIXSize1, STIXGeneral, Asana Math, Symbol, DejaVu Sans, Cambria Math\"","type":"string","kind":"pref"}],"after":[{"value":"\"STIXNonUnicode, STIXSizeOneSym, STIXSize1, STIXGeneral, MathJax_Main, Asana Math, Standard Symbols L, DejaVu Sans, Cambria Math\"","type":"string","kind":"pref"},{"when":"defined(XP_MACOSX)","value":"\"STIXNonUnicode, STIXSizeOneSym, STIXSize1, STIXGeneral, MathJax_Main, Asana Math, Symbol, DejaVu Sans, Cambria Math\"","type":"string","kind":"pref"},{"when":"defined(XP_OS2)","value":"\"STIXNonUnicode, STIXSizeOneSym, STIXSize1, STIXGeneral, MathJax_Main, Asana Math, DejaVu Sans\"","type":"string","kind":"pref"},{"when":"defined(XP_WIN)","value":"\"STIXNonUnicode, STIXSizeOneSym, STIXSize1, STIXGeneral, MathJax_Main, Asana Math, Symbol, DejaVu Sans, Cambria Math\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"78e227c6d88b2efcaaf3ac4cedb4f0af93555dec","flag":"browser.altClickSave","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"e340b523f4fd8cad8a34704e227d281e58ef2e1a","flag":"browser.altClickSave","source":"firefox-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"3a6cd1288fd34ad2e37ff7173b1677f31c3190fd","flag":"services.sync.prefs.sync.browser.newtabpage.enabled","source":"firefox-js","action":"added","after":[{"when":"defined(MOZ_SERVICES_SYNC)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"40821e8f361dea9101cca37aadc5132aef2747cf","flag":"browser.altClickSave","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"5fb2f43fa0883b099702aeecad3dfd2a16b57b73","flag":"editor.quotesPreformatted","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"ae335d8d56d50f46c8dbb984b1f82b199d89fcc0","flag":"browser.altClickSave","source":"firefox-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"ae335d8d56d50f46c8dbb984b1f82b199d89fcc0","flag":"plugin.allow.asyncdrawing","source":"all-js","action":"removed","before":[{"when":"defined(XP_WIN)","value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

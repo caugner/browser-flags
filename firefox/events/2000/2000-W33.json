@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2000-W33",
+  "commits": [
+    {"sha":"bbcbee65d0a06c1b794577a836511ed548b85fb2","date":"2000-08-17T00:09:16Z","subject":"23587: Make accelerator and menu access keys settable through a pref. r=saari","bugs":[],"events":2},
+    {"sha":"17f219293eda5018f217cf418aa7671ccfc49fc7","date":"2000-08-17T05:56:44Z","subject":"Fixing nsbeta3+ bug 43327. Make window.history act like an array to be compatible with 4.x, and add proper security checks for DOM array access. r=[email]","bugs":[43327],"events":1},
+    {"sha":"8e8922f9eaaa27112cb82b4780e1cbde3fac5d77","date":"2000-08-18T00:47:03Z","subject":"*** empty log message ***","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"bbcbee65d0a06c1b794577a836511ed548b85fb2","flag":"ui.key.acceleratorKey","source":"all-js","action":"added","after":[{"value":"17","type":"int","kind":"pref"}]},
+    {"commit":"bbcbee65d0a06c1b794577a836511ed548b85fb2","flag":"ui.key.menuAccessKey","source":"all-js","action":"added","after":[{"value":"18","type":"int","kind":"pref"}]},
+    {"commit":"17f219293eda5018f217cf418aa7671ccfc49fc7","flag":"capability.policy.default.history.item.read","source":"all-js","action":"added","after":[{"value":"\"UniversalBrowserRead\"","type":"string","kind":"pref"}]},
+    {"commit":"8e8922f9eaaa27112cb82b4780e1cbde3fac5d77","flag":"intl.charset.detector","source":"all-js","action":"changed","before":[{"value":"\"\"","type":"string","kind":"pref"}],"after":[{"value":"\"chrome://navigator/locale/navigator.properties\"","type":"string","kind":"pref"}],"changes":["value"]}
+  ]
+}

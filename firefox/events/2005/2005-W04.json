@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2005-W04",
+  "commits": [
+    {"sha":"d3f847cc57f805c5687e4815ac2f03d25ad0b45a","date":"2005-01-29T11:36:16Z","subject":"set default pref for image blocking.","bugs":[],"version":"1.0+","events":2},
+    {"sha":"c320cf4090f1c64756a80a8ee34358d8d1f7d46c","date":"2005-01-29T23:47:35Z","subject":"Bug 277516 - Add a hidden pref to follow accessibility.tabfocus for xul elements; default to true on mac, false everywhere else. r=aaronlev sr=bzbarksky","bugs":[277516],"version":"1.0+","events":1}
+  ],
+  "events": [
+    {"commit":"d3f847cc57f805c5687e4815ac2f03d25ad0b45a","flag":"network.image.imageBehavior","source":"all-js","action":"removed","before":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"d3f847cc57f805c5687e4815ac2f03d25ad0b45a","flag":"permissions.default.image","source":"all-js","action":"added","after":[{"value":"1","type":"int","kind":"pref"}]},
+    {"commit":"c320cf4090f1c64756a80a8ee34358d8d1f7d46c","flag":"accessibility.tabfocus_applies_to_xul","source":"all-js","action":"added","after":[{"when":"!defined(XP_MACOSX)","value":"false","type":"bool","kind":"pref"},{"when":"defined(XP_MACOSX)","value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

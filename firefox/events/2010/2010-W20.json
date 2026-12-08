@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2010-W20",
+  "commits": [
+    {"sha":"696f32bec3f3f3e69e6adae79ed001c30c97463e","date":"2010-05-18T02:21:44Z","subject":"Bug 566347 - about:firstrun doesn't work as a Start Page [r=mbrubeck]","bugs":[566347],"events":1},
+    {"sha":"74ef82db4b864142a638ef6dc99005c872c5659f","date":"2010-05-19T17:52:17Z","subject":"Bug 546995 - Implement autofocus attribute. r=sicking, sr=smaug","bugs":[546995],"version":"3.7a5pre","events":1},
+    {"sha":"7594769fcd2ee595bc0c542e8fa97dc19668b036","date":"2010-05-19T17:53:08Z","subject":"Bug 474058 - Drop support for window.directories. r=jst","bugs":[474058],"version":"3.7a5pre","events":1},
+    {"sha":"e42178924055bd83e40bf8888a96eb7a0db2dca4","date":"2010-05-20T02:28:09Z","subject":"Bug 452451 - \"enable relimit by default and find out if it breaks the web\" [r=jwalden,jst]","bugs":[452451],"version":"3.7a5pre","events":1},
+    {"sha":"c6f81beae07522465dcce0bd2095f9874c342d34","date":"2010-05-20T02:43:02Z","subject":"Bug 562495 - Support the new add-ons manager [r=dtownsend]","bugs":[562495],"events":5},
+    {"sha":"e1bc57ee0e70463d616ada9856061d41a8f11e78","date":"2010-05-20T05:01:59Z","subject":"Backout Bug 452451 Due to test failures.","bugs":[452451],"version":"3.7a5pre","backout":true,"events":1},
+    {"sha":"19ab1a000908657dcb8209d3825e7727de9d1c24","date":"2010-05-20T21:19:00Z","subject":"Bug 452451 - \"enable relimit by default and find out if it breaks the web\" [r=jwalden,jst]","bugs":[452451],"version":"3.7a5pre","events":1},
+    {"sha":"040647996674514ca3b0ce4f99c0b618ecba6013","date":"2010-05-20T21:46:39Z","subject":"bug 545334 - increase default necko buffer size from 4k to 32k. r/sr=jst","bugs":[545334],"version":"3.7a5pre","events":1}
+  ],
+  "events": [
+    {"commit":"696f32bec3f3f3e69e6adae79ed001c30c97463e","flag":"browser.startup.homepage","source":"xul-mobile-js","action":"removed","before":[{"value":"\"about:firstrun\"","type":"string","kind":"pref"}]},
+    {"commit":"74ef82db4b864142a638ef6dc99005c872c5659f","flag":"browser.autofocus","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"7594769fcd2ee595bc0c542e8fa97dc19668b036","flag":"dom.disable_window_open_feature.directories","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"e42178924055bd83e40bf8888a96eb7a0db2dca4","flag":"javascript.options.relimit","source":"all-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"c6f81beae07522465dcce0bd2095f9874c342d34","flag":"xpinstall.dialog.confirm","source":"xul-mobile-js","action":"removed","before":[{"value":"\"chrome://mozapps/content/xpinstall/xpinstallConfirm.xul\"","type":"string","kind":"pref"}]},
+    {"commit":"c6f81beae07522465dcce0bd2095f9874c342d34","flag":"xpinstall.dialog.progress.chrome","source":"xul-mobile-js","action":"removed","before":[{"value":"\"chrome://browser/content/browser.xul\"","type":"string","kind":"pref"}]},
+    {"commit":"c6f81beae07522465dcce0bd2095f9874c342d34","flag":"xpinstall.dialog.progress.skin","source":"xul-mobile-js","action":"removed","before":[{"value":"\"chrome://browser/content/browser.xul\"","type":"string","kind":"pref"}]},
+    {"commit":"c6f81beae07522465dcce0bd2095f9874c342d34","flag":"xpinstall.dialog.progress.type.chrome","source":"xul-mobile-js","action":"removed","before":[{"value":"\"navigator:browser\"","type":"string","kind":"pref"}]},
+    {"commit":"c6f81beae07522465dcce0bd2095f9874c342d34","flag":"xpinstall.dialog.progress.type.skin","source":"xul-mobile-js","action":"removed","before":[{"value":"\"navigator:browser\"","type":"string","kind":"pref"}]},
+    {"commit":"e1bc57ee0e70463d616ada9856061d41a8f11e78","flag":"javascript.options.relimit","source":"all-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"19ab1a000908657dcb8209d3825e7727de9d1c24","flag":"javascript.options.relimit","source":"all-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"040647996674514ca3b0ce4f99c0b618ecba6013","flag":"network.buffer.cache.size","source":"all-js","action":"changed","before":[{"value":"4096","type":"int","kind":"pref"}],"after":[{"value":"32768","type":"int","kind":"pref"}],"changes":["value"]}
+  ]
+}

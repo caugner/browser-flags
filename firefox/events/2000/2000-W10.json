@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2000-W10",
+  "commits": [
+    {"sha":"9d60a086c40f9f76af058b7ed5d848eb4175c149","date":"2000-03-07T07:41:29Z","subject":"Fix to 30547","bugs":[],"events":1},
+    {"sha":"c859ab565275f57e58bdebc9f7daf544a5a46ae0","date":"2000-03-11T06:32:42Z","subject":"Files:","bugs":[],"events":1},
+    {"sha":"fa3553621d50d48b03a051598cb01da9299fc84e","date":"2000-03-11T20:02:45Z","subject":"generalize per-site permissions, r=norris","bugs":[],"events":2},
+    {"sha":"aa4a7703a243f13ba34baf42bc9360762df479d3","date":"2000-03-12T00:09:49Z","subject":"have wallet functions enabled by default instead of vice versa, bug 27027","bugs":[27027],"events":1}
+  ],
+  "events": [
+    {"commit":"9d60a086c40f9f76af058b7ed5d848eb4175c149","flag":"javascript.error.alerts","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"c859ab565275f57e58bdebc9f7daf544a5a46ae0","flag":"security.policy.default.window.scriptglobals","source":"all-js","action":"added","after":[{"value":"\"sameOrigin\"","type":"string","kind":"pref"}]},
+    {"commit":"fa3553621d50d48b03a051598cb01da9299fc84e","flag":"network.image.imageBehavior","source":"all-js","action":"added","after":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"fa3553621d50d48b03a051598cb01da9299fc84e","flag":"network.image.warnAboutImages","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"aa4a7703a243f13ba34baf42bc9360762df479d3","flag":"wallet.enabled","source":"all-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]}
+  ]
+}

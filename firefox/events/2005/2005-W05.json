@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2005-W05",
+  "commits": [
+    {"sha":"756b25d85a8bb5443ac97d16831853e7d4618411","date":"2005-02-02T10:04:09Z","subject":"Backend to load external links in new tabs b=231984 r=danm sr=jst","bugs":[231984],"version":"1.0+","events":5}
+  ],
+  "events": [
+    {"commit":"756b25d85a8bb5443ac97d16831853e7d4618411","flag":"browser.tabs.loadInBackground","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"756b25d85a8bb5443ac97d16831853e7d4618411","flag":"browser.tabs.opentabfor.bookmarks","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"756b25d85a8bb5443ac97d16831853e7d4618411","flag":"browser.tabs.opentabfor.middleclick","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"756b25d85a8bb5443ac97d16831853e7d4618411","flag":"browser.tabs.opentabfor.urlbar","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"756b25d85a8bb5443ac97d16831853e7d4618411","flag":"browser.tabs.opentabfor.windowopen","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2002-W31",
+  "commits": [
+    {"sha":"463e1a9ba52d31e498e5cd140856c5784dd21944","date":"2002-07-30T19:50:12Z","subject":"b127156, polish, Show currently selected packs in language / content pack pref panel, r=tao, sr=dveditz, a=asa","bugs":[],"events":1},
+    {"sha":"803da967260671bbd39cb176ae99078cc2a8192f","date":"2002-08-02T01:07:50Z","subject":"b127156, polish, Show currently selected packs in language / content pack pref panel, r=tao, sr=dveditz, a=asa","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"463e1a9ba52d31e498e5cd140856c5784dd21944","flag":"general.useragent.contentlocale","source":"all-js","action":"added","after":[{"value":"\"chrome://navigator/locale/navigator.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"803da967260671bbd39cb176ae99078cc2a8192f","flag":"general.useragent.contentlocale","source":"all-js","action":"changed","before":[{"value":"\"chrome://navigator/locale/navigator.properties\"","type":"string","kind":"pref"}],"after":[{"value":"\"chrome://navigator-region/locale/region.properties\"","type":"string","kind":"pref"}],"changes":["value"]}
+  ]
+}

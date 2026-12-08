@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2009-W33",
+  "commits": [
+    {"sha":"d04e1e6eb9a282f05616d8fb6c9df9ca81f6794c","date":"2009-08-14T16:30:13Z","subject":"Bug 510418: Consider setting app.update.showInstalledUI to false in fennec's default prefs [r=mark.finkle]","bugs":[510418],"events":1}
+  ],
+  "events": [
+    {"commit":"d04e1e6eb9a282f05616d8fb6c9df9ca81f6794c","flag":"app.update.showInstalledUI","source":"xul-mobile-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

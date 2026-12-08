@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2004-W29",
+  "commits": [
+    {"sha":"6e295137ac7997ed1f46b41b762562c2eac51796","date":"2004-07-12T08:57:18Z","subject":"245953 - software update works poorly, including:","bugs":[],"version":"0.9.1+","events":1},
+    {"sha":"06acb0c63ab8a8a83844b53bfb92018680d1e7e2","date":"2004-07-13T06:49:01Z","subject":"237096 - Open Location needs menu item for HIG compliance, also add menu item for 'Check for Updates' to Tools menu (location preliminary)","bugs":[],"version":"0.9.1+","events":1}
+  ],
+  "events": [
+    {"commit":"6e295137ac7997ed1f46b41b762562c2eac51796","flag":"update.showSlidingNotification","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"06acb0c63ab8a8a83844b53bfb92018680d1e7e2","flag":"app.extensions.version","source":"firefox-js","action":"added","after":[{"value":"\"0.9\"","type":"string","kind":"pref"}]}
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "1999-W45",
+  "commits": [
+    {"sha":"798fa89090a7494c0742c009c5bb33d5636a49c3","date":"1999-11-11T00:26:05Z","subject":"11869, r=dagley. added keyword related prefs (1 for enable/disable, and 1 for keyword URL).","bugs":[],"events":2},
+    {"sha":"bcfdf2db9367c599c708cfd2d28e29c0a8f9abca","date":"1999-11-11T01:13:51Z","subject":"default for keywords enabled field is false","bugs":[],"events":1},
+    {"sha":"4a916b0a04ad8f877cb17629acab140d311164c4","date":"1999-11-12T02:50:18Z","subject":"* Modify nsIPref to support security policy work.","bugs":[],"events":12}
+  ],
+  "events": [
+    {"commit":"798fa89090a7494c0742c009c5bb33d5636a49c3","flag":"keyword.URL","source":"all-js","action":"added","after":[{"value":"\"http://keyword.netscape.com/keyword/\"","type":"string","kind":"pref"}]},
+    {"commit":"798fa89090a7494c0742c009c5bb33d5636a49c3","flag":"keyword.enabled","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"bcfdf2db9367c599c708cfd2d28e29c0a8f9abca","flag":"keyword.enabled","source":"all-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"4a916b0a04ad8f877cb17629acab140d311164c4","flag":"security.policies","source":"all-js","action":"removed","before":[{"value":"\"default\"","type":"string","kind":"pref"}]},
+    {"commit":"4a916b0a04ad8f877cb17629acab140d311164c4","flag":"security.policy.default.htmldocument.embeds","source":"all-js","action":"removed","before":[{"value":"\"sameOrigin\"","type":"string","kind":"pref"}]},
+    {"commit":"4a916b0a04ad8f877cb17629acab140d311164c4","flag":"security.policy.default.htmldocument.lastmodified","source":"all-js","action":"removed","before":[{"value":"\"sameOrigin\"","type":"string","kind":"pref"}]},
+    {"commit":"4a916b0a04ad8f877cb17629acab140d311164c4","flag":"security.policy.default.location.reload","source":"all-js","action":"removed","before":[{"value":"\"sameOrigin\"","type":"string","kind":"pref"}]},
+    {"commit":"4a916b0a04ad8f877cb17629acab140d311164c4","flag":"security.policy.default.location.replace","source":"all-js","action":"removed","before":[{"value":"\"sameOrigin\"","type":"string","kind":"pref"}]},
+    {"commit":"4a916b0a04ad8f877cb17629acab140d311164c4","flag":"security.policy.default.navigator.preference.read","source":"all-js","action":"added","after":[{"value":"\"UniversalPreferencesRead\"","type":"string","kind":"pref"}]},
+    {"commit":"4a916b0a04ad8f877cb17629acab140d311164c4","flag":"security.policy.default.navigator.preference.write","source":"all-js","action":"added","after":[{"value":"\"UniversalPreferencesWrite\"","type":"string","kind":"pref"}]},
+    {"commit":"4a916b0a04ad8f877cb17629acab140d311164c4","flag":"security.policy.default.nshtmldocument.embeds","source":"all-js","action":"added","after":[{"value":"\"sameOrigin\"","type":"string","kind":"pref"}]},
+    {"commit":"4a916b0a04ad8f877cb17629acab140d311164c4","flag":"security.policy.default.nshtmldocument.lastmodified","source":"all-js","action":"added","after":[{"value":"\"sameOrigin\"","type":"string","kind":"pref"}]},
+    {"commit":"4a916b0a04ad8f877cb17629acab140d311164c4","flag":"security.policy.default.nslocation.reload","source":"all-js","action":"added","after":[{"value":"\"sameOrigin\"","type":"string","kind":"pref"}]},
+    {"commit":"4a916b0a04ad8f877cb17629acab140d311164c4","flag":"security.policy.default.nslocation.replace","source":"all-js","action":"added","after":[{"value":"\"sameOrigin\"","type":"string","kind":"pref"}]},
+    {"commit":"4a916b0a04ad8f877cb17629acab140d311164c4","flag":"signed.applets.codebase_principal_support","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

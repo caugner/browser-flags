@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2006-W39",
+  "commits": [
+    {"sha":"9e4f56d516e5160c678b0ad90f2b513e64ddbae5","date":"2006-09-29T02:02:40Z","subject":"bug 354393: key update url should point to https://sb-ssl.google.com/","bugs":[354393],"version":"3.0a1","events":1}
+  ],
+  "events": [
+    {"commit":"9e4f56d516e5160c678b0ad90f2b513e64ddbae5","flag":"browser.safebrowsing.provider.0.keyURL","source":"firefox-js","action":"changed","before":[{"when":"defined(MOZ_SAFE_BROWSING)","value":"\"https://www.google.com/safebrowsing/getkey?client={moz:client}&\"","type":"string","kind":"pref"}],"after":[{"when":"defined(MOZ_SAFE_BROWSING)","value":"\"https://sb-ssl.google.com/safebrowsing/getkey?client={moz:client}&\"","type":"string","kind":"pref"}],"changes":["value"]}
+  ]
+}

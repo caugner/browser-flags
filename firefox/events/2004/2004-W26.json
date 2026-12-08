@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2004-W26",
+  "commits": [
+    {"sha":"fe6bf5c7df6114cfa3a4e11599543c0d55ada5b4","date":"2004-06-21T10:32:27Z","subject":"bug 245770 : add a pref. to control whether or not replace backslashes with Yen signs in Japanese documents (r=smontagu, sr=dbaron)","bugs":[245770],"version":"0.8.0+","events":1},
+    {"sha":"712055744e8c81bb2ddd81cb30a489b0547dbeef","date":"2004-06-22T02:34:28Z","subject":"adding mouseup to the default list of events allowed to open popup windows. bug 247965 r=jst","bugs":[247965],"version":"0.8.0+","events":1}
+  ],
+  "events": [
+    {"commit":"fe6bf5c7df6114cfa3a4e11599543c0d55ada5b4","flag":"layout.enable_japanese_specific_transform","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"712055744e8c81bb2ddd81cb30a489b0547dbeef","flag":"dom.popup_allowed_events","source":"all-js","action":"changed","before":[{"value":"\"change click dblclick reset submit\"","type":"string","kind":"pref"}],"after":[{"value":"\"change click dblclick mouseup reset submit\"","type":"string","kind":"pref"}],"changes":["value"]}
+  ]
+}

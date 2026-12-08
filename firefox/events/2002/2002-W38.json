@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2002-W38",
+  "commits": [
+    {"sha":"96d341e828f4415d472ad3fa4c4d61f6d02fd02e","date":"2002-09-18T01:14:28Z","subject":"manual fix for bugscape 19932 (about page update). will automate this","bugs":[],"events":1},
+    {"sha":"ca5d19857efd4e009a848439562a3707fd2e5da2","date":"2002-09-18T14:45:31Z","subject":"switching to the new, final(!?) popup window management preferences organisation. bug 166442 r=jag,jst","bugs":[166442],"events":1},
+    {"sha":"5049d552a33aa6065cba8ebb60ab36b390586636","date":"2002-09-18T21:24:57Z","subject":"140612: Introduce tab usage pref accessibility.tabfocus, to allow tab to go only to form elements or only to text controls. (r,sr)=(bryner,sfraser)","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"96d341e828f4415d472ad3fa4c4d61f6d02fd02e","flag":"general.useragent.misc","source":"all-js","action":"changed","before":[{"value":"\"rv:1.2a\"","type":"string","kind":"pref"}],"after":[{"value":"\"rv:1.2b\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"ca5d19857efd4e009a848439562a3707fd2e5da2","flag":"privacy.popups.usecustom","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"5049d552a33aa6065cba8ebb60ab36b390586636","flag":"accessibility.tabfocus","source":"all-js","action":"added","after":[{"value":"7","type":"int","kind":"pref"}]}
+  ]
+}

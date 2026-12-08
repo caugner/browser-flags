@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2007-W17",
+  "commits": [
+    {"sha":"951be98727f7b4ccc1aca685f02d797eed6ab06f","date":"2007-04-25T01:29:17Z","subject":"Bug 282185 - Global notifications for completed downloads. r=mano, ui-r=mconnor","bugs":[282185],"version":"3.0a4pre","events":1}
+  ],
+  "events": [
+    {"commit":"951be98727f7b4ccc1aca685f02d797eed6ab06f","flag":"browser.download.manager.showAlertOnComplete","source":"firefox-js","action":"changed","before":[{"when":"!defined(XP_WIN)","value":"false","type":"bool","kind":"pref"},{"when":"defined(XP_WIN)","value":"true","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["condition","value"]}
+  ]
+}

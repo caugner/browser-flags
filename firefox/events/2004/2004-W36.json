@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2004-W36",
+  "commits": [
+    {"sha":"348c218ee08821f19880907672cb7b45da0bdd83","date":"2004-09-04T21:07:38Z","subject":"Forgot to land this as part of bug 252326.","bugs":[252326],"version":"0.9.1+","events":1}
+  ],
+  "events": [
+    {"commit":"348c218ee08821f19880907672cb7b45da0bdd83","flag":"dom.disable_open_click_delay","source":"all-js","action":"added","after":[{"value":"1","type":"int","kind":"pref"}]}
+  ]
+}

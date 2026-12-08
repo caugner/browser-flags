@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2004-W06",
+  "commits": [
+    {"sha":"e48e7b868d3a956575cfc86a3fe0ee469003a65e","date":"2004-02-03T02:23:11Z","subject":"add popup window event control prefs. bug 197919 r=bryner,jst","bugs":[197919],"version":"0.8.0+","events":2},
+    {"sha":"791c30fb779ae92f7d009771d3bb22a8b60e46c5","date":"2004-02-03T06:37:17Z","subject":"oopsie","bugs":[],"version":"0.8.0+","events":1},
+    {"sha":"e76e03fae3ee4ebb76e05850cf4145a4eae29940","date":"2004-02-04T03:13:54Z","subject":"bump popup window limit to 20 while we're waiting for a UI. b=197919 r=bzbarsky","bugs":[197919],"version":"0.8.0+","events":1}
+  ],
+  "events": [
+    {"commit":"e48e7b868d3a956575cfc86a3fe0ee469003a65e","flag":"dom.popup_allowed_events","source":"all-js","action":"added","after":[{"value":"\"change click dblclick error reset submit\"","type":"string","kind":"pref"}]},
+    {"commit":"e48e7b868d3a956575cfc86a3fe0ee469003a65e","flag":"dom.popup_maximum","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"791c30fb779ae92f7d009771d3bb22a8b60e46c5","flag":"dom.popup_maximum","source":"all-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"2","type":"int","kind":"pref"}],"changes":["value","type"]},
+    {"commit":"e76e03fae3ee4ebb76e05850cf4145a4eae29940","flag":"dom.popup_maximum","source":"all-js","action":"changed","before":[{"value":"2","type":"int","kind":"pref"}],"after":[{"value":"20","type":"int","kind":"pref"}],"changes":["value"]}
+  ]
+}

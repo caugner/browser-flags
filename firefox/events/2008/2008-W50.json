@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2008-W50",
+  "commits": [
+    {"sha":"21328e2abb862d4e7c1f028b576153e9769bf883","date":"2008-12-10T16:58:43Z","subject":"Bug 463459 - Use a separate pref instead of empty restrict/match values to specify defaults. r=dietrich, a1.9.1=beltzner","bugs":[463459],"version":"3.2a1pre","events":1},
+    {"sha":"8f4cee064a654fb8e9b6c514d688e0e91797a502","date":"2008-12-12T08:17:57Z","subject":"Bug 448600. Add prefs to disable Ogg and WAVE backends. r=doublec,sr=bzbarsky","bugs":[448600],"version":"3.2a1pre","events":2},
+    {"sha":"f484d9694091f404672926b504d79cc468a98ea7","date":"2008-12-13T03:45:07Z","subject":"Bug 465892 - Make wholeText noAccess for mailNews, r+sr=bz","bugs":[465892],"version":"3.2a1pre","events":1},
+    {"sha":"c480b83cc3f22131b358529c82a9661b9459a6d8","date":"2008-12-14T09:05:39Z","subject":"Make display of the directional hook on the caret dependent on the bidi.browser.ui pref. Bug 418513, r=uriber, sr=roc (for core) r=mano, gavin.sharp (for browser)","bugs":[418513],"version":"3.2a1pre","events":1}
+  ],
+  "events": [
+    {"commit":"21328e2abb862d4e7c1f028b576153e9769bf883","flag":"browser.urlbar.default.behavior","source":"firefox-js","action":"added","after":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"8f4cee064a654fb8e9b6c514d688e0e91797a502","flag":"media.ogg.enabled","source":"all-js","action":"added","after":[{"when":"defined(MOZ_OGG)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"8f4cee064a654fb8e9b6c514d688e0e91797a502","flag":"media.wave.enabled","source":"all-js","action":"added","after":[{"when":"defined(MOZ_WAVE)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"f484d9694091f404672926b504d79cc468a98ea7","flag":"capability.policy.mailnews.*.wholeText","source":"all-js","action":"added","after":[{"value":"\"noAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"c480b83cc3f22131b358529c82a9661b9459a6d8","flag":"bidi.browser.ui","source":"all-js","action":"moved","from":"firefox-js","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":[]}
+  ]
+}

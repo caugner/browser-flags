@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2010-W48",
+  "commits": [
+    {"sha":"3f2001561ee8c06e36a0918eae1137c6e4b89338","date":"2010-12-01T08:06:54Z","subject":"Bug 604419 - Selecting \"Don't show this message...\" should prevent pop-up blocked info bar from being displayed. r=gavin ui-r=faaborg a=blockingfinal","bugs":[604419],"version":"4.0b8pre","events":1},
+    {"sha":"6a59767d5415a4516c0fa5c41cbe3a543893c996","date":"2010-12-03T22:44:01Z","subject":"b=603367, disable ANGLE/WebGL on Linux until build system issues are fixed (bug 559964)","bugs":[603367,559964],"version":"4.0b8pre","events":1}
+  ],
+  "events": [
+    {"commit":"3f2001561ee8c06e36a0918eae1137c6e4b89338","flag":"privacy.popups.firstTime","source":"firefox-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"6a59767d5415a4516c0fa5c41cbe3a543893c996","flag":"webgl.enabled_for_all_sites","source":"all-js","action":"changed","before":[{"when":"!defined(_AMD64_)","value":"true","type":"bool","kind":"pref"},{"when":"defined(_AMD64_) && !defined(MOZ_X11)","value":"true","type":"bool","kind":"pref"},{"when":"defined(_AMD64_) && defined(MOZ_X11)","value":"false","type":"bool","kind":"pref"}],"after":[{"when":"!defined(MOZ_WIDGET_GTK2)","value":"true","type":"bool","kind":"pref"},{"when":"defined(MOZ_WIDGET_GTK2)","value":"false","type":"bool","kind":"pref"}],"changes":["condition"]}
+  ]
+}

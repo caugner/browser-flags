@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2009-W23",
+  "commits": [
+    {"sha":"6454aa9c88f3aac56dba27739dd41e66e978b243","date":"2009-06-01T15:47:55Z","subject":"Bug 472368: Decide on a bfcache setting for fennec, r=stuart","bugs":[472368],"events":1}
+  ],
+  "events": [
+    {"commit":"6454aa9c88f3aac56dba27739dd41e66e978b243","flag":"browser.sessionhistory.max_total_viewers","source":"xul-mobile-js","action":"changed","before":[{"value":"0","type":"int","kind":"pref"}],"after":[{"value":"1","type":"int","kind":"pref"}],"changes":["value"]}
+  ]
+}

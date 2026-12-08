@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2003-W14",
+  "commits": [
+    {"sha":"72b58bfc38d9d12fd40d8f94939921b10cb9d538","date":"2003-04-03T19:26:41Z","subject":"Bug 95735 - Block 2 additional DOM properties in MailNews to avoid message eavesdropping using DOM 2 APIs. Patch by jst. r=mstoltz, sr=heikki","bugs":[95735],"events":2},
+    {"sha":"da5a3814b69aba09f7bbcb8feed5ea9e4c5b1938","date":"2003-04-04T20:50:36Z","subject":"updating user agent to 1.4b","bugs":[],"events":1},
+    {"sha":"d391b5167ce90fff64f2a38e15b1e01aef14487d","date":"2003-04-05T21:00:17Z","subject":"bump vendorSub to 0.5+","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"72b58bfc38d9d12fd40d8f94939921b10cb9d538","flag":"capability.policy.mailnews.*.getAttributeNS","source":"all-js","action":"added","after":[{"value":"\"noAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"72b58bfc38d9d12fd40d8f94939921b10cb9d538","flag":"capability.policy.mailnews.*.getNamedItemNS","source":"all-js","action":"added","after":[{"value":"\"noAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"da5a3814b69aba09f7bbcb8feed5ea9e4c5b1938","flag":"general.useragent.misc","source":"all-js","action":"changed","before":[{"value":"\"rv:1.4a\"","type":"string","kind":"pref"}],"after":[{"value":"\"rv:1.4b\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"d391b5167ce90fff64f2a38e15b1e01aef14487d","flag":"general.useragent.vendorSub","source":"firefox-js","action":"changed","before":[{"value":"\"0.5\"","type":"string","kind":"pref"}],"after":[{"value":"\"0.5+\"","type":"string","kind":"pref"}],"changes":["value"]}
+  ]
+}

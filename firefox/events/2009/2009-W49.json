@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2009-W49",
+  "commits": [
+    {"sha":"8c2a496e29717c8b770be8d3e9bd51c21ab801cd","date":"2009-11-30T15:38:47Z","subject":"bug 531547 - content is fuzzy on 11/28 build r=mfinkle","bugs":[531547],"events":1},
+    {"sha":"c778b50d1c5b7b4e204854fe5af20c9c9a2c4759","date":"2009-12-01T20:58:29Z","subject":"Bug 532180: adjust search parameters for default plugins, r=mfinkle","bugs":[532180],"events":2},
+    {"sha":"4aa7ec52b197f25efb29b6d07445e4e0638b4581","date":"2009-12-02T05:24:26Z","subject":"Bug 532206 - Focus shows around plugins when you click on them. r=mfinkle","bugs":[532206],"events":5},
+    {"sha":"4cdb6bd6129f98114a5469f7d41edabcbeaa7fd4","date":"2009-12-03T06:45:16Z","subject":"Bug 454300 - \"Remove locale-specific subdomains from client-generated URLs\" [r=gavin]","bugs":[454300],"version":"3.7a1pre","events":7}
+  ],
+  "events": [
+    {"commit":"8c2a496e29717c8b770be8d3e9bd51c21ab801cd","flag":"layout.css.devPixelsPerPx","source":"xul-mobile-js","action":"added","after":[{"when":"defined(WINCE)","value":"\"1\"","type":"string","kind":"pref"}]},
+    {"commit":"c778b50d1c5b7b4e204854fe5af20c9c9a2c4759","flag":"browser.search.param.yahoo-fr","source":"xul-mobile-js","action":"added","after":[{"when":"defined(MOZ_OFFICIAL_BRANDING)","value":"\"moz35\"","type":"string","kind":"pref"}]},
+    {"commit":"c778b50d1c5b7b4e204854fe5af20c9c9a2c4759","flag":"browser.search.param.yahoo-fr-cjkt","source":"xul-mobile-js","action":"added","after":[{"when":"defined(MOZ_OFFICIAL_BRANDING)","value":"\"moz35\"","type":"string","kind":"pref"}]},
+    {"commit":"4aa7ec52b197f25efb29b6d07445e4e0638b4581","flag":"browser.display.focus_background_color","source":"xul-mobile-js","action":"removed","before":[{"value":"\"#ffffa0\"","type":"string","kind":"pref"}]},
+    {"commit":"4aa7ec52b197f25efb29b6d07445e4e0638b4581","flag":"browser.display.focus_ring_on_anything","source":"xul-mobile-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"4aa7ec52b197f25efb29b6d07445e4e0638b4581","flag":"browser.display.focus_ring_style","source":"xul-mobile-js","action":"removed","before":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"4aa7ec52b197f25efb29b6d07445e4e0638b4581","flag":"browser.display.focus_text_color","source":"xul-mobile-js","action":"removed","before":[{"value":"\"#00000\"","type":"string","kind":"pref"}]},
+    {"commit":"4aa7ec52b197f25efb29b6d07445e4e0638b4581","flag":"browser.display.use_focus_colors","source":"xul-mobile-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"4cdb6bd6129f98114a5469f7d41edabcbeaa7fd4","flag":"browser.dictionaries.download.url","source":"firefox-js","action":"changed","before":[{"value":"\"https://%LOCALE%.add-ons.mozilla.com/%LOCALE%/firefox/%VERSION%/dictionaries/\"","type":"string","kind":"pref"}],"after":[{"value":"\"https://addons.mozilla.org/%LOCALE%/%APP%/dictionaries/\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"4cdb6bd6129f98114a5469f7d41edabcbeaa7fd4","flag":"browser.geolocation.warning.infoURL","source":"firefox-js","action":"changed","before":[{"when":"defined(MOZ_SAFE_BROWSING)","value":"\"http://%LOCALE%.www.mozilla.com/%LOCALE%/firefox/geolocation/\"","type":"string","kind":"pref"}],"after":[{"when":"defined(MOZ_SAFE_BROWSING)","value":"\"http://www.mozilla.com/%LOCALE%/%APP%/geolocation/\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"4cdb6bd6129f98114a5469f7d41edabcbeaa7fd4","flag":"browser.safebrowsing.warning.infoURL","source":"firefox-js","action":"changed","before":[{"when":"defined(MOZ_SAFE_BROWSING)","value":"\"http://%LOCALE%.www.mozilla.com/%LOCALE%/firefox/phishing-protection/\"","type":"string","kind":"pref"}],"after":[{"when":"defined(MOZ_SAFE_BROWSING)","value":"\"http://www.mozilla.com/%LOCALE%/%APP%/phishing-protection/\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"4cdb6bd6129f98114a5469f7d41edabcbeaa7fd4","flag":"browser.search.searchEnginesURL","source":"firefox-js","action":"changed","before":[{"value":"\"https://%LOCALE%.add-ons.mozilla.com/%LOCALE%/firefox/%VERSION%/search-engines/\"","type":"string","kind":"pref"}],"after":[{"value":"\"https://addons.mozilla.org/%LOCALE%/%APP%/search-engines/\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"4cdb6bd6129f98114a5469f7d41edabcbeaa7fd4","flag":"extensions.getAddons.browseAddons","source":"firefox-js","action":"changed","before":[{"value":"\"https://%LOCALE%.add-ons.mozilla.com/%LOCALE%/%APP%\"","type":"string","kind":"pref"}],"after":[{"value":"\"https://addons.mozilla.org/%LOCALE%/%APP%\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"4cdb6bd6129f98114a5469f7d41edabcbeaa7fd4","flag":"extensions.getAddons.recommended.browseURL","source":"firefox-js","action":"changed","before":[{"value":"\"https://%LOCALE%.add-ons.mozilla.com/%LOCALE%/%APP%/recommended\"","type":"string","kind":"pref"}],"after":[{"value":"\"https://addons.mozilla.org/%LOCALE%/%APP%/recommended\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"4cdb6bd6129f98114a5469f7d41edabcbeaa7fd4","flag":"extensions.getAddons.search.browseURL","source":"firefox-js","action":"changed","before":[{"value":"\"https://%LOCALE%.add-ons.mozilla.com/%LOCALE%/%APP%/search?q=%TERMS%\"","type":"string","kind":"pref"}],"after":[{"value":"\"https://addons.mozilla.org/%LOCALE%/%APP%/search?q=%TERMS%\"","type":"string","kind":"pref"}],"changes":["value"]}
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2002-W28",
+  "commits": [
+    {"sha":"24c0fe1241155522a893f7cd2229a87e63c9ddee","date":"2002-07-09T20:29:50Z","subject":"126312: remove old find code. r=brade sr=alecf","bugs":[],"events":2},
+    {"sha":"7e49d13a326bdcb6172b4b56f562015d17ef5487","date":"2002-07-09T21:47:41Z","subject":"93002: [distribution]Conn: Use dialup networking (.DUN) when launching","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"24c0fe1241155522a893f7cd2229a87e63c9ddee","flag":"browser.new_find","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"24c0fe1241155522a893f7cd2229a87e63c9ddee","flag":"editor.new_find","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"7e49d13a326bdcb6172b4b56f562015d17ef5487","flag":"network.autodial-helper.enabled","source":"all-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]}
+  ]
+}

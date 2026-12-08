@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2011-W45",
+  "commits": [
+    {"sha":"ac3dfa72f52a4bcbcea60417074eeb89b6112030","date":"2011-11-07T19:02:55Z","subject":"Bug 583041 - Style Editor integration; backout; a=orange","bugs":[583041],"version":"10.0a1","events":1},
+    {"sha":"fbcea778839ee43ec158f6a765332b92e197c2f6","date":"2011-11-07T19:31:45Z","subject":"Bug 689946 - Docked HTML panel in the highlighter should remember its height; r=msucan","bugs":[689946],"version":"10.0a1","events":1},
+    {"sha":"18bfcc12d80133f6feefeeaece6ac26e03b11e23","date":"2011-11-08T00:20:53Z","subject":"Bug 700151 - Enable DOM full-screen API by default in desktop Firefox. r=roc","bugs":[700151],"version":"10.0a1","events":1},
+    {"sha":"f9b32440f44a59aa70e340d14b42b1802aca81b8","date":"2011-11-08T05:20:42Z","subject":"Bug 294260 - Safe Mode: Auto detect previous start-up failure and offer to start in safe mode r=bsmedberg,Mossop","bugs":[294260],"version":"13.0a1","events":1},
+    {"sha":"4d49291743892b794d418bafa6f8103db6d07f97","date":"2011-11-08T18:36:04Z","subject":"Bug 698836 - Add full screen mode. r=blassey","bugs":[698836],"version":"10.0a1","events":1},
+    {"sha":"e7e68d98fbe5cb809246b2d471aefe8b70612ef4","date":"2011-11-08T21:28:49Z","subject":"Bug 700822: Add javascript.options.jit_hardening pref, default enabled. (r=dmandelin)","bugs":[700822],"version":"11.0a1","events":1},
+    {"sha":"553004fa2d95b857d33de0f95cd2b48f4bf8f626","date":"2011-11-09T01:32:00Z","subject":"Bug 521673 - Remove OJI preferences. r=josh","bugs":[521673],"version":"11.0a1","events":5},
+    {"sha":"43b1ec40eebc12dc8743f25ce34ae2fcdef6116a","date":"2011-11-09T15:02:14Z","subject":"Bug 647403 - Add a pref for CreateFixupURI to use UTF-8; r=bz","bugs":[647403],"version":"11.0a1","events":2},
+    {"sha":"263066671642e43f1703261eb8c9945e4dfefbfe","date":"2011-11-10T10:09:18Z","subject":"Bug 689920 - Integrate Tilt with existing Firefox developer tools; r=cedric,msucan,rcampbell","bugs":[689920],"version":"11.0a1","events":2},
+    {"sha":"4ed94dfb3eb6c0c6d766335ec8ca010b0dc93c10","date":"2011-11-10T21:26:36Z","subject":"Bug 679966, part 2: Add mozVibrator() for \"playing\" a vibration pattern. r=bz","bugs":[679966],"version":"11.0a1","events":3}
+  ],
+  "events": [
+    {"commit":"ac3dfa72f52a4bcbcea60417074eeb89b6112030","flag":"devtools.styleeditor.enabled","source":"firefox-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"fbcea778839ee43ec158f6a765332b92e197c2f6","flag":"devtools.inspector.htmlHeight","source":"firefox-js","action":"added","after":[{"value":"112","type":"int","kind":"pref"}]},
+    {"commit":"18bfcc12d80133f6feefeeaece6ac26e03b11e23","flag":"full-screen-api.enabled","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"f9b32440f44a59aa70e340d14b42b1802aca81b8","flag":"toolkit.startup.max_resumed_crashes","source":"firefox-js","action":"added","after":[{"value":"2","type":"int","kind":"pref"}]},
+    {"commit":"4d49291743892b794d418bafa6f8103db6d07f97","flag":"full-screen-api.enabled","source":"xul-mobile-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"e7e68d98fbe5cb809246b2d471aefe8b70612ef4","flag":"javascript.options.jit_hardening","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"553004fa2d95b857d33de0f95cd2b48f4bf8f626","flag":"java.default_java_location_others","source":"all-js","action":"removed","before":[{"when":"!defined(ANDROID) && !defined(XP_MACOSX) && defined(XP_UNIX)","value":"\"/usr/java\"","type":"string","kind":"pref"},{"when":"defined(ANDROID)","value":"\"/usr/java\"","type":"string","kind":"pref"}]},
+    {"commit":"553004fa2d95b857d33de0f95cd2b48f4bf8f626","flag":"java.default_java_location_solaris","source":"all-js","action":"removed","before":[{"when":"!defined(ANDROID) && !defined(XP_MACOSX) && defined(XP_UNIX)","value":"\"/usr/j2se\"","type":"string","kind":"pref"},{"when":"defined(ANDROID)","value":"\"/usr/j2se\"","type":"string","kind":"pref"}]},
+    {"commit":"553004fa2d95b857d33de0f95cd2b48f4bf8f626","flag":"java.global_java_version_file","source":"all-js","action":"removed","before":[{"when":"!defined(ANDROID) && !defined(XP_MACOSX) && defined(XP_UNIX)","value":"\"/etc/.java/versions\"","type":"string","kind":"pref"},{"when":"defined(ANDROID)","value":"\"/etc/.java/versions\"","type":"string","kind":"pref"}]},
+    {"commit":"553004fa2d95b857d33de0f95cd2b48f4bf8f626","flag":"java.java_plugin_library_name","source":"all-js","action":"removed","before":[{"when":"!defined(ANDROID) && !defined(XP_MACOSX) && defined(XP_UNIX)","value":"\"javaplugin_oji\"","type":"string","kind":"pref"},{"when":"defined(ANDROID)","value":"\"javaplugin_oji\"","type":"string","kind":"pref"}]},
+    {"commit":"553004fa2d95b857d33de0f95cd2b48f4bf8f626","flag":"java.private_java_version_file","source":"all-js","action":"removed","before":[{"when":"!defined(ANDROID) && !defined(XP_MACOSX) && defined(XP_UNIX)","value":"\"~/.java/versions\"","type":"string","kind":"pref"},{"when":"defined(ANDROID)","value":"\"~/.java/versions\"","type":"string","kind":"pref"}]},
+    {"commit":"43b1ec40eebc12dc8743f25ce34ae2fcdef6116a","flag":"browser.fixup.use-utf8","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"43b1ec40eebc12dc8743f25ce34ae2fcdef6116a","flag":"network.standard-url.encode-query-utf8","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"263066671642e43f1703261eb8c9945e4dfefbfe","flag":"devtools.tilt.enabled","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"263066671642e43f1703261eb8c9945e4dfefbfe","flag":"devtools.tilt.force-enabled","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"4ed94dfb3eb6c0c6d766335ec8ca010b0dc93c10","flag":"dom.vibrator.enabled","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"4ed94dfb3eb6c0c6d766335ec8ca010b0dc93c10","flag":"dom.vibrator.max_vibrate_list_len","source":"all-js","action":"added","after":[{"value":"128","type":"int","kind":"pref"}]},
+    {"commit":"4ed94dfb3eb6c0c6d766335ec8ca010b0dc93c10","flag":"dom.vibrator.max_vibrate_ms","source":"all-js","action":"added","after":[{"value":"10000","type":"int","kind":"pref"}]}
+  ]
+}

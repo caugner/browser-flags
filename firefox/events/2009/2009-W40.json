@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2009-W40",
+  "commits": [
+    {"sha":"c09f7d93784ba540a6ec005e0865c8d0769e0c60","date":"2009-09-30T22:53:06Z","subject":"Fix AMO links (AMO was updated to use 'mobile' rather than 'fennec'), r+a=stuart","bugs":[],"events":3},
+    {"sha":"019396bfd201400f5cb5155a355999869b1ae9f6","date":"2009-10-01T18:40:42Z","subject":"Bug 520022: fix release notes and support URLs for beta 4, r+a=stuart","bugs":[520022],"events":2},
+    {"sha":"184af9442222a47a1af6f67584ce03f8e6eb573e","date":"2009-10-02T11:26:04Z","subject":"Bug 514327 - Detect outdated plugins and offer upgrade path. ui-r=beltzner, r=dtownsend,josh","bugs":[514327],"version":"3.7a1pre","events":3}
+  ],
+  "events": [
+    {"commit":"c09f7d93784ba540a6ec005e0865c8d0769e0c60","flag":"extensions.getAddons.recommended.url","source":"xul-mobile-js","action":"changed","before":[{"value":"\"https://services.addons.mozilla.org/%LOCALE%/%APP%/api/%API_VERSION%/list/featured/all/10/%OS%/%VERSION%\"","type":"string","kind":"pref"}],"after":[{"value":"\"https://services.addons.mozilla.org/%LOCALE%/mobile/api/%API_VERSION%/list/featured/all/10/%OS%/%VERSION%\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"c09f7d93784ba540a6ec005e0865c8d0769e0c60","flag":"extensions.getAddons.search.browseURL","source":"xul-mobile-js","action":"changed","before":[{"value":"\"https://%LOCALE%.add-ons.mozilla.com/%LOCALE%/%APP%/search?q=%TERMS%\"","type":"string","kind":"pref"}],"after":[{"value":"\"https://%LOCALE%.add-ons.mozilla.com/%LOCALE%/mobile/search?q=%TERMS%\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"c09f7d93784ba540a6ec005e0865c8d0769e0c60","flag":"extensions.getAddons.search.url","source":"xul-mobile-js","action":"changed","before":[{"value":"\"https://services.addons.mozilla.org/%LOCALE%/%APP%/api/%API_VERSION%/search/%TERMS%/all/10/%OS%/%VERSION%\"","type":"string","kind":"pref"}],"after":[{"value":"\"https://services.addons.mozilla.org/%LOCALE%/mobile/api/%API_VERSION%/search/%TERMS%/all/10/%OS%/%VERSION%\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"019396bfd201400f5cb5155a355999869b1ae9f6","flag":"app.releaseNotesURL","source":"xul-mobile-js","action":"changed","before":[{"value":"\"http://www.mozilla.com/%LOCALE%/mobile/%VERSION%/releasenotes/\"","type":"string","kind":"pref"}],"after":[{"value":"\"http://www.mozilla.org/projects/fennec/%VERSION%/releasenotes/\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"019396bfd201400f5cb5155a355999869b1ae9f6","flag":"app.support.baseURL","source":"xul-mobile-js","action":"changed","before":[{"value":"\"http://support.mozilla.com/1/mobile/%VERSION%/%OS%/%LOCALE%/\"","type":"string","kind":"pref"}],"after":[{"value":"\"http://mobile.support.mozilla.com/\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"184af9442222a47a1af6f67584ce03f8e6eb573e","flag":"plugins.hide_infobar_for_outdated_plugin","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"184af9442222a47a1af6f67584ce03f8e6eb573e","flag":"plugins.update.notifyUser","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"184af9442222a47a1af6f67584ce03f8e6eb573e","flag":"plugins.update.url","source":"firefox-js","action":"added","after":[{"value":"\"https://www.mozilla.com/%LOCALE%/plugins/\"","type":"string","kind":"pref"}]}
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2010-W50",
+  "commits": [
+    {"sha":"b7ef7fcf74c802e84dfb39bc7d12ce74039a9807","date":"2010-12-15T21:36:29Z","subject":"bug 582818 - Enable GLES compositing by default r=mfinkle a=blocking-fennec","bugs":[582818],"events":1},
+    {"sha":"0e064011f0a9f69f9716e6f34a332f11e6d11067","date":"2010-12-15T22:49:06Z","subject":"Nustage fix for maemo / talos","bugs":[],"events":1},
+    {"sha":"dca18c17db3382c17eed419ed418ae12a18fe436","date":"2010-12-16T00:23:26Z","subject":"Bug 605338 - Disable Windows 7 tab previews for Fx 4.0 release. r=bsmedberg, a=betaN.","bugs":[605338],"version":"4.0b9pre","events":1},
+    {"sha":"f66581062ea30f809b9c261e35a45116de84f15f","date":"2010-12-16T01:47:38Z","subject":"Bug 617851 - Restore session history on crash or OOM [r=mfinkle r=mbrubeck r=vingtetun]","bugs":[617851],"events":4},
+    {"sha":"189cfc57833845bf933e854a7a7e56286104f74d","date":"2010-12-16T04:01:00Z","subject":"Bug 515166 - Support scroll indicators in XUL richlistboxes and scrollboxes [r=mfinkle]","bugs":[515166],"events":1},
+    {"sha":"6ede7ea475f55df3158c05508929975a3dcb3d1d","date":"2010-12-16T05:10:36Z","subject":"Turn off acceleration on mobile (bug 619615) [r=stuart]","bugs":[619615],"events":1},
+    {"sha":"ca2469bdb4f9f38146c4c8900dac6e08abcc2d3d","date":"2010-12-16T13:50:36Z","subject":"Bug 613977 - Intermittent invalid certificate error prompt (partial) r=honzab a=blocking-beta9","bugs":[613977],"version":"4.0b9pre","events":1}
+  ],
+  "events": [
+    {"commit":"b7ef7fcf74c802e84dfb39bc7d12ce74039a9807","flag":"layers.accelerate-all","source":"xul-mobile-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"0e064011f0a9f69f9716e6f34a332f11e6d11067","flag":"layers.accelerate-all","source":"xul-mobile-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"when":"!defined(MOZ_PLATFORM_MAEMO)","value":"true","type":"bool","kind":"pref"}],"changes":["condition"]},
+    {"commit":"dca18c17db3382c17eed419ed418ae12a18fe436","flag":"browser.taskbar.previews.enable","source":"firefox-js","action":"changed","before":[{"when":"defined(XP_WIN) && !defined(WINCE)","value":"true","type":"bool","kind":"pref"}],"after":[{"when":"defined(XP_WIN) && !defined(WINCE)","value":"false","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"f66581062ea30f809b9c261e35a45116de84f15f","flag":"browser.sessionstore.interval","source":"xul-mobile-js","action":"added","after":[{"value":"10000","type":"int","kind":"pref"}]},
+    {"commit":"f66581062ea30f809b9c261e35a45116de84f15f","flag":"browser.sessionstore.max_tabs_undo","source":"xul-mobile-js","action":"added","after":[{"value":"5","type":"int","kind":"pref"}]},
+    {"commit":"f66581062ea30f809b9c261e35a45116de84f15f","flag":"browser.sessionstore.resume_from_crash","source":"xul-mobile-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"f66581062ea30f809b9c261e35a45116de84f15f","flag":"browser.sessionstore.resume_from_crash_timeout","source":"xul-mobile-js","action":"added","after":[{"value":"60","type":"int","kind":"pref"}]},
+    {"commit":"189cfc57833845bf933e854a7a7e56286104f74d","flag":"ui.scrollbarsCanOverlapContent","source":"xul-mobile-js","action":"added","after":[{"value":"1","type":"int","kind":"pref"}]},
+    {"commit":"6ede7ea475f55df3158c05508929975a3dcb3d1d","flag":"layers.accelerate-all","source":"xul-mobile-js","action":"changed","before":[{"when":"!defined(MOZ_PLATFORM_MAEMO)","value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"ca2469bdb4f9f38146c4c8900dac6e08abcc2d3d","flag":"network.http.connection-retry-timeout","source":"all-js","action":"changed","before":[{"value":"0","type":"int","kind":"pref"}],"after":[{"value":"250","type":"int","kind":"pref"}],"changes":["value"]}
+  ]
+}

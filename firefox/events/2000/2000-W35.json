@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2000-W35",
+  "commits": [
+    {"sha":"ef09107b9dce4241e08d923acee637ec11ec3c21","date":"2000-08-29T00:14:23Z","subject":"Fix for bug 43902. The DOM glue now streamlines the Get/SetProperty methods for the window class. Window.location and title and document.title are now part of the idlc interfaces, rather than special-cased. r=[email]","bugs":[43902],"events":1},
+    {"sha":"610388f712381e13284301a4ae0c90aa0b9fad4d","date":"2000-08-29T00:30:10Z","subject":"adding default search pref","bugs":[],"events":1},
+    {"sha":"1f4e48782850d1d0389c7e4930fea5a70d580eca","date":"2000-08-29T23:22:09Z","subject":"Fix for bug #38645 a=ftang, r=nhotta.","bugs":[38645],"events":2},
+    {"sha":"a4d5d3263b5432e92f234b65e6169093309641cd","date":"2000-08-30T23:41:17Z","subject":"Sidebar customize dialog: More panels link (47585). r=mcafee","bugs":[],"events":1},
+    {"sha":"9c389119b63a68950fe26b4e6017a351ddaafce7","date":"2000-08-31T00:36:31Z","subject":"Fixing nsbeta3+ bug 48213 and most of bug 48161. Finally removing the temporary DOM Level 2 debugging code, cleaning out some unused code and making getAttribute and setAttribute on HTML elemensts case insensitive. r=[email], [email]","bugs":[48213,48161],"events":1},
+    {"sha":"73d14b6b06999089df2c83c7946e95b5cae947ba","date":"2000-09-01T19:07:15Z","subject":"Fixing assertion on startup. r=vidur","bugs":[],"events":2}
+  ],
+  "events": [
+    {"commit":"ef09107b9dce4241e08d923acee637ec11ec3c21","flag":"capability.policy.default.window.location.write","source":"all-js","action":"added","after":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"610388f712381e13284301a4ae0c90aa0b9fad4d","flag":"browser.search.defaultengine","source":"all-js","action":"added","after":[{"value":"\"engine://D%3A%5Cmozilla%5Cdist%5CWIN32_D.OBJ%5Cbin%5Csearchplugins%5CNetscapeSearch.src\"","type":"string","kind":"pref"}]},
+    {"commit":"1f4e48782850d1d0389c7e4930fea5a70d580eca","flag":"intl.charsetmenu.composer.cache","source":"all-js","action":"added","after":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"1f4e48782850d1d0389c7e4930fea5a70d580eca","flag":"intl.charsetmenu.mailview.cache","source":"all-js","action":"added","after":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"a4d5d3263b5432e92f234b65e6169093309641cd","flag":"sidebar.customize.more_panels.url","source":"all-js","action":"added","after":[{"value":"\"http://dmoz.org/Netscape/Sidebar/\"","type":"string","kind":"pref"}]},
+    {"commit":"9c389119b63a68950fe26b4e6017a351ddaafce7","flag":"temp.DOMLevel2update.enabled","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"73d14b6b06999089df2c83c7946e95b5cae947ba","flag":"capability.policy.default.window.location.write","source":"all-js","action":"removed","before":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"73d14b6b06999089df2c83c7946e95b5cae947ba","flag":"capability.policy.default.windowinternal.location.write","source":"all-js","action":"added","after":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]}
+  ]
+}

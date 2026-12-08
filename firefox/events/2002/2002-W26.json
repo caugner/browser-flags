@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2002-W26",
+  "commits": [
+    {"sha":"49ee87ea2f13a88e8ac4f34191def6775cf02548","date":"2002-06-24T07:17:42Z","subject":"Don't reveal full plugin pathname (bug 88183) r=peterl, sr=alecf","bugs":[88183],"events":1},
+    {"sha":"3242aa9d530019690f1559660c69fdae91ddc7ad","date":"2002-06-25T04:52:46Z","subject":"Bug 150099: Hide the tab bar when clicking the close box, add show/hide menuitem for tabbar. r=bryner, sr=hewitt","bugs":[150099],"events":1},
+    {"sha":"0a9748575f2091fcc183f1976cca98a8d2928fbf","date":"2002-06-28T07:31:23Z","subject":"Bug 154238; tweak http\\shell\\open\\ddeexec registry keys while running so that Acrobat plugin can converse with us via DDE; r=[email], sr=[email]","bugs":[154238],"events":1},
+    {"sha":"6804a829755edb9c7d3efa6ae92e2102fc907b65","date":"2002-06-28T22:58:25Z","subject":"93002: [distribution]Conn: Use dialup networking (.DUN) when launching","bugs":[],"events":1},
+    {"sha":"7aa487d1351e336fc61b2b3b7e5e87b1a78e6fae","date":"2002-06-28T23:57:20Z","subject":"smeredith found a problem with the patch for (93002). Disabling it now.","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"49ee87ea2f13a88e8ac4f34191def6775cf02548","flag":"plugin.expose_full_path","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"3242aa9d530019690f1559660c69fdae91ddc7ad","flag":"browser.tabs.forceHide","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"0a9748575f2091fcc183f1976cca98a8d2928fbf","flag":"advanced.system.supportDDEExec","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"6804a829755edb9c7d3efa6ae92e2102fc907b65","flag":"network.autodial-helper.enabled","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"7aa487d1351e336fc61b2b3b7e5e87b1a78e6fae","flag":"network.autodial-helper.enabled","source":"all-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["value"]}
+  ]
+}

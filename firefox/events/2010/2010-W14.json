@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2010-W14",
+  "commits": [
+    {"sha":"f8ef35e86febab779bc3fb3b6fd7cc5b9a5cfa06","date":"2010-04-05T15:25:59Z","subject":"Put Flash 10.1+ and JavaPlugin2 out-of-process by default on Mac OS X. b=556092 r=josh","bugs":[556092],"version":"3.7a4pre","events":2},
+    {"sha":"f2188c56ef81b96bf1b52c2778b95cc28ff043ca","date":"2010-04-05T16:33:10Z","subject":"Fix name of JavaPlugin2 in whitelist. b=556092","bugs":[556092],"version":"3.7a4pre","events":2},
+    {"sha":"f7ffc7223bdb6222c903127dc9a6d36318c6c8f3","date":"2010-04-06T22:28:00Z","subject":"Bug 521467 - Automatically log in to proxy. r=dolske, r=zpao","bugs":[521467],"version":"3.7a5pre","events":1},
+    {"sha":"b038891ad417d62f674fbe0eb1e082ae8569b153","date":"2010-04-07T01:42:00Z","subject":"Bug 252486 - Add option to disable saving form data on https websites. r=dolske","bugs":[252486],"version":"3.7a5pre","events":1},
+    {"sha":"117887e659526959a7d3841cdbb5f9eab45ab765","date":"2010-04-08T18:50:05Z","subject":"Bug 556016 - Fennec should use NodesFromRect [mfinkle]","bugs":[556016],"events":1},
+    {"sha":"d42ca41c4aabae475d5d2ad6ce2f20f680c69bc8","date":"2010-04-08T19:57:05Z","subject":"Bug 558108 - Reduce fuzzy page-fit-zoom threshold and make it a pref [r=mfinkle]","bugs":[558108],"events":1},
+    {"sha":"d0446a426c5c84dc6e2e820e53797b9a2c57cd28","date":"2010-04-09T15:17:14Z","subject":"bug 558335 - set breakpad.reportURL pref for Fennec. r=mfinkle","bugs":[558335],"events":1},
+    {"sha":"f1b6f1693723339410677035ba4c9b53e81b12be","date":"2010-04-10T19:59:33Z","subject":"Bug 557750: Remove vestigial code from the old safebrowsing protocol. r=vlad","bugs":[557750],"version":"3.7a5pre","events":1},
+    {"sha":"032181eb59ac2912af74fd6bbcc39b196c276832","date":"2010-04-11T03:55:05Z","subject":"Bug 558363 - Add some prefs for link tapping [r=mfinkle]","bugs":[558363],"events":6}
+  ],
+  "events": [
+    {"commit":"f8ef35e86febab779bc3fb3b6fd7cc5b9a5cfa06","flag":"dom.ipc.plugins.enabled.flash player.plugin","source":"firefox-js","action":"added","after":[{"when":"defined(XP_MACOSX)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"f8ef35e86febab779bc3fb3b6fd7cc5b9a5cfa06","flag":"dom.ipc.plugins.enabled.javaplugin2.plugin","source":"firefox-js","action":"added","after":[{"when":"defined(XP_MACOSX)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"f2188c56ef81b96bf1b52c2778b95cc28ff043ca","flag":"dom.ipc.plugins.enabled.javaplugin2.plugin","source":"firefox-js","action":"removed","before":[{"when":"defined(XP_MACOSX)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"f2188c56ef81b96bf1b52c2778b95cc28ff043ca","flag":"dom.ipc.plugins.enabled.javaplugin2_npapi.plugin","source":"firefox-js","action":"added","after":[{"when":"defined(XP_MACOSX)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"f7ffc7223bdb6222c903127dc9a6d36318c6c8f3","flag":"signon.autologin.proxy","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"b038891ad417d62f674fbe0eb1e082ae8569b153","flag":"browser.formfill.saveHttpsForms","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"117887e659526959a7d3841cdbb5f9eab45ab765","flag":"browser.ui.touch.radius","source":"xul-mobile-js","action":"added","after":[{"value":"16","type":"int","kind":"pref"}]},
+    {"commit":"d42ca41c4aabae475d5d2ad6ce2f20f680c69bc8","flag":"browser.ui.zoom.pageFitGranularity","source":"xul-mobile-js","action":"added","after":[{"value":"10","type":"int","kind":"pref"}]},
+    {"commit":"d0446a426c5c84dc6e2e820e53797b9a2c57cd28","flag":"breakpad.reportURL","source":"xul-mobile-js","action":"added","after":[{"value":"\"http://crash-stats.mozilla.com/report/index/\"","type":"string","kind":"pref"}]},
+    {"commit":"f1b6f1693723339410677035ba4c9b53e81b12be","flag":"browser.safebrowsing.provider.0.lookupURL","source":"firefox-js","action":"removed","before":[{"when":"defined(MOZ_SAFE_BROWSING)","value":"\"http://safebrowsing.clients.google.com/safebrowsing/lookup?sourceid=firefox-antiphish&features=TrustRank&client={moz:client}&appver={moz:version}&\"","type":"string","kind":"pref"}]},
+    {"commit":"032181eb59ac2912af74fd6bbcc39b196c276832","flag":"browser.ui.touch.bottom","source":"xul-mobile-js","action":"added","after":[{"value":"12","type":"int","kind":"pref"}]},
+    {"commit":"032181eb59ac2912af74fd6bbcc39b196c276832","flag":"browser.ui.touch.left","source":"xul-mobile-js","action":"added","after":[{"value":"8","type":"int","kind":"pref"}]},
+    {"commit":"032181eb59ac2912af74fd6bbcc39b196c276832","flag":"browser.ui.touch.radius","source":"xul-mobile-js","action":"removed","before":[{"value":"16","type":"int","kind":"pref"}]},
+    {"commit":"032181eb59ac2912af74fd6bbcc39b196c276832","flag":"browser.ui.touch.right","source":"xul-mobile-js","action":"added","after":[{"value":"8","type":"int","kind":"pref"}]},
+    {"commit":"032181eb59ac2912af74fd6bbcc39b196c276832","flag":"browser.ui.touch.top","source":"xul-mobile-js","action":"added","after":[{"value":"4","type":"int","kind":"pref"}]},
+    {"commit":"032181eb59ac2912af74fd6bbcc39b196c276832","flag":"browser.ui.touch.weight.visited","source":"xul-mobile-js","action":"added","after":[{"value":"120","type":"int","kind":"pref"}]}
+  ]
+}

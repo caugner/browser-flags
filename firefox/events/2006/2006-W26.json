@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2006-W26",
+  "commits": [
+    {"sha":"4d86579a6df92aafbccf79e5952085a74a6b6fcc","date":"2006-06-26T21:23:43Z","subject":"Bug 342656 - Remove 'Install' button from Add-ons manager. r=bsmedberg","bugs":[342656],"version":"3.0a1","events":1},
+    {"sha":"c8114a3bb54c85d9eb09c910954ee4b82595af39","date":"2006-06-26T21:34:54Z","subject":"Bug 342098 - Refactor startup in extensions.js so that showView will only ever be called once. patch=michael.wu, r=rob_strong","bugs":[342098],"version":"3.0a1","events":2},
+    {"sha":"3ba2f334c1d9431b218e427fb595ba6516344953","date":"2006-06-26T22:35:08Z","subject":"fix for bug #318168, tab browsing improvements such as:","bugs":[318168],"version":"3.0a1","events":1},
+    {"sha":"8b540ce9cfe90a99c5c5c92344f0e28daac3649a","date":"2006-07-02T00:20:10Z","subject":"fix for bug #343019, tab scrolling does not handle window resize well","bugs":[343019],"version":"3.0a1","events":2}
+  ],
+  "events": [
+    {"commit":"4d86579a6df92aafbccf79e5952085a74a6b6fcc","flag":"extensions.hideInstallButton","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"c8114a3bb54c85d9eb09c910954ee4b82595af39","flag":"xpinstall.dialog.progress.chrome","source":"firefox-js","action":"changed","before":[{"value":"\"chrome://mozapps/content/extensions/extensions.xul?view=installs\"","type":"string","kind":"pref"}],"after":[{"value":"\"chrome://mozapps/content/extensions/extensions.xul\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"c8114a3bb54c85d9eb09c910954ee4b82595af39","flag":"xpinstall.dialog.progress.skin","source":"firefox-js","action":"changed","before":[{"value":"\"chrome://mozapps/content/extensions/extensions.xul?view=installs\"","type":"string","kind":"pref"}],"after":[{"value":"\"chrome://mozapps/content/extensions/extensions.xul\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"3ba2f334c1d9431b218e427fb595ba6516344953","flag":"toolkit.scrollbox.scrollIncrement","source":"all-js","action":"added","after":[{"value":"20","type":"int","kind":"pref"}]},
+    {"commit":"8b540ce9cfe90a99c5c5c92344f0e28daac3649a","flag":"browser.tabs.tabClipWidth","source":"firefox-js","action":"changed","before":[{"value":"140","type":"int","kind":"pref"}],"after":[{"value":"115","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"8b540ce9cfe90a99c5c5c92344f0e28daac3649a","flag":"browser.tabs.tabMinWidth","source":"firefox-js","action":"added","after":[{"value":"125","type":"int","kind":"pref"}]}
+  ]
+}

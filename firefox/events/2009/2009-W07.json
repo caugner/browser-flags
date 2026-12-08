@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2009-W07",
+  "commits": [
+    {"sha":"6073d2e2196e03a09a8e5603bbc1d3fd2a79c4d1","date":"2009-02-09T17:31:44Z","subject":"Bug 454990.  On Windows, increase the size of our TCP send window to 128KB, from the default of 8KB.  The value is already 128KB on other OSes, and it appears that other browsers on Windows change the default in the same way.  r=jduell, r+sr=bzbarsky.","bugs":[454990],"version":"3.2a1pre","events":1},
+    {"sha":"9c930d274594549c6592bf9a3fa465ce619bb36c","date":"2009-02-10T11:15:36Z","subject":"Bug 88831 Support new IME API \"Text Services Framework\" from Office XP and Windows XP r=masayuki+peterv, sr=roc","bugs":[88831],"version":"3.2a1pre","events":1},
+    {"sha":"5018687b960e73b6a133b0084e54e9d8a6f9a80c","date":"2009-02-10T18:02:05Z","subject":"Backing out the TSF patch of bug 88831. This might cause a timeout failure on test_keycodes.xul","bugs":[88831],"version":"3.2a1pre","backout":true,"events":1},
+    {"sha":"6ca57edcbea60cd11e3ee47600d23f8b08f30901","date":"2009-02-10T19:25:00Z","subject":"Bug 477586 - We should be able to disable NativeColors using in xpwidgets.","bugs":[477586],"version":"3.2a1pre","events":1},
+    {"sha":"226fcc0b116ebf53ed585b8cfd974d688ce3797d","date":"2009-02-10T20:56:51Z","subject":"Bug 88831 Support new IME API \"Text Services Framework\" from Office XP and Windows XP (relanding)","bugs":[88831],"version":"3.2a1pre","events":1},
+    {"sha":"fbf3d2ab59073fae768fd22ecfe22ac9974acd9a","date":"2009-02-10T23:10:07Z","subject":"bug 476897 - add pref to disable caret browsing/f7 - r=gavin","bugs":[476897],"version":"3.2a1pre","events":1},
+    {"sha":"f5676a5dfe986945a0a35ae93a6b5e2bd2301b8e","date":"2009-02-11T01:08:40Z","subject":"disable jit for windows mobile due to crashes r=dougt,gavin,stuart,vlad","bugs":[],"events":1},
+    {"sha":"b9afdc06fa4c3d7e9afccea941d7f0e4dcf1a714","date":"2009-02-12T21:34:54Z","subject":"Fix typo from patch for bug 476897","bugs":[476897],"version":"3.2a1pre","events":2},
+    {"sha":"5f7d709914a778931b6c46ca0a4092468bbb720b","date":"2009-02-13T02:26:02Z","subject":"b=478140; set some WinCE all.js defaults; r=stuart","bugs":[478140],"version":"3.2a1pre","events":2}
+  ],
+  "events": [
+    {"commit":"6073d2e2196e03a09a8e5603bbc1d3fd2a79c4d1","flag":"network.tcp.sendbuffer","source":"all-js","action":"added","after":[{"when":"defined(XP_WIN) && !defined(WINCE)","value":"131072","type":"int","kind":"pref"}]},
+    {"commit":"9c930d274594549c6592bf9a3fa465ce619bb36c","flag":"intl.enable_tsf_support","source":"all-js","action":"added","after":[{"when":"defined(XP_WIN)","value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"5018687b960e73b6a133b0084e54e9d8a6f9a80c","flag":"intl.enable_tsf_support","source":"all-js","action":"removed","before":[{"when":"defined(XP_WIN)","value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"6ca57edcbea60cd11e3ee47600d23f8b08f30901","flag":"ui.use_native_colors","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"226fcc0b116ebf53ed585b8cfd974d688ce3797d","flag":"intl.enable_tsf_support","source":"all-js","action":"added","after":[{"when":"defined(XP_WIN)","value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"fbf3d2ab59073fae768fd22ecfe22ac9974acd9a","flag":"accessibility.browserwithcaret_shortcut.enabled","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"f5676a5dfe986945a0a35ae93a6b5e2bd2301b8e","flag":"javascript.options.jit.content","source":"xul-mobile-js","action":"added","after":[{"when":"defined(WINCE)","value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"b9afdc06fa4c3d7e9afccea941d7f0e4dcf1a714","flag":"accessibility.browserwithcaret_shortcut.enabled","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"b9afdc06fa4c3d7e9afccea941d7f0e4dcf1a714","flag":"accessibility.browsewithcaret_shortcut.enabled","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"5f7d709914a778931b6c46ca0a4092468bbb720b","flag":"javascript.options.jit.content","source":"all-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"},{"when":"defined(WINCE)","value":"false","type":"bool","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"5f7d709914a778931b6c46ca0a4092468bbb720b","flag":"mozilla.widget.disable-native-theme","source":"all-js","action":"added","after":[{"when":"defined(WINCE)","value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2018-W52",
+  "commits": [
+    {"sha":"497021c4dfec81d3f1371c9bc2d315913ea40305","date":"2018-12-24T13:42:42Z","subject":"Bug 1516241 - Disable LSNG pref on Nightly; r=gsvelto","bugs":[1516241],"version":"66.0a1","events":1},
+    {"sha":"62c4d738fee24ad56122865912aecd4734b058a0","date":"2018-12-24T16:26:03Z","subject":"Bug 1514853 - network.cookie.cookieBehavior default to 0 in release, r=tanvi","bugs":[1514853],"version":"66.0a1","events":1},
+    {"sha":"8164ace00c62677f0126da68d2d4433e63d69ec5","date":"2018-12-26T18:17:43Z","subject":"Bug 1511120 - Turn on the pref \"media.autoplay.block-webaudio\" on Nightly r=padenot","bugs":[1511120],"revision":"D14088","version":"66.0a1","events":1},
+    {"sha":"34d7d8afaca4a2819bd8ca4f8bdba9c818a96182","date":"2018-12-27T17:25:39Z","subject":"Bug 1515951 - [release 112] Blackbox original sources (#7370). r=bhackett","bugs":[1515951],"version":"66.0a1","events":1},
+    {"sha":"ebf07fbcbdc4db09a9be112058baf5ec61299ffa","date":"2018-12-28T04:26:00Z","subject":"Bug 1512166 - Show blocked labels by default, hide when there's an exception. r=nhnt11","bugs":[1512166],"revision":"D15212","version":"66.0a1","events":1},
+    {"sha":"860ef111a056389e8952f341fb7c6481213070d2","date":"2018-12-28T11:27:09Z","subject":"Bug 1514724 - set default prefs in firefox.js instead of dynamically, r=mconley","bugs":[1514724],"revision":"D14804","version":"66.0a1","events":2},
+    {"sha":"12950820eb95d5002f66a8d4e1c7eaf98c1f7daa","date":"2018-12-28T22:11:18Z","subject":"Bug 1516554 - Enable VR process in Nightly Windows. r=kip","bugs":[1516554],"revision":"D15434","version":"66.0a1","events":2}
+  ],
+  "events": [
+    {"commit":"497021c4dfec81d3f1371c9bc2d315913ea40305","flag":"dom.storage.next_gen","source":"all-js","action":"changed","before":[{"when":"!defined(NIGHTLY_BUILD)","value":"false","type":"bool","kind":"pref"},{"when":"defined(NIGHTLY_BUILD)","value":"true","type":"bool","kind":"pref"}],"after":[{"when":"!defined(NIGHTLY_BUILD)","value":"false","type":"bool","kind":"pref"},{"when":"defined(NIGHTLY_BUILD)","value":"false","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"62c4d738fee24ad56122865912aecd4734b058a0","flag":"network.cookie.cookieBehavior","source":"firefox-js","action":"changed","before":[{"value":"4","type":"int","kind":"pref"}],"after":[{"when":"defined(EARLY_BETA_OR_EARLIER)","value":"4","type":"int","kind":"pref"}],"changes":["condition"]},
+    {"commit":"8164ace00c62677f0126da68d2d4433e63d69ec5","flag":"media.autoplay.block-webaudio","source":"firefox-js","action":"added","after":[{"when":"!defined(NIGHTLY_BUILD)","value":"false","type":"bool","kind":"pref"},{"when":"defined(NIGHTLY_BUILD)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"34d7d8afaca4a2819bd8ca4f8bdba9c818a96182","flag":"devtools.debugger.features.origial-blackbox","source":"devtools-debugger-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"ebf07fbcbdc4db09a9be112058baf5ec61299ffa","flag":"browser.contentblocking.control-center.ui.showBlockedLabels","source":"firefox-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"860ef111a056389e8952f341fb7c6481213070d2","flag":"extensions.pocket.api","source":"firefox-js","action":"added","after":[{"value":"\"api.getpocket.com\"","type":"string","kind":"pref"}]},
+    {"commit":"860ef111a056389e8952f341fb7c6481213070d2","flag":"extensions.pocket.site","source":"firefox-js","action":"added","after":[{"value":"\"getpocket.com\"","type":"string","kind":"pref"}]},
+    {"commit":"12950820eb95d5002f66a8d4e1c7eaf98c1f7daa","flag":"dom.vr.external.enabled","source":"all-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"when":"!(defined(XP_WIN) && defined(NIGHTLY_BUILD))","value":"false","type":"bool","kind":"pref"},{"when":"defined(XP_WIN) && defined(NIGHTLY_BUILD)","value":"true","type":"bool","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"12950820eb95d5002f66a8d4e1c7eaf98c1f7daa","flag":"dom.vr.process.enabled","source":"all-js","action":"changed","before":[{"when":"defined(XP_WIN)","value":"false","type":"bool","kind":"pref"}],"after":[{"when":"defined(XP_WIN) && defined(NIGHTLY_BUILD)","value":"true","type":"bool","kind":"pref"}],"changes":["condition","value"]}
+  ]
+}

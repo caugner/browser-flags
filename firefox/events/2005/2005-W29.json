@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2005-W29",
+  "commits": [
+    {"sha":"1b8e5bd692556acc4dfc667a2b5c2b8d15592fe9","date":"2005-07-19T21:13:03Z","subject":"Bug 233977: (Mac) Single-click selects entire address bar rather than activates cursor, r+a=mconnor","bugs":[233977],"version":"1.0+","events":1},
+    {"sha":"1c090431a61dbeb04d8b3ec031bcf318d57844d0","date":"2005-07-20T08:40:13Z","subject":"Bug 298712 Space before parenthesis of accesskey should be removable r=pkwarren, neil, mconnor, sr=bzbarsky, neil, a=asa, mconnor","bugs":[298712],"version":"1.0+","events":2},
+    {"sha":"3b1bb741d184ebe6da953f142217c5b9a3ab76a8","date":"2005-07-20T20:07:20Z","subject":"Bug 300132: add the following TLDs to the IDN whitelist: .lt, .info, .th, .ac, .io, .sh, .tm, .gr, .br. Patch by gerv; r=jshin, a=bsmedberg.","bugs":[300132],"version":"1.0+","events":9},
+    {"sha":"1973cba815a38f1c38630d005b310ba3197343ec","date":"2005-07-22T19:07:11Z","subject":"Bug 301694 Create IDN blacklist that include 'DIVISION SLASH'(U+2215) and 'FRACTION SLASH'(U+2044) r=gerv, sr=darin, a=benjamin","bugs":[301694],"version":"1.0+","events":1}
+  ],
+  "events": [
+    {"commit":"1b8e5bd692556acc4dfc667a2b5c2b8d15592fe9","flag":"browser.urlbar.clickSelectsAll","source":"firefox-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"},{"when":"defined(XP_UNIX) && !defined(XP_MACOSX)","value":"false","type":"bool","kind":"pref"}],"after":[{"when":"!defined(XP_UNIX)","value":"true","type":"bool","kind":"pref"},{"when":"defined(XP_UNIX)","value":"false","type":"bool","kind":"pref"}],"changes":["condition"]},
+    {"commit":"1c090431a61dbeb04d8b3ec031bcf318d57844d0","flag":"intl.menuitems.insertseparatorbeforeaccesskeys","source":"all-js","action":"added","after":[{"value":"\"chrome://navigator/locale/navigator.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"1c090431a61dbeb04d8b3ec031bcf318d57844d0","flag":"intl.menuitems.insertseparatorbeforeaccesskeys","source":"firefox-js","action":"added","after":[{"value":"\"chrome://global/locale/intl.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"3b1bb741d184ebe6da953f142217c5b9a3ab76a8","flag":"network.IDN.whitelist.ac","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"3b1bb741d184ebe6da953f142217c5b9a3ab76a8","flag":"network.IDN.whitelist.br","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"3b1bb741d184ebe6da953f142217c5b9a3ab76a8","flag":"network.IDN.whitelist.gr","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"3b1bb741d184ebe6da953f142217c5b9a3ab76a8","flag":"network.IDN.whitelist.info","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"3b1bb741d184ebe6da953f142217c5b9a3ab76a8","flag":"network.IDN.whitelist.io","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"3b1bb741d184ebe6da953f142217c5b9a3ab76a8","flag":"network.IDN.whitelist.lt","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"3b1bb741d184ebe6da953f142217c5b9a3ab76a8","flag":"network.IDN.whitelist.sh","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"3b1bb741d184ebe6da953f142217c5b9a3ab76a8","flag":"network.IDN.whitelist.th","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"3b1bb741d184ebe6da953f142217c5b9a3ab76a8","flag":"network.IDN.whitelist.tm","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"1973cba815a38f1c38630d005b310ba3197343ec","flag":"network.IDN.blacklist_chars","source":"all-js","action":"added","after":[{"value":"\"⁄∕\"","type":"string","kind":"pref"}]}
+  ]
+}

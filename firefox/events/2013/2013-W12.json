@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2013-W12",
+  "commits": [
+    {"sha":"51ca88fab01ced4d6b2773222df29cc27787cd52","date":"2013-03-18T13:24:54Z","subject":"Bug 782211 - Part 5: Implement Notification API. r=smaug","bugs":[782211],"version":"22.0a1","events":3},
+    {"sha":"2cdb07e20d833225928fb2f12d3adf0aec6c71ce","date":"2013-03-19T20:54:49Z","subject":"Bug 847823 - Obsolete Android pref; r=mfinkle","bugs":[847823],"version":"22.0a1","events":2},
+    {"sha":"a20e8e098fd3a7f37e592ca3af2ab6eed3f5e369","date":"2013-03-19T20:54:49Z","subject":"Bug 847823 - Obsolete Android pref in B2G; r=fabrice","bugs":[847823],"version":"22.0a1","events":2},
+    {"sha":"6a0392635e1407a7a0d349094587c19cc1ced088","date":"2013-03-21T10:51:27Z","subject":"Bug 738818 part 2: remove keyword.URL, r=gavin, sr=bz","bugs":[738818],"version":"23.0a1","events":4},
+    {"sha":"d9f5637228153b2ffa40f170e7cd0e9df2f8caf4","date":"2013-03-21T10:51:27Z","subject":"Bug 738818 part 2: remove keyword.URL, r=gavin, sr=bz","bugs":[738818],"version":"23.0a1","events":4},
+    {"sha":"a0ef6bd650f9b5bba272d00f05ff1d3499474a75","date":"2013-03-21T17:08:01Z","subject":"Bug 860146 - Add layers.draw-borders pref to see how a page is layered. r=jrmuizel","bugs":[860146],"version":"23.0a1","events":1},
+    {"sha":"335cfd68a6a81a864e5ff36eb368e33fb9171a6e","date":"2013-03-24T16:37:21Z","subject":"Bug 795376 - Use high-quality scaler for upscaling raster images [r=joedrew]","bugs":[795376],"version":"22.0a1","events":1},
+    {"sha":"b49e6aa51f1ab0a5f216a27d8aae792b768023a5","date":"2013-03-24T19:43:20Z","subject":"backout 275cd395f9fa and  9e4b22851976 bug 716140 for breaking linux tp on a CLOSED TREE","bugs":[716140],"version":"22.0a1","backout":true,"events":2}
+  ],
+  "events": [
+    {"commit":"51ca88fab01ced4d6b2773222df29cc27787cd52","flag":"dom.webnotifications.enabled","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"51ca88fab01ced4d6b2773222df29cc27787cd52","flag":"dom.webnotifications.enabled","source":"android-mobile-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"51ca88fab01ced4d6b2773222df29cc27787cd52","flag":"dom.webnotifications.enabled","source":"b2g-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"2cdb07e20d833225928fb2f12d3adf0aec6c71ce","flag":"widget.ime.android.fullscreen_threshold","source":"android-mobile-js","action":"removed","before":[{"value":"250","type":"int","kind":"pref"}]},
+    {"commit":"2cdb07e20d833225928fb2f12d3adf0aec6c71ce","flag":"widget.ime.android.landscape_fullscreen","source":"android-mobile-js","action":"removed","before":[{"value":"1","type":"int","kind":"pref"}]},
+    {"commit":"a20e8e098fd3a7f37e592ca3af2ab6eed3f5e369","flag":"widget.ime.android.fullscreen_threshold","source":"b2g-js","action":"removed","before":[{"value":"250","type":"int","kind":"pref"}]},
+    {"commit":"a20e8e098fd3a7f37e592ca3af2ab6eed3f5e369","flag":"widget.ime.android.landscape_fullscreen","source":"b2g-js","action":"removed","before":[{"value":"-1","type":"int","kind":"pref"}]},
+    {"commit":"6a0392635e1407a7a0d349094587c19cc1ced088","flag":"keyword.URL","source":"all-js","action":"removed","before":[{"value":"\"https://www.google.com/search?ie=UTF-8&oe=utf-8&q=\"","type":"string","kind":"pref"}]},
+    {"commit":"6a0392635e1407a7a0d349094587c19cc1ced088","flag":"keyword.URL","source":"android-mobile-js","action":"removed","before":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"6a0392635e1407a7a0d349094587c19cc1ced088","flag":"keyword.URL","source":"b2g-js","action":"removed","before":[{"value":"\"https://www.google.com/m?ie=UTF-8&oe=UTF-8&sourceid=navclient&gfns=1&q=\"","type":"string","kind":"pref"}]},
+    {"commit":"6a0392635e1407a7a0d349094587c19cc1ced088","flag":"keyword.URL","source":"firefox-js","action":"removed","before":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"d9f5637228153b2ffa40f170e7cd0e9df2f8caf4","flag":"keyword.URL","source":"all-js","action":"removed","before":[{"value":"\"https://www.google.com/search?ie=UTF-8&oe=utf-8&q=\"","type":"string","kind":"pref"}]},
+    {"commit":"d9f5637228153b2ffa40f170e7cd0e9df2f8caf4","flag":"keyword.URL","source":"android-mobile-js","action":"removed","before":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"d9f5637228153b2ffa40f170e7cd0e9df2f8caf4","flag":"keyword.URL","source":"b2g-js","action":"removed","before":[{"value":"\"https://www.google.com/m?ie=UTF-8&oe=UTF-8&sourceid=navclient&gfns=1&q=\"","type":"string","kind":"pref"}]},
+    {"commit":"d9f5637228153b2ffa40f170e7cd0e9df2f8caf4","flag":"keyword.URL","source":"firefox-js","action":"removed","before":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"a0ef6bd650f9b5bba272d00f05ff1d3499474a75","flag":"layers.draw-borders","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"335cfd68a6a81a864e5ff36eb368e33fb9171a6e","flag":"image.high_quality_upscaling.max_size","source":"all-js","action":"added","after":[{"value":"20971520","type":"int","kind":"pref"}]},
+    {"commit":"b49e6aa51f1ab0a5f216a27d8aae792b768023a5","flag":"image.multithreaded_decoding.enabled","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"b49e6aa51f1ab0a5f216a27d8aae792b768023a5","flag":"image.multithreaded_decoding.limit","source":"all-js","action":"removed","before":[{"value":"-1","type":"int","kind":"pref"}]}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2001-W44",
+  "commits": [
+    {"sha":"1ee45d9f3a27f848421b4d3c3f309f1a4f45045a","date":"2001-11-02T02:19:49Z","subject":"Add a pref (layout.frames.force_resizability) to force frames to be","bugs":[],"events":1},
+    {"sha":"e1ceaadecab4be02cf9289e1377b21b58876be40","date":"2001-11-03T13:05:09Z","subject":"change &P to &PT so page totals print at bottom","bugs":[],"events":1},
+    {"sha":"f52dba3f664663e7bd779658928548f78d3c403e","date":"2001-11-04T05:46:06Z","subject":"fixes bug 103070 \"No new connections issued when waiting for timeout\"","bugs":[103070],"events":1}
+  ],
+  "events": [
+    {"commit":"1ee45d9f3a27f848421b4d3c3f309f1a4f45045a","flag":"layout.frames.force_resizability","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"e1ceaadecab4be02cf9289e1377b21b58876be40","flag":"print.print_footerleft","source":"all-js","action":"changed","before":[{"value":"\"&P\"","type":"string","kind":"pref"}],"after":[{"value":"\"&PT\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"f52dba3f664663e7bd779658928548f78d3c403e","flag":"network.http.max-persistent-connections-per-proxy","source":"all-js","action":"added","after":[{"value":"4","type":"int","kind":"pref"}]}
+  ]
+}

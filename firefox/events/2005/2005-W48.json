@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2005-W48",
+  "commits": [
+    {"sha":"6f654cbbab9780bd39925cbaa64a6cf382bb430f","date":"2005-11-30T02:32:28Z","subject":"Bug 317819 disable more javascript/DOM abilities, plugins in mail","bugs":[317819],"version":"1.6a1","events":3},
+    {"sha":"0de0af044e80b17ffc1886fe0a911e45e9ebbfb2","date":"2005-11-30T04:12:59Z","subject":"Bug 317819 disable more javascript/DOM abilities, plugins in mail","bugs":[317819],"version":"1.6a1","events":3}
+  ],
+  "events": [
+    {"commit":"6f654cbbab9780bd39925cbaa64a6cf382bb430f","flag":"dom.disable_window_flip","source":"all-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"6f654cbbab9780bd39925cbaa64a6cf382bb430f","flag":"dom.disable_window_move_resize","source":"all-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"6f654cbbab9780bd39925cbaa64a6cf382bb430f","flag":"dom.event.contextmenu.enabled","source":"all-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"0de0af044e80b17ffc1886fe0a911e45e9ebbfb2","flag":"dom.disable_window_flip","source":"all-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"0de0af044e80b17ffc1886fe0a911e45e9ebbfb2","flag":"dom.disable_window_move_resize","source":"all-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"0de0af044e80b17ffc1886fe0a911e45e9ebbfb2","flag":"dom.event.contextmenu.enabled","source":"all-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]}
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2006-W20",
+  "commits": [
+    {"sha":"11d88cdab3b9658792f030a06c6da812697925b3","date":"2006-05-15T16:53:10Z","subject":"Remove network.image.warnAboutImages preference, r+sr=neil","bugs":[],"version":"3.0a1","events":1},
+    {"sha":"168eb00234183edb772a99ab23636a1d5a37376f","date":"2006-05-17T05:35:43Z","subject":"Bug 336170 quoting error in greprefs/all.js breaks printing.","bugs":[336170],"version":"3.0a1","events":2},
+    {"sha":"f9c1ac65f780370b931254bd0518a5fd655ff58d","date":"2006-05-21T03:04:38Z","subject":"Bug 337875: set showInConsole to true by default for Firefox debug builds, r=bsmedberg","bugs":[337875],"version":"3.0a1","events":1}
+  ],
+  "events": [
+    {"commit":"11d88cdab3b9658792f030a06c6da812697925b3","flag":"network.image.warnAboutImages","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"168eb00234183edb772a99ab23636a1d5a37376f","flag":"print.postscript.print_command","source":"all-js","action":"changed","before":[{"when":"!defined(XP_MACOSX) && defined(XP_UNIX)","value":"\"lpr ${MOZ_PRINTER_NAME:+'-P'}${MOZ_PRINTER_NAME}\"","type":"string","kind":"pref"},{"when":"OS_ARCH==OpenVMS","value":"\"print /delete\"","type":"string","kind":"pref"},{"when":"defined(SOLARIS)","value":"\"lp -c -s ${MOZ_PRINTER_NAME:+'-d '}${MOZ_PRINTER_NAME}\"","type":"string","kind":"pref"}],"after":[{"when":"!defined(XP_MACOSX) && defined(XP_UNIX)","value":"\"lpr ${MOZ_PRINTER_NAME:+'-P'}${MOZ_PRINTER_NAME}\"","type":"string","kind":"pref"},{"when":"OS_ARCH==OpenVMS","value":"\"print /delete\"","type":"string","kind":"pref"},{"when":"defined(SOLARIS)","value":"\"lp -c -s ${MOZ_PRINTER_NAME:+'-d'}${MOZ_PRINTER_NAME}\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"168eb00234183edb772a99ab23636a1d5a37376f","flag":"print.print_command","source":"all-js","action":"changed","before":[{"when":"!defined(XP_MACOSX) && defined(XP_UNIX)","value":"\"lpr ${MOZ_PRINTER_NAME:+'-P'}${MOZ_PRINTER_NAME}\"","type":"string","kind":"pref"},{"when":"OS_ARCH==OpenVMS","value":"\"print /delete\"","type":"string","kind":"pref"},{"when":"defined(SOLARIS)","value":"\"lp -c -s ${MOZ_PRINTER_NAME:+'-d '}${MOZ_PRINTER_NAME}\"","type":"string","kind":"pref"}],"after":[{"when":"!defined(XP_MACOSX) && defined(XP_UNIX)","value":"\"lpr ${MOZ_PRINTER_NAME:+'-P'}${MOZ_PRINTER_NAME}\"","type":"string","kind":"pref"},{"when":"OS_ARCH==OpenVMS","value":"\"print /delete\"","type":"string","kind":"pref"},{"when":"defined(SOLARIS)","value":"\"lp -c -s ${MOZ_PRINTER_NAME:+'-d'}${MOZ_PRINTER_NAME}\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"f9c1ac65f780370b931254bd0518a5fd655ff58d","flag":"javascript.options.showInConsole","source":"firefox-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"when":"!defined(DEBUG)","value":"false","type":"bool","kind":"pref"},{"when":"defined(DEBUG)","value":"true","type":"bool","kind":"pref"}],"changes":["condition","value"]}
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2008-W10",
+  "commits": [
+    {"sha":"e8ac8937f2907a8e32665d44b058d0d0dd77f59d","date":"2008-03-03T07:31:37Z","subject":"backing out patch for bug 299372 for b4, as per bug 420481","bugs":[299372,420481],"version":"3.0b4pre","backout":true,"events":1},
+    {"sha":"d3293abcec2c0166ccf0503de811cc6ce000f408","date":"2008-03-04T17:05:13Z","subject":"Bug 419315 ? All bookmarks lost after using \"Restore all user preferences\" (r=mano)","bugs":[419315],"version":"3.0b5pre","events":2},
+    {"sha":"5ee69ae7431ff1b35e7102e028a58a8d5ef2ad33","date":"2008-03-04T19:41:52Z","subject":"Bug 384370 ? use JSON as the on disk, lossless format for our bookmark backup - TESTING PERF (r=mconnor)","bugs":[384370],"version":"3.0b5pre","events":2},
+    {"sha":"6bb7b533295ab404cbaad5d34b6f1dfc62cd6cd5","date":"2008-03-04T19:43:35Z","subject":"backing out, broke when unrotting","bugs":[],"version":"3.0b5pre","backout":true,"events":2},
+    {"sha":"bb3c05808d58e327afed89e4b09e4292d7aa16fc","date":"2008-03-04T19:50:18Z","subject":"Bug 384370 ? use JSON as the on disk, lossless format for our bookmark backup - TESTING (r=mconnor)","bugs":[384370],"version":"3.0b5pre","events":2},
+    {"sha":"5d455b74395f8293cf81d4313a9e848f6d24b1a1","date":"2008-03-04T20:04:14Z","subject":"backing out test patch for bug 384370","bugs":[384370],"version":"3.0b5pre","backout":true,"events":2},
+    {"sha":"6da087308d0fc89701b681decf5c87cca2e8f025","date":"2008-03-04T21:23:04Z","subject":"TESTING - temp checkin of bug 384370 (r=mconnor)","bugs":[384370],"version":"3.0b5pre","events":2},
+    {"sha":"0781141317fe55c07b301a758cd6ec8720a022f3","date":"2008-03-04T22:12:27Z","subject":"backing out test checkin of bug 384370","bugs":[384370],"version":"3.0b5pre","backout":true,"events":2},
+    {"sha":"50ec2ecc7b658e9cb44e4ae0605d9b9a671997ff","date":"2008-03-05T06:39:48Z","subject":"backing out bug 419315 for 20ms Ts regression","bugs":[419315],"version":"3.0b5pre","backout":true,"events":2},
+    {"sha":"8d53945e499069bb106dc2fe8c0a47cc72b7ff4b","date":"2008-03-07T19:51:25Z","subject":"Update blockedSite text, use new stopbadware report url.  b=420751, r=gavin, ui-r+a=beltzner","bugs":[420751],"version":"3.0b5pre","events":1},
+    {"sha":"9fe57393faf64f25fb6d7c25cc3872f656b8e8de","date":"2008-03-08T11:30:39Z","subject":"Bug 240859 - \"Full Screen Navigation Bar Should Have Auto Hide\" [p=[email] (Michael Ventnor) r=mconnor ui-r+a1.9=beltzner]","bugs":[240859],"version":"3.0b5pre","events":2}
+  ],
+  "events": [
+    {"commit":"e8ac8937f2907a8e32665d44b058d0d0dd77f59d","flag":"browser.download.saveLinkAsFilenameTimeout","source":"firefox-js","action":"removed","before":[{"value":"1000","type":"int","kind":"pref"}]},
+    {"commit":"d3293abcec2c0166ccf0503de811cc6ce000f408","flag":"browser.places.createdSmartBookmarks","source":"firefox-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"d3293abcec2c0166ccf0503de811cc6ce000f408","flag":"browser.places.importBookmarksHTML","source":"firefox-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"5ee69ae7431ff1b35e7102e028a58a8d5ef2ad33","flag":"browser.bookmarks.autoExportHTML","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"5ee69ae7431ff1b35e7102e028a58a8d5ef2ad33","flag":"browser.bookmarks.overwrite","source":"firefox-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"6bb7b533295ab404cbaad5d34b6f1dfc62cd6cd5","flag":"browser.bookmarks.autoExportHTML","source":"firefox-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"6bb7b533295ab404cbaad5d34b6f1dfc62cd6cd5","flag":"browser.bookmarks.overwrite","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"bb3c05808d58e327afed89e4b09e4292d7aa16fc","flag":"browser.bookmarks.autoExportHTML","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"bb3c05808d58e327afed89e4b09e4292d7aa16fc","flag":"browser.bookmarks.overwrite","source":"firefox-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"5d455b74395f8293cf81d4313a9e848f6d24b1a1","flag":"browser.bookmarks.autoExportHTML","source":"firefox-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"5d455b74395f8293cf81d4313a9e848f6d24b1a1","flag":"browser.bookmarks.overwrite","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"6da087308d0fc89701b681decf5c87cca2e8f025","flag":"browser.bookmarks.autoExportHTML","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"6da087308d0fc89701b681decf5c87cca2e8f025","flag":"browser.bookmarks.overwrite","source":"firefox-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"0781141317fe55c07b301a758cd6ec8720a022f3","flag":"browser.bookmarks.autoExportHTML","source":"firefox-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"0781141317fe55c07b301a758cd6ec8720a022f3","flag":"browser.bookmarks.overwrite","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"50ec2ecc7b658e9cb44e4ae0605d9b9a671997ff","flag":"browser.places.createdSmartBookmarks","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"50ec2ecc7b658e9cb44e4ae0605d9b9a671997ff","flag":"browser.places.importBookmarksHTML","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"8d53945e499069bb106dc2fe8c0a47cc72b7ff4b","flag":"browser.safebrowsing.malware.reportURL","source":"firefox-js","action":"added","after":[{"when":"defined(MOZ_SAFE_BROWSING)","value":"\"http://www.stopbadware.org/reports/container?source=@APP_UA_NAME@&version=@APP_VERSION@&reportname=\"","type":"string","kind":"pref"}]},
+    {"commit":"9fe57393faf64f25fb6d7c25cc3872f656b8e8de","flag":"browser.fullscreen.animateUp","source":"firefox-js","action":"added","after":[{"value":"1","type":"int","kind":"pref"}]},
+    {"commit":"9fe57393faf64f25fb6d7c25cc3872f656b8e8de","flag":"browser.fullscreen.autohide","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2000-W12",
+  "commits": [
+    {"sha":"345444448f958652358029ea7cb552194f5122a7","date":"2000-03-20T23:11:18Z","subject":"Removed obsolete prefs from all.js, bug 28854, r=cata.","bugs":[28854],"events":4},
+    {"sha":"8f95ab57521320596c09f4abc27615a2ef2a7285","date":"2000-03-23T23:07:20Z","subject":"Adding bug for change in java pref 6894","bugs":[],"events":2}
+  ],
+  "events": [
+    {"commit":"345444448f958652358029ea7cb552194f5122a7","flag":"intl.auto_detect_encoding","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"345444448f958652358029ea7cb552194f5122a7","flag":"intl.character_set","source":"all-js","action":"removed","before":[{"value":"2","type":"int","kind":"pref"}]},
+    {"commit":"345444448f958652358029ea7cb552194f5122a7","flag":"intl.font_encoding","source":"all-js","action":"removed","before":[{"value":"6","type":"int","kind":"pref"}]},
+    {"commit":"345444448f958652358029ea7cb552194f5122a7","flag":"intl.mailcharset.cyrillic","source":"all-js","action":"removed","before":[{"value":"\"koi8-r\"","type":"string","kind":"pref"}]},
+    {"commit":"8f95ab57521320596c09f4abc27615a2ef2a7285","flag":"advanced.java.allow","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"8f95ab57521320596c09f4abc27615a2ef2a7285","flag":"security.enable_java","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

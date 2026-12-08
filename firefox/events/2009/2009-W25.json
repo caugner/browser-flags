@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2009-W25",
+  "commits": [
+    {"sha":"82336bc5609a0cae1be1bd426116667cc08bd7d7","date":"2009-06-15T07:17:52Z","subject":"Disable HTML5 parser by default","bugs":[],"version":"3.6a1pre","events":1},
+    {"sha":"fed4f78de5b894dcd64a4c918b055ae58f7cfaad","date":"2009-06-15T07:28:02Z","subject":"Enable HTML5 parser by default leaving fallback to disabling it","bugs":[],"version":"3.6a1pre","events":1},
+    {"sha":"4a6bb5439c10363471325c2635908656d2d8df5a","date":"2009-06-16T07:01:08Z","subject":"Disabling the HTML5 parser in order make the HTML5 repo behave the way trunk would when landing preffed off","bugs":[],"version":"3.6a1pre","events":1},
+    {"sha":"87182a6b758f3c684dd59c321574a5b2fa4b2bb1","date":"2009-06-16T18:56:36Z","subject":"b=498452; add pref for autocomplete timeout to firefox; r=mconnor","bugs":[498452],"version":"3.6a1pre","events":1},
+    {"sha":"dce156665f8d7812b575bfec045130c0ee140678","date":"2009-06-19T20:19:18Z","subject":"Bug 469443 - Form Manager Storage should be a JavaScript-based component. r=gavin","bugs":[469443],"version":"3.6a1pre","events":2}
+  ],
+  "events": [
+    {"commit":"82336bc5609a0cae1be1bd426116667cc08bd7d7","flag":"html5.enable","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"fed4f78de5b894dcd64a4c918b055ae58f7cfaad","flag":"html5.enable","source":"all-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"4a6bb5439c10363471325c2635908656d2d8df5a","flag":"html5.enable","source":"all-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"87182a6b758f3c684dd59c321574a5b2fa4b2bb1","flag":"browser.urlbar.delay","source":"firefox-js","action":"added","after":[{"value":"50","type":"int","kind":"pref"}]},
+    {"commit":"dce156665f8d7812b575bfec045130c0ee140678","flag":"browser.formfill.debug","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"dce156665f8d7812b575bfec045130c0ee140678","flag":"browser.formfill.enable","source":"all-js","action":"moved","from":"firefox-js","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":[]}
+  ]
+}

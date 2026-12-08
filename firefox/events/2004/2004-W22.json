@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2004-W22",
+  "commits": [
+    {"sha":"9bcbcf826b30d545f1563eddffb789e1b83628d5","date":"2004-05-28T17:18:13Z","subject":"Bug 175629 - Loading links in background tabs should work for bookmarks, add a pref (currently hidden) to allow opening bookmarks and bookmark groups in the background, patch by Jon Henry ([email]), r=me","bugs":[175629],"version":"0.8.0+","events":1}
+  ],
+  "events": [
+    {"commit":"9bcbcf826b30d545f1563eddffb789e1b83628d5","flag":"browser.tabs.loadBookmarksInBackground","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

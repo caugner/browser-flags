@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2009-W26",
+  "commits": [
+    {"sha":"64cf7ea6280cb29a52a2708bb4c0a5c279afd266","date":"2009-06-28T18:47:11Z","subject":"Backed out changeset 168dd0eb7283","bugs":[],"version":"3.6a1pre","backout":true,"events":1},
+    {"sha":"2f19c38b3bfd7d4b239de75e5ee2bc6ba9dc8277","date":"2009-06-28T22:44:22Z","subject":"Bug 487949 - Land HTML5 parser on trunk preffed off r=mrbkap, sr=jonas","bugs":[487949],"version":"3.6a1pre","events":1}
+  ],
+  "events": [
+    {"commit":"64cf7ea6280cb29a52a2708bb4c0a5c279afd266","flag":"html5.enable","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"2f19c38b3bfd7d4b239de75e5ee2bc6ba9dc8277","flag":"html5.enable","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

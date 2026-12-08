@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2009-W47",
+  "commits": [
+    {"sha":"2acb1d59ade3b290c84995146b57a3bf03e9f4cb","date":"2009-11-16T21:05:25Z","subject":"Bug 522571: Link from themes manager to personas gallery. r=robstrong","bugs":[522571],"version":"3.7a1pre","events":3},
+    {"sha":"bd684d315e5da08b7256cf42109d9cd0afd18cd5","date":"2009-11-17T07:55:47Z","subject":"Bug 520346 - Periodic update check for lightweight themes. r=dtownsend, sr=dveditz","bugs":[520346],"version":"3.7a1pre","events":1},
+    {"sha":"b90f7534736d47b17193743ec0cd57a28cb100f6","date":"2009-11-17T08:52:30Z","subject":"Bug 502568 - HTML5 parser should flush occasionally when loading pure text. r=bnewman.","bugs":[502568],"version":"3.7a1pre","events":3},
+    {"sha":"4dd84efdd3fc160fff7c6a57afb53d2c0cfae9e7","date":"2009-11-19T22:12:43Z","subject":"Bug 520607 - Remove use of \"ntlm\" auth module and replace with use of \"sys-ntlm\". r=wtc, cbiesinger. sr=bz.","bugs":[520607],"version":"3.7a1pre","events":1}
+  ],
+  "events": [
+    {"commit":"2acb1d59ade3b290c84995146b57a3bf03e9f4cb","flag":"extensions.getMoreExtensionsURL","source":"firefox-js","action":"removed","before":[{"value":"\"https://%LOCALE%.add-ons.mozilla.com/%LOCALE%/%APP%/%VERSION%/extensions/\"","type":"string","kind":"pref"}]},
+    {"commit":"2acb1d59ade3b290c84995146b57a3bf03e9f4cb","flag":"extensions.getMorePluginsURL","source":"firefox-js","action":"removed","before":[{"value":"\"https://%LOCALE%.add-ons.mozilla.com/%LOCALE%/%APP%/%VERSION%/plugins/\"","type":"string","kind":"pref"}]},
+    {"commit":"2acb1d59ade3b290c84995146b57a3bf03e9f4cb","flag":"extensions.getMoreThemesURL","source":"firefox-js","action":"changed","before":[{"value":"\"https://%LOCALE%.add-ons.mozilla.com/%LOCALE%/%APP%/%VERSION%/themes/\"","type":"string","kind":"pref"}],"after":[{"value":"\"https://addons.mozilla.org/%LOCALE%/%APP%/getpersonas\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"bd684d315e5da08b7256cf42109d9cd0afd18cd5","flag":"lightweightThemes.update.enabled","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"b90f7534736d47b17193743ec0cd57a28cb100f6","flag":"html5.flushtimer.continuedelay","source":"all-js","action":"added","after":[{"value":"150","type":"int","kind":"pref"}]},
+    {"commit":"b90f7534736d47b17193743ec0cd57a28cb100f6","flag":"html5.flushtimer.interval","source":"all-js","action":"added","after":[{"value":"100","type":"int","kind":"pref"}]},
+    {"commit":"b90f7534736d47b17193743ec0cd57a28cb100f6","flag":"html5.flushtimer.startdelay","source":"all-js","action":"added","after":[{"value":"200","type":"int","kind":"pref"}]},
+    {"commit":"4dd84efdd3fc160fff7c6a57afb53d2c0cfae9e7","flag":"network.auth.force-generic-ntlm","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

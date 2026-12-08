@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2005-W07",
+  "commits": [
+    {"sha":"76a31cd515437b37adc95e9ad513203cc3cba9be","date":"2005-02-17T20:02:37Z","subject":"fixes bug 282270 (and bug 282520) \"always show punycode by default\" r=dbaron sr=dveditz a=dbaron","bugs":[282270,282520],"version":"1.0+","events":1}
+  ],
+  "events": [
+    {"commit":"76a31cd515437b37adc95e9ad513203cc3cba9be","flag":"network.IDN_show_punycode","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2004-W15",
+  "commits": [
+    {"sha":"61cbba7d7fd67c4622fb60fde08a6a44a3a97c22","date":"2004-04-05T15:02:48Z","subject":"Disable content-location support when dealing with servers known to send out","bugs":[],"version":"0.8.0+","events":1},
+    {"sha":"36abd2ecef5470d282582c28767c7b58360a183c","date":"2004-04-05T15:43:21Z","subject":"Backing out to fix Windows bustage.","bugs":[],"version":"0.8.0+","backout":true,"events":1},
+    {"sha":"5e95801a7f246a53f64858b48e2dcddba864d352","date":"2004-04-06T00:57:13Z","subject":"Relanding bug 238654 in a way that hopefully builds.  r=sicking, sr=darin,","bugs":[238654],"version":"0.8.0+","events":1},
+    {"sha":"cc09b6cd61757f3dcf0a929c2ff90a2081215060","date":"2004-04-06T02:07:52Z","subject":"remove error from the default list of events allowed to spawn a popup window. bug 239404 r=bzbarzky,jst a=chofmann (big bug need many eye)","bugs":[239404],"version":"0.8.0+","events":1},
+    {"sha":"8542b0289c6b57eaefd1e472761085a7ff4e9a38","date":"2004-04-08T06:43:34Z","subject":"Bug 205077 Prefs: Networking cleanup for trunk","bugs":[205077],"version":"0.8.0+","events":9}
+  ],
+  "events": [
+    {"commit":"61cbba7d7fd67c4622fb60fde08a6a44a3a97c22","flag":"browser.content-location.bogus-servers","source":"all-js","action":"added","after":[{"value":"\"Microsoft-IIS/4.0,Microsoft-IIS/5.0,Microsoft-IIS/6.0,Oracle9iAS/9.0.2,Oracle9iAS (1.0.2.2.1)\"","type":"string","kind":"pref"}]},
+    {"commit":"36abd2ecef5470d282582c28767c7b58360a183c","flag":"browser.content-location.bogus-servers","source":"all-js","action":"removed","before":[{"value":"\"Microsoft-IIS/4.0,Microsoft-IIS/5.0,Microsoft-IIS/6.0,Oracle9iAS/9.0.2,Oracle9iAS (1.0.2.2.1)\"","type":"string","kind":"pref"}]},
+    {"commit":"5e95801a7f246a53f64858b48e2dcddba864d352","flag":"browser.content-location.bogus-servers","source":"all-js","action":"added","after":[{"value":"\"Microsoft-IIS/4.0,Microsoft-IIS/5.0,Microsoft-IIS/6.0,Oracle9iAS/9.0.2,Oracle9iAS (1.0.2.2.1)\"","type":"string","kind":"pref"}]},
+    {"commit":"cc09b6cd61757f3dcf0a929c2ff90a2081215060","flag":"dom.popup_allowed_events","source":"all-js","action":"changed","before":[{"value":"\"change click dblclick error reset submit\"","type":"string","kind":"pref"}],"after":[{"value":"\"change click dblclick reset submit\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"8542b0289c6b57eaefd1e472761085a7ff4e9a38","flag":"browser.cache.enable","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"8542b0289c6b57eaefd1e472761085a7ff4e9a38","flag":"network.hosts.socks_conf","source":"all-js","action":"removed","before":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"8542b0289c6b57eaefd1e472761085a7ff4e9a38","flag":"network.hosts.socks_server","source":"all-js","action":"removed","before":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"8542b0289c6b57eaefd1e472761085a7ff4e9a38","flag":"network.hosts.socks_serverport","source":"all-js","action":"removed","before":[{"value":"1080","type":"int","kind":"pref"}]},
+    {"commit":"8542b0289c6b57eaefd1e472761085a7ff4e9a38","flag":"network.http.proxy.ssl.connect","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"8542b0289c6b57eaefd1e472761085a7ff4e9a38","flag":"network.proxy.news","source":"all-js","action":"removed","before":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"8542b0289c6b57eaefd1e472761085a7ff4e9a38","flag":"network.proxy.news_port","source":"all-js","action":"removed","before":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"8542b0289c6b57eaefd1e472761085a7ff4e9a38","flag":"network.proxy.wais","source":"all-js","action":"removed","before":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"8542b0289c6b57eaefd1e472761085a7ff4e9a38","flag":"network.proxy.wais_port","source":"all-js","action":"removed","before":[{"value":"0","type":"int","kind":"pref"}]}
+  ]
+}

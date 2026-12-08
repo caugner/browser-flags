@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2009-W17",
+  "commits": [
+    {"sha":"a6dd893135688ce394dfbd10eeaf250e8d144c63","date":"2009-04-23T06:50:30Z","subject":"Bug 394759 - Add undo close window feature. r=zeniko,dietrich,ehsan","bugs":[394759],"version":"3.6a1pre","events":1}
+  ],
+  "events": [
+    {"commit":"a6dd893135688ce394dfbd10eeaf250e8d144c63","flag":"browser.sessionstore.max_windows_undo","source":"firefox-js","action":"added","after":[{"value":"3","type":"int","kind":"pref"}]}
+  ]
+}

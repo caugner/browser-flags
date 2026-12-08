@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2007-W47",
+  "commits": [
+    {"sha":"d904ebdefb1165e7636e896441693e49105965fe","date":"2007-11-19T06:01:30Z","subject":"flip default cookie pref to reject foreign cookies. relanding of bug 324397.","bugs":[324397],"version":"3.0b2pre","events":1},
+    {"sha":"716349aa3499b260fb78e11709b8be9a139f7403","date":"2007-11-19T10:15:55Z","subject":"backing out the kitchen sink.","bugs":[],"version":"3.0b2pre","backout":true,"events":1},
+    {"sha":"220297ebd7599318f0c490461c570e1f5b64877d","date":"2007-11-19T10:17:17Z","subject":"Bug 403484 The ellipsis for UI should be localizable r=roc+mconnor, sr=roc","bugs":[403484],"version":"3.0b2pre","events":1},
+    {"sha":"74c9b1762034047e13c3bf2251bd3a710954e254","date":"2007-11-20T10:08:55Z","subject":"Bug 323041 - \"Software update dialog steals focus / wait for idle before prompting\" [p=[email] (Dão Gottwald) r=sspitzer a=blocking-firefox3+]","bugs":[323041],"version":"3.0b2pre","events":1},
+    {"sha":"6b5533638db3518686c53a9219c2b96b405ee11a","date":"2007-11-22T06:51:11Z","subject":"Bug 392870 - \"Easy discoverability of Tabbed Browsing for new users\" [p=[email] (Dão Gottwald) r=mconnor r=Neil a=blocking-firefox3+]","bugs":[392870],"version":"3.0b2pre","events":9},
+    {"sha":"a7eff1ef1ab45a94c1c9e5538aae75faff28575c","date":"2007-11-22T08:52:41Z","subject":"Back out patch from bug 392870 due to perf regression.","bugs":[392870],"version":"3.0b2pre","backout":true,"events":9},
+    {"sha":"bc3089cbcbb4e52c4c3de25895f982d31f4d8c41","date":"2007-11-23T21:59:10Z","subject":"Bug 402207 - SSL error page \"Add Exception\" support should be pref-controlled.  r=gavin r=kengert ui-r=beltzner a=beltzner","bugs":[402207],"version":"3.0b2pre","events":1}
+  ],
+  "events": [
+    {"commit":"d904ebdefb1165e7636e896441693e49105965fe","flag":"network.cookie.cookieBehavior","source":"firefox-js","action":"changed","before":[{"value":"0","type":"int","kind":"pref"}],"after":[{"value":"1","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"716349aa3499b260fb78e11709b8be9a139f7403","flag":"network.cookie.cookieBehavior","source":"firefox-js","action":"changed","before":[{"value":"1","type":"int","kind":"pref"}],"after":[{"value":"0","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"220297ebd7599318f0c490461c570e1f5b64877d","flag":"intl.ellipsis","source":"all-js","action":"added","after":[{"value":"\"chrome://global-platform/locale/intl.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"74c9b1762034047e13c3bf2251bd3a710954e254","flag":"app.update.idletime","source":"firefox-js","action":"added","after":[{"value":"60","type":"int","kind":"pref"}]},
+    {"commit":"6b5533638db3518686c53a9219c2b96b405ee11a","flag":"browser.tabs.autoHide","source":"firefox-js","action":"moved","from":"all-js","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"6b5533638db3518686c53a9219c2b96b405ee11a","flag":"browser.tabs.forceHide","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"6b5533638db3518686c53a9219c2b96b405ee11a","flag":"browser.tabs.loadGroup","source":"all-js","action":"removed","before":[{"value":"1","type":"int","kind":"pref"}]},
+    {"commit":"6b5533638db3518686c53a9219c2b96b405ee11a","flag":"browser.tabs.loadOnNewTab","source":"all-js","action":"removed","before":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"6b5533638db3518686c53a9219c2b96b405ee11a","flag":"browser.tabs.maxOpenBeforeWarn","source":"firefox-js","action":"moved","from":"all-js","before":[{"value":"15","type":"int","kind":"pref"}],"after":[{"value":"15","type":"int","kind":"pref"}],"changes":[]},
+    {"commit":"6b5533638db3518686c53a9219c2b96b405ee11a","flag":"browser.tabs.warnOnClose","source":"firefox-js","action":"moved","from":"all-js","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":[]},
+    {"commit":"6b5533638db3518686c53a9219c2b96b405ee11a","flag":"browser.tabs.warnOnCloseOther","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"6b5533638db3518686c53a9219c2b96b405ee11a","flag":"browser.tabs.warnOnOpen","source":"firefox-js","action":"moved","from":"all-js","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":[]},
+    {"commit":"6b5533638db3518686c53a9219c2b96b405ee11a","flag":"browser.windows.loadOnNewWindow","source":"all-js","action":"removed","before":[{"value":"1","type":"int","kind":"pref"}]},
+    {"commit":"a7eff1ef1ab45a94c1c9e5538aae75faff28575c","flag":"browser.tabs.autoHide","source":"all-js","action":"moved","from":"firefox-js","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"a7eff1ef1ab45a94c1c9e5538aae75faff28575c","flag":"browser.tabs.forceHide","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"a7eff1ef1ab45a94c1c9e5538aae75faff28575c","flag":"browser.tabs.loadGroup","source":"all-js","action":"added","after":[{"value":"1","type":"int","kind":"pref"}]},
+    {"commit":"a7eff1ef1ab45a94c1c9e5538aae75faff28575c","flag":"browser.tabs.loadOnNewTab","source":"all-js","action":"added","after":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"a7eff1ef1ab45a94c1c9e5538aae75faff28575c","flag":"browser.tabs.maxOpenBeforeWarn","source":"all-js","action":"moved","from":"firefox-js","before":[{"value":"15","type":"int","kind":"pref"}],"after":[{"value":"15","type":"int","kind":"pref"}],"changes":[]},
+    {"commit":"a7eff1ef1ab45a94c1c9e5538aae75faff28575c","flag":"browser.tabs.warnOnClose","source":"all-js","action":"moved","from":"firefox-js","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":[]},
+    {"commit":"a7eff1ef1ab45a94c1c9e5538aae75faff28575c","flag":"browser.tabs.warnOnCloseOther","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"a7eff1ef1ab45a94c1c9e5538aae75faff28575c","flag":"browser.tabs.warnOnOpen","source":"all-js","action":"moved","from":"firefox-js","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":[]},
+    {"commit":"a7eff1ef1ab45a94c1c9e5538aae75faff28575c","flag":"browser.windows.loadOnNewWindow","source":"all-js","action":"added","after":[{"value":"1","type":"int","kind":"pref"}]},
+    {"commit":"bc3089cbcbb4e52c4c3de25895f982d31f4d8c41","flag":"browser.ssl_override_behavior","source":"firefox-js","action":"added","after":[{"value":"1","type":"int","kind":"pref"}]}
+  ]
+}

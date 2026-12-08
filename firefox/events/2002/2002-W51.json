@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2002-W51",
+  "commits": [
+    {"sha":"7a29ab4e8a0fa3e63d591dd2044d07ba7c74281d","date":"2002-12-16T21:48:44Z","subject":"184461: update user agent string to 1.3b.  r=lpham sr=granrose","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"7a29ab4e8a0fa3e63d591dd2044d07ba7c74281d","flag":"general.useragent.misc","source":"all-js","action":"changed","before":[{"value":"\"rv:1.3a\"","type":"string","kind":"pref"}],"after":[{"value":"\"rv:1.3b\"","type":"string","kind":"pref"}],"changes":["value"]}
+  ]
+}

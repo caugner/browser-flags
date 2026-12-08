@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2000-W50",
+  "commits": [
+    {"sha":"88669094ded5dac51790e964cdf9c197b8557cef","date":"2000-12-11T22:22:20Z","subject":"fix for #59815, as submitted in bug #55293 by [email]","bugs":[55293],"events":1},
+    {"sha":"7f7f6aa62620573d372d568ee31491bdd5ca24bb","date":"2000-12-12T23:10:07Z","subject":"Second half of bug 58538. Allowing access to cross-origin DOM exceptions. r=jband, sr=brendan.","bugs":[58538],"events":6},
+    {"sha":"0004e4d785738553ac269b7c783c4f3b5319ff2b","date":"2000-12-13T07:29:35Z","subject":"make middle mouse click on link open in new window on all platforms. r=kandrot, a=jst","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"88669094ded5dac51790e964cdf9c197b8557cef","flag":"browser.history_expire_days","source":"all-js","action":"added","after":[{"value":"9","type":"int","kind":"pref"}]},
+    {"commit":"7f7f6aa62620573d372d568ee31491bdd5ca24bb","flag":"capability.policy.default.domexception.code","source":"all-js","action":"added","after":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"7f7f6aa62620573d372d568ee31491bdd5ca24bb","flag":"capability.policy.default.domexception.message","source":"all-js","action":"added","after":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"7f7f6aa62620573d372d568ee31491bdd5ca24bb","flag":"capability.policy.default.domexception.name","source":"all-js","action":"added","after":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"7f7f6aa62620573d372d568ee31491bdd5ca24bb","flag":"capability.policy.default.domexception.result","source":"all-js","action":"added","after":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"7f7f6aa62620573d372d568ee31491bdd5ca24bb","flag":"capability.policy.default.domexception.tostring","source":"all-js","action":"added","after":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"7f7f6aa62620573d372d568ee31491bdd5ca24bb","flag":"capability.policy.default.windowinternal.close","source":"all-js","action":"added","after":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"0004e4d785738553ac269b7c783c4f3b5319ff2b","flag":"middlemouse.openNewWindow","source":"all-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]}
+  ]
+}

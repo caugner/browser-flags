@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2001-W42",
+  "commits": [
+    {"sha":"c1c73f8f15c517163ae68d7107b3d6bd06f46133","date":"2001-10-17T09:02:02Z","subject":"Fix for 105214. r=jag, sr=ben","bugs":[],"events":4},
+    {"sha":"984dbbabbe4b920f05b72f1f703e5fb6b0c6fd28","date":"2001-10-19T14:10:22Z","subject":"adding a couple of prefs to make word selection better on mac. doesn't eat whitespace to next word and stops at punctuation. r=mjudge/sr=sfraser. bug# 98546","bugs":[98546],"events":2},
+    {"sha":"60bc0596d4903530b96f90a086a74dbf6c78c315","date":"2001-10-19T22:07:17Z","subject":"98546: Fix Unix too, and make mac prefs the default. r=pink, sr=sfraser","bugs":[],"events":2}
+  ],
+  "events": [
+    {"commit":"c1c73f8f15c517163ae68d7107b3d6bd06f46133","flag":"browser.tabs.autoHide","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"c1c73f8f15c517163ae68d7107b3d6bd06f46133","flag":"browser.tabs.loadInBackground","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"c1c73f8f15c517163ae68d7107b3d6bd06f46133","flag":"browser.tabs.opentabfor.personaltoolbar","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"c1c73f8f15c517163ae68d7107b3d6bd06f46133","flag":"browser.tabs.opentabfor.windowopen","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"984dbbabbe4b920f05b72f1f703e5fb6b0c6fd28","flag":"layout.word_select.eat_space_to_next_word","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"984dbbabbe4b920f05b72f1f703e5fb6b0c6fd28","flag":"layout.word_select.stop_at_punctuation","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"60bc0596d4903530b96f90a086a74dbf6c78c315","flag":"layout.word_select.eat_space_to_next_word","source":"all-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"60bc0596d4903530b96f90a086a74dbf6c78c315","flag":"layout.word_select.stop_at_punctuation","source":"all-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]}
+  ]
+}

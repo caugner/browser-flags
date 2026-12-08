@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2009-W10",
+  "commits": [
+    {"sha":"2cbae6d3a44025c77797fe7486fbbf477aae2814","date":"2009-03-05T20:18:42Z","subject":"bug 481566. Adjust content sink prefs to make browser more responsive while pages are loading. r=mfinkle","bugs":[481566],"events":2},
+    {"sha":"9541585275564453c37edc04ad61ce79164ea776","date":"2009-03-06T02:45:52Z","subject":"Bug 481752: remove broken plugin-disabling code (re-enable plugins by default), r=stuart","bugs":[481752],"events":1}
+  ],
+  "events": [
+    {"commit":"2cbae6d3a44025c77797fe7486fbbf477aae2814","flag":"content.max.deflected.tokens","source":"xul-mobile-js","action":"added","after":[{"value":"10","type":"int","kind":"pref"}]},
+    {"commit":"2cbae6d3a44025c77797fe7486fbbf477aae2814","flag":"content.max.tokenizing.time","source":"xul-mobile-js","action":"added","after":[{"value":"50000","type":"int","kind":"pref"}]},
+    {"commit":"9541585275564453c37edc04ad61ce79164ea776","flag":"plugins.enabled","source":"xul-mobile-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]}
+  ]
+}

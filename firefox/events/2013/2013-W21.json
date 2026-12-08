@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2013-W21",
+  "commits": [
+    {"sha":"0237527ef81116b7472ecace9d2ffb0857f30128","date":"2013-05-20T02:59:20Z","subject":"Bug 549861 - reland font-variant subproperties with DOM-peer review. r=khuey","bugs":[549861],"version":"24.0a1","events":1},
+    {"sha":"193a459831f85dea1aca1df884a0a65b96a72942","date":"2013-05-20T08:53:40Z","subject":"Bug 873969: Add a default value for the preference 'browser.zoom.reflowOnZoom.minFontSizeTwips'. [r=snorp]","bugs":[873969],"version":"24.0a1","events":1},
+    {"sha":"9bc493aec1ba87cf8101c7fa3391ccbb10b3de30","date":"2013-05-21T16:14:00Z","subject":"Bug 833385 - Implement HTMLTrackElement and TextTrack. r=bz,Ms2ger","bugs":[833385],"version":"24.0a1","events":1},
+    {"sha":"e8b802ef2f3d77ed2dfdb270f0a793060c5c4917","date":"2013-05-22T10:20:19Z","subject":"Bug 886219 - Enable Off Main Thread Video for OSX. r=nical","bugs":[886219],"version":"27.0a1","events":1},
+    {"sha":"1e055da7ed15166b225fb467597dc0e87f59d92d","date":"2013-05-22T10:31:03Z","subject":"Bug 874770 - Always enable OMTA throttling r=nrc","bugs":[874770],"version":"24.0a1","events":1},
+    {"sha":"13b3a7e5aa3e00db4370eee2864f7267fae19da5","date":"2013-05-22T12:50:45Z","subject":"Bug 857845 part 3 - Remove JM JSAPI flags, memory reporters and browser prefs. r=djvj","bugs":[857845],"version":"24.0a1","events":3},
+    {"sha":"bb20c6f8234499ee263cc2449ce9d5576f006f11","date":"2013-05-23T07:09:26Z","subject":"[Bug 875204] Merge OMTA prefs r=nrc","bugs":[875204],"version":"24.0a1","events":7},
+    {"sha":"c25758bcdc244ea217850dc10e869d5f851db2b2","date":"2013-05-23T13:02:23Z","subject":"Bug 875274 - Implement the content part of <input type=\"color\">. r=mounir","bugs":[875274],"version":"24.0a1","events":1},
+    {"sha":"6e2ac5b997b1b8192669372c48dedbfe3bf013d7","date":"2013-05-23T23:44:55Z","subject":"Bug 875129 - Enable CustomizableUI debug logging. r=mconley","bugs":[875129],"version":"24.0a1","events":1},
+    {"sha":"b98a56797dced87aec3ec39a65c248839b67af8a","date":"2013-05-24T10:26:17Z","subject":"Bug 866642 - We need to add general telemetry / FHR info to devtools r=jwalker","bugs":[866642],"version":"24.0a1","events":1},
+    {"sha":"253906f912823e7262afc694f3dc614a5f8cf6a3","date":"2013-05-24T23:23:24Z","subject":"Bug 486660: disable whatsnew and firstrun pages for Nightly builds, since we have no useful content for them, r=dolske","bugs":[486660],"version":"24.0a1","events":4}
+  ],
+  "events": [
+    {"commit":"0237527ef81116b7472ecace9d2ffb0857f30128","flag":"layout.css.font-features.enabled","source":"all-js","action":"added","after":[{"when":"!defined(RELEASE_BUILD)","value":"true","type":"bool","kind":"pref"},{"when":"defined(RELEASE_BUILD)","value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"193a459831f85dea1aca1df884a0a65b96a72942","flag":"browser.zoom.reflowZoom.minFontSizeTwips","source":"all-js","action":"added","after":[{"value":"120","type":"int","kind":"pref"}]},
+    {"commit":"9bc493aec1ba87cf8101c7fa3391ccbb10b3de30","flag":"media.webvtt.enabled","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"e8b802ef2f3d77ed2dfdb270f0a793060c5c4917","flag":"layers.async-video.enabled","source":"all-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"when":"!defined(XP_MACOSX)","value":"false","type":"bool","kind":"pref"},{"when":"defined(XP_MACOSX)","value":"true","type":"bool","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"1e055da7ed15166b225fb467597dc0e87f59d92d","flag":"layers.offmainthreadcomposition.throttle-animations","source":"b2g-js","action":"removed","before":[{"when":"!defined(MOZ_WIDGET_GONK)","value":"false","type":"bool","kind":"pref"},{"when":"defined(MOZ_WIDGET_GONK)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"13b3a7e5aa3e00db4370eee2864f7267fae19da5","flag":"javascript.options.methodjit.chrome","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"13b3a7e5aa3e00db4370eee2864f7267fae19da5","flag":"javascript.options.methodjit.content","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"13b3a7e5aa3e00db4370eee2864f7267fae19da5","flag":"javascript.options.methodjit_always","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"bb20c6f8234499ee263cc2449ce9d5576f006f11","flag":"layers.offmainthreadcomposition.animate-opacity","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"bb20c6f8234499ee263cc2449ce9d5576f006f11","flag":"layers.offmainthreadcomposition.animate-opacity","source":"b2g-js","action":"removed","before":[{"when":"!defined(MOZ_WIDGET_GONK)","value":"false","type":"bool","kind":"pref"},{"when":"defined(MOZ_WIDGET_GONK)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"bb20c6f8234499ee263cc2449ce9d5576f006f11","flag":"layers.offmainthreadcomposition.animate-transform","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"bb20c6f8234499ee263cc2449ce9d5576f006f11","flag":"layers.offmainthreadcomposition.animate-transform","source":"b2g-js","action":"removed","before":[{"when":"!defined(MOZ_WIDGET_GONK)","value":"false","type":"bool","kind":"pref"},{"when":"defined(MOZ_WIDGET_GONK)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"bb20c6f8234499ee263cc2449ce9d5576f006f11","flag":"layers.offmainthreadcomposition.async-animations","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"bb20c6f8234499ee263cc2449ce9d5576f006f11","flag":"layers.offmainthreadcomposition.async-animations","source":"b2g-js","action":"added","after":[{"when":"!defined(MOZ_WIDGET_GONK)","value":"false","type":"bool","kind":"pref"},{"when":"defined(MOZ_WIDGET_GONK)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"bb20c6f8234499ee263cc2449ce9d5576f006f11","flag":"layers.offmainthreadcomposition.log-animations","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"c25758bcdc244ea217850dc10e869d5f851db2b2","flag":"dom.forms.color","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"6e2ac5b997b1b8192669372c48dedbfe3bf013d7","flag":"browser.uiCustomization.debug","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"b98a56797dced87aec3ec39a65c248839b67af8a","flag":"devtools.telemetry.tools.opened.version","source":"firefox-js","action":"added","after":[{"value":"\"{}\"","type":"string","kind":"pref"}]},
+    {"commit":"253906f912823e7262afc694f3dc614a5f8cf6a3","flag":"startup.homepage_override_url","source":"branding-nightly-js","action":"changed","before":[{"value":"\"http://www.mozilla.org/projects/firefox/%VERSION%/whatsnew/?oldversion=%OLD_VERSION%\"","type":"string","kind":"pref"}],"after":[{"value":"\"\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"253906f912823e7262afc694f3dc614a5f8cf6a3","flag":"startup.homepage_override_url","source":"branding-unofficial-js","action":"changed","before":[{"value":"\"http://www.mozilla.org/projects/firefox/%VERSION%/whatsnew/\"","type":"string","kind":"pref"}],"after":[{"value":"\"\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"253906f912823e7262afc694f3dc614a5f8cf6a3","flag":"startup.homepage_welcome_url","source":"branding-nightly-js","action":"changed","before":[{"value":"\"http://www.mozilla.org/projects/firefox/%VERSION%/firstrun/\"","type":"string","kind":"pref"}],"after":[{"value":"\"\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"253906f912823e7262afc694f3dc614a5f8cf6a3","flag":"startup.homepage_welcome_url","source":"branding-unofficial-js","action":"changed","before":[{"value":"\"http://www.mozilla.org/projects/firefox/%VERSION%/firstrun/\"","type":"string","kind":"pref"}],"after":[{"value":"\"\"","type":"string","kind":"pref"}],"changes":["value"]}
+  ]
+}

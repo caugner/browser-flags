@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2003-W19",
+  "commits": [
+    {"sha":"409eb83e13f4f8359f4ad9ebf27858ce2e672f5e","date":"2003-05-08T18:38:19Z","subject":"Don't do numeric substitution in Arabic text by default. Bug 181711, r+sr=rbs, a=asa.","bugs":[181711],"events":1},
+    {"sha":"603293f5b86dae3419c972fd4e927b4301092b4c","date":"2003-05-09T13:06:29Z","subject":"Make it possible for other XUL apps to hide profile switching UI. b=204908, r=/sr=/a=sspitzer","bugs":[204908],"events":1}
+  ],
+  "events": [
+    {"commit":"409eb83e13f4f8359f4ad9ebf27858ce2e672f5e","flag":"bidi.numeral","source":"all-js","action":"changed","before":[{"value":"1","type":"int","kind":"pref"}],"after":[{"value":"0","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"603293f5b86dae3419c972fd4e927b4301092b4c","flag":"profile.manage_only_at_launch","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

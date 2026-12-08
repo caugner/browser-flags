@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2001-W40",
+  "commits": [
+    {"sha":"735f8034a891d3280c01ac762aaf48a63b093a4c","date":"2001-10-02T00:01:59Z","subject":"Turn of Internet Keywords in Mozilla builds by default to permit debugging of DNS and other issues. Bug 100412. r=doron, sr=shaver.","bugs":[100412],"events":1},
+    {"sha":"f720729d69fa99b71f79c8606c6d7131e9d89848","date":"2001-10-02T00:41:18Z","subject":"pref changes for bug 102332 r=gagan, sr=alecf","bugs":[102332],"events":1},
+    {"sha":"7b508b750ff06c2a387e300627f863fa07f77b89","date":"2001-10-02T01:08:54Z","subject":"Add default values for the print.print_header* and print.print_footer*","bugs":[],"events":6},
+    {"sha":"4556e536b27fb125c34be730381af41fd86050d1","date":"2001-10-02T01:22:48Z","subject":"Ugh.  Those should be pref(), not user_pref()","bugs":[],"events":6},
+    {"sha":"610095dce16a85717ef972a0faa96e2893f4c37e","date":"2001-10-05T07:37:56Z","subject":"preferences changes for bug 42898 \"iDNS support\"","bugs":[42898],"events":1}
+  ],
+  "events": [
+    {"commit":"735f8034a891d3280c01ac762aaf48a63b093a4c","flag":"keyword.enabled","source":"all-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"f720729d69fa99b71f79c8606c6d7131e9d89848","flag":"network.http.use-cache","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"7b508b750ff06c2a387e300627f863fa07f77b89","flag":"print.print_footercenter","source":"all-js","action":"added","after":[{"value":"\"\"","type":"string","kind":"user_pref"}]},
+    {"commit":"7b508b750ff06c2a387e300627f863fa07f77b89","flag":"print.print_footerleft","source":"all-js","action":"added","after":[{"value":"\"&P\"","type":"string","kind":"user_pref"}]},
+    {"commit":"7b508b750ff06c2a387e300627f863fa07f77b89","flag":"print.print_footerright","source":"all-js","action":"added","after":[{"value":"\"&D\"","type":"string","kind":"user_pref"}]},
+    {"commit":"7b508b750ff06c2a387e300627f863fa07f77b89","flag":"print.print_headercenter","source":"all-js","action":"added","after":[{"value":"\"\"","type":"string","kind":"user_pref"}]},
+    {"commit":"7b508b750ff06c2a387e300627f863fa07f77b89","flag":"print.print_headerleft","source":"all-js","action":"added","after":[{"value":"\"&T\"","type":"string","kind":"user_pref"}]},
+    {"commit":"7b508b750ff06c2a387e300627f863fa07f77b89","flag":"print.print_headerright","source":"all-js","action":"added","after":[{"value":"\"&U\"","type":"string","kind":"user_pref"}]},
+    {"commit":"4556e536b27fb125c34be730381af41fd86050d1","flag":"print.print_footercenter","source":"all-js","action":"changed","before":[{"value":"\"\"","type":"string","kind":"user_pref"}],"after":[{"value":"\"\"","type":"string","kind":"pref"}],"changes":["attrs"]},
+    {"commit":"4556e536b27fb125c34be730381af41fd86050d1","flag":"print.print_footerleft","source":"all-js","action":"changed","before":[{"value":"\"&P\"","type":"string","kind":"user_pref"}],"after":[{"value":"\"&P\"","type":"string","kind":"pref"}],"changes":["attrs"]},
+    {"commit":"4556e536b27fb125c34be730381af41fd86050d1","flag":"print.print_footerright","source":"all-js","action":"changed","before":[{"value":"\"&D\"","type":"string","kind":"user_pref"}],"after":[{"value":"\"&D\"","type":"string","kind":"pref"}],"changes":["attrs"]},
+    {"commit":"4556e536b27fb125c34be730381af41fd86050d1","flag":"print.print_headercenter","source":"all-js","action":"changed","before":[{"value":"\"\"","type":"string","kind":"user_pref"}],"after":[{"value":"\"\"","type":"string","kind":"pref"}],"changes":["attrs"]},
+    {"commit":"4556e536b27fb125c34be730381af41fd86050d1","flag":"print.print_headerleft","source":"all-js","action":"changed","before":[{"value":"\"&T\"","type":"string","kind":"user_pref"}],"after":[{"value":"\"&T\"","type":"string","kind":"pref"}],"changes":["attrs"]},
+    {"commit":"4556e536b27fb125c34be730381af41fd86050d1","flag":"print.print_headerright","source":"all-js","action":"changed","before":[{"value":"\"&U\"","type":"string","kind":"user_pref"}],"after":[{"value":"\"&U\"","type":"string","kind":"pref"}],"changes":["attrs"]},
+    {"commit":"610095dce16a85717ef972a0faa96e2893f4c37e","flag":"network.enableIDN","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

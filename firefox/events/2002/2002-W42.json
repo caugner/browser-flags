@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2002-W42",
+  "commits": [
+    {"sha":"a1f4ab6833f8c4630d51419d3614bd9fdae4b084","date":"2002-10-15T00:06:57Z","subject":"Add preference for whether to enable marquee, and set the default to disabled.  b=161109  r=caillon  sr=bzbarsky  a=rjesup","bugs":[161109],"events":1},
+    {"sha":"759908a5d901524149b177c3cbb738e6620db99b","date":"2002-10-17T00:45:52Z","subject":"link prefetching (default disabled) b=12274 r=gagan sr=rpotts a=rjesup ADT+","bugs":[12274],"events":1},
+    {"sha":"c792d18dbd90ef28fecbf446ed8b67afe02eaa8b","date":"2002-10-17T00:46:47Z","subject":"backing out previous change!","bugs":[],"backout":true,"events":1},
+    {"sha":"27cff035bfa7a7dd987fa2d0bb1a2ed1c2495e04","date":"2002-10-17T18:50:57Z","subject":"make sure we have the link prefetching pref.","bugs":[],"events":1},
+    {"sha":"3aac8b2b6f408b458af6b19c0726a545876927f9","date":"2002-10-18T19:44:48Z","subject":"Missing typeahead find prefs.","bugs":[],"events":4},
+    {"sha":"c8dd2e9dfc7b1189c25c855914ab8cfec63ee77d","date":"2002-10-18T20:45:04Z","subject":"Default URL bar is to not search google but to use google's i'm feeling lucky to auto-resolve.","bugs":[],"events":1},
+    {"sha":"de15b30366ea0fc06132b9301420acdcea4f0aaf","date":"2002-10-19T19:38:57Z","subject":"Some modifier cleanup; fix load in background pref.","bugs":[],"events":2},
+    {"sha":"9116994d3e38cf4dd9f161ae928ce0bacf88c497","date":"2002-10-20T00:38:04Z","subject":"Tweak pref values.","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"a1f4ab6833f8c4630d51419d3614bd9fdae4b084","flag":"browser.display.enable_marquee","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"759908a5d901524149b177c3cbb738e6620db99b","flag":"network.prefetch-next","source":"all-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"c792d18dbd90ef28fecbf446ed8b67afe02eaa8b","flag":"network.prefetch-next","source":"all-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"27cff035bfa7a7dd987fa2d0bb1a2ed1c2495e04","flag":"network.prefetch-next","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"3aac8b2b6f408b458af6b19c0726a545876927f9","flag":"accessibility.typeaheadfind","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"3aac8b2b6f408b458af6b19c0726a545876927f9","flag":"accessibility.typeaheadfind.linksonly","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"3aac8b2b6f408b458af6b19c0726a545876927f9","flag":"accessibility.typeaheadfind.startlinksonly","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"3aac8b2b6f408b458af6b19c0726a545876927f9","flag":"accessibility.typeaheadfind.timeout","source":"firefox-js","action":"added","after":[{"value":"5000","type":"int","kind":"pref"}]},
+    {"commit":"c8dd2e9dfc7b1189c25c855914ab8cfec63ee77d","flag":"keyword.URL","source":"firefox-js","action":"changed","before":[{"value":"\"http://www.google.com/search?hl=en&lr=&ie=UTF-8&oe=UTF-8&q=\"","type":"string","kind":"pref"}],"after":[{"value":"\"http://www.google.com/search?btnI=I%27m+Feeling+Lucky&q=\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"de15b30366ea0fc06132b9301420acdcea4f0aaf","flag":"middlemouse.openNewWindow","source":"firefox-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"de15b30366ea0fc06132b9301420acdcea4f0aaf","flag":"ui.key.saveLink.shift","source":"firefox-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"9116994d3e38cf4dd9f161ae928ce0bacf88c497","flag":"nglayout.initialpaint.delay","source":"firefox-js","action":"added","after":[{"value":"250","type":"int","kind":"pref"}]}
+  ]
+}

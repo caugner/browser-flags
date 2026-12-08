@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2003-W08",
+  "commits": [
+    {"sha":"6d6ffc11e74034afd9d8239f8fdd44041be06e6a","date":"2003-02-17T23:55:44Z","subject":"Fix for bug 139396. Sorting of Bookmarks doesn't work at all.","bugs":[139396],"events":2},
+    {"sha":"deec1329bc702b21b589a66bfadbe22bb07aaa5b","date":"2003-02-21T00:05:01Z","subject":"192768 change default sound pref for popup blocking, r=danm sr=jag a=dbaron","bugs":[],"events":1},
+    {"sha":"58471265170f0acec4bdc50996ec5bc346176ff7","date":"2003-02-22T16:52:58Z","subject":"193855 r/sr=bienvenu offline.news.download.use_days twice in the prefs files","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"6d6ffc11e74034afd9d8239f8fdd44041be06e6a","flag":"browser.bookmarks.sort.direction","source":"all-js","action":"added","after":[{"value":"\"descending\"","type":"string","kind":"pref"}]},
+    {"commit":"6d6ffc11e74034afd9d8239f8fdd44041be06e6a","flag":"browser.bookmarks.sort.resource","source":"all-js","action":"added","after":[{"value":"\"rdf:http://home.netscape.com/NC-rdf#Name\"","type":"string","kind":"pref"}]},
+    {"commit":"deec1329bc702b21b589a66bfadbe22bb07aaa5b","flag":"privacy.popups.sound_enabled","source":"all-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"58471265170f0acec4bdc50996ec5bc346176ff7","flag":"offline.news.download.use_days","source":"all-js","action":"removed","before":[{"value":"0","type":"int","kind":"pref"}]}
+  ]
+}

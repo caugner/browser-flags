@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2009-W22",
+  "commits": [
+    {"sha":"bc051b5e56c42058aed69f23d23627c53e9aa6d9","date":"2009-05-30T01:28:12Z","subject":"Bug 484074. Geolocation front end update.  r=mfinkle","bugs":[484074],"events":5}
+  ],
+  "events": [
+    {"commit":"bc051b5e56c42058aed69f23d23627c53e9aa6d9","flag":"browser.geolocation.warning.infoURL","source":"xul-mobile-js","action":"added","after":[{"value":"\"http://%LOCALE%.www.mozilla.com/%LOCALE%/firefox/geolocation/\"","type":"string","kind":"pref"}]},
+    {"commit":"bc051b5e56c42058aed69f23d23627c53e9aa6d9","flag":"geo.enabled","source":"xul-mobile-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"bc051b5e56c42058aed69f23d23627c53e9aa6d9","flag":"geo.wifi.uri","source":"xul-mobile-js","action":"added","after":[{"value":"\"https://www.google.com/loc/json\"","type":"string","kind":"pref"}]},
+    {"commit":"bc051b5e56c42058aed69f23d23627c53e9aa6d9","flag":"privacy.item.geolocation","source":"xul-mobile-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"bc051b5e56c42058aed69f23d23627c53e9aa6d9","flag":"privacy.item.siteSettings","source":"xul-mobile-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

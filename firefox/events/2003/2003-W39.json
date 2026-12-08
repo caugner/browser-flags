@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2003-W39",
+  "commits": [
+    {"sha":"884c8c3701dcc016ef81bfe82b2400ba5d1b44ff","date":"2003-09-23T06:49:06Z","subject":"Bug 203960: add a UI pref allowing the user to choose between \"Add tabs\" and \"Replace existing tabs\". r=Neil, sr=bryner","bugs":[203960],"events":1},
+    {"sha":"a5d1aad952246cda4fba269ccb330f78a583ba68","date":"2003-09-25T05:39:11Z","subject":"Make the rv:N.N part of the UA string come from the MOZILLA_VERSION macro (from config/milestone.txt) instead of from a pref.  b=220220  r=darin  sr=bryner","bugs":[220220],"events":2}
+  ],
+  "events": [
+    {"commit":"884c8c3701dcc016ef81bfe82b2400ba5d1b44ff","flag":"browser.tabs.loadGroup","source":"all-js","action":"added","after":[{"value":"1","type":"int","kind":"pref"}]},
+    {"commit":"a5d1aad952246cda4fba269ccb330f78a583ba68","flag":"general.useragent.misc","source":"all-js","action":"removed","before":[{"value":"\"rv:1.6a\"","type":"string","kind":"pref"}]},
+    {"commit":"a5d1aad952246cda4fba269ccb330f78a583ba68","flag":"general.useragent.misc","source":"firefox-js","action":"removed","before":[{"value":"\"rv:1.6a\"","type":"string","kind":"pref"}]}
+  ]
+}

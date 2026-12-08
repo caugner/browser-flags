@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2009-W11",
+  "commits": [
+    {"sha":"ed59bee4520fa87778b0a4f9bdd88ad31448367c","date":"2009-03-10T01:20:17Z","subject":"Bug 473904 - Add an about:config option (defaulting to 'false' right now) for toggling SVG animation (SMIL) support. r+sr=roc","bugs":[473904],"version":"3.2a1pre","events":1},
+    {"sha":"f8307860b5669f06c8e78015c64209141e722529","date":"2009-03-14T08:47:51Z","subject":"Bug 435687 - Add Mibbit as a default IRC protocol web handler. r=mconnor","bugs":[435687],"version":"3.2a1pre","events":16}
+  ],
+  "events": [
+    {"commit":"ed59bee4520fa87778b0a4f9bdd88ad31448367c","flag":"svg.smil.enabled","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"f8307860b5669f06c8e78015c64209141e722529","flag":"gecko.handlerService.schemes.irc.0.name","source":"firefox-js","action":"added","after":[{"value":"\"chrome://browser-region/locale/region.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"f8307860b5669f06c8e78015c64209141e722529","flag":"gecko.handlerService.schemes.irc.0.uriTemplate","source":"firefox-js","action":"added","after":[{"value":"\"chrome://browser-region/locale/region.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"f8307860b5669f06c8e78015c64209141e722529","flag":"gecko.handlerService.schemes.irc.1.name","source":"firefox-js","action":"added","after":[{"value":"\"chrome://browser-region/locale/region.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"f8307860b5669f06c8e78015c64209141e722529","flag":"gecko.handlerService.schemes.irc.1.uriTemplate","source":"firefox-js","action":"added","after":[{"value":"\"chrome://browser-region/locale/region.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"f8307860b5669f06c8e78015c64209141e722529","flag":"gecko.handlerService.schemes.irc.2.name","source":"firefox-js","action":"added","after":[{"value":"\"chrome://browser-region/locale/region.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"f8307860b5669f06c8e78015c64209141e722529","flag":"gecko.handlerService.schemes.irc.2.uriTemplate","source":"firefox-js","action":"added","after":[{"value":"\"chrome://browser-region/locale/region.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"f8307860b5669f06c8e78015c64209141e722529","flag":"gecko.handlerService.schemes.irc.3.name","source":"firefox-js","action":"added","after":[{"value":"\"chrome://browser-region/locale/region.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"f8307860b5669f06c8e78015c64209141e722529","flag":"gecko.handlerService.schemes.irc.3.uriTemplate","source":"firefox-js","action":"added","after":[{"value":"\"chrome://browser-region/locale/region.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"f8307860b5669f06c8e78015c64209141e722529","flag":"gecko.handlerService.schemes.ircs.0.name","source":"firefox-js","action":"added","after":[{"value":"\"chrome://browser-region/locale/region.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"f8307860b5669f06c8e78015c64209141e722529","flag":"gecko.handlerService.schemes.ircs.0.uriTemplate","source":"firefox-js","action":"added","after":[{"value":"\"chrome://browser-region/locale/region.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"f8307860b5669f06c8e78015c64209141e722529","flag":"gecko.handlerService.schemes.ircs.1.name","source":"firefox-js","action":"added","after":[{"value":"\"chrome://browser-region/locale/region.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"f8307860b5669f06c8e78015c64209141e722529","flag":"gecko.handlerService.schemes.ircs.1.uriTemplate","source":"firefox-js","action":"added","after":[{"value":"\"chrome://browser-region/locale/region.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"f8307860b5669f06c8e78015c64209141e722529","flag":"gecko.handlerService.schemes.ircs.2.name","source":"firefox-js","action":"added","after":[{"value":"\"chrome://browser-region/locale/region.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"f8307860b5669f06c8e78015c64209141e722529","flag":"gecko.handlerService.schemes.ircs.2.uriTemplate","source":"firefox-js","action":"added","after":[{"value":"\"chrome://browser-region/locale/region.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"f8307860b5669f06c8e78015c64209141e722529","flag":"gecko.handlerService.schemes.ircs.3.name","source":"firefox-js","action":"added","after":[{"value":"\"chrome://browser-region/locale/region.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"f8307860b5669f06c8e78015c64209141e722529","flag":"gecko.handlerService.schemes.ircs.3.uriTemplate","source":"firefox-js","action":"added","after":[{"value":"\"chrome://browser-region/locale/region.properties\"","type":"string","kind":"pref"}]}
+  ]
+}

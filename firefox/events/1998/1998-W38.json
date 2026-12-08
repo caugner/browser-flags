@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "1998-W38",
+  "commits": [
+    {"sha":"4c6fc3634fdf8e803cd34d2ab7372b2fc7f88a57","date":"1998-09-19T01:26:21Z","subject":"Added a preference to control unsigned JAR files for SmartUpdate","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"4c6fc3634fdf8e803cd34d2ab7372b2fc7f88a57","flag":"autoupdate.unsigned_jar_support","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

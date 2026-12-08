@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2005-W30",
+  "commits": [
+    {"sha":"0a1d2ddbdb80e563ef5265710968d1f7f3a24cce","date":"2005-07-25T17:25:04Z","subject":"296566: make extensions check for updates to themselves every 24 hours instead of every 7 days, r=[email]","bugs":[],"version":"1.0+","events":2},
+    {"sha":"9a9be00f35a81cdbdf329aa005bc4b586a75337a","date":"2005-07-26T21:38:23Z","subject":"bug 285440 - UI to clear SSL session, also clears http auth, r=dveditz, a=bsmedberg","bugs":[285440],"version":"1.0+","events":1}
+  ],
+  "events": [
+    {"commit":"0a1d2ddbdb80e563ef5265710968d1f7f3a24cce","flag":"extensions.update.interval","source":"firefox-js","action":"changed","before":[{"value":"604800000","type":"int","kind":"pref"}],"after":[{"value":"86400","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"0a1d2ddbdb80e563ef5265710968d1f7f3a24cce","flag":"extensions.update.lastUpdateDate","source":"firefox-js","action":"removed","before":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"9a9be00f35a81cdbdf329aa005bc4b586a75337a","flag":"privacy.item.sessions","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2016-W23",
+  "commits": [
+    {"sha":"c5a2ebe55b35415615887d32adb0496339096f39","date":"2016-06-07T12:25:24Z","subject":"Bug 1278084 part.3 TextComposition shouldn't decide composition string which is only an ideographic space as a placeholder r=m_kato","bugs":[1278084],"version":"50.0a1","events":1},
+    {"sha":"a02b4fa929d0a86b49fa3cab53480dcc7b9cc418","date":"2016-06-07T21:25:59Z","subject":"Bug 1278851 - Enable service worker notifications everywhere except for non-release B2G. r=baku","bugs":[1278851],"version":"50.0a1","events":2},
+    {"sha":"d2b0c3a38146e5fc0df3c6cf99dcb6c59cd87406","date":"2016-06-08T05:26:09Z","subject":"Bug 1273968 - Disable fading tiles experiment on Nightly r=me","bugs":[1273968],"version":"50.0a1","events":3},
+    {"sha":"bf3578bc5efbfee20a9967d2cdd09aea326d270e","date":"2016-06-08T11:25:23Z","subject":"Bug 1278635 - about:config pref for Wasm baseline jit.  r=luke","bugs":[1278635],"version":"50.0a1","events":1},
+    {"sha":"3a066741de0d380364b896c0b36914643b355159","date":"2016-06-08T21:24:23Z","subject":"Bug 1279049 - add sdp handling for audio FEC, r=jesup","bugs":[1279049],"version":"50.0a1","events":1},
+    {"sha":"6025780d92cd2d0e32fc305f2d2a3ab017db4971","date":"2016-06-09T01:46:42Z","subject":"Bug 1256475 - Use libyuv for non scaling YUV color conversion r=jrmuizel","bugs":[1256475],"version":"50.0a1","events":1},
+    {"sha":"f7687bcc803c0aec94b3cf5f8f48f6aa92b5f64b","date":"2016-06-09T03:36:22Z","subject":"Back out 4 changesets (bug 1276132) for browser_gmpProvider.js failures","bugs":[1276132],"version":"50.0a1","backout":true,"events":2},
+    {"sha":"665558aa2d7d48ff777f327a154b8973375807df","date":"2016-06-09T11:30:46Z","subject":"Bug 384458 - part 2: change the matches count timeout to 100ms, up the limit to a 1000 counts and capture the state of 'Highlight All' in a pref which will be TRUE by default in the browser. r=jaws","bugs":[384458],"version":"50.0a1","events":4},
+    {"sha":"f9037c003c154a0c44baf1e3a0f90ed008b6fe0d","date":"2016-06-09T11:30:49Z","subject":"Bug 384458 - part 4: implement modal highlighting using the AnonymousContent API and SVG masks. r=jaws","bugs":[384458],"version":"50.0a1","events":2},
+    {"sha":"ab7477c666f4aa9eba53a01756abf5d07857b082","date":"2016-06-10T00:13:39Z","subject":"Bug 1279306 - Use the production push server URL on Android. r=margaret","bugs":[1279306],"version":"50.0a1","events":1},
+    {"sha":"5e643e51e1b03a2be714a764d89c884dd2f5c0bd","date":"2016-06-10T06:12:18Z","subject":"Bug 1279039 - pref off tmmbr for now, r=jesup","bugs":[1279039],"version":"50.0a1","events":1},
+    {"sha":"a3060190d0cf3524ffea0e793850c6b6cda9ae55","date":"2016-06-10T12:19:31Z","subject":"Bug 989193 - Open captive portal automatically in a new tab when detected. r=MattN","bugs":[989193],"version":"50.0a1","events":1}
+  ],
+  "events": [
+    {"commit":"c5a2ebe55b35415615887d32adb0496339096f39","flag":"intl.ime.remove_placeholder_character_at_commit","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"a02b4fa929d0a86b49fa3cab53480dcc7b9cc418","flag":"dom.webnotifications.serviceworker.enabled","source":"all-js","action":"changed","before":[{"when":"!defined(RELEASE_BUILD)","value":"true","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["condition"]},
+    {"commit":"a02b4fa929d0a86b49fa3cab53480dcc7b9cc418","flag":"dom.webnotifications.serviceworker.enabled","source":"b2g-js","action":"moved","from":"firefox-js","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"when":"!defined(RELEASE_BUILD)","value":"true","type":"bool","kind":"pref"},{"when":"defined(RELEASE_BUILD)","value":"false","type":"bool","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"d2b0c3a38146e5fc0df3c6cf99dcb6c59cd87406","flag":"layers.low-precision-buffer","source":"android-mobile-js","action":"changed","before":[{"when":"!defined(NIGHTLY_BUILD)","value":"true","type":"bool","kind":"pref"},{"when":"defined(NIGHTLY_BUILD)","value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"d2b0c3a38146e5fc0df3c6cf99dcb6c59cd87406","flag":"layers.tiles.fade-in.duration-ms","source":"android-mobile-js","action":"removed","before":[{"when":"defined(NIGHTLY_BUILD)","value":"250","type":"int","kind":"pref"}]},
+    {"commit":"d2b0c3a38146e5fc0df3c6cf99dcb6c59cd87406","flag":"layers.tiles.fade-in.enabled","source":"android-mobile-js","action":"removed","before":[{"when":"defined(NIGHTLY_BUILD)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"bf3578bc5efbfee20a9967d2cdd09aea326d270e","flag":"javascript.options.wasm_baselinejit","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"3a066741de0d380364b896c0b36914643b355159","flag":"media.navigator.audio.use_fec","source":"all-js","action":"added","after":[{"when":"defined(MOZ_WEBRTC)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"6025780d92cd2d0e32fc305f2d2a3ab017db4971","flag":"gfx.ycbcr.accurate-conversion","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"f7687bcc803c0aec94b3cf5f8f48f6aa92b5f64b","flag":"media.gmp-eme-adobe.visible","source":"firefox-js","action":"removed","before":[{"when":"defined(MOZ_ADOBE_EME)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"f7687bcc803c0aec94b3cf5f8f48f6aa92b5f64b","flag":"media.gmp-widevinecdm.visible","source":"firefox-js","action":"removed","before":[{"when":"defined(MOZ_WIDEVINE_EME)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"665558aa2d7d48ff777f327a154b8973375807df","flag":"accessibility.typeaheadfind.matchesCountLimit","source":"all-js","action":"changed","before":[{"value":"100","type":"int","kind":"pref"}],"after":[{"value":"1000","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"665558aa2d7d48ff777f327a154b8973375807df","flag":"accessibility.typeaheadfind.matchesCountTimeout","source":"all-js","action":"changed","before":[{"value":"250","type":"int","kind":"pref"}],"after":[{"value":"100","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"665558aa2d7d48ff777f327a154b8973375807df","flag":"findbar.highlightAll","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"665558aa2d7d48ff777f327a154b8973375807df","flag":"findbar.highlightAll","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"f9037c003c154a0c44baf1e3a0f90ed008b6fe0d","flag":"findbar.modalHighlight","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"f9037c003c154a0c44baf1e3a0f90ed008b6fe0d","flag":"findbar.modalHighlight","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"ab7477c666f4aa9eba53a01756abf5d07857b082","flag":"dom.push.serverURL","source":"android-mobile-js","action":"changed","before":[{"value":"\"https://updates-autopush.stage.mozaws.net/v1/gcm/@MOZ_ANDROID_GCM_SENDERID@\"","type":"string","kind":"pref"}],"after":[{"value":"\"https://updates.push.services.mozilla.com/v1/gcm/@MOZ_ANDROID_GCM_SENDERID@\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"5e643e51e1b03a2be714a764d89c884dd2f5c0bd","flag":"media.navigator.video.use_tmmbr","source":"all-js","action":"changed","before":[{"when":"defined(MOZ_WEBRTC)","value":"true","type":"bool","kind":"pref"}],"after":[{"when":"defined(MOZ_WEBRTC)","value":"false","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"a3060190d0cf3524ffea0e793850c6b6cda9ae55","flag":"network.captive-portal-service.enabled","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

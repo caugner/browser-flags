@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2010-W40",
+  "commits": [
+    {"sha":"6ac5ef254b30074ad66634673a02d2c445981f6a","date":"2010-10-05T03:11:56Z","subject":"Bug 601668 - Remove tile.cache.size from prefs [r=mbrubeck]","bugs":[601668],"events":1},
+    {"sha":"67c6b3f541a83f010e38cad6bd3771de50819266","date":"2010-10-05T05:21:30Z","subject":"Bug 601856 - disable hw accel on all platforms until 598864 is resolved. r=blassey","bugs":[601856],"events":1},
+    {"sha":"6b0ae81944d8800aa020d13a9477b772af05f199","date":"2010-10-05T10:46:03Z","subject":"Bug 601201 - Re-enable the Error Console by default. r=beltzner,robcee","bugs":[601201],"version":"4.0b7pre","events":1},
+    {"sha":"20af50a5e2a4d2dfbdd54ac18c6da945a8d4c303","date":"2010-10-05T15:45:04Z","subject":"Bug 601201: followup to ignore the devtools.console.enabled pref value (treat it as always-on), rather than changing it's default value, r=dolske, a=me","bugs":[601201],"version":"4.0b7pre","events":1},
+    {"sha":"23abe9cc29a3029679bc658b0d53ac18f9974774","date":"2010-10-06T21:00:42Z","subject":"Bug 602065 - Don't do metadata pings for mobile [r=dtownsend]","bugs":[602065],"events":1},
+    {"sha":"59a4676351a79307cc0707f083528feec796f958","date":"2010-10-07T07:59:19Z","subject":"bug 527276 - part 5 - implement pref to control whether OTL tables are preserved in sanitized fonts. r=jdaggett a=blocking2.0","bugs":[527276],"version":"4.0b8pre","events":1},
+    {"sha":"c4e163e145e3acd8cdf71044dc6eea2d0f789543","date":"2010-10-07T07:59:19Z","subject":"bug 527276 - part 3 - apply OTS sanitizer to downloaded fonts. r=jdaggett a=blocking2.0","bugs":[527276],"version":"4.0b8pre","events":1},
+    {"sha":"ac2d54aa61fbd9b3d651d55ee188ca15bf088c05","date":"2010-10-08T00:46:49Z","subject":"Bug 602670 - Never show an unresponsive script dialog for chrome scripts [r=mbrubeck]","bugs":[602670],"events":1},
+    {"sha":"dd6befe9528ebfb6c17b81dce2b7c5b382f90794","date":"2010-10-08T04:20:02Z","subject":"Bug 600846 - Disable click-hold context menu pref [r=mfinkle]","bugs":[600846],"events":1},
+    {"sha":"00c62adf6120e87a0cb571910c1010f16d10a2af","date":"2010-10-08T16:05:56Z","subject":"Bug 602868 - Back out changeset 9cb5e452f73c","bugs":[602868],"events":1},
+    {"sha":"9760362548b77e5442f6a868721797f2254d8c22","date":"2010-10-08T18:51:50Z","subject":"Bug 424872. Support form restore for securely transmitted site (HTTPS). r=zpao a=blocking-b8","bugs":[424872],"version":"4.0b8pre","events":2},
+    {"sha":"84f661bd79a0df187ce600701a06b50160e87956","date":"2010-10-09T19:10:25Z","subject":"Bug 595804 - Add a pref to disable Panorama zoom-in/out animation [r=dolske, a=beltzner]","bugs":[595804],"version":"4.0b8pre","events":1}
+  ],
+  "events": [
+    {"commit":"6ac5ef254b30074ad66634673a02d2c445981f6a","flag":"tile.cache.size","source":"xul-mobile-js","action":"removed","before":[{"value":"10","type":"int","kind":"pref"}]},
+    {"commit":"67c6b3f541a83f010e38cad6bd3771de50819266","flag":"layers.accelerate-all","source":"xul-mobile-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"6b0ae81944d8800aa020d13a9477b772af05f199","flag":"devtools.errorconsole.enabled","source":"firefox-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"20af50a5e2a4d2dfbdd54ac18c6da945a8d4c303","flag":"devtools.errorconsole.enabled","source":"firefox-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"23abe9cc29a3029679bc658b0d53ac18f9974774","flag":"extensions.getAddons.cache.enabled","source":"xul-mobile-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"59a4676351a79307cc0707f083528feec796f958","flag":"gfx.downloadable_fonts.sanitize.preserve_otl_tables","source":"all-js","action":"added","after":[{"when":"!defined(XP_MACOSX)","value":"true","type":"bool","kind":"pref"},{"when":"defined(XP_MACOSX)","value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"c4e163e145e3acd8cdf71044dc6eea2d0f789543","flag":"gfx.downloadable_fonts.sanitize","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"ac2d54aa61fbd9b3d651d55ee188ca15bf088c05","flag":"dom.max_chrome_script_run_time","source":"xul-mobile-js","action":"changed","before":[{"value":"30","type":"int","kind":"pref"}],"after":[{"value":"0","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"dd6befe9528ebfb6c17b81dce2b7c5b382f90794","flag":"ui.click_hold_context_menus","source":"xul-mobile-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"00c62adf6120e87a0cb571910c1010f16d10a2af","flag":"ui.click_hold_context_menus","source":"xul-mobile-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"9760362548b77e5442f6a868721797f2254d8c22","flag":"browser.sessionstore.privacy_level","source":"firefox-js","action":"changed","before":[{"value":"1","type":"int","kind":"pref"}],"after":[{"value":"0","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"9760362548b77e5442f6a868721797f2254d8c22","flag":"browser.sessionstore.privacy_level_deferred","source":"firefox-js","action":"changed","before":[{"value":"2","type":"int","kind":"pref"}],"after":[{"value":"0","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"84f661bd79a0df187ce600701a06b50160e87956","flag":"browser.panorama.animate_zoom","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

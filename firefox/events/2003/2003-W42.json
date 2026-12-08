@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2003-W42",
+  "commits": [
+    {"sha":"f0b6893e06f49f6782f488964d0d8d9469baf1da","date":"2003-10-15T01:56:12Z","subject":"Add pref for the default :active styling.  Bug 142163, patch by","bugs":[142163],"events":1},
+    {"sha":"63303069a50b4e7a03f871f1035434ecab4f60e7","date":"2003-10-15T20:30:21Z","subject":"bring over active link color default pref","bugs":[],"events":1},
+    {"sha":"42c2213c4e7a7642229747774b2400e44fde1d26","date":"2003-10-17T15:21:48Z","subject":"bug 221078: unfork firebird/mozilla cookie prefs.","bugs":[221078],"events":3}
+  ],
+  "events": [
+    {"commit":"f0b6893e06f49f6782f488964d0d8d9469baf1da","flag":"browser.active_color","source":"all-js","action":"added","after":[{"value":"\"#EE0000\"","type":"string","kind":"pref"}]},
+    {"commit":"63303069a50b4e7a03f871f1035434ecab4f60e7","flag":"browser.active_color","source":"firefox-js","action":"added","after":[{"value":"\"#EE0000\"","type":"string","kind":"pref"}]},
+    {"commit":"42c2213c4e7a7642229747774b2400e44fde1d26","flag":"network.cookie.cookieBehavior","source":"firefox-js","action":"added","after":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"42c2213c4e7a7642229747774b2400e44fde1d26","flag":"network.cookie.enable","source":"firefox-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"42c2213c4e7a7642229747774b2400e44fde1d26","flag":"network.cookie.enableForOriginatingWebsiteOnly","source":"firefox-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

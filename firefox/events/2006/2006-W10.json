@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2006-W10",
+  "commits": [
+    {"sha":"18caa9c6dea18bdcbc6b00d5d7e4ac16c22e515c","date":"2006-03-07T06:03:37Z","subject":"Add a user option to allow delete and backspace to delete immediately even if the character to be deleted is visually distant from the caret location. Bug 328834, r=[email], sr=roc","bugs":[328834],"version":"1.6a1","events":1},
+    {"sha":"766b53e96db130dad1fee73093f0bf0527fd6a78","date":"2006-03-08T21:54:27Z","subject":"Bug 271166 - Should be able to blacklist extensions centrally, in update.mozilla.org. ui-r=beltzner, r=darin, sr=mscott","bugs":[271166],"version":"1.6a1","events":4}
+  ],
+  "events": [
+    {"commit":"18caa9c6dea18bdcbc6b00d5d7e4ac16c22e515c","flag":"bidi.edit.delete_immediately","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"766b53e96db130dad1fee73093f0bf0527fd6a78","flag":"extensions.blocklist.detailsURL","source":"firefox-js","action":"added","after":[{"value":"\"http://www.mozilla.com/blocklist/\"","type":"string","kind":"pref"}]},
+    {"commit":"766b53e96db130dad1fee73093f0bf0527fd6a78","flag":"extensions.blocklist.enabled","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"766b53e96db130dad1fee73093f0bf0527fd6a78","flag":"extensions.blocklist.interval","source":"firefox-js","action":"added","after":[{"value":"86400","type":"int","kind":"pref"}]},
+    {"commit":"766b53e96db130dad1fee73093f0bf0527fd6a78","flag":"extensions.blocklist.url","source":"firefox-js","action":"added","after":[{"value":"\"https://addons.mozilla.org/blocklist/1/%APP_ID%/%APP_VERSION%/\"","type":"string","kind":"pref"}]}
+  ]
+}

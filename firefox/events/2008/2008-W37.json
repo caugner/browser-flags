@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2008-W37",
+  "commits": [
+    {"sha":"29a0ed8442d7e81e40e607eb27afa3aee3e111e7","date":"2008-09-08T12:06:06Z","subject":"Bug 331940 - Should be able to pass a line number to the external viewer/editor. r=gavin","bugs":[331940],"version":"3.1b1pre","events":1},
+    {"sha":"aa5e1c6ffa9cbab4e3e25745d1533c3cc57621da","date":"2008-09-08T12:58:07Z","subject":"Bug 451015 <panel> element should not be topmost window r=deakin+gavin, sr=neil","bugs":[451015],"version":"3.1b1pre","events":1},
+    {"sha":"714e00472328fc2040415de2d372a5effe1bceed","date":"2008-09-09T04:42:16Z","subject":"Bug 454297 - move external viewsource prefs to all.js so viewSource doesn't throw from the console in non-Fx apps, r=gavin","bugs":[454297],"version":"3.1b1pre","events":3},
+    {"sha":"8b48fb9c13f62e5334be5016bd1885221c57839c","date":"2008-09-09T15:52:21Z","subject":"Fennec should implement firefox-style security error ui. b=437372 r=enndeakin","bugs":[437372],"events":2},
+    {"sha":"41dbb7acc98ae1fa1d7492709eb2f501b958c10b","date":"2008-09-10T16:01:15Z","subject":"Bug 147789: remove obsolte pref network.hosts.nntp_server. r+sr=neil","bugs":[147789],"version":"3.1b1pre","events":1},
+    {"sha":"1e0288e794d5ef5e2dacc93d4299c7ab69ff4b1f","date":"2008-09-11T02:35:00Z","subject":"Turning color management on by default - bug 418538. r=vlad","bugs":[418538],"version":"3.1b1pre","events":1},
+    {"sha":"8ed7f29afd1c31d52b7b7a7f30787d1816fde988","date":"2008-09-11T05:24:41Z","subject":"Backed out changeset e7c6d7843e81 due to linux reftest failures","bugs":[],"version":"3.1b1pre","backout":true,"events":1},
+    {"sha":"e2948de1e95ecfa81004ec10625fe3098fc2ead3","date":"2008-09-11T14:53:33Z","subject":"Bug 454500 - remove placesMigrationTasks from browser-places.js, r=dietrich","bugs":[454500],"version":"3.1b1pre","events":2},
+    {"sha":"640ddc56cbb972e22f96249ae992320cb62842d1","date":"2008-09-12T01:45:43Z","subject":"Turning color management on by default for tagged images - bug 418538. r=vlad","bugs":[418538],"version":"3.1b1pre","events":1}
+  ],
+  "events": [
+    {"commit":"29a0ed8442d7e81e40e607eb27afa3aee3e111e7","flag":"view_source.editor.args","source":"firefox-js","action":"added","after":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"aa5e1c6ffa9cbab4e3e25745d1533c3cc57621da","flag":"ui.panel.default_level_parent","source":"all-js","action":"added","after":[{"when":"!defined(XP_MACOSX) && defined(XP_UNIX)","value":"true","type":"bool","kind":"pref"},{"when":"defined(XP_BEOS)","value":"false","type":"bool","kind":"pref"},{"when":"defined(XP_MACOSX)","value":"false","type":"bool","kind":"pref"},{"when":"defined(XP_OS2)","value":"false","type":"bool","kind":"pref"},{"when":"defined(XP_WIN)","value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"714e00472328fc2040415de2d372a5effe1bceed","flag":"view_source.editor.args","source":"all-js","action":"moved","from":"firefox-js","before":[{"value":"\"\"","type":"string","kind":"pref"}],"after":[{"value":"\"\"","type":"string","kind":"pref"}],"changes":[]},
+    {"commit":"714e00472328fc2040415de2d372a5effe1bceed","flag":"view_source.editor.external","source":"all-js","action":"moved","from":"firefox-js","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":[]},
+    {"commit":"714e00472328fc2040415de2d372a5effe1bceed","flag":"view_source.editor.path","source":"all-js","action":"moved","from":"firefox-js","before":[{"value":"\"\"","type":"string","kind":"pref"}],"after":[{"value":"\"\"","type":"string","kind":"pref"}],"changes":[]},
+    {"commit":"8b48fb9c13f62e5334be5016bd1885221c57839c","flag":"browser.ssl_override_behavior","source":"xul-mobile-js","action":"added","after":[{"value":"2","type":"int","kind":"pref"}]},
+    {"commit":"8b48fb9c13f62e5334be5016bd1885221c57839c","flag":"browser.xul.error_pages.expert_bad_cert","source":"xul-mobile-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"41dbb7acc98ae1fa1d7492709eb2f501b958c10b","flag":"network.hosts.nntp_server","source":"all-js","action":"removed","before":[{"value":"\"news.mozilla.org\"","type":"string","kind":"pref"}]},
+    {"commit":"1e0288e794d5ef5e2dacc93d4299c7ab69ff4b1f","flag":"gfx.color_management.mode","source":"all-js","action":"changed","before":[{"value":"0","type":"int","kind":"pref"}],"after":[{"value":"1","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"8ed7f29afd1c31d52b7b7a7f30787d1816fde988","flag":"gfx.color_management.mode","source":"all-js","action":"changed","before":[{"value":"1","type":"int","kind":"pref"}],"after":[{"value":"0","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"e2948de1e95ecfa81004ec10625fe3098fc2ead3","flag":"browser.places.migratePostDataAnnotations","source":"firefox-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"e2948de1e95ecfa81004ec10625fe3098fc2ead3","flag":"browser.places.updateRecentTagsUri","source":"firefox-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"640ddc56cbb972e22f96249ae992320cb62842d1","flag":"gfx.color_management.mode","source":"all-js","action":"changed","before":[{"value":"0","type":"int","kind":"pref"}],"after":[{"value":"2","type":"int","kind":"pref"}],"changes":["value"]}
+  ]
+}

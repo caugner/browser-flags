@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2004-W07",
+  "commits": [
+    {"sha":"34fff158e905c3697794ae9bf5e28c5a5baa0cd2","date":"2004-02-11T03:48:02Z","subject":"More from 230768 - add default prefs for firefox","bugs":[],"version":"0.8.0+","events":2},
+    {"sha":"da7acc4bbf47e18d1a096c18182bb3bc0e145154","date":"2004-02-11T22:22:05Z","subject":"Checking in for [email], bug 13350. Making the DOM branch callback code limit the ammount of time we allow Mozilla to spend in JS by time, in stead of limiting only by the number of executed branches. r=[email], sr=[email], a=[email]","bugs":[13350],"version":"0.8.0+","events":1}
+  ],
+  "events": [
+    {"commit":"34fff158e905c3697794ae9bf5e28c5a5baa0cd2","flag":"browser.download.manager.flashCount","source":"firefox-js","action":"added","after":[{"value":"2","type":"int","kind":"pref"}]},
+    {"commit":"34fff158e905c3697794ae9bf5e28c5a5baa0cd2","flag":"browser.download.manager.focusWhenStarting","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"da7acc4bbf47e18d1a096c18182bb3bc0e145154","flag":"dom.max_script_run_time","source":"all-js","action":"added","after":[{"value":"5","type":"int","kind":"pref"}]}
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2011-W24",
+  "commits": [
+    {"sha":"df65c27f97096183a108486be74c99b6cc9477c1","date":"2011-06-13T19:22:43Z","subject":"Backout bug 655703 because it may not be the right choice from the accessibility perspective","bugs":[655703],"version":"7.0a1","backout":true,"events":1},
+    {"sha":"1f18f2cf48e18d83e0c5eea8267fad124876060b","date":"2011-06-14T10:44:51Z","subject":"Bug 660560 - Scratchpad lacks indentation, pressing TAB key should indent code.  r=dietrich","bugs":[660560],"version":"7.0a1","events":2},
+    {"sha":"b1e7abd5cd51eca9b54c46ac3f30835df6c542cb","date":"2011-06-14T21:01:21Z","subject":"Bug 573583 - Enable decode-on-draw; r=jrmuizel","bugs":[573583],"version":"7.0a1","events":1},
+    {"sha":"ed88898d59a9c579c07c4fbafb8fed44efae4e4a","date":"2011-06-15T14:56:10Z","subject":"Back out bug 573583 (changeset 3168a26e1efa) for causing a Tp4 regression.","bugs":[573583],"version":"7.0a1","backout":true,"events":1},
+    {"sha":"15b82b5ae56911d8480f1a8211c2aeb88db33997","date":"2011-06-16T18:24:20Z","subject":"Bug 642471 - Rewrite PanelHighlighter using transparent xul iframe and canvas.  patch=robcee,msucan,paul r=dietrich","bugs":[642471],"version":"7.0a1","events":1},
+    {"sha":"c0fe3e49f76c5aff0c531092b901470fd09dad4f","date":"2011-06-16T21:22:11Z","subject":"bug 664055 - include Microsoft Sans Serif and Consolas in default list of fonts that are rendered in GDI Classic mode. r=jfkthame","bugs":[664055],"version":"7.0a1","events":1},
+    {"sha":"1b670a0713c4640b2adfc3f1b212b7d4e386d7c2","date":"2011-06-16T23:08:00Z","subject":"Bug 664874 - raise child process priority for Maemo6. r=dougt","bugs":[664874],"version":"7.0a1","events":1}
+  ],
+  "events": [
+    {"commit":"df65c27f97096183a108486be74c99b6cc9477c1","flag":"accessibility.typeaheadfind.enablesound","source":"all-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"1f18f2cf48e18d83e0c5eea8267fad124876060b","flag":"devtools.editor.expandtab","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"1f18f2cf48e18d83e0c5eea8267fad124876060b","flag":"devtools.editor.tabsize","source":"firefox-js","action":"added","after":[{"value":"4","type":"int","kind":"pref"}]},
+    {"commit":"b1e7abd5cd51eca9b54c46ac3f30835df6c542cb","flag":"image.mem.decodeondraw","source":"all-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"ed88898d59a9c579c07c4fbafb8fed44efae4e4a","flag":"image.mem.decodeondraw","source":"all-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"15b82b5ae56911d8480f1a8211c2aeb88db33997","flag":"devtools.inspector.enabled","source":"firefox-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"c0fe3e49f76c5aff0c531092b901470fd09dad4f","flag":"gfx.font_rendering.cleartype_params.force_gdi_classic_for_families","source":"all-js","action":"changed","before":[{"when":"defined(XP_WIN)","value":"\"Arial,Courier New,Segoe UI,Tahoma,Trebuchet MS,Verdana\"","type":"string","kind":"pref"}],"after":[{"when":"defined(XP_WIN)","value":"\"Arial,Consolas,Courier New,Microsoft Sans Serif,Segoe UI,Tahoma,Trebuchet MS,Verdana\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"1b670a0713c4640b2adfc3f1b212b7d4e386d7c2","flag":"dom.ipc.content.nice","source":"xul-mobile-js","action":"changed","before":[{"when":"!(MOZ_PLATFORM_MAEMO)","value":"1","type":"int","kind":"pref"},{"when":"MOZ_PLATFORM_MAEMO","value":"10","type":"int","kind":"pref"}],"after":[{"when":"!(MOZ_PLATFORM_MAEMO == 5)","value":"1","type":"int","kind":"pref"},{"when":"MOZ_PLATFORM_MAEMO == 5","value":"10","type":"int","kind":"pref"}],"changes":["condition"]}
+  ]
+}

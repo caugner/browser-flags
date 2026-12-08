@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2006-W01",
+  "commits": [
+    {"sha":"130bd55a2d6833ad224dd55f76985f0a7743ed92","date":"2006-01-07T02:28:39Z","subject":"Additional followup for bug 317448.  r=brendan","bugs":[317448],"version":"1.6a1","events":2}
+  ],
+  "events": [
+    {"commit":"130bd55a2d6833ad224dd55f76985f0a7743ed92","flag":"capability.policy.default.XMLHttpRequest.getInterface","source":"all-js","action":"added","after":[{"value":"\"noAccess\"","type":"string","kind":"pref"}]},
+    {"commit":"130bd55a2d6833ad224dd55f76985f0a7743ed92","flag":"capability.policy.mailnews.XMLHttpRequest.getInterface","source":"all-js","action":"added","after":[{"value":"\"noAccess\"","type":"string","kind":"pref"}]}
+  ]
+}

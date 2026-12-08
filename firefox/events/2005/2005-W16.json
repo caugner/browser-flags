@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2005-W16",
+  "commits": [
+    {"sha":"ee02f00619776cb3096bb405220087a463253723","date":"2005-04-23T01:39:51Z","subject":"286034 - allow extensions to be installed/uninstalled by simply adding/removing their directories... r=bsmedberg, sr=darin, a=brendan","bugs":[],"version":"1.0+","events":2}
+  ],
+  "events": [
+    {"commit":"ee02f00619776cb3096bb405220087a463253723","flag":"extensions.ignoreMTimeChanges","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"ee02f00619776cb3096bb405220087a463253723","flag":"extensions.logging.enabled","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

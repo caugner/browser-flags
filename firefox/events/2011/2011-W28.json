@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2011-W28",
+  "commits": [
+    {"sha":"eaaae7167d4549b7515e34a1fad49e943b8ce5c0","date":"2011-07-12T14:31:18Z","subject":"Bug 663259 - Enable Mac Async plugin by default. r=cjones,mattwoodrow","bugs":[663259],"version":"8.0a1","events":1},
+    {"sha":"191e3fbc1fdc9db5a25d04dbe6c2769652d587cc","date":"2011-07-12T16:32:14Z","subject":"Bug 649537 - 'Workers: Make one OS thread and JS runtime per worker, and lose XPConnect'. r=sicking+mrbkap.","bugs":[649537],"version":"8.0a1","events":2},
+    {"sha":"e78d693c88f24a1b93c1dba4f4ca4f437cc87d29","date":"2011-07-12T18:25:53Z","subject":"Backout changeset 7c1a923bea13 (bug 649537) because of mochitest-3 and mochitest-oth oranges","bugs":[649537],"version":"8.0a1","backout":true,"events":2},
+    {"sha":"4031cd7d1f5f77e9582ce8eb19cf22f933de3d31","date":"2011-07-17T18:35:33Z","subject":"Bug 644621 Drag selection scrolling does not work properly in fullscreen and maximized mode ui=faaborg, r=roc","bugs":[644621],"version":"8.0a1","events":4},
+    {"sha":"ce590b78bc35bf938967fdf67d7a67e380a527e6","date":"2011-07-17T19:09:13Z","subject":"Bug 649537 - 'Workers: Make one OS thread and JS runtime per worker, and lose XPConnect'. r=sicking+mrbkap.","bugs":[649537],"version":"8.0a1","events":2},
+    {"sha":"e8afb778cc885ea792688cab9b70c2bee662d352","date":"2011-07-17T19:09:13Z","subject":"Bug 649537 - 'Workers: Make one OS thread and JS runtime per worker, and lose XPConnect'. r=sicking+mrbkap.","bugs":[649537],"version":"8.0a1","events":2}
+  ],
+  "events": [
+    {"commit":"eaaae7167d4549b7515e34a1fad49e943b8ce5c0","flag":"plugins.use_layers","source":"firefox-js","action":"changed","before":[{"when":"defined(XP_MACOSX)","value":"false","type":"bool","kind":"pref"}],"after":[{"when":"defined(XP_MACOSX)","value":"true","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"191e3fbc1fdc9db5a25d04dbe6c2769652d587cc","flag":"dom.workers.enabled","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"191e3fbc1fdc9db5a25d04dbe6c2769652d587cc","flag":"dom.workers.maxPerDomain","source":"all-js","action":"added","after":[{"value":"20","type":"int","kind":"pref"}]},
+    {"commit":"e78d693c88f24a1b93c1dba4f4ca4f437cc87d29","flag":"dom.workers.enabled","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"e78d693c88f24a1b93c1dba4f4ca4f437cc87d29","flag":"dom.workers.maxPerDomain","source":"all-js","action":"removed","before":[{"value":"20","type":"int","kind":"pref"}]},
+    {"commit":"4031cd7d1f5f77e9582ce8eb19cf22f933de3d31","flag":"layout.selection.drag.autoscroll.edge_scroll_amount","source":"all-js","action":"added","after":[{"value":"8","type":"int","kind":"pref"}]},
+    {"commit":"4031cd7d1f5f77e9582ce8eb19cf22f933de3d31","flag":"layout.selection.drag.autoscroll.edge_width","source":"all-js","action":"added","after":[{"value":"32","type":"int","kind":"pref"}]},
+    {"commit":"4031cd7d1f5f77e9582ce8eb19cf22f933de3d31","flag":"layout.selection.drag.autoscroll.inner_frame.amount","source":"all-js","action":"removed","before":[{"value":"8","type":"int","kind":"pref"}]},
+    {"commit":"4031cd7d1f5f77e9582ce8eb19cf22f933de3d31","flag":"layout.selection.drag.autoscroll.inner_frame.edge_width","source":"all-js","action":"removed","before":[{"value":"32","type":"int","kind":"pref"}]},
+    {"commit":"ce590b78bc35bf938967fdf67d7a67e380a527e6","flag":"dom.workers.enabled","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"ce590b78bc35bf938967fdf67d7a67e380a527e6","flag":"dom.workers.maxPerDomain","source":"all-js","action":"added","after":[{"value":"20","type":"int","kind":"pref"}]},
+    {"commit":"e8afb778cc885ea792688cab9b70c2bee662d352","flag":"dom.workers.enabled","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"e8afb778cc885ea792688cab9b70c2bee662d352","flag":"dom.workers.maxPerDomain","source":"all-js","action":"added","after":[{"value":"20","type":"int","kind":"pref"}]}
+  ]
+}

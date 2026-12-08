@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2004-W10",
+  "commits": [
+    {"sha":"f7b8c9f8c1100d781ff63ec0ec822f629b86efcf","date":"2004-03-02T01:04:35Z","subject":"Bug 236124 network.http.pipelining.firstrequest is unused and should be removed - patch by Michael Lefevre ([email]), r+sr=darin","bugs":[236124],"version":"0.8.0+","events":1},
+    {"sha":"6962381e447757b22938fbec0e6fe64bf9e5e19c","date":"2004-03-04T01:13:25Z","subject":"Set browser.download.manager.openDelay to 0 by default. We've been testing with a half second for a while and the lack of feedback is confusing people. It might be annoying to have a download manager appear for instantly done downloads but the effect is if you don't show the download manager that no","bugs":[],"version":"0.8.0+","events":1},
+    {"sha":"f66bca7bad15355adee4a918080e9a9970e5c23a","date":"2004-03-06T02:58:08Z","subject":"Bug 86193","bugs":[86193],"version":"0.8.0+","events":1},
+    {"sha":"1db878df1b02aa11ef71e6a999869d8abf825665","date":"2004-03-06T06:11:48Z","subject":"bug 55300: add 'Unicode' submenu to the 'Character Encoding' menu. The new submenu has UTF-8, UTF-16*, UTF-32* and UTF-7. UTF-8 was also added to the static list. (r=neil, sr=blizzard, moa for ff = pch)","bugs":[55300],"version":"0.8.0+","events":2}
+  ],
+  "events": [
+    {"commit":"f7b8c9f8c1100d781ff63ec0ec822f629b86efcf","flag":"network.http.pipelining.firstrequest","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"6962381e447757b22938fbec0e6fe64bf9e5e19c","flag":"browser.download.manager.openDelay","source":"firefox-js","action":"changed","before":[{"value":"500","type":"int","kind":"pref"}],"after":[{"value":"0","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"f66bca7bad15355adee4a918080e9a9970e5c23a","flag":"dom.event.contextmenu.enabled","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"1db878df1b02aa11ef71e6a999869d8abf825665","flag":"intl.charsetmenu.browser.unicode","source":"all-js","action":"added","after":[{"value":"\"chrome://navigator/locale/navigator.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"1db878df1b02aa11ef71e6a999869d8abf825665","flag":"intl.charsetmenu.browser.unicode","source":"firefox-js","action":"added","after":[{"value":"\"chrome://global/locale/intl.properties\"","type":"string","kind":"pref"}]}
+  ]
+}

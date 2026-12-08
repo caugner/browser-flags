@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2011-W04",
+  "commits": [
+    {"sha":"0d9bcc0df2ce9e98bbe61c4dcc80b39dedbc7b68","date":"2011-01-24T04:21:40Z","subject":"By default, disable MozAfterPaint for content.  (Bug 608030)  r=roc  a=blocking2.0:betaN+","bugs":[608030],"version":"4.0b10pre","events":1},
+    {"sha":"ea07af8a39bfcd226b97e406d168c24a88a7b9fb","date":"2011-01-24T06:00:04Z","subject":"Backout changeset 3248feddc867 (bug 608030).","bugs":[608030],"version":"4.0b10pre","backout":true,"events":1},
+    {"sha":"4a39093be4201933d06c522878e4d569fe2f5484","date":"2011-01-24T21:38:41Z","subject":"Bug 593372 - Part 1: Add a hack for the Elantech touchpad so that three-finger swipe left/right performs a browser back/forward action instead of page up/down (v2.2) r=jmathies a=blocking-final","bugs":[593372],"version":"4.0b12pre","events":1},
+    {"sha":"b64f5affee9d1be57afa879a9c338bb84c5527b6","date":"2011-01-24T21:38:41Z","subject":"Bug 593372 - Part 1: Add a hack for the Elantech touchpad so that three-finger swipe left/right performs a browser back/forward action instead of page up/down r=jmathies a=blocking-betaN","bugs":[593372],"version":"4.0b12pre","events":1},
+    {"sha":"0c16f68cd66197ec0f8d7ee60919e6e91790321f","date":"2011-01-25T00:23:08Z","subject":"By default, disable MozAfterPaint for content.  (Bug 608030)  r=roc  a=blocking2.0:betaN+","bugs":[608030],"version":"4.0b10pre","events":1},
+    {"sha":"a66f6965bd4c54f1986b96c51dff2581099b1f1d","date":"2011-01-26T17:08:00Z","subject":"Bug 624345 - \"Fennec's About box should link to about:credits\" [r=mark.finkle a-2.0=blassey.bugs]","bugs":[624345],"events":1},
+    {"sha":"54c6cb2e00a8805eb695973907157875a087dfd4","date":"2011-01-27T18:32:43Z","subject":"Bug 563891 - 'ReferenceError: java is not defined in XUL window'. r=joshmoz, a=blocking.","bugs":[563891],"version":"4.0b11pre","events":1},
+    {"sha":"aabfba741023b4170fdd95a91311435255218b7b","date":"2011-01-27T19:05:01Z","subject":"Bug 612607 - Show sync setup if necessary when remote tabs command fires.","bugs":[612607],"events":1},
+    {"sha":"7a9ef06819c0d75fff78326cbbcd396fc963e329","date":"2011-01-27T20:30:48Z","subject":"Bugzilla@Mozilla – Bug 628325 Spellchecking does not work in fennec [r=mfinkle]","bugs":[628325],"events":1},
+    {"sha":"050cfc94428417a940d788d1c69a22d6572219f3","date":"2011-01-28T00:07:30Z","subject":"Bug 620472 - Disable unreliable \"Work offline\" autodetection. r=roc a=beltzner","bugs":[620472],"version":"4.0b11pre","events":1},
+    {"sha":"bcaffee0775577c1263fb39c4b794059e4e355ec","date":"2011-01-28T13:48:17Z","subject":"Bug 615239 - Add 'Get Help' SUMO link to Start Page [r=vingtetun]","bugs":[615239],"events":1},
+    {"sha":"353d73a345aa385891812e1a7012164aa32cfd05","date":"2011-01-29T02:12:24Z","subject":"Bug 628403 - introduce webgl.force-enabled and webgl.disabled prefs - r=vlad, a=joe","bugs":[628403],"version":"4.0b11pre","events":4},
+    {"sha":"a1e7bd763a6d3d1afdaa36a446a5e46d7865981a","date":"2011-01-29T02:12:25Z","subject":"Bug 628403 - rename webgl.prefer_gl to webgl.prefer-native-gl - r=vlad, a=joe","bugs":[628403],"version":"4.0b11pre","events":1},
+    {"sha":"e2bbc043fc3995e7c44f45a907568c3556f935fc","date":"2011-01-30T09:25:16Z","subject":"Bug 629964 - Make status messages unaffected by JS again, backing out bogus change from bug 574688. a=backout","bugs":[629964,574688],"version":"4.0b11pre","events":1}
+  ],
+  "events": [
+    {"commit":"0d9bcc0df2ce9e98bbe61c4dcc80b39dedbc7b68","flag":"dom.send_after_paint_to_content","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"ea07af8a39bfcd226b97e406d168c24a88a7b9fb","flag":"dom.send_after_paint_to_content","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"4a39093be4201933d06c522878e4d569fe2f5484","flag":"ui.elantech_gesture_hacks.enabled","source":"all-js","action":"added","after":[{"when":"defined(XP_WIN)","value":"-1","type":"int","kind":"pref"}]},
+    {"commit":"b64f5affee9d1be57afa879a9c338bb84c5527b6","flag":"ui.elantech_gesture_hacks.enabled","source":"all-js","action":"added","after":[{"when":"defined(XP_WIN)","value":"-1","type":"int","kind":"pref"}]},
+    {"commit":"0c16f68cd66197ec0f8d7ee60919e6e91790321f","flag":"dom.send_after_paint_to_content","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"a66f6965bd4c54f1986b96c51dff2581099b1f1d","flag":"app.creditsURL","source":"xul-mobile-js","action":"changed","before":[{"value":"\"http://www.mozilla.com/%LOCALE%/mobile/credits/\"","type":"string","kind":"pref"}],"after":[{"value":"\"http://www.mozilla.org/credits/\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"54c6cb2e00a8805eb695973907157875a087dfd4","flag":"dom.ipc.plugins.java.enabled","source":"all-js","action":"changed","before":[{"when":"defined(XP_WIN)","value":"false","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["condition"]},
+    {"commit":"aabfba741023b4170fdd95a91311435255218b7b","flag":"app.sync.tutorialURL","source":"xul-mobile-js","action":"added","after":[{"value":"\"https://www.mozilla.com/%LOCALE%/mobile/sync/\"","type":"string","kind":"pref"}]},
+    {"commit":"7a9ef06819c0d75fff78326cbbcd396fc963e329","flag":"layout.spellcheckDefault","source":"xul-mobile-js","action":"changed","before":[{"value":"1","type":"int","kind":"pref"}],"after":[{"value":"0","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"050cfc94428417a940d788d1c69a22d6572219f3","flag":"network.manage-offline-status","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"bcaffee0775577c1263fb39c4b794059e4e355ec","flag":"app.feedbackURL","source":"xul-mobile-js","action":"added","after":[{"value":"\"http://input.mozilla.com/feedback/\"","type":"string","kind":"pref"}]},
+    {"commit":"353d73a345aa385891812e1a7012164aa32cfd05","flag":"webgl.disabled","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"353d73a345aa385891812e1a7012164aa32cfd05","flag":"webgl.enabled_for_all_sites","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"353d73a345aa385891812e1a7012164aa32cfd05","flag":"webgl.force-enabled","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"353d73a345aa385891812e1a7012164aa32cfd05","flag":"webgl.mochitest_native_gl","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"a1e7bd763a6d3d1afdaa36a446a5e46d7865981a","flag":"webgl.prefer-native-gl","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"e2bbc043fc3995e7c44f45a907568c3556f935fc","flag":"dom.disable_window_status_change","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

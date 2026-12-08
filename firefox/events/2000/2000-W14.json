@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2000-W14",
+  "commits": [
+    {"sha":"73bcf2b5f70dc91bae1501a215c4d40d2a7514d6","date":"2000-04-03T01:50:53Z","subject":"remove obsolete cache preferences","bugs":[],"events":2}
+  ],
+  "events": [
+    {"commit":"73bcf2b5f70dc91bae1501a215c4d40d2a7514d6","flag":"browser.cache.directory","source":"all-js","action":"removed","before":[{"value":"\"\"","type":"string","kind":"localDefPref"}]},
+    {"commit":"73bcf2b5f70dc91bae1501a215c4d40d2a7514d6","flag":"browser.cache.wfe.directory","source":"all-js","action":"removed","before":[{"value":"null","type":"expr","kind":"localDefPref"}]}
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2002-W40",
+  "commits": [
+    {"sha":"85625ed64e18d2a1caf3f1802aea0f3892b38f1e","date":"2002-10-01T01:41:31Z","subject":"Turn on ctrl+mousewheel to resize text.","bugs":[],"events":1},
+    {"sha":"5e4ccb9a6aefb96252ab8f505c1d0ba8f0487c01","date":"2002-10-01T23:49:48Z","subject":"Bug 172012: clean up pref-navigator.*. r=bryner, sr=hewitt","bugs":[172012],"events":1},
+    {"sha":"1a8474eb2a41214cafcbae3080ea00005b825cde","date":"2002-10-03T04:19:39Z","subject":"Change version number.","bugs":[],"events":1},
+    {"sha":"1bae3f493eb392327f2e6499c9e965d46b7e9a37","date":"2002-10-03T05:04:01Z","subject":"Turn off js errors in js console.","bugs":[],"events":1},
+    {"sha":"2ff554bae90fbfb59de2645fab32867fc1673afa","date":"2002-10-04T00:28:07Z","subject":"Bug 118835: add support for home page groups. r=law, sr=hewitt","bugs":[118835],"events":1},
+    {"sha":"5ca9a6f6360d0d044106c24072ed2b2177c8e389","date":"2002-10-06T18:34:17Z","subject":"bug 172781 r=morse sr=bz remove unused preferences from all.js","bugs":[172781],"events":2}
+  ],
+  "events": [
+    {"commit":"85625ed64e18d2a1caf3f1802aea0f3892b38f1e","flag":"mousewheel.withcontrolkey.action","source":"firefox-js","action":"changed","before":[{"value":"0","type":"int","kind":"pref"}],"after":[{"value":"3","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"5e4ccb9a6aefb96252ab8f505c1d0ba8f0487c01","flag":"browser.history.last_page_visited","source":"all-js","action":"removed","before":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"1a8474eb2a41214cafcbae3080ea00005b825cde","flag":"general.useragent.vendorSub","source":"firefox-js","action":"changed","before":[{"value":"\"0.2\"","type":"string","kind":"pref"}],"after":[{"value":"\"0.3\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"1bae3f493eb392327f2e6499c9e965d46b7e9a37","flag":"javascript.options.showInConsole","source":"firefox-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"2ff554bae90fbfb59de2645fab32867fc1673afa","flag":"browser.startup.homepage.count","source":"all-js","action":"added","after":[{"value":"1","type":"int","kind":"pref"}]},
+    {"commit":"5ca9a6f6360d0d044106c24072ed2b2177c8e389","flag":"network.accept_cookies","source":"all-js","action":"removed","before":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"5ca9a6f6360d0d044106c24072ed2b2177c8e389","flag":"network.foreign_cookies","source":"all-js","action":"removed","before":[{"value":"0","type":"int","kind":"pref"}]}
+  ]
+}

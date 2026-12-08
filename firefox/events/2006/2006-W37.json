@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2006-W37",
+  "commits": [
+    {"sha":"305a56fe607f32223d7fbe429ecae98aaeb43fcc","date":"2006-09-12T00:19:06Z","subject":"Bug 339720 show warning page before showing about:config","bugs":[339720],"version":"3.0a1","events":1},
+    {"sha":"bf359e983ec68210716b06c727e93a9fabdc3403","date":"2006-09-12T14:08:31Z","subject":"Bug 351865 - zh-CN searchplugin parameters are unusual, r=pike","bugs":[351865],"version":"3.0a1","events":2},
+    {"sha":"f2abbd9e4e40e708b80eca68ae653fb9337886e9","date":"2006-09-12T22:21:51Z","subject":"Bug 336841: remove unused pref, patch by Jason Barnabe <[email]>, r=mano","bugs":[336841],"version":"3.0a1","events":1},
+    {"sha":"56d1e7f65054da4d6d6654ebe5cead6e192ceb1b","date":"2006-09-12T22:41:31Z","subject":"Bug 351965: Disable background close looks evil in the new themes, patch by Phil Ringnalda <[email]>, r=mano","bugs":[351965],"version":"3.0a1","events":2},
+    {"sha":"bdda49a37d7f62d3c9660cf44ffc1e7e18d402e1","date":"2006-09-13T07:55:52Z","subject":"bug 349068 - add first run EULA display option for redistributions, r=gavin","bugs":[349068],"version":"3.0a1","events":2}
+  ],
+  "events": [
+    {"commit":"305a56fe607f32223d7fbe429ecae98aaeb43fcc","flag":"general.warnOnAboutConfig","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"bf359e983ec68210716b06c727e93a9fabdc3403","flag":"browser.search.param.yahoo-fr","source":"firefox-js","action":"removed","before":[{"value":"\"moz2\"","type":"string","kind":"pref"}]},
+    {"commit":"bf359e983ec68210716b06c727e93a9fabdc3403","flag":"browser.search.param.yahoo-fr-cjkt","source":"firefox-js","action":"removed","before":[{"value":"\"fx2-moz-1\"","type":"string","kind":"pref"}]},
+    {"commit":"f2abbd9e4e40e708b80eca68ae653fb9337886e9","flag":"alerts.height","source":"firefox-js","action":"removed","before":[{"value":"50","type":"int","kind":"pref"}]},
+    {"commit":"56d1e7f65054da4d6d6654ebe5cead6e192ceb1b","flag":"browser.tabs.closeButtons","source":"firefox-js","action":"added","after":[{"value":"1","type":"int","kind":"pref"}]},
+    {"commit":"56d1e7f65054da4d6d6654ebe5cead6e192ceb1b","flag":"browser.tabs.disableBackgroundClose","source":"firefox-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"bdda49a37d7f62d3c9660cf44ffc1e7e18d402e1","flag":"browser.EULA.2.accepted","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"bdda49a37d7f62d3c9660cf44ffc1e7e18d402e1","flag":"browser.EULA.version","source":"firefox-js","action":"added","after":[{"value":"2","type":"int","kind":"pref"}]}
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2010-W06",
+  "commits": [
+    {"sha":"a41f3ce77d40de55e2173cc6f3e447728e12313b","date":"2010-02-10T01:00:40Z","subject":"Bug 543976 - Clean up Maemo defines. r=mfinkle","bugs":[543976],"events":4},
+    {"sha":"ce94ca698e965480501cf569757dbbdf4957d7fa","date":"2010-02-11T19:59:55Z","subject":"Bug 545001 - Adding HELD support to the network geolocation provider.  It is off by default, and can be enabled via a preference. r=dougt","bugs":[545001],"version":"3.7a2pre","events":1},
+    {"sha":"7388d0a480b62da230c1663fbb3d9f462719c385","date":"2010-02-11T20:32:18Z","subject":"Bug 544345: Kill plugins if they exceed the hang timeout. r=bsmedberg","bugs":[544345],"version":"3.7a2pre","events":1},
+    {"sha":"5500b8058f75178fbe0dac4e7f1dda75ca7abe2c","date":"2010-02-12T17:03:12Z","subject":"bug 531801 Enable caching of all SSL content to disk","bugs":[531801],"version":"3.7a2pre","events":1}
+  ],
+  "events": [
+    {"commit":"a41f3ce77d40de55e2173cc6f3e447728e12313b","flag":"browser.ui.cursor","source":"xul-mobile-js","action":"changed","before":[{"when":"!(MOZ_PLATFORM_HILDON) && !defined(WINCE)","value":"true","type":"bool","kind":"pref"},{"when":"!(MOZ_PLATFORM_HILDON) && defined(WINCE)","value":"false","type":"bool","kind":"pref"},{"when":"MOZ_PLATFORM_HILDON","value":"false","type":"bool","kind":"pref"}],"after":[{"when":"!(MOZ_PLATFORM_MAEMO) && !defined(WINCE)","value":"true","type":"bool","kind":"pref"},{"when":"!(MOZ_PLATFORM_MAEMO) && defined(WINCE)","value":"false","type":"bool","kind":"pref"},{"when":"MOZ_PLATFORM_MAEMO","value":"false","type":"bool","kind":"pref"}],"changes":["condition"]},
+    {"commit":"a41f3ce77d40de55e2173cc6f3e447728e12313b","flag":"network.autodial-helper.enabled","source":"xul-mobile-js","action":"changed","before":[{"when":"defined(MOZ_PLATFORM_HILDON)","value":"true","type":"bool","kind":"pref"}],"after":[{"when":"defined(MOZ_PLATFORM_MAEMO)","value":"true","type":"bool","kind":"pref"}],"changes":["condition"]},
+    {"commit":"a41f3ce77d40de55e2173cc6f3e447728e12313b","flag":"plugins.force.wmode","source":"xul-mobile-js","action":"changed","before":[{"when":"defined(MOZ_PLATFORM_HILDON)","value":"\"opaque\"","type":"string","kind":"pref"}],"after":[{"when":"defined(MOZ_PLATFORM_MAEMO)","value":"\"opaque\"","type":"string","kind":"pref"}],"changes":["condition"]},
+    {"commit":"a41f3ce77d40de55e2173cc6f3e447728e12313b","flag":"tile.cache.size","source":"xul-mobile-js","action":"changed","before":[{"when":"!defined(WINCE) && !defined(MOZ_PLATFORM_HILDON)","value":"30","type":"int","kind":"pref"},{"when":"!defined(WINCE) && defined(MOZ_PLATFORM_HILDON)","value":"-1","type":"int","kind":"pref"},{"when":"defined(WINCE)","value":"15","type":"int","kind":"pref"}],"after":[{"when":"!defined(WINCE) && !defined(MOZ_PLATFORM_MAEMO)","value":"30","type":"int","kind":"pref"},{"when":"!defined(WINCE) && defined(MOZ_PLATFORM_MAEMO)","value":"-1","type":"int","kind":"pref"},{"when":"defined(WINCE)","value":"15","type":"int","kind":"pref"}],"changes":["condition"]},
+    {"commit":"ce94ca698e965480501cf569757dbbdf4957d7fa","flag":"geo.wifi.protocol","source":"firefox-js","action":"added","after":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"7388d0a480b62da230c1663fbb3d9f462719c385","flag":"dom.ipc.plugins.timeoutSecs","source":"all-js","action":"added","after":[{"when":"!defined(DEBUG)","value":"10","type":"int","kind":"pref"},{"when":"defined(DEBUG)","value":"0","type":"int","kind":"pref"}]},
+    {"commit":"5500b8058f75178fbe0dac4e7f1dda75ca7abe2c","flag":"browser.cache.disk_cache_ssl","source":"all-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]}
+  ]
+}

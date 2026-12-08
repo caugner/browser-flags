@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2003-W23",
+  "commits": [
+    {"sha":"d09ce476d92d48750d058f263084162f32c32b5d","date":"2003-06-03T23:16:42Z","subject":"Removal of MNG support.  Bug 195280.  Patch by [email].  r=pavlov sr=blizzard.","bugs":[195280],"events":1}
+  ],
+  "events": [
+    {"commit":"d09ce476d92d48750d058f263084162f32c32b5d","flag":"network.http.accept.default","source":"all-js","action":"changed","before":[{"value":"\"text/xml,application/xml,application/xhtml+xml,text/html;q=0.9,text/plain;q=0.8,video/x-mng,image/png,image/jpeg,image/gif;q=0.2,*/*;q=0.1\"","type":"string","kind":"pref"}],"after":[{"value":"\"text/xml,application/xml,application/xhtml+xml,text/html;q=0.9,text/plain;q=0.8,image/png,image/jpeg,image/gif;q=0.2,*/*;q=0.1\"","type":"string","kind":"pref"}],"changes":["value"]}
+  ]
+}

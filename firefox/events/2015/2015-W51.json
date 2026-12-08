@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2015-W51",
+  "commits": [
+    {"sha":"c10afa2038ebd291b244b1ea053bd170a2808336","date":"2015-12-14T10:46:00Z","subject":"Bug 1232364 - remove the pref 'browser.panorama.animate_zoom', follow up bug 1222490. r=Gijs","bugs":[1232364,1222490],"version":"46.0a1","events":1},
+    {"sha":"43839075988e5a48ca5593eb104c66f992e92cc0","date":"2015-12-14T19:47:56Z","subject":"Bug 1230552 - Make immediate scroll handoff for panning prefable. r=kats","bugs":[1230552],"version":"45.0a1","events":1},
+    {"sha":"c07988aa1b80541cb8223dab452a264fab282b77","date":"2015-12-14T19:48:06Z","subject":"Bug 1230552 - Disallow immediate scroll handoff on Fennec. r=kats","bugs":[1230552],"version":"45.0a1","events":1},
+    {"sha":"76d152427da33f2d3c51a9e0e890c9ba409a85ec","date":"2015-12-14T19:52:10Z","subject":"Bug 1041833 - Enable CSSOM-View smooth scrolling for Android r=snorp","bugs":[1041833],"version":"45.0a1","events":2},
+    {"sha":"a56e3e8b127595b3f535dcd23bc1d5f508a8bef3","date":"2015-12-14T19:52:10Z","subject":"Bug 1138668 - Enable CSS Scroll Snapping by Default on Android r=snorp","bugs":[1138668],"version":"45.0a1","events":1},
+    {"sha":"58715fc2c560be9bc57deadaff78bafd90ad08ab","date":"2015-12-16T08:27:44Z","subject":"Bug 1214169 - Always use ICU in nsCollationMacUC. r=emk.","bugs":[1214169],"version":"46.0a1","events":1},
+    {"sha":"7ecba140f2b5111b2351f119b4eaca7e88122800","date":"2015-12-16T19:58:40Z","subject":"Bug 1194893 - Pref for default file upload directory. r=smaug","bugs":[1194893],"version":"46.0a1","events":1},
+    {"sha":"6d4ace44305565a4231ea856f7855a485bfba332","date":"2015-12-16T22:56:24Z","subject":"Bug 1232864 - Cauterize and release WebGL 2 to Nightly. - r=jrmuizel","bugs":[1232864],"version":"46.0a1","events":1},
+    {"sha":"c3636fea5a8677b6707e78aac2ab2eac34ebe766","date":"2015-12-18T08:51:16Z","subject":"Bug 1232223 - Part 3: Remove MOZ_WAVE #ifdefs because Wave is always supported. r=jya","bugs":[1232223],"version":"46.0a1","events":1},
+    {"sha":"d7b7468e5590b4c0d18cb6cbc6ba7ef49b79646f","date":"2015-12-18T13:02:50Z","subject":"Bug 1221106 - Let Permissions API ride the trains. r=baku","bugs":[1221106],"version":"46.0a1","events":1},
+    {"sha":"1956d95b8aa2dd23b9b47ab3d7ac5e0c25d3eb54","date":"2015-12-18T19:35:35Z","subject":"Bug 1230438 - Remove code for tracking Tiles r=bnicholson","bugs":[1230438],"version":"46.0a1","events":1}
+  ],
+  "events": [
+    {"commit":"c10afa2038ebd291b244b1ea053bd170a2808336","flag":"browser.panorama.animate_zoom","source":"firefox-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"43839075988e5a48ca5593eb104c66f992e92cc0","flag":"apz.allow_immediate_handoff","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"c07988aa1b80541cb8223dab452a264fab282b77","flag":"apz.allow_immediate_handoff","source":"android-mobile-js","action":"added","after":[{"when":"defined(MOZ_ANDROID_APZ)","value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"76d152427da33f2d3c51a9e0e890c9ba409a85ec","flag":"layout.css.scroll-behavior.enabled","source":"all-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"},{"when":"defined(ANDROID)","value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"},{"when":"defined(ANDROID) && !defined(MOZ_ANDROID_APZ)","value":"false","type":"bool","kind":"pref"},{"when":"defined(ANDROID) && defined(MOZ_ANDROID_APZ)","value":"true","type":"bool","kind":"pref"}],"changes":["condition"]},
+    {"commit":"76d152427da33f2d3c51a9e0e890c9ba409a85ec","flag":"layout.css.scroll-behavior.property-enabled","source":"all-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"},{"when":"defined(ANDROID)","value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"},{"when":"defined(ANDROID) && !defined(MOZ_ANDROID_APZ)","value":"false","type":"bool","kind":"pref"},{"when":"defined(ANDROID) && defined(MOZ_ANDROID_APZ)","value":"true","type":"bool","kind":"pref"}],"changes":["condition"]},
+    {"commit":"a56e3e8b127595b3f535dcd23bc1d5f508a8bef3","flag":"layout.css.scroll-snap.enabled","source":"all-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"},{"when":"defined(ANDROID)","value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"},{"when":"defined(ANDROID) && !defined(MOZ_ANDROID_APZ)","value":"false","type":"bool","kind":"pref"},{"when":"defined(ANDROID) && defined(MOZ_ANDROID_APZ)","value":"true","type":"bool","kind":"pref"}],"changes":["condition"]},
+    {"commit":"58715fc2c560be9bc57deadaff78bafd90ad08ab","flag":"intl.collation.mac.use_icu","source":"all-js","action":"removed","before":[{"when":"defined(XP_MACOSX)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"7ecba140f2b5111b2351f119b4eaca7e88122800","flag":"dom.input.fallbackUploadDir","source":"all-js","action":"added","after":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"6d4ace44305565a4231ea856f7855a485bfba332","flag":"webgl.enable-prototype-webgl2","source":"all-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"when":"!defined(NIGHTLY_BUILD)","value":"false","type":"bool","kind":"pref"},{"when":"defined(NIGHTLY_BUILD)","value":"true","type":"bool","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"c3636fea5a8677b6707e78aac2ab2eac34ebe766","flag":"media.wave.enabled","source":"all-js","action":"changed","before":[{"when":"defined(MOZ_WAVE)","value":"true","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["condition"]},
+    {"commit":"d7b7468e5590b4c0d18cb6cbc6ba7ef49b79646f","flag":"dom.permissions.enabled","source":"all-js","action":"changed","before":[{"when":"!defined(NIGHTLY_BUILD)","value":"false","type":"bool","kind":"pref"},{"when":"defined(NIGHTLY_BUILD)","value":"true","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"1956d95b8aa2dd23b9b47ab3d7ac5e0c25d3eb54","flag":"browser.tiles.reportURL","source":"android-mobile-js","action":"removed","before":[{"when":"defined(RELEASE_BUILD)","value":"\"https://tiles.services.mozilla.com/v2/links/click\"","type":"string","kind":"pref"}]}
+  ]
+}

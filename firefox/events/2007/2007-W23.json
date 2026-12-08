@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2007-W23",
+  "commits": [
+    {"sha":"c0434310ddacaee0556980e34305774444beb452","date":"2007-06-06T00:05:11Z","subject":"Bug 383365 Tweak default preferences set in debug builds. r=gavin.","bugs":[383365],"version":"3.0a6pre","events":3},
+    {"sha":"084cc39973cc9993c39a5e9da81e7090fe9633a1","date":"2007-06-06T20:17:25Z","subject":"Bug 337344: inform users using a notification bar when sites hide chrome on popups, patch by Johnathan Nightingale <[email]>, r=mconnor","bugs":[337344],"version":"3.0a6pre","events":1},
+    {"sha":"f358b8010a18502ac1b9dda2d298bf22edbd43a5","date":"2007-06-06T20:58:01Z","subject":"Revert pref from bug 337344 temporarily until we can fix unit tests accordingly","bugs":[337344],"version":"3.0a6pre","backout":true,"events":1}
+  ],
+  "events": [
+    {"commit":"c0434310ddacaee0556980e34305774444beb452","flag":"browser.dom.window.dump.enabled","source":"firefox-js","action":"added","after":[{"when":"defined(DEBUG)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"c0434310ddacaee0556980e34305774444beb452","flag":"general.warnOnAboutConfig","source":"firefox-js","action":"added","after":[{"when":"defined(DEBUG)","value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"c0434310ddacaee0556980e34305774444beb452","flag":"javascript.options.strict","source":"firefox-js","action":"added","after":[{"when":"defined(DEBUG)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"084cc39973cc9993c39a5e9da81e7090fe9633a1","flag":"browser.warn_chromeless_window.infobar","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"f358b8010a18502ac1b9dda2d298bf22edbd43a5","flag":"browser.warn_chromeless_window.infobar","source":"firefox-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["value"]}
+  ]
+}

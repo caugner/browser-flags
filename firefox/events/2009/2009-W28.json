@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2009-W28",
+  "commits": [
+    {"sha":"c69d87c9f5d4d21e5b25bcb8ddf06b14cec32b8f","date":"2009-07-06T13:39:54Z","subject":"Bug 500208: select element should update label when script changes selection, r=bzbarsky","bugs":[500208],"version":"3.6a1pre","events":1},
+    {"sha":"d0ebe7b26668939dee26647bd78816b77f859d91","date":"2009-07-06T17:14:46Z","subject":"Bug 500208: select element should update label when script changes selection, r=mfinkle","bugs":[500208],"events":1},
+    {"sha":"bb3fe09bd9c031a119888ee1fde123e78e5b237e","date":"2009-07-09T00:09:43Z","subject":"b=503211; tweak some default firefox prefs for perf on Windows CE; r=me","bugs":[503211],"version":"3.6a1pre","events":15},
+    {"sha":"8e13057b5453306237bbf6e5715a88f558b3f3ac","date":"2009-07-09T12:16:26Z","subject":"Bug 456721 - Control GC frequency/a high water mark of Tracemonkey via about:config; r+sr=(brendan + mrbkap)","bugs":[456721],"version":"3.6a1pre","events":2},
+    {"sha":"b0a040a6dd4a151c07bae6f4b314860849ce8c4b","date":"2009-07-09T21:55:50Z","subject":"Bug 499204 - tweak default UI for vertically-challenged devices, r=vlad","bugs":[499204],"version":"3.6a1pre","events":1},
+    {"sha":"1648fd7d9013853a0b187a7d877f584ba1d904f0","date":"2009-07-10T19:43:14Z","subject":"Bug 503362 - Kinetic scrolling update.  Using different algorithm to calculate final speed of scroll. r=mfinkle","bugs":[503362],"events":3}
+  ],
+  "events": [
+    {"commit":"c69d87c9f5d4d21e5b25bcb8ddf06b14cec32b8f","flag":"ui.use_native_popup_windows","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"d0ebe7b26668939dee26647bd78816b77f859d91","flag":"ui.use_native_popup_windows","source":"xul-mobile-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"bb3fe09bd9c031a119888ee1fde123e78e5b237e","flag":"browser.safebrowsing.enabled","source":"firefox-js","action":"changed","before":[{"when":"defined(MOZ_SAFE_BROWSING)","value":"true","type":"bool","kind":"pref"}],"after":[{"when":"defined(MOZ_SAFE_BROWSING)","value":"true","type":"bool","kind":"pref"},{"when":"defined(WINCE)","value":"false","type":"bool","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"bb3fe09bd9c031a119888ee1fde123e78e5b237e","flag":"browser.sessionhistory.max_total_viewers","source":"firefox-js","action":"added","after":[{"when":"defined(WINCE)","value":"0","type":"int","kind":"pref"}]},
+    {"commit":"bb3fe09bd9c031a119888ee1fde123e78e5b237e","flag":"browser.shell.checkDefaultBrowser","source":"firefox-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"},{"when":"defined(WINCE)","value":"false","type":"bool","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"bb3fe09bd9c031a119888ee1fde123e78e5b237e","flag":"browser.urlbar.delay","source":"firefox-js","action":"changed","before":[{"value":"50","type":"int","kind":"pref"}],"after":[{"value":"50","type":"int","kind":"pref"},{"when":"defined(WINCE)","value":"1000","type":"int","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"bb3fe09bd9c031a119888ee1fde123e78e5b237e","flag":"browser.urlbar.search.chunkSize","source":"firefox-js","action":"changed","before":[{"value":"1000","type":"int","kind":"pref"}],"after":[{"value":"1000","type":"int","kind":"pref"},{"when":"defined(WINCE)","value":"100","type":"int","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"bb3fe09bd9c031a119888ee1fde123e78e5b237e","flag":"browser.urlbar.search.timeout","source":"firefox-js","action":"changed","before":[{"value":"100","type":"int","kind":"pref"}],"after":[{"value":"100","type":"int","kind":"pref"},{"when":"defined(WINCE)","value":"500","type":"int","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"bb3fe09bd9c031a119888ee1fde123e78e5b237e","flag":"content.sink.enable_perf_mode","source":"firefox-js","action":"added","after":[{"when":"defined(WINCE)","value":"0","type":"int","kind":"pref"}]},
+    {"commit":"bb3fe09bd9c031a119888ee1fde123e78e5b237e","flag":"content.sink.event_probe_rate","source":"firefox-js","action":"added","after":[{"when":"defined(WINCE)","value":"1","type":"int","kind":"pref"}]},
+    {"commit":"bb3fe09bd9c031a119888ee1fde123e78e5b237e","flag":"content.sink.initial_perf_time","source":"firefox-js","action":"added","after":[{"when":"defined(WINCE)","value":"500000","type":"int","kind":"pref"}]},
+    {"commit":"bb3fe09bd9c031a119888ee1fde123e78e5b237e","flag":"content.sink.interactive_deflect_count","source":"firefox-js","action":"added","after":[{"when":"defined(WINCE)","value":"10","type":"int","kind":"pref"}]},
+    {"commit":"bb3fe09bd9c031a119888ee1fde123e78e5b237e","flag":"content.sink.interactive_parse_time","source":"firefox-js","action":"added","after":[{"when":"defined(WINCE)","value":"5000","type":"int","kind":"pref"}]},
+    {"commit":"bb3fe09bd9c031a119888ee1fde123e78e5b237e","flag":"content.sink.interactive_time","source":"firefox-js","action":"added","after":[{"when":"defined(WINCE)","value":"750000","type":"int","kind":"pref"}]},
+    {"commit":"bb3fe09bd9c031a119888ee1fde123e78e5b237e","flag":"content.sink.pending_event_mode","source":"firefox-js","action":"added","after":[{"when":"defined(WINCE)","value":"0","type":"int","kind":"pref"}]},
+    {"commit":"bb3fe09bd9c031a119888ee1fde123e78e5b237e","flag":"content.sink.perf_deflect_count","source":"firefox-js","action":"added","after":[{"when":"defined(WINCE)","value":"50","type":"int","kind":"pref"}]},
+    {"commit":"bb3fe09bd9c031a119888ee1fde123e78e5b237e","flag":"content.sink.perf_parse_time","source":"firefox-js","action":"added","after":[{"when":"defined(WINCE)","value":"150000","type":"int","kind":"pref"}]},
+    {"commit":"8e13057b5453306237bbf6e5715a88f558b3f3ac","flag":"javascript.options.mem.gc_frequency","source":"all-js","action":"added","after":[{"value":"1600","type":"int","kind":"pref"}]},
+    {"commit":"8e13057b5453306237bbf6e5715a88f558b3f3ac","flag":"javascript.options.mem.high_water_mark","source":"all-js","action":"added","after":[{"value":"32","type":"int","kind":"pref"}]},
+    {"commit":"b0a040a6dd4a151c07bae6f4b314860849ce8c4b","flag":"browser.tabs.autoHide","source":"firefox-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"when":"!defined(WINCE)","value":"false","type":"bool","kind":"pref"},{"when":"defined(WINCE)","value":"true","type":"bool","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"1648fd7d9013853a0b187a7d877f584ba1d904f0","flag":"browser.ui.kinetic.decelerationRate","source":"xul-mobile-js","action":"added","after":[{"value":"15","type":"int","kind":"pref"}]},
+    {"commit":"1648fd7d9013853a0b187a7d877f584ba1d904f0","flag":"browser.ui.kinetic.ema.alphaValue","source":"xul-mobile-js","action":"added","after":[{"value":"8","type":"int","kind":"pref"}]},
+    {"commit":"1648fd7d9013853a0b187a7d877f584ba1d904f0","flag":"browser.ui.kinetic.updateInterval","source":"xul-mobile-js","action":"added","after":[{"value":"33","type":"int","kind":"pref"}]}
+  ]
+}

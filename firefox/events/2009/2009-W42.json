@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2009-W42",
+  "commits": [
+    {"sha":"31a5c975df4b84b6605dff91c095dd90135f68fb","date":"2009-10-14T20:36:47Z","subject":"Bug 522288: Fennec should handle MozApplicationManifest [r=mark.finkle]","bugs":[522288],"events":1},
+    {"sha":"9176c0223a161bac4abafcd40836bbdf99b71895","date":"2009-10-16T13:19:38Z","subject":"Bug 395024 - browser.tabs.loadFolderAndReplace is obsolete and unimplemented, remove it from firefox.js, r=mak","bugs":[395024],"version":"3.7a1pre","events":1},
+    {"sha":"3b76d50085cb784f1ff104370cc60d51360de0cb","date":"2009-10-17T03:14:58Z","subject":"Bug 519685: package search engines in locale JARs, and tell the search service to load them from there, r=mfinkle","bugs":[519685],"events":2}
+  ],
+  "events": [
+    {"commit":"31a5c975df4b84b6605dff91c095dd90135f68fb","flag":"browser.offline-apps.notify","source":"xul-mobile-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"9176c0223a161bac4abafcd40836bbdf99b71895","flag":"browser.tabs.loadFolderAndReplace","source":"firefox-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"3b76d50085cb784f1ff104370cc60d51360de0cb","flag":"browser.search.jarURIs","source":"xul-mobile-js","action":"added","after":[{"value":"\"chrome://browser/locale/searchplugins/\"","type":"string","kind":"pref"}]},
+    {"commit":"3b76d50085cb784f1ff104370cc60d51360de0cb","flag":"browser.search.loadFromJars","source":"xul-mobile-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

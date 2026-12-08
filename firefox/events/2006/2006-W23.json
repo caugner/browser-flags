@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2006-W23",
+  "commits": [
+    {"sha":"a8ac5290ea5156ebfd59da198572e70e4ff0c7ff","date":"2006-06-07T20:26:01Z","subject":"bug 338598: support multiple enhanced mode providers","bugs":[338598],"version":"3.0a1","events":7},
+    {"sha":"75cafa7bd2a73180ad4fe8a8ce1a3d5c493bc8d4","date":"2006-06-09T07:53:12Z","subject":"fix for bug #333734. protect (warn) against opening too many tabs at once.","bugs":[333734],"version":"3.0a1","events":2}
+  ],
+  "events": [
+    {"commit":"a8ac5290ea5156ebfd59da198572e70e4ff0c7ff","flag":"browser.safebrowsing.dataProvider","source":"firefox-js","action":"added","after":[{"when":"defined(MOZ_SAFE_BROWSING)","value":"0","type":"int","kind":"pref"}]},
+    {"commit":"a8ac5290ea5156ebfd59da198572e70e4ff0c7ff","flag":"browser.safebrowsing.provider.0.faqURL","source":"firefox-js","action":"removed","before":[{"when":"defined(MOZ_SAFE_BROWSING)","value":"\"http://www.google.com/tools/service/npredir?r=ff_sb_faq#phishing\"","type":"string","kind":"pref"}]},
+    {"commit":"a8ac5290ea5156ebfd59da198572e70e4ff0c7ff","flag":"browser.safebrowsing.provider.0.genericReportURL","source":"firefox-js","action":"removed","before":[{"when":"defined(MOZ_SAFE_BROWSING)","value":"\"http://www.google.com/safebrowsing/report_general/?continue=http%3A%2F%2Fwww.google.com%2Ftools%2Ffirefox%2Fsafebrowsing%2Fsubmit_success.html\"","type":"string","kind":"pref"}]},
+    {"commit":"a8ac5290ea5156ebfd59da198572e70e4ff0c7ff","flag":"browser.safebrowsing.provider.0.homeURL","source":"firefox-js","action":"removed","before":[{"when":"defined(MOZ_SAFE_BROWSING)","value":"\"http://www.google.com/tools/service/npredir?r=ff_sb_home\"","type":"string","kind":"pref"}]},
+    {"commit":"a8ac5290ea5156ebfd59da198572e70e4ff0c7ff","flag":"browser.safebrowsing.provider.0.name","source":"firefox-js","action":"added","after":[{"when":"defined(MOZ_SAFE_BROWSING)","value":"\"Google\"","type":"string","kind":"pref"}]},
+    {"commit":"a8ac5290ea5156ebfd59da198572e70e4ff0c7ff","flag":"browser.safebrowsing.provider.0.reportGenericURL","source":"firefox-js","action":"added","after":[{"when":"defined(MOZ_SAFE_BROWSING)","value":"\"http://www.google.com/safebrowsing/report_general/?continue=http%3A%2F%2Fwww.google.com%2Ftools%2Ffirefox%2Fsafebrowsing%2Fsubmit_success.html\"","type":"string","kind":"pref"}]},
+    {"commit":"a8ac5290ea5156ebfd59da198572e70e4ff0c7ff","flag":"browser.safebrowsing.provider.0.testURL","source":"firefox-js","action":"removed","before":[{"when":"defined(MOZ_SAFE_BROWSING)","value":"\"http://www.google.com/tools/firefox/safebrowsing/phish-o-rama.html\"","type":"string","kind":"pref"}]},
+    {"commit":"75cafa7bd2a73180ad4fe8a8ce1a3d5c493bc8d4","flag":"browser.tabs.maxOpenBeforeWarn","source":"all-js","action":"added","after":[{"value":"15","type":"int","kind":"pref"}]},
+    {"commit":"75cafa7bd2a73180ad4fe8a8ce1a3d5c493bc8d4","flag":"browser.tabs.warnOnOpen","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

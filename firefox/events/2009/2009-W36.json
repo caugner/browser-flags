@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2009-W36",
+  "commits": [
+    {"sha":"3bf83e55ef9d845943beaa5a1ae74ef104cf307f","date":"2009-09-01T16:45:05Z","subject":"Bug 500328 - Implement History.pushState(), History.replaceState() methods. r=smaug, r=zpao, sr=sicking","bugs":[500328],"version":"3.7a1pre","events":4},
+    {"sha":"a1288e078a14a299294519e7190c0f0ce24fe5bb","date":"2009-09-01T16:45:05Z","subject":"Bug 500328 - Implement History.pushState(), History.replaceState() methods. r=smaug, r=zpao, sr=sicking","bugs":[500328],"version":"3.7a1pre","events":4},
+    {"sha":"dd76a67a13322ed9fc560ccd1f22fa02d34d3bcd","date":"2009-09-02T03:51:23Z","subject":"Bug 507694: Change JS GC frequency and high-watermark preferences for mobile, r=stuart","bugs":[507694],"events":1},
+    {"sha":"d5476947c5ffce2a928e43d0d838946f520183ed","date":"2009-09-02T08:42:53Z","subject":"Bug 501925 Change cookie policy to relax the mailnews-specific APP_TYPE_MAIL requirement. r=Neil,r=dwitte,sr=dmose","bugs":[501925],"version":"3.7a1pre","events":1},
+    {"sha":"9744c9c584b55ceff9aa9b462ace22037c2804cc","date":"2009-09-03T16:49:52Z","subject":"Bug 514426: Mouse cursor isn't visible in desktop builds of Fennec [r=mark.finkle]","bugs":[514426],"events":1},
+    {"sha":"e982b071354b9f1f3e953502aaf1f6d07a10c6c1","date":"2009-09-03T18:04:50Z","subject":"Bug 512843: add partially-complete custom about:fennec page, r=mfinkle","bugs":[512843],"events":2},
+    {"sha":"f2150ffdea9982f4dd500015603c020867c662ef","date":"2009-09-04T00:42:50Z","subject":"Bug 514569: Disable SNAV for Fennec 1.0, r=stuart","bugs":[514569],"events":1},
+    {"sha":"f2cec2c743528da4fe67c2e9d0c8e700863768d5","date":"2009-09-04T14:37:17Z","subject":"Bug 465673 - Open related tabs next to the current one. r=dao, ui-r=beltzner","bugs":[465673],"version":"3.7a1pre","events":1}
+  ],
+  "events": [
+    {"commit":"3bf83e55ef9d845943beaa5a1ae74ef104cf307f","flag":"browser.history.allowPopState","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"3bf83e55ef9d845943beaa5a1ae74ef104cf307f","flag":"browser.history.allowPushState","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"3bf83e55ef9d845943beaa5a1ae74ef104cf307f","flag":"browser.history.allowReplaceState","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"3bf83e55ef9d845943beaa5a1ae74ef104cf307f","flag":"browser.history.maxStateObjectSize","source":"all-js","action":"added","after":[{"value":"655360","type":"int","kind":"pref"}]},
+    {"commit":"a1288e078a14a299294519e7190c0f0ce24fe5bb","flag":"browser.history.allowPopState","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"a1288e078a14a299294519e7190c0f0ce24fe5bb","flag":"browser.history.allowPushState","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"a1288e078a14a299294519e7190c0f0ce24fe5bb","flag":"browser.history.allowReplaceState","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"a1288e078a14a299294519e7190c0f0ce24fe5bb","flag":"browser.history.maxStateObjectSize","source":"all-js","action":"added","after":[{"value":"655360","type":"int","kind":"pref"}]},
+    {"commit":"dd76a67a13322ed9fc560ccd1f22fa02d34d3bcd","flag":"javascript.options.mem.gc_frequency","source":"xul-mobile-js","action":"added","after":[{"value":"300","type":"int","kind":"pref"}]},
+    {"commit":"d5476947c5ffce2a928e43d0d838946f520183ed","flag":"network.cookie.disableCookieForMailNews","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"9744c9c584b55ceff9aa9b462ace22037c2804cc","flag":"browser.ui.cursor","source":"xul-mobile-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"when":"!(MOZ_PLATFORM_HILDON) && !defined(WINCE)","value":"true","type":"bool","kind":"pref"},{"when":"!(MOZ_PLATFORM_HILDON) && defined(WINCE)","value":"false","type":"bool","kind":"pref"},{"when":"MOZ_PLATFORM_HILDON","value":"false","type":"bool","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"e982b071354b9f1f3e953502aaf1f6d07a10c6c1","flag":"app.releaseNotesURL","source":"xul-mobile-js","action":"added","after":[{"value":"\"http://www.mozilla.com/%LOCALE%/%APP%/%VERSION%/releasenotes/\"","type":"string","kind":"pref"}]},
+    {"commit":"e982b071354b9f1f3e953502aaf1f6d07a10c6c1","flag":"app.support.baseURL","source":"xul-mobile-js","action":"added","after":[{"value":"\"http://support.mozilla.com/1/%APP%/%VERSION%/%OS%/%LOCALE%/\"","type":"string","kind":"pref"}]},
+    {"commit":"f2150ffdea9982f4dd500015603c020867c662ef","flag":"snav.enabled","source":"xul-mobile-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"f2cec2c743528da4fe67c2e9d0c8e700863768d5","flag":"browser.tabs.insertRelatedAfterCurrent","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

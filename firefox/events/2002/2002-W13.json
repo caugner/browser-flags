@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2002-W13",
+  "commits": [
+    {"sha":"eec5e7e19895e2bac7c1e1eaf8d8e5c335af6ead","date":"2002-03-26T06:30:33Z","subject":"Making it so that we handle known image decoder mime types internally by default unless pref(\"plugin.override_internal_types\", true); fixing bug 131230 r=av,biesi sr=beard a=asa","bugs":[131230],"events":1},
+    {"sha":"c8ec0b4eaf31c3b56a06157c56717c427189ef49","date":"2002-03-26T11:43:40Z","subject":"Generically enables the browser to cache the curent presentation (frames,","bugs":[],"events":1},
+    {"sha":"043bafc21b84d44f213cf0ad9cd07aff9dcc635a","date":"2002-03-26T20:19:18Z","subject":"bug 129101, turn on p3p by default, r/sr=alecf/darin, a=asa","bugs":[129101],"events":1},
+    {"sha":"ef35862b59d149ad0d66b23229378c020a2dafe9","date":"2002-03-31T06:59:22Z","subject":"bug 133777, new default settings for p3p, r=sgehani, sr=jag, a=asa","bugs":[133777],"events":1},
+    {"sha":"93b644ce952949837324b68dca859847d7866493","date":"2002-03-31T07:33:57Z","subject":"44070: match browser and OS locale. r=alecf,sr=hyatt,a=asa. Match browser","bugs":[],"events":1},
+    {"sha":"1627a43ca51d641cd8f92b13e77846d9cbed2f64","date":"2002-03-31T09:17:18Z","subject":"Backing out tao's bug 44070 to see if it is the mega pageload regression culprit.","bugs":[44070],"backout":true,"events":1}
+  ],
+  "events": [
+    {"commit":"eec5e7e19895e2bac7c1e1eaf8d8e5c335af6ead","flag":"plugin.override_internal_types","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"c8ec0b4eaf31c3b56a06157c56717c427189ef49","flag":"print.always_cache_old_pres","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"043bafc21b84d44f213cf0ad9cd07aff9dcc635a","flag":"network.cookie.cookieBehavior","source":"all-js","action":"changed","before":[{"value":"0","type":"int","kind":"pref"}],"after":[{"value":"3","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"ef35862b59d149ad0d66b23229378c020a2dafe9","flag":"network.cookie.p3p","source":"all-js","action":"changed","before":[{"value":"\"drdraaaa\"","type":"string","kind":"pref"}],"after":[{"value":"\"ffffaaaa\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"93b644ce952949837324b68dca859847d7866493","flag":"intl.locale.matchOS","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"1627a43ca51d641cd8f92b13e77846d9cbed2f64","flag":"intl.locale.matchOS","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

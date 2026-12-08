@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2003-W38",
+  "commits": [
+    {"sha":"7d8dce195c8cf24f6e1301011c19b9a9eeabaa93","date":"2003-09-19T00:46:28Z","subject":"Update trunk Firebird version numbers","bugs":[],"events":1},
+    {"sha":"649b0c51815e67e219dbb751d51529db3df71fba","date":"2003-09-21T17:13:12Z","subject":"Update version number from 1.5b to 1.6a.  b=219695","bugs":[219695],"events":2}
+  ],
+  "events": [
+    {"commit":"7d8dce195c8cf24f6e1301011c19b9a9eeabaa93","flag":"general.useragent.vendorSub","source":"firefox-js","action":"changed","before":[{"value":"\"0.6.1+\"","type":"string","kind":"pref"}],"after":[{"value":"\"0.7+\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"649b0c51815e67e219dbb751d51529db3df71fba","flag":"general.useragent.misc","source":"all-js","action":"changed","before":[{"value":"\"rv:1.5b\"","type":"string","kind":"pref"}],"after":[{"value":"\"rv:1.6a\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"649b0c51815e67e219dbb751d51529db3df71fba","flag":"general.useragent.misc","source":"firefox-js","action":"changed","before":[{"value":"\"rv:1.5b\"","type":"string","kind":"pref"}],"after":[{"value":"\"rv:1.6a\"","type":"string","kind":"pref"}],"changes":["value"]}
+  ]
+}

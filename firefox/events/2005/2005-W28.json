@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2005-W28",
+  "commits": [
+    {"sha":"83496d4633b67963e83d4e5ef755914f41aae637","date":"2005-07-13T18:06:01Z","subject":"Bug 300084 Remove advanced.always_load_images pref","bugs":[300084],"version":"1.0+","events":1}
+  ],
+  "events": [
+    {"commit":"83496d4633b67963e83d4e5ef755914f41aae637","flag":"advanced.always_load_images","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

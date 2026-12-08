@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2006-W03",
+  "commits": [
+    {"sha":"84d14e451eb1ba6811f72a6775d2285e85db7aad","date":"2006-01-17T21:41:04Z","subject":"Bug 323715: removed unused \"Smart Browsing\" prefs, r=mconnor","bugs":[323715],"version":"1.6a1","events":5},
+    {"sha":"63001916b0bc203f9929b0ad0425bd0723f78e8b","date":"2006-01-20T20:06:33Z","subject":"Fix regression of default DPI preference.  b=233082  r+sr=roc","bugs":[233082],"version":"1.6a1","events":1},
+    {"sha":"bec17f26cb95595a351bab5c649eb7ac31c3fa9a","date":"2006-01-20T20:08:02Z","subject":"Make DPI preference behave the same on OS/2 as on Unixes.  r=mkaply  sr=roc  b=323964","bugs":[323964],"version":"1.6a1","events":1},
+    {"sha":"bcfa1759e66ac4a17ed8d817065d5fb075491f23","date":"2006-01-20T23:04:26Z","subject":"308396 - UE improvements for tabbed browsing in response to usability studies conducted. In particular, add close buttons to tabs, improve the reselection behavior of new tabs opened especially in single window mode, simplify the preferences available for tabs, and improve the visual appearance of k","bugs":[],"version":"1.6a1","events":3}
+  ],
+  "events": [
+    {"commit":"84d14e451eb1ba6811f72a6775d2285e85db7aad","flag":"browser.goBrowsing.enabled","source":"firefox-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"84d14e451eb1ba6811f72a6775d2285e85db7aad","flag":"browser.related.autoload","source":"firefox-js","action":"removed","before":[{"value":"1","type":"int","kind":"pref"}]},
+    {"commit":"84d14e451eb1ba6811f72a6775d2285e85db7aad","flag":"browser.related.disabledForDomains","source":"firefox-js","action":"removed","before":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"84d14e451eb1ba6811f72a6775d2285e85db7aad","flag":"browser.related.enabled","source":"firefox-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"84d14e451eb1ba6811f72a6775d2285e85db7aad","flag":"browser.related.provider","source":"firefox-js","action":"removed","before":[{"value":"\"http://www-rl.netscape.com/wtgn?\"","type":"string","kind":"pref"}]},
+    {"commit":"63001916b0bc203f9929b0ad0425bd0723f78e8b","flag":"browser.display.screen_resolution","source":"all-js","action":"changed","before":[{"when":"!defined(XP_MACOSX) && defined(XP_UNIX)","value":"0","type":"int","kind":"pref"},{"when":"XP_OS2","value":"0","type":"int","kind":"pref"}],"after":[{"when":"!defined(XP_MACOSX) && defined(XP_UNIX)","value":"-1","type":"int","kind":"pref"},{"when":"XP_OS2","value":"0","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"bec17f26cb95595a351bab5c649eb7ac31c3fa9a","flag":"browser.display.screen_resolution","source":"all-js","action":"changed","before":[{"when":"!defined(XP_MACOSX) && defined(XP_UNIX)","value":"-1","type":"int","kind":"pref"},{"when":"XP_OS2","value":"0","type":"int","kind":"pref"}],"after":[{"when":"!defined(XP_MACOSX) && defined(XP_UNIX)","value":"-1","type":"int","kind":"pref"},{"when":"XP_OS2","value":"-1","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"bcfa1759e66ac4a17ed8d817065d5fb075491f23","flag":"browser.tabs.disableBackgroundClose","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"bcfa1759e66ac4a17ed8d817065d5fb075491f23","flag":"browser.tabs.selectOwnerOnClose","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"bcfa1759e66ac4a17ed8d817065d5fb075491f23","flag":"browser.tabs.tabClipWidth","source":"firefox-js","action":"added","after":[{"value":"140","type":"int","kind":"pref"}]}
+  ]
+}

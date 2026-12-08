@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2003-W06",
+  "commits": [
+    {"sha":"11dba2a630487103a48d9848ebf4bed07d19d660","date":"2003-02-03T18:05:34Z","subject":"turn on automatic image resizing","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"11dba2a630487103a48d9848ebf4bed07d19d660","flag":"browser.enable_automatic_image_resizing","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

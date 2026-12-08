@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2011-W43",
+  "commits": [
+    {"sha":"5637c0fcb843af706e81ce523fba1d6e23492616","date":"2011-10-26T09:02:08Z","subject":"Bug 583041 - Style Editor integration, part 1/2; r=rcampbell,dao,l10n","bugs":[583041],"version":"10.0a1","events":1},
+    {"sha":"587cf95cc4744470986aa0e8963e9d3608d48e10","date":"2011-10-26T09:02:08Z","subject":"Bug 583041 - Style Editor integration; part 3; r=rcampbell,dao,l10n","bugs":[583041],"version":"11.0a1","events":1},
+    {"sha":"7179c177e87fc7021b572709c50141d13f48db7c","date":"2011-10-27T04:29:46Z","subject":"Bug 695446 - Password manager/Form Fill [r=mbrubeck]","bugs":[695446],"version":"10.0a1","events":1},
+    {"sha":"f5649dbaed842983f62f6c00a72494d21c133a4a","date":"2011-10-28T08:28:05Z","subject":"Bug 684625 - Display a warning when full-screen entered, or on restricted keypress. r=dao","bugs":[684625],"version":"10.0a1","events":1},
+    {"sha":"debac8c9cfa16b753ac4c75ddc72c2bb3b7d7cdb","date":"2011-10-29T10:51:52Z","subject":"Bug 697833 - Stop honoring html5.parser.enable. r=Olli.Pettay.","bugs":[697833],"version":"10.0a1","events":1}
+  ],
+  "events": [
+    {"commit":"5637c0fcb843af706e81ce523fba1d6e23492616","flag":"devtools.styleeditor.enabled","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"587cf95cc4744470986aa0e8963e9d3608d48e10","flag":"devtools.styleeditor.enabled","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"7179c177e87fc7021b572709c50141d13f48db7c","flag":"signon.debug","source":"xul-mobile-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"f5649dbaed842983f62f6c00a72494d21c133a4a","flag":"full-screen-api.warning.enabled","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"debac8c9cfa16b753ac4c75ddc72c2bb3b7d7cdb","flag":"html5.parser.enable","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

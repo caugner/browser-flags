@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2012-W02",
+  "commits": [
+    {"sha":"d067b57c69e73fcdaa3fae81f39b6e08498a7be8","date":"2012-01-09T15:38:49Z","subject":"Bug 689605 - GCLI should be ready to be shipped, preffed on; r=msucan","bugs":[689605],"version":"12.0a1","events":1},
+    {"sha":"802c12a85bffb9e5ef14c9db8ab4eb20524d920d","date":"2012-01-09T19:57:55Z","subject":"Bug 715773 - B2G SMS: Package dom_sms.xpt and set temporary permission prefs. r=cjones","bugs":[715773],"version":"12.0a1","events":2},
+    {"sha":"5b7aae804873dd06013c1f431e9e8378d64f7cbf","date":"2012-01-09T22:28:47Z","subject":"Bug 674726 - WebTelephony. r=philikon+mounir, sr=sicking. Not part of the default build.","bugs":[674726],"version":"12.0a1","events":1},
+    {"sha":"c0ded834c03b2e8a34a3c8a9a2141bddaf19f992","date":"2012-01-10T22:42:24Z","subject":"Bug 707207: Add the hotfix certificate's fingerprint. r=Unfocused","bugs":[707207],"version":"12.0a1","events":1},
+    {"sha":"0ec1811fc51700f93263cdff106e524c2c016d38","date":"2012-01-11T04:09:16Z","subject":"Bug 717141 - B2G telephony: point pref to correct default dialer app URL. r=me DONTBUILD because NPOTB","bugs":[717141],"version":"12.0a1","events":1},
+    {"sha":"f6dbbe989d16c937c1142242a60058087cd67f2d","date":"2012-01-11T16:11:32Z","subject":"Bug 717092 - Rename pref 'low_physical_mem_threshold_mb' to 'low_physical_memory_threshold_mb', for consistency with the other low-memory prefs. r=njn","bugs":[717092],"version":"12.0a1","events":2},
+    {"sha":"0363594c8dc12844847c83fb65cebc56f5e734e4","date":"2012-01-11T19:16:42Z","subject":"Bug 714083 - Update app.support.baseURL to point to support.mozilla.org [r=gavin]","bugs":[714083],"version":"12.0a1","events":1},
+    {"sha":"60ec3df3cb4b3319c4016028aefce4540236598f","date":"2012-01-12T08:36:46Z","subject":"Bug 710563: Temporarily set layout.frame_rate.precise only for b2g, while bug 710563 is waiting to land. r=mwu","bugs":[710563],"version":"12.0a1","events":1},
+    {"sha":"c94b9ba3aace92381b8cc6a09a4f320f2df2b918","date":"2012-01-12T16:26:39Z","subject":"Bug 687698 - Integrate Style Editor's automatic transitions; r=rcampbell,dao","bugs":[687698],"version":"12.0a1","events":1},
+    {"sha":"ecdf5a14fc4be4e96112bc9533296cef240a6c9a","date":"2012-01-13T12:42:18Z","subject":"Bug 704583 - Add testing mode to FocusManager, p=enn,smaug r=smaug,enn","bugs":[704583],"version":"12.0a1","events":1},
+    {"sha":"539257501d2675e4103094354e6712efcf045f56","date":"2012-01-13T13:27:12Z","subject":"Bug 712868 - tilt does not honour webgl.force-enabled preference. r=bjacob,msucan","bugs":[712868],"version":"12.0a1","events":1},
+    {"sha":"21d6279b9b7300eed42428f21c29b15c6e6aed5e","date":"2012-01-14T00:26:34Z","subject":"Bug 198964 - Enable smooth scrolling by default. r=gavin","bugs":[198964],"version":"12.0a1","events":1},
+    {"sha":"ef5733434ba26ecf56e64603f59721656852facc","date":"2012-01-15T20:15:00Z","subject":"Bug 715198 - browser is loading compressed data directly to the page, r=Josh Aas","bugs":[715198],"version":"12.0a1","events":3}
+  ],
+  "events": [
+    {"commit":"d067b57c69e73fcdaa3fae81f39b6e08498a7be8","flag":"devtools.gcli.enable","source":"firefox-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"802c12a85bffb9e5ef14c9db8ab4eb20524d920d","flag":"dom.sms.enabled","source":"b2g-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"802c12a85bffb9e5ef14c9db8ab4eb20524d920d","flag":"dom.sms.whitelist","source":"b2g-js","action":"added","after":[{"value":"\"file://,http://localhost:6666\"","type":"string","kind":"pref"}]},
+    {"commit":"5b7aae804873dd06013c1f431e9e8378d64f7cbf","flag":"dom.telephony.app.phone.url","source":"b2g-js","action":"added","after":[{"value":"\"http://localhost:7777/dialer/dialer.html\"","type":"string","kind":"pref"}]},
+    {"commit":"c0ded834c03b2e8a34a3c8a9a2141bddaf19f992","flag":"extensions.hotfix.certs.1.sha1Fingerprint","source":"firefox-js","action":"changed","before":[{"value":"\"foo\"","type":"string","kind":"pref"}],"after":[{"value":"\"F1:DB:F9:6A:7B:B8:04:FA:48:3C:16:95:C7:2F:17:C6:5B:C2:9F:45\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"0ec1811fc51700f93263cdff106e524c2c016d38","flag":"dom.telephony.app.phone.url","source":"b2g-js","action":"changed","before":[{"value":"\"http://localhost:7777/dialer/dialer.html\"","type":"string","kind":"pref"}],"after":[{"value":"\"http://localhost:6666/apps/dialer/dialer.html\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"f6dbbe989d16c937c1142242a60058087cd67f2d","flag":"memory.low_physical_mem_threshold_mb","source":"all-js","action":"removed","before":[{"when":"defined(XP_WIN)","value":"0","type":"int","kind":"pref"}]},
+    {"commit":"f6dbbe989d16c937c1142242a60058087cd67f2d","flag":"memory.low_physical_memory_threshold_mb","source":"all-js","action":"added","after":[{"when":"defined(XP_WIN)","value":"0","type":"int","kind":"pref"}]},
+    {"commit":"0363594c8dc12844847c83fb65cebc56f5e734e4","flag":"app.support.baseURL","source":"firefox-js","action":"changed","before":[{"value":"\"http://support.mozilla.com/1/firefox/%VERSION%/%OS%/%LOCALE%/\"","type":"string","kind":"pref"}],"after":[{"value":"\"http://support.mozilla.org/1/firefox/%VERSION%/%OS%/%LOCALE%/\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"60ec3df3cb4b3319c4016028aefce4540236598f","flag":"layout.frame_rate.precise","source":"b2g-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"c94b9ba3aace92381b8cc6a09a4f320f2df2b918","flag":"devtools.styleeditor.transitions","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"ecdf5a14fc4be4e96112bc9533296cef240a6c9a","flag":"focusmanager.testmode","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"539257501d2675e4103094354e6712efcf045f56","flag":"devtools.tilt.force-enabled","source":"firefox-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"21d6279b9b7300eed42428f21c29b15c6e6aed5e","flag":"general.smoothScroll","source":"firefox-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"ef5733434ba26ecf56e64603f59721656852facc","flag":"browser.cache.compression_level","source":"all-js","action":"changed","before":[{"value":"5","type":"int","kind":"pref"}],"after":[{"value":"0","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"ef5733434ba26ecf56e64603f59721656852facc","flag":"browser.cache.compression_level","source":"android-mobile-js","action":"added","after":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"ef5733434ba26ecf56e64603f59721656852facc","flag":"browser.cache.compression_level","source":"xul-mobile-js","action":"changed","before":[{"value":"1","type":"int","kind":"pref"}],"after":[{"value":"0","type":"int","kind":"pref"}],"changes":["value"]}
+  ]
+}

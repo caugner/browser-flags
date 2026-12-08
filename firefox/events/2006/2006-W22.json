@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2006-W22",
+  "commits": [
+    {"sha":"62d10c29d210872a93ba93af65ef686eee03bdfe","date":"2006-06-02T04:28:48Z","subject":"fixes bug 326155 \"Adds support for restricting pings to same origin and limiting pings to no more than one per anchor\" r=biesi sr=bzbarsky","bugs":[326155],"version":"3.0a1","events":2}
+  ],
+  "events": [
+    {"commit":"62d10c29d210872a93ba93af65ef686eee03bdfe","flag":"browser.send_pings.max_per_link","source":"all-js","action":"added","after":[{"value":"1","type":"int","kind":"pref"}]},
+    {"commit":"62d10c29d210872a93ba93af65ef686eee03bdfe","flag":"browser.send_pings.require_same_host","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

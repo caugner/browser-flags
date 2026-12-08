@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2000-W05",
+  "commits": [
+    {"sha":"819f46b7cb37b2bee644fa8aa039976573fe171d","date":"2000-02-02T04:09:05Z","subject":"Adding 2 i18n prefs. r=ftang. bug #24027","bugs":[24027],"events":2},
+    {"sha":"e3395ade8ef21d13b1082c1fc0093812ec770972","date":"2000-02-03T11:21:15Z","subject":"Fix for bug 23339. Adding the domain name pref to grab cookies value. r=gayatrib","bugs":[23339],"events":1},
+    {"sha":"345abbce8f9d2940474b902c3a7172369ec6824d","date":"2000-02-04T01:28:55Z","subject":"Temporary splitting the charset menu, until scrollable menus become available. Bug #24029, r=ftang.","bugs":[24029],"events":1},
+    {"sha":"0ccca8df90bb1faaa552a569553c25f1cb2fec43","date":"2000-02-06T22:37:01Z","subject":"provide default pref for modal about window showing. r=bryner","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"819f46b7cb37b2bee644fa8aa039976573fe171d","flag":"intl.charset_menu.cache","source":"all-js","action":"added","after":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"819f46b7cb37b2bee644fa8aa039976573fe171d","flag":"intl.charset_menu.static","source":"all-js","action":"added","after":[{"value":"\"iso-8859-1, iso-2022-jp, shift_jis, euc-jp,big5, x-euc-tw, gb2312, euc-kr, utf-7, utf-8\"","type":"string","kind":"pref"}]},
+    {"commit":"e3395ade8ef21d13b1082c1fc0093812ec770972","flag":"browser.registration.domain","source":"all-js","action":"added","after":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"345abbce8f9d2940474b902c3a7172369ec6824d","flag":"intl.charset_menu.static","source":"all-js","action":"changed","before":[{"value":"\"iso-8859-1, iso-2022-jp, shift_jis, euc-jp,big5, x-euc-tw, gb2312, euc-kr, utf-7, utf-8\"","type":"string","kind":"pref"}],"after":[{"value":"\"iso-8859-1, iso-2022-jp, shift_jis, euc-jp\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"0ccca8df90bb1faaa552a569553c25f1cb2fec43","flag":"browser.show_about_as_stupid_modal_window","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

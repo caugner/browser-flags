@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2004-W21",
+  "commits": [
+    {"sha":"378cb9a1906bd6f73182f14eb501f11c934734a4","date":"2004-05-20T05:47:29Z","subject":"bug 243699 block disk: and help: protocols r=bz,sr=bryner,a=brendan","bugs":[243699],"version":"0.8.0+","events":2},
+    {"sha":"e69a0b6a84ffbbc4ee7ffaef981083c641e9aee3","date":"2004-05-20T22:56:54Z","subject":"removing unused preference","bugs":[],"version":"0.8.0+","events":1},
+    {"sha":"e54fe1149a188eb6be56375d5c49ce4b17088ea8","date":"2004-05-23T09:15:23Z","subject":"Fix flipping of Arabic text when pasted to clipboard. Bug 197375, r+sr=bzbarsky","bugs":[197375],"version":"0.8.0+","events":1}
+  ],
+  "events": [
+    {"commit":"378cb9a1906bd6f73182f14eb501f11c934734a4","flag":"network.protocol-handler.external.disk","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"378cb9a1906bd6f73182f14eb501f11c934734a4","flag":"network.protocol-handler.external.help","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"e69a0b6a84ffbbc4ee7ffaef981083c641e9aee3","flag":"applications.tmp_dir","source":"all-js","action":"removed","before":[{"when":"!defined(XP_MACOSX) && defined(XP_UNIX)","value":"\"/tmp\"","type":"string","kind":"pref"}]},
+    {"commit":"e54fe1149a188eb6be56375d5c49ce4b17088ea8","flag":"bidi.clipboardtextmode","source":"all-js","action":"removed","before":[{"value":"3","type":"int","kind":"pref"}]}
+  ]
+}

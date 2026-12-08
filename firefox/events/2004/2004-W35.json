@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2004-W35",
+  "commits": [
+    {"sha":"fdc9ca1e9d02e3b1dc565b05fcd9bf103ad8ca95","date":"2004-08-24T21:18:15Z","subject":"fixes bug 231529 \"Optionally enable unprompted NTLM authentication\" r=cneberg sr=bryner","bugs":[231529],"version":"0.9.1+","events":2},
+    {"sha":"7f6319a14ba5cee5921b6cb60c87ce859f24ed93","date":"2004-08-29T08:17:38Z","subject":"255394 - default search query parameter generation, r+sr=[email]","bugs":[],"version":"0.9.1+","events":4}
+  ],
+  "events": [
+    {"commit":"fdc9ca1e9d02e3b1dc565b05fcd9bf103ad8ca95","flag":"network.automatic-ntlm-auth.allow-proxies","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"fdc9ca1e9d02e3b1dc565b05fcd9bf103ad8ca95","flag":"network.automatic-ntlm-auth.trusted-uris","source":"all-js","action":"added","after":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"7f6319a14ba5cee5921b6cb60c87ce859f24ed93","flag":"browser.search.param.Google.1.custom","source":"firefox-js","action":"added","after":[{"value":"\"chrome://browser/content/searchconfig.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"7f6319a14ba5cee5921b6cb60c87ce859f24ed93","flag":"browser.search.param.Google.1.default","source":"firefox-js","action":"added","after":[{"value":"\"chrome://browser/content/searchconfig.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"7f6319a14ba5cee5921b6cb60c87ce859f24ed93","flag":"browser.search.param.Google.1.name","source":"firefox-js","action":"added","after":[{"value":"\"chrome://browser/content/searchconfig.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"7f6319a14ba5cee5921b6cb60c87ce859f24ed93","flag":"keyword.URL","source":"firefox-js","action":"changed","before":[{"value":"\"http://www.google.com/search?btnI=I%27m+Feeling+Lucky&ie=UTF-8&oe=UTF-8&sourceid=mozilla-search&q=\"","type":"string","kind":"pref"}],"after":[{"value":"\"http://www.google.com/search?btnI=I%27m+Feeling+Lucky&ie=UTF-8&oe=UTF-8&q=\"","type":"string","kind":"pref"}],"changes":["value"]}
+  ]
+}

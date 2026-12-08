@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2002-W15",
+  "commits": [
+    {"sha":"f4abde3d5c90c2d875ce7487f51aa5a0fb16b586","date":"2002-04-08T13:46:10Z","subject":"Bug 24651. Add a navigator button to clear the location bar.  Patch by [email], r=timeless,bzbarsky sr=alecf a=asa.","bugs":[24651],"events":1},
+    {"sha":"5014aa9c8cdc4d2f0c81ae2619beba7326de1d8d","date":"2002-04-09T00:45:39Z","subject":"Backing out patch for bug 24651 until we can make initial button state honor preferences. a=tor","bugs":[24651],"backout":true,"events":1},
+    {"sha":"0a4f1fd67a4ee6681af0a677ba4f3b2f88398413","date":"2002-04-09T01:22:11Z","subject":"Remove hack for the Java plugin on Linux that is no longer needed now that bug 99026 is fixed.  b=89488  r=mstoltz  sr=darin  a=asa","bugs":[99026,89488],"events":2},
+    {"sha":"295a947f148d31f9e8f9ab4c1afd3dbbe849e29b","date":"2002-04-10T14:45:05Z","subject":"bug 136382 r=[email] sr=tor","bugs":[136382],"events":1},
+    {"sha":"b614f298e327098d39d0f8873fd2e963d6928480","date":"2002-04-10T21:40:53Z","subject":"22994 r=morse sr=dveditz sspitzer Add support for blocking cookies in mailnews by default. Used an overlay","bugs":[],"events":1},
+    {"sha":"8a305cf859fcb7527d93f7a2e04e3b061f155834","date":"2002-04-11T00:00:40Z","subject":"#76097 Need to include external leading for CJK normal Line-height","bugs":[],"events":1},
+    {"sha":"84422b10ffa223895faae8a7a7321dc21114f9b4","date":"2002-04-12T02:15:43Z","subject":"Fix for 136985, add api for finding out if a global window is running a timeout or still loading, r=jst, sr=blake","bugs":[],"events":1},
+    {"sha":"89cfea1f501e5c5914107829a044682a48bbd30c","date":"2002-04-12T10:11:00Z","subject":"Bug 117707.  Disabling most of the prefs in Edit>Prefs>Advanced>Scripts/Windows was causing real JS scripts to break because it used CAPS.  Move the checks for these features into C++, with new prefs.  Patch by [email] (initial work) and [email].  r=fabian sr=jst a=asa.","bugs":[117707],"events":6}
+  ],
+  "events": [
+    {"commit":"f4abde3d5c90c2d875ce7487f51aa5a0fb16b586","flag":"browser.toolbars.showbutton.clear","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"5014aa9c8cdc4d2f0c81ae2619beba7326de1d8d","flag":"browser.toolbars.showbutton.clear","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"0a4f1fd67a4ee6681af0a677ba4f3b2f88398413","flag":"capability.principal.codebase.foo.granted","source":"all-js","action":"removed","before":[{"value":"\"UniversalFoo\"","type":"string","kind":"pref"}]},
+    {"commit":"0a4f1fd67a4ee6681af0a677ba4f3b2f88398413","flag":"capability.principal.codebase.foo.id","source":"all-js","action":"removed","before":[{"value":"\"http://www.netscape.com\"","type":"string","kind":"pref"}]},
+    {"commit":"295a947f148d31f9e8f9ab4c1afd3dbbe849e29b","flag":"browser.display.show_image_placeholders","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"b614f298e327098d39d0f8873fd2e963d6928480","flag":"network.cookie.disableCookieForMailNews","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"8a305cf859fcb7527d93f7a2e04e3b061f155834","flag":"browser.display.normal_lineheight_calc_control","source":"all-js","action":"added","after":[{"value":"2","type":"int","kind":"pref"}]},
+    {"commit":"84422b10ffa223895faae8a7a7321dc21114f9b4","flag":"browser.popups.showPopupBlocker","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"89cfea1f501e5c5914107829a044682a48bbd30c","flag":"dom.disable_cookie_get","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"89cfea1f501e5c5914107829a044682a48bbd30c","flag":"dom.disable_cookie_set","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"89cfea1f501e5c5914107829a044682a48bbd30c","flag":"dom.disable_image_src_set","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"89cfea1f501e5c5914107829a044682a48bbd30c","flag":"dom.disable_window_flip","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"89cfea1f501e5c5914107829a044682a48bbd30c","flag":"dom.disable_window_move_resize","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"89cfea1f501e5c5914107829a044682a48bbd30c","flag":"dom.disable_window_status_change","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

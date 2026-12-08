@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2006-W15",
+  "commits": [
+    {"sha":"7494cddc73397555d88ab8c8826747842ba87226","date":"2006-04-12T00:49:46Z","subject":"Add a pref to force the XUL filepicker.  Bug 333653, r+sr=roc","bugs":[333653],"version":"3.0a1","events":1},
+    {"sha":"c3a584d24eacd090ad6c0409493111ce8f2d8386","date":"2006-04-13T06:23:53Z","subject":"Bug 301758 - disable click-and-hold contextual menus access by default, leaving it on in Seamonkey. r=mconnor. sr=neil.","bugs":[301758],"version":"3.0a1","events":1},
+    {"sha":"120fec03f0e361a589396581a009e8670cebda01","date":"2006-04-13T07:11:35Z","subject":"Bug 325541 - change backspace behavior in the content area on linux to do PgUp/PgDown. r=mconnor.","bugs":[325541],"version":"3.0a1","events":1},
+    {"sha":"bc7c7b6968eaec693cc15f3bf8ffd7dee2d65dfe","date":"2006-04-13T14:44:38Z","subject":"Bug 261929 Consider sending urls in UTF-8 by default (images/links with non-ASCII chacters not displayed). patch by Masatoshi Kimura (emk) <[email]> r=cbiesinger, sr=darin","bugs":[261929],"version":"3.0a1","events":2}
+  ],
+  "events": [
+    {"commit":"7494cddc73397555d88ab8c8826747842ba87226","flag":"ui.allow_platform_file_picker","source":"all-js","action":"added","after":[{"when":"!defined(XP_MACOSX) && defined(XP_UNIX)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"c3a584d24eacd090ad6c0409493111ce8f2d8386","flag":"ui.click_hold_context_menus","source":"all-js","action":"changed","before":[{"when":"defined(XP_MACOSX)","value":"true","type":"bool","kind":"pref"}],"after":[{"when":"defined(XP_MACOSX)","value":"false","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"120fec03f0e361a589396581a009e8670cebda01","flag":"browser.backspace_action","source":"firefox-js","action":"changed","before":[{"value":"0","type":"int","kind":"pref"}],"after":[{"when":"!defined(UNIX_BUT_NOT_MAC)","value":"0","type":"int","kind":"pref"},{"when":"defined(UNIX_BUT_NOT_MAC)","value":"1","type":"int","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"bc7c7b6968eaec693cc15f3bf8ffd7dee2d65dfe","flag":"network.standard-url.encode-query-utf8","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"bc7c7b6968eaec693cc15f3bf8ffd7dee2d65dfe","flag":"network.standard-url.encode-utf8","source":"all-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]}
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2004-W48",
+  "commits": [
+    {"sha":"182cf625bf05760df6cc8b9c654ba4fb0631ed01","date":"2004-11-23T07:05:27Z","subject":"fixes bug 266485 \"Enable SPNEGO proxy authentication\" r=cneberg sr=bryner","bugs":[266485],"version":"0.9.1+","events":1}
+  ],
+  "events": [
+    {"commit":"182cf625bf05760df6cc8b9c654ba4fb0631ed01","flag":"network.negotiate-auth.allow-proxies","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

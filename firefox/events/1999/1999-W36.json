@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "1999-W36",
+  "commits": [
+    {"sha":"894f3ac10dc04f7ad7d73316d437b80e3f4fc095","date":"1999-09-07T18:28:50Z","subject":"fetch wallet files from netcenter","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"894f3ac10dc04f7ad7d73316d437b80e3f4fc095","flag":"wallet.Server","source":"all-js","action":"changed","before":[{"value":"\"\"","type":"string","kind":"pref"}],"after":[{"value":"\"http://people.netscape.com/morse/wallet/\"","type":"string","kind":"pref"}],"changes":["value"]}
+  ]
+}

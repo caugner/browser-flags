@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2009-W01",
+  "commits": [
+    {"sha":"abb190364098e7920640154fb9f99ba4fd3958e8","date":"2009-01-02T00:00:49Z","subject":"Bug 469158 - Remove the 'privacy.sanitize.promptOnSanitize' preference; r=gavin ui-r=beltzner","bugs":[469158],"version":"3.2a1pre","events":1}
+  ],
+  "events": [
+    {"commit":"abb190364098e7920640154fb9f99ba4fd3958e8","flag":"privacy.sanitize.promptOnSanitize","source":"firefox-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

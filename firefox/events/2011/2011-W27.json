@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2011-W27",
+  "commits": [
+    {"sha":"3b8b5ceca3db0dede86eb022fec62c775f43a8f8","date":"2011-07-06T02:16:18Z","subject":"Bug 552707 While we're expanding selection by dragging, the selection root element should capture mouse events and all scrollable elements should be scrollable r=roc+smaug, ui=faaborg","bugs":[552707],"version":"8.0a1","events":2},
+    {"sha":"a7edf2143d1940675b2ae82efb831abdeac7a678","date":"2011-07-07T16:57:22Z","subject":"Bug 655567: Fix URL suggested to users for manual updates on aurora channel. r=dolske","bugs":[655567],"version":"8.0a1","events":1},
+    {"sha":"1216acf39470f19322c47f49ed737e6a20129f44","date":"2011-07-07T18:27:07Z","subject":"Bug 669346 - Don't force two GCs on memory pressure on Android. r=mfinkle,bz","bugs":[669346],"version":"8.0a1","events":2},
+    {"sha":"b1eaa19059a418a414d137726b1dbc2cfe17f338","date":"2011-07-10T16:31:41Z","subject":"bug 662692 - Do not allow mixed-content WebSockets r=smaug","bugs":[662692],"version":"8.0a1","events":1}
+  ],
+  "events": [
+    {"commit":"3b8b5ceca3db0dede86eb022fec62c775f43a8f8","flag":"layout.selection.drag.autoscroll.inner_frame.amount","source":"all-js","action":"added","after":[{"value":"8","type":"int","kind":"pref"}]},
+    {"commit":"3b8b5ceca3db0dede86eb022fec62c775f43a8f8","flag":"layout.selection.drag.autoscroll.inner_frame.edge_width","source":"all-js","action":"added","after":[{"value":"32","type":"int","kind":"pref"}]},
+    {"commit":"a7edf2143d1940675b2ae82efb831abdeac7a678","flag":"app.update.url.manual","source":"branding-aurora-js","action":"changed","before":[{"value":"\"http://nightly.mozilla.org/\"","type":"string","kind":"pref"}],"after":[{"value":"\"http://www.mozilla.com/firefox/channel/\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"1216acf39470f19322c47f49ed737e6a20129f44","flag":"javascript.options.gc_on_memory_pressure","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"1216acf39470f19322c47f49ed737e6a20129f44","flag":"javascript.options.gc_on_memory_pressure","source":"xul-mobile-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"b1eaa19059a418a414d137726b1dbc2cfe17f338","flag":"network.websocket.allowInsecureFromHTTPS","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

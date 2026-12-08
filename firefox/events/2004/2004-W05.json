@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2004-W05",
+  "commits": [
+    {"sha":"240d2bb3ada1bfce0bb98f3959d18c1c8da001c1","date":"2004-01-28T22:42:21Z","subject":"Bug 166192 Remove last traces of PICS.","bugs":[166192],"version":"0.8.0+","events":6},
+    {"sha":"c4f324dde19de3a044010cf913901980fff077ad","date":"2004-02-01T09:17:51Z","subject":"remove preference imageblocker.enabled.","bugs":[],"version":"0.8.0+","events":1}
+  ],
+  "events": [
+    {"commit":"240d2bb3ada1bfce0bb98f3959d18c1c8da001c1","flag":"browser.PICS.disable_for_this_session","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"240d2bb3ada1bfce0bb98f3959d18c1c8da001c1","flag":"browser.PICS.pages_must_be_rated","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"240d2bb3ada1bfce0bb98f3959d18c1c8da001c1","flag":"browser.PICS.ratings_enabled","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"240d2bb3ada1bfce0bb98f3959d18c1c8da001c1","flag":"browser.PICS.reenable_for_this_session","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"240d2bb3ada1bfce0bb98f3959d18c1c8da001c1","flag":"browser.PICS.service.http___home_netscape_com_default_rating.s","source":"all-js","action":"removed","before":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"240d2bb3ada1bfce0bb98f3959d18c1c8da001c1","flag":"browser.PICS.service.http___home_netscape_com_default_rating.service_enabled","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"c4f324dde19de3a044010cf913901980fff077ad","flag":"imageblocker.enabled","source":"firefox-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

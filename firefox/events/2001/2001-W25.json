@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2001-W25",
+  "commits": [
+    {"sha":"f7bb4af58db149e2e02ff9a3dd565892db3cae4d","date":"2001-06-19T22:43:10Z","subject":"Change default for using system colors as document colors to false, and change default document background color to white rather than light gray.  b=69053  r=attinasi  sr=ben  a=roc","bugs":[69053],"events":2},
+    {"sha":"35456cd0d606bc05276faf3f26818674b13a8d2d","date":"2001-06-20T00:22:33Z","subject":"bug 86181, all l10n to selectively hide panels in form manager dialog, r=vishy, sr=alecf, a=dbaron","bugs":[86181],"events":6},
+    {"sha":"744c91af9793e2ad0b6aece3b71854cd3b9895ca","date":"2001-06-20T01:33:00Z","subject":"Fixes bug 86762 \"default cache validation frequency should be automatically\"","bugs":[86762],"events":1},
+    {"sha":"74e18981582fd292d14c33153c808cb7f4324705","date":"2001-06-20T01:33:53Z","subject":"Bug 83065: Fix file corruption uploading to PHP driven sites by turning of Content-Transfer-Encoding header by default (can be enabled by a pref), and fix security hole by not sending full file path when uploading file.  Some sites were also assuming that UN*X browsers would not send the full path (","bugs":[83065,44464],"events":1}
+  ],
+  "events": [
+    {"commit":"f7bb4af58db149e2e02ff9a3dd565892db3cae4d","flag":"browser.display.background_color","source":"all-js","action":"changed","before":[{"value":"\"#C0C0C0\"","type":"string","kind":"pref"}],"after":[{"value":"\"#FFFFFF\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"f7bb4af58db149e2e02ff9a3dd565892db3cae4d","flag":"browser.display.use_system_colors","source":"all-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"35456cd0d606bc05276faf3f26818674b13a8d2d","flag":"wallet.addressPanel.hide","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"35456cd0d606bc05276faf3f26818674b13a8d2d","flag":"wallet.creditPanel.hide","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"35456cd0d606bc05276faf3f26818674b13a8d2d","flag":"wallet.employPanel.hide","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"35456cd0d606bc05276faf3f26818674b13a8d2d","flag":"wallet.miscPanel.hide","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"35456cd0d606bc05276faf3f26818674b13a8d2d","flag":"wallet.namePanel.hide","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"35456cd0d606bc05276faf3f26818674b13a8d2d","flag":"wallet.phonePanel.hide","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"744c91af9793e2ad0b6aece3b71854cd3b9895ca","flag":"browser.cache.check_doc_frequency","source":"all-js","action":"changed","before":[{"value":"0","type":"int","kind":"pref"}],"after":[{"value":"3","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"74e18981582fd292d14c33153c808cb7f4324705","flag":"browser.forms.submit.backwards_compatible","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2003-W04",
+  "commits": [
+    {"sha":"a47aeae37639e47d29622b9029706ebc8859bab0","date":"2003-01-21T07:38:02Z","subject":"bug 176624 - popup blocking. r=danm, sr=jag","bugs":[176624],"events":3},
+    {"sha":"53d41bc588e9892b9b845e3ecf4b4ac85a177313","date":"2003-01-23T02:32:20Z","subject":"fix startup error dialog about PSM","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"a47aeae37639e47d29622b9029706ebc8859bab0","flag":"privacy.popups.sound_enabled","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"a47aeae37639e47d29622b9029706ebc8859bab0","flag":"privacy.popups.sound_url","source":"all-js","action":"added","after":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"a47aeae37639e47d29622b9029706ebc8859bab0","flag":"privacy.popups.statusbar_icon_enabled","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"53d41bc588e9892b9b845e3ecf4b4ac85a177313","flag":"network.http.default-socket-type","source":"firefox-js","action":"added","after":[{"value":"\"\"","type":"string","kind":"pref"}]}
+  ]
+}

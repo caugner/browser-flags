@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2013-W18",
+  "commits": [
+    {"sha":"b8c58830d94f3315259753f9a75717df61883c50","date":"2013-04-29T20:24:03Z","subject":"Bug 865059 - Disable JM by default, and don't analyze scripts until they are compiled by baseline if JM is disabled, r=jandem.","bugs":[865059],"version":"23.0a1","events":2},
+    {"sha":"b0ac8a8f28dacd1c72d1c9c947b56d7ec7a3f057","date":"2013-04-29T22:12:09Z","subject":"Back out 80163a75cca5 (bug 865059) for talos and android jsreftest bustage","bugs":[865059],"version":"23.0a1","backout":true,"events":2},
+    {"sha":"9bd09cb0b9962654ce84e7cd9eccbe505089634d","date":"2013-04-30T13:01:46Z","subject":"Bug 861496 - Replace #ifdef MOZ_SYS_MSG by a preference. r=fabrice","bugs":[861496],"version":"23.0a1","events":2},
+    {"sha":"0114b7445345d61b3fd2138bc366d1f7e2d93763","date":"2013-05-01T14:49:42Z","subject":"Bug 852417 - Add a pref to force-allow reader mode on low-memory devices. r=mfinkle","bugs":[852417],"version":"23.0a1","events":1},
+    {"sha":"20035d0f6c8f0e9c644af55b91fa371829ffbdf8","date":"2013-05-01T15:58:30Z","subject":"Bug 857355 - Hide HTMLInputElement's inputMode behind a pref and only turn it on for Nightly/Aurora. r=smaug","bugs":[857355],"version":"23.0a1","events":1},
+    {"sha":"0b50592673949e890f586f346d8915747833da0a","date":"2013-05-02T03:44:11Z","subject":"Bug 866545.  Remove the obsolete dom.enable_performance preference, so we can rely on things like performance.now() existing.  r=smaug","bugs":[866545],"version":"23.0a1","events":1},
+    {"sha":"57de1f820fe01760954e7d0de223310a0bed9b86","date":"2013-05-02T11:32:28Z","subject":"Bug 865059 - Turn off methodjit prefs by default, r=jandem.","bugs":[865059],"version":"23.0a1","events":2},
+    {"sha":"26d6b7197cf287cdfa1995831d22c2f4571cb9f5","date":"2013-05-02T17:25:18Z","subject":"Bug 803299 - Respect gfx.android.rgb16.force pref. r=blassey","bugs":[803299],"version":"23.0a1","events":1},
+    {"sha":"3a7b27e163382d4b2078e55554871044e134cc0e","date":"2013-05-02T18:15:29Z","subject":"Bug 865374 - Position tabs in the OSX titlebar. Cocoa Widget work by Steven Michaud. r=dao,bgirard.","bugs":[865374],"version":"23.0a1","events":1},
+    {"sha":"ffbcd557517fb18d7604e4529f2c547f3863c1be","date":"2013-05-02T19:45:20Z","subject":"Backed out changesets 0cb5418906cf and 3c366c865e73 (bug 803299) for Android bustage.","bugs":[803299],"version":"23.0a1","backout":true,"events":1},
+    {"sha":"ae35d8196ed319cf46bcfee0dcdbfdaaad51b48f","date":"2013-05-02T23:02:03Z","subject":"Bug 834699 - Stop checking dom.xbl_scopes. r=bz","bugs":[834699],"version":"23.0a1","events":1},
+    {"sha":"fce14a704afb379d3314c592cfbe56bca2f438c0","date":"2013-05-03T00:52:54Z","subject":"Bug 834033 - Part 1: Install Push and WebSocket components on Android. r=blassey","bugs":[834033],"version":"23.0a1","events":1},
+    {"sha":"14b980a23ca826092160460556f7a9c42e76c4d1","date":"2013-05-03T20:44:12Z","subject":"Bug 839206 - Replace plugin installation notification bar with door hanger r=dolske","bugs":[839206],"version":"23.0a1","events":1},
+    {"sha":"2c74c226965c57e6d9c8d2ec515fd96480d91aaa","date":"2013-05-04T06:31:07Z","subject":"Bug 866138 - Refactor disabling logic for a tool and convert options panel to a tool too, r=jwalker","bugs":[866138],"version":"23.0a1","events":1},
+    {"sha":"cd3261b05ccd9627aa73b3e385af0a05c1e9a2b4","date":"2013-05-04T10:12:41Z","subject":"Bug 847267 - Use DXVA2 to offload H.264 decoding to the GPU on Windows. r=Bas","bugs":[847267],"version":"23.0a1","events":1}
+  ],
+  "events": [
+    {"commit":"b8c58830d94f3315259753f9a75717df61883c50","flag":"javascript.options.methodjit.chrome","source":"all-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"b8c58830d94f3315259753f9a75717df61883c50","flag":"javascript.options.methodjit.content","source":"all-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"b0ac8a8f28dacd1c72d1c9c947b56d7ec7a3f057","flag":"javascript.options.methodjit.chrome","source":"all-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"b0ac8a8f28dacd1c72d1c9c947b56d7ec7a3f057","flag":"javascript.options.methodjit.content","source":"all-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"9bd09cb0b9962654ce84e7cd9eccbe505089634d","flag":"dom.sysmsg.enabled","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"9bd09cb0b9962654ce84e7cd9eccbe505089634d","flag":"dom.sysmsg.enabled","source":"b2g-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"0114b7445345d61b3fd2138bc366d1f7e2d93763","flag":"reader.force_allow","source":"android-mobile-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"20035d0f6c8f0e9c644af55b91fa371829ffbdf8","flag":"dom.forms.inputmode","source":"all-js","action":"added","after":[{"when":"!defined(RELEASE_BUILD)","value":"true","type":"bool","kind":"pref"},{"when":"defined(RELEASE_BUILD)","value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"0b50592673949e890f586f346d8915747833da0a","flag":"dom.enable_performance","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"57de1f820fe01760954e7d0de223310a0bed9b86","flag":"javascript.options.methodjit.chrome","source":"all-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"57de1f820fe01760954e7d0de223310a0bed9b86","flag":"javascript.options.methodjit.content","source":"all-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"26d6b7197cf287cdfa1995831d22c2f4571cb9f5","flag":"gfx.android.rgb16.force","source":"android-mobile-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"3a7b27e163382d4b2078e55554871044e134cc0e","flag":"browser.tabs.drawInTitlebar","source":"firefox-js","action":"changed","before":[{"when":"!defined(XP_WIN)","value":"false","type":"bool","kind":"pref"},{"when":"defined(XP_WIN)","value":"true","type":"bool","kind":"pref"}],"after":[{"when":"!defined(UNIX_BUT_NOT_MAC)","value":"true","type":"bool","kind":"pref"},{"when":"defined(UNIX_BUT_NOT_MAC)","value":"false","type":"bool","kind":"pref"}],"changes":["condition"]},
+    {"commit":"ffbcd557517fb18d7604e4529f2c547f3863c1be","flag":"gfx.android.rgb16.force","source":"android-mobile-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"ae35d8196ed319cf46bcfee0dcdbfdaaad51b48f","flag":"dom.xbl_scopes","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"fce14a704afb379d3314c592cfbe56bca2f438c0","flag":"services.push.enabled","source":"android-mobile-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"14b980a23ca826092160460556f7a9c42e76c4d1","flag":"plugins.notifyMissingFlash","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"2c74c226965c57e6d9c8d2ec515fd96480d91aaa","flag":"devtools.toolbox.disabledTools","source":"firefox-js","action":"removed","before":[{"value":"\"[]\"","type":"string","kind":"pref"}]},
+    {"commit":"cd3261b05ccd9627aa73b3e385af0a05c1e9a2b4","flag":"media.windows-media-foundation.use-dxva","source":"all-js","action":"added","after":[{"when":"defined(MOZ_WMF)","value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

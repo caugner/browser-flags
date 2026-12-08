@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2001-W36",
+  "commits": [
+    {"sha":"f1dcd5b8b340b7bec3ca40f17b2f793c7662757e","date":"2001-09-04T23:02:26Z","subject":"fixes bug 83526 \"http should use fewer connections per server per page\"","bugs":[83526],"events":5}
+  ],
+  "events": [
+    {"commit":"f1dcd5b8b340b7bec3ca40f17b2f793c7662757e","flag":"network.http.keep-alive.max-connections","source":"all-js","action":"removed","before":[{"value":"20","type":"int","kind":"pref"}]},
+    {"commit":"f1dcd5b8b340b7bec3ca40f17b2f793c7662757e","flag":"network.http.keep-alive.max-connections-per-server","source":"all-js","action":"removed","before":[{"value":"8","type":"int","kind":"pref"}]},
+    {"commit":"f1dcd5b8b340b7bec3ca40f17b2f793c7662757e","flag":"network.http.max-connections","source":"all-js","action":"changed","before":[{"value":"16","type":"int","kind":"pref"}],"after":[{"value":"24","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"f1dcd5b8b340b7bec3ca40f17b2f793c7662757e","flag":"network.http.max-persistent-connections-per-server","source":"all-js","action":"added","after":[{"value":"2","type":"int","kind":"pref"}]},
+    {"commit":"f1dcd5b8b340b7bec3ca40f17b2f793c7662757e","flag":"network.http.request.max-start-delay","source":"all-js","action":"added","after":[{"value":"10","type":"int","kind":"pref"}]}
+  ]
+}

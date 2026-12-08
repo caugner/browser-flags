@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2005-W32",
+  "commits": [
+    {"sha":"c22a50860eccc17da06cfdbba694247830081a3c","date":"2005-08-08T21:05:37Z","subject":"Bug 303203 - Turn on autoscroll on OS X. r+a=mconnor.","bugs":[303203],"version":"1.0+","events":1},
+    {"sha":"094628ad597c37c5bc11b27374917f69d5867f76","date":"2005-08-10T05:50:54Z","subject":"bug 299424 - disable common annoyances pref UI is too vague, r=vlad, a=asa","bugs":[299424],"version":"1.0+","events":2},
+    {"sha":"c93e437cd97aa88b07ff2d6a3a4f3bfec183caf3","date":"2005-08-12T03:06:39Z","subject":"bug 271097 - add UI to enable turning off searchplugin auto-update, patch by O. Atsushi ([email]), r+a=me","bugs":[271097],"version":"1.0+","events":1}
+  ],
+  "events": [
+    {"commit":"c22a50860eccc17da06cfdbba694247830081a3c","flag":"general.autoScroll","source":"firefox-js","action":"changed","before":[{"when":"!defined(XP_UNIX)","value":"true","type":"bool","kind":"pref"},{"when":"defined(XP_UNIX)","value":"false","type":"bool","kind":"pref"}],"after":[{"when":"!defined(UNIX_BUT_NOT_MAC)","value":"true","type":"bool","kind":"pref"},{"when":"defined(UNIX_BUT_NOT_MAC)","value":"false","type":"bool","kind":"pref"}],"changes":["condition"]},
+    {"commit":"094628ad597c37c5bc11b27374917f69d5867f76","flag":"dom.disable_window_flip","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"094628ad597c37c5bc11b27374917f69d5867f76","flag":"dom.disable_window_move_resize","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"c93e437cd97aa88b07ff2d6a3a4f3bfec183caf3","flag":"browser.search.update","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

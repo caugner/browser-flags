@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2000-W17",
+  "commits": [
+    {"sha":"3250a3abbf1ceac736d43d7a21151d98c0f15543","date":"2000-04-26T05:56:26Z","subject":"files I forgot to checkin with yesterday's prefwindow landing","bugs":[],"events":1},
+    {"sha":"fee9f58c59ea1dfd13e66fa5765ba5020800b645","date":"2000-04-26T21:31:27Z","subject":"New pref added.","bugs":[],"events":5},
+    {"sha":"b2d83b40ae20a303342f9eeb4b8dcb66b31517af","date":"2000-04-27T01:02:48Z","subject":"Sidebar panels file url changed from sidebar-rdf.netscape.com to sidebar.netscape.com.","bugs":[],"events":1},
+    {"sha":"816bce46261a75f1a4167fef6a0d4378309b0b6c","date":"2000-04-28T06:37:31Z","subject":"Uncomment http preferences (doesn't change any defaults) to make","bugs":[],"events":12},
+    {"sha":"7da75ce855601d584926ff3c5628fb538b192fea","date":"2000-04-29T00:24:51Z","subject":"Use correct netcenter url for sidebar.","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"3250a3abbf1ceac736d43d7a21151d98c0f15543","flag":"font.default","source":"all-js","action":"added","after":[{"value":"\"serif\"","type":"string","kind":"pref"}]},
+    {"commit":"fee9f58c59ea1dfd13e66fa5765ba5020800b645","flag":"intl.charset_menu.cache","source":"all-js","action":"removed","before":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"fee9f58c59ea1dfd13e66fa5765ba5020800b645","flag":"intl.charset_menu.static","source":"all-js","action":"removed","before":[{"value":"\"iso-8859-1\"","type":"string","kind":"pref"}]},
+    {"commit":"fee9f58c59ea1dfd13e66fa5765ba5020800b645","flag":"intl.charsetmenu.browser.static","source":"all-js","action":"added","after":[{"value":"\"iso-8859-1\"","type":"string","kind":"pref"}]},
+    {"commit":"fee9f58c59ea1dfd13e66fa5765ba5020800b645","flag":"intl.charsetmenu.cache","source":"all-js","action":"added","after":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"fee9f58c59ea1dfd13e66fa5765ba5020800b645","flag":"intl.charsetmenu.mailedit","source":"all-js","action":"added","after":[{"value":"\"iso-8859-1, iso-8859-2, iso-8859-3, iso-8859-4, iso-8859-9, iso-8859-10, iso-8859-14, iso-8859-15, iso-2022-jp, big5, gb2312, euc-kr, utf-8, koi8-r, windows-1251, koi8-u, iso-8859-7, viscii, tis-620, armscii-8\"","type":"string","kind":"pref"}]},
+    {"commit":"b2d83b40ae20a303342f9eeb4b8dcb66b31517af","flag":"sidebar.customize.all_panels.url","source":"all-js","action":"changed","before":[{"value":"\"http://sidebar-rdf.netscape.com/%LOCALE%/sidebar-rdf/%SIDEBAR_VERSION%/all-panels.rdf\"","type":"string","kind":"pref"}],"after":[{"value":"\"http://sidebar.netscape.com/%LOCALE%/sidebar-rdf/%SIDEBAR_VERSION%/all-panels.rdf\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"816bce46261a75f1a4167fef6a0d4378309b0b6c","flag":"network.http.accept-encoding","source":"all-js","action":"added","after":[{"value":"\"gzip,deflate,compress,identity\"","type":"string","kind":"pref"}]},
+    {"commit":"816bce46261a75f1a4167fef6a0d4378309b0b6c","flag":"network.http.connect.timeout","source":"all-js","action":"added","after":[{"value":"30","type":"int","kind":"pref"}]},
+    {"commit":"816bce46261a75f1a4167fef6a0d4378309b0b6c","flag":"network.http.keep-alive","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"816bce46261a75f1a4167fef6a0d4378309b0b6c","flag":"network.http.keep-alive.max-connections","source":"all-js","action":"added","after":[{"value":"20","type":"int","kind":"pref"}]},
+    {"commit":"816bce46261a75f1a4167fef6a0d4378309b0b6c","flag":"network.http.keep-alive.max-connections-per-server","source":"all-js","action":"added","after":[{"value":"8","type":"int","kind":"pref"}]},
+    {"commit":"816bce46261a75f1a4167fef6a0d4378309b0b6c","flag":"network.http.keep-alive.timeout","source":"all-js","action":"added","after":[{"value":"300","type":"int","kind":"pref"}]},
+    {"commit":"816bce46261a75f1a4167fef6a0d4378309b0b6c","flag":"network.http.max-connections","source":"all-js","action":"added","after":[{"value":"8","type":"int","kind":"pref"}]},
+    {"commit":"816bce46261a75f1a4167fef6a0d4378309b0b6c","flag":"network.http.pipelining","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"816bce46261a75f1a4167fef6a0d4378309b0b6c","flag":"network.http.proxy.keep-alive","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"816bce46261a75f1a4167fef6a0d4378309b0b6c","flag":"network.http.proxy.pipelining","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"816bce46261a75f1a4167fef6a0d4378309b0b6c","flag":"network.http.request.timeout","source":"all-js","action":"added","after":[{"value":"120","type":"int","kind":"pref"}]},
+    {"commit":"816bce46261a75f1a4167fef6a0d4378309b0b6c","flag":"network.http.version","source":"all-js","action":"added","after":[{"value":"\"1.1\"","type":"string","kind":"pref"}]},
+    {"commit":"7da75ce855601d584926ff3c5628fb538b192fea","flag":"sidebar.customize.all_panels.url","source":"all-js","action":"changed","before":[{"value":"\"http://sidebar.netscape.com/%LOCALE%/sidebar-rdf/%SIDEBAR_VERSION%/all-panels.rdf\"","type":"string","kind":"pref"}],"after":[{"value":"\"http://sidebar-rdf.netscape.com/%LOCALE%/sidebar-rdf/%SIDEBAR_VERSION%/all-panels.rdf\"","type":"string","kind":"pref"}],"changes":["value"]}
+  ]
+}

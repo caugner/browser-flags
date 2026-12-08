@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2013-W23",
+  "commits": [
+    {"sha":"54f7a989ea41bce9fcc030f1fa58dabf0bb8ebd1","date":"2013-06-03T06:37:47Z","subject":"Bug 867465: Remove the \"Revocation Lists\" feature, r=cviecco, r=mattn","bugs":[867465],"version":"24.0a1","events":1},
+    {"sha":"9bd665a7897560ffbda3f79aa019d9a52a6f2fd5","date":"2013-06-03T06:37:47Z","subject":"Bug 867465: Remove the Revocation Lists feature, r=cviecco, r=mattn","bugs":[867465],"version":"24.0a1","events":1},
+    {"sha":"eaf404f02a367867671f771592cbfda3b9db8476","date":"2013-06-03T17:57:13Z","subject":"Bug 705921 - Option to clear web console messages on page reload; r=robcee,jwalker","bugs":[705921],"version":"24.0a1","events":1},
+    {"sha":"07b9d2c639ffad5575abff0b26b911f3ed853ce0","date":"2013-06-04T19:44:08Z","subject":"Bug 879304 - Add \"webgl.max-warnings-per-context\" preference. r=bjacob","bugs":[879304],"version":"24.0a1","events":1},
+    {"sha":"d5670e95a38aa6ce97cba84629777ca9addcb79f","date":"2013-06-04T20:20:44Z","subject":"Bug 791670 - part 1 - flip the browser.newtab.preload pref; r=jaws","bugs":[791670],"version":"24.0a1","events":1},
+    {"sha":"f19d63ee80e201ace9dab38fe1a15e599969e1e4","date":"2013-06-04T20:20:44Z","subject":"Bug 791670 - part 1 - flip the browser.newtab.preload pref; r=jaws","bugs":[791670],"version":"24.0a1","events":1},
+    {"sha":"b6e9bc1fc44f230df494abc2f69157d6ff442cb6","date":"2013-06-04T22:08:55Z","subject":"Bug 755593 - Remove tabs-on-bottom mode. r=dao","bugs":[755593],"version":"24.0a1","events":1},
+    {"sha":"b3e5baaec84379bca63c5e946b9ec6020c19c57a","date":"2013-06-05T14:04:23Z","subject":"Bug 643325 - Implement SharedWorker. r=khuey.","bugs":[643325],"version":"27.0a1","events":1},
+    {"sha":"101e39878e1eddc922b05b4c241d54ef76fa6ddd","date":"2013-06-05T14:35:57Z","subject":"Bug 877222 - Increase the low memory notification threshold to increase the chance of triggering it. r=jlebar","bugs":[877222],"version":"24.0a1","events":1},
+    {"sha":"6112cf8aa84b131d43ebd518237d0ea40bd84d95","date":"2013-06-06T16:10:33Z","subject":"Bug 878594 - remove alternate-protocol support for spdy upgrades r=mcmanus","bugs":[878594],"version":"24.0a1","events":1},
+    {"sha":"306dc4723ce0c363a4cc24c4a30563fb07401d06","date":"2013-06-06T21:36:50Z","subject":"bug 868441 - effectively disable bypass-cachelock-threshold on beta and release","bugs":[868441],"version":"24.0a1","events":1},
+    {"sha":"e3de7fac03ea09cf5d66c7f7270bf0663eaea1f0","date":"2013-06-06T23:02:49Z","subject":"Bug 878327 - Disable the Marketplace payment provider prefs in Beta and Release channels. r=wesj","bugs":[878327],"version":"24.0a1","events":5},
+    {"sha":"457652e10ae03d42c455c6d1f45ad98a3727c5ae","date":"2013-06-07T07:32:24Z","subject":"Bug 879671 - 2/2: add ril.cellbroadcast.disabled pref to disable Cell Broadcast completely. r=yoshi","bugs":[879671],"version":"24.0a1","events":1},
+    {"sha":"fed4c4fe124c405921b2df370380b78fe36ebcdd","date":"2013-06-07T21:32:32Z","subject":"Bug 877320 - Expose a node front in the Selection object in addition to a raw node. r=paul","bugs":[877320],"version":"25.0a1","events":1}
+  ],
+  "events": [
+    {"commit":"54f7a989ea41bce9fcc030f1fa58dabf0bb8ebd1","flag":"services.sync.prefs.sync.security.OCSP.disable_button.managecrl","source":"firefox-js","action":"removed","before":[{"when":"defined(MOZ_SERVICES_SYNC)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"9bd665a7897560ffbda3f79aa019d9a52a6f2fd5","flag":"services.sync.prefs.sync.security.OCSP.disable_button.managecrl","source":"firefox-js","action":"removed","before":[{"when":"defined(MOZ_SERVICES_SYNC)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"eaf404f02a367867671f771592cbfda3b9db8476","flag":"devtools.webconsole.persistlog","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"07b9d2c639ffad5575abff0b26b911f3ed853ce0","flag":"webgl.max-warnings-per-context","source":"all-js","action":"added","after":[{"value":"32","type":"int","kind":"pref"}]},
+    {"commit":"d5670e95a38aa6ce97cba84629777ca9addcb79f","flag":"browser.newtab.preload","source":"firefox-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"f19d63ee80e201ace9dab38fe1a15e599969e1e4","flag":"browser.newtab.preload","source":"firefox-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"b6e9bc1fc44f230df494abc2f69157d6ff442cb6","flag":"browser.tabs.onTop","source":"firefox-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"b3e5baaec84379bca63c5e946b9ec6020c19c57a","flag":"dom.workers.sharedWorkers.enabled","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"101e39878e1eddc922b05b4c241d54ef76fa6ddd","flag":"hal.processPriorityManager.gonk.notifyLowMemUnderMB","source":"b2g-js","action":"changed","before":[{"value":"10","type":"int","kind":"pref"}],"after":[{"value":"14","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"6112cf8aa84b131d43ebd518237d0ea40bd84d95","flag":"network.http.spdy.use-alternate-protocol","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"306dc4723ce0c363a4cc24c4a30563fb07401d06","flag":"network.http.bypass-cachelock-threshold","source":"all-js","action":"changed","before":[{"value":"250","type":"int","kind":"pref"}],"after":[{"when":"!defined(RELEASE_BUILD)","value":"250","type":"int","kind":"pref"},{"when":"defined(RELEASE_BUILD)","value":"200000","type":"int","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"e3de7fac03ea09cf5d66c7f7270bf0663eaea1f0","flag":"dom.payment.provider.0.description","source":"android-mobile-js","action":"changed","before":[{"value":"\"marketplace.firefox.com\"","type":"string","kind":"pref"}],"after":[{"when":"!defined(RELEASE_BUILD)","value":"\"marketplace.firefox.com\"","type":"string","kind":"pref"}],"changes":["condition"]},
+    {"commit":"e3de7fac03ea09cf5d66c7f7270bf0663eaea1f0","flag":"dom.payment.provider.0.name","source":"android-mobile-js","action":"changed","before":[{"value":"\"Firefox Marketplace\"","type":"string","kind":"pref"}],"after":[{"when":"!defined(RELEASE_BUILD)","value":"\"Firefox Marketplace\"","type":"string","kind":"pref"}],"changes":["condition"]},
+    {"commit":"e3de7fac03ea09cf5d66c7f7270bf0663eaea1f0","flag":"dom.payment.provider.0.requestMethod","source":"android-mobile-js","action":"changed","before":[{"value":"\"GET\"","type":"string","kind":"pref"}],"after":[{"when":"!defined(RELEASE_BUILD)","value":"\"GET\"","type":"string","kind":"pref"}],"changes":["condition"]},
+    {"commit":"e3de7fac03ea09cf5d66c7f7270bf0663eaea1f0","flag":"dom.payment.provider.0.type","source":"android-mobile-js","action":"changed","before":[{"value":"\"mozilla/payments/pay/v1\"","type":"string","kind":"pref"}],"after":[{"when":"!defined(RELEASE_BUILD)","value":"\"mozilla/payments/pay/v1\"","type":"string","kind":"pref"}],"changes":["condition"]},
+    {"commit":"e3de7fac03ea09cf5d66c7f7270bf0663eaea1f0","flag":"dom.payment.provider.0.uri","source":"android-mobile-js","action":"changed","before":[{"value":"\"https://marketplace.firefox.com/mozpay/?req=\"","type":"string","kind":"pref"}],"after":[{"when":"!defined(RELEASE_BUILD)","value":"\"https://marketplace.firefox.com/mozpay/?req=\"","type":"string","kind":"pref"}],"changes":["condition"]},
+    {"commit":"457652e10ae03d42c455c6d1f45ad98a3727c5ae","flag":"ril.cellbroadcast.disabled","source":"b2g-js","action":"added","after":[{"when":"defined(MOZ_B2G_RIL)","value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"fed4c4fe124c405921b2df370380b78fe36ebcdd","flag":"devtools.inspector.remote","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

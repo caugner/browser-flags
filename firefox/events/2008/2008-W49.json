@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2008-W49",
+  "commits": [
+    {"sha":"54938a7df755697f89744c087e70f1a005d22350","date":"2008-12-03T22:32:51Z","subject":"Bug 465033: DM opening windows during a download, r=gavin","bugs":[465033],"events":2},
+    {"sha":"151c4a206c9b5f1e43ff2718b0aae4452eba096d","date":"2008-12-07T05:08:17Z","subject":"Bug 464756: Opening new tab after closing another recycles previous favicon in new tab. r=gavin","bugs":[464756],"events":1}
+  ],
+  "events": [
+    {"commit":"54938a7df755697f89744c087e70f1a005d22350","flag":"browser.download.manager.showWhenStarting","source":"xul-mobile-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"54938a7df755697f89744c087e70f1a005d22350","flag":"browser.download.manager.useWindow","source":"xul-mobile-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"151c4a206c9b5f1e43ff2718b0aae4452eba096d","flag":"javascript.options.showInConsole","source":"xul-mobile-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

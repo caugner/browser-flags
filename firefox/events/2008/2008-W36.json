@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2008-W36",
+  "commits": [
+    {"sha":"268e4cc841d32042b10dc8cf1a6a359b06acd0bf","date":"2008-09-04T15:23:16Z","subject":"Bug 430061.  Make imglib no longer use necko's memory cache, r/sr=stuart","bugs":[430061],"version":"3.1b1pre","events":2},
+    {"sha":"b8070f39ab2ac80190a5e77165cc5ad766819b95","date":"2008-09-04T16:36:27Z","subject":"Backed out changeset aaecc637558e","bugs":[],"version":"3.1b1pre","backout":true,"events":2},
+    {"sha":"9d4fc17ee613df86f9ac2676558a761266492ac2","date":"2008-09-04T23:00:42Z","subject":"Bug 430061: Don't use necko's memory cache in imglib; r/sr=stuart,vlad,bz","bugs":[430061],"version":"3.1b1pre","events":2},
+    {"sha":"5e9790d5adee963db2c5067d46940a80a421bb33","date":"2008-09-07T06:54:06Z","subject":"bug 436077 - Preferences","bugs":[436077],"events":8}
+  ],
+  "events": [
+    {"commit":"268e4cc841d32042b10dc8cf1a6a359b06acd0bf","flag":"image.cache.size","source":"all-js","action":"added","after":[{"value":"5242880","type":"int","kind":"pref"}]},
+    {"commit":"268e4cc841d32042b10dc8cf1a6a359b06acd0bf","flag":"image.cache.timeweight","source":"all-js","action":"added","after":[{"value":"500","type":"int","kind":"pref"}]},
+    {"commit":"b8070f39ab2ac80190a5e77165cc5ad766819b95","flag":"image.cache.size","source":"all-js","action":"removed","before":[{"value":"5242880","type":"int","kind":"pref"}]},
+    {"commit":"b8070f39ab2ac80190a5e77165cc5ad766819b95","flag":"image.cache.timeweight","source":"all-js","action":"removed","before":[{"value":"500","type":"int","kind":"pref"}]},
+    {"commit":"9d4fc17ee613df86f9ac2676558a761266492ac2","flag":"image.cache.size","source":"all-js","action":"added","after":[{"value":"5242880","type":"int","kind":"pref"}]},
+    {"commit":"9d4fc17ee613df86f9ac2676558a761266492ac2","flag":"image.cache.timeweight","source":"all-js","action":"added","after":[{"value":"500","type":"int","kind":"pref"}]},
+    {"commit":"5e9790d5adee963db2c5067d46940a80a421bb33","flag":"privacy.item.cache","source":"xul-mobile-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"5e9790d5adee963db2c5067d46940a80a421bb33","flag":"privacy.item.cookies","source":"xul-mobile-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"5e9790d5adee963db2c5067d46940a80a421bb33","flag":"privacy.item.downloads","source":"xul-mobile-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"5e9790d5adee963db2c5067d46940a80a421bb33","flag":"privacy.item.formdata","source":"xul-mobile-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"5e9790d5adee963db2c5067d46940a80a421bb33","flag":"privacy.item.offlineApps","source":"xul-mobile-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"5e9790d5adee963db2c5067d46940a80a421bb33","flag":"privacy.item.passwords","source":"xul-mobile-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"5e9790d5adee963db2c5067d46940a80a421bb33","flag":"privacy.item.sessions","source":"xul-mobile-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"5e9790d5adee963db2c5067d46940a80a421bb33","flag":"privacy.sanitize.promptOnSanitize","source":"xul-mobile-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

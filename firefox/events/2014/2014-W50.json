@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2014-W50",
+  "commits": [
+    {"sha":"c537230dee6f952256a16a113f79e3c4e448742b","date":"2014-12-08T21:54:17Z","subject":"Bug 1108627: market-specific search defaults broke default engine behavior for Fennec, so make it desktop Firefox-only, r=dolske","bugs":[1108627],"version":"37.0a1","events":1},
+    {"sha":"45d5855d14228b1e6a33bb2da9b5b4381657a1b9","date":"2014-12-09T01:15:46Z","subject":"Backed out 3 changesets (bug 1105834) for non-unified bustage","bugs":[1105834],"version":"37.0a1","backout":true,"events":1},
+    {"sha":"7df5cae6d0bb6d5582b411976da0c9b3a37ed0f9","date":"2014-12-09T04:53:07Z","subject":"Backed out 10 changesets (bug 1091242) for Android/b2g non-unified build bustage","bugs":[1091242],"version":"37.0a1","backout":true,"events":2},
+    {"sha":"a64e68352d634f53196ab62f877420e6a7d8ef5b","date":"2014-12-09T17:08:59Z","subject":"Backed out 5 changesets (bug 1092888) because something in the push made Gij(2) permafail.","bugs":[1092888],"version":"37.0a1","backout":true,"events":1},
+    {"sha":"6c0473d9b4c7cb3c260a34aaa83df24f15f9d2fe","date":"2014-12-09T23:26:01Z","subject":"Bug 1079398. Enable D3D11 ANGLE by default. r=jgilbert","bugs":[1079398],"version":"37.0a1","events":1},
+    {"sha":"3de8eecbb92ee04f1eadb75daca48acaa619a276","date":"2014-12-10T01:15:42Z","subject":"Backed out 3 changesets (bug 1105834) for non-unified b2g bustage","bugs":[1105834],"version":"37.0a1","backout":true,"events":1},
+    {"sha":"e16f5e38d822e357698f120ce002ce8dce431d29","date":"2014-12-10T23:54:00Z","subject":"Bug 1018389 - Pref on <img srcset> and update test","bugs":[1018389],"version":"38.0a1","events":1},
+    {"sha":"ec46f6f6d318429ec1269b2a41acb2899fe26dc4","date":"2014-12-10T23:54:00Z","subject":"Bug 1017875 - Pref on <picture> element and update test","bugs":[1017875],"version":"38.0a1","events":1},
+    {"sha":"0a47176c20c8f9f04900f226742081899d5a8dc4","date":"2014-12-11T02:55:52Z","subject":"Bug 1059001 - Part 3: Add encryption socket option. r=past","bugs":[1059001],"version":"37.0a1","events":1},
+    {"sha":"bc087702c39d66459d57eb3fd3efaf86621551ba","date":"2014-12-11T05:12:40Z","subject":"Back out 58982e7b5c45 (bug 1092311) for asserting","bugs":[1092311],"version":"37.0a1","backout":true,"events":3},
+    {"sha":"0ba8df48bfe90f8ec3186b6a4d4a267ca6c2ece3","date":"2014-12-11T16:02:51Z","subject":"Bug 1107683 - remove method callbacks from CameraControl, r=aosmond,bz","bugs":[1107683],"version":"37.0a1","events":1},
+    {"sha":"955e341e058838bd752dd6007e7d9c812114d671","date":"2014-12-12T07:04:36Z","subject":"Bug 1110641 - Remove unused variable `minWidth` and \"ui.plugin.panel.min-width\" pref from widget/cocoa/ComplexTextInputPanel.mm. r=josh","bugs":[1110641],"version":"37.0a1","events":1},
+    {"sha":"c5bf7a3d7737761f779317f522c99dfc7ad1fc6f","date":"2014-12-12T15:19:06Z","subject":"Bug 1108035 - Add a preference that allows us to disable Flash protected mode from within Firefox. We do this by hooking CreateFileW and replacing the Flash config file with our own. r=aklotz","bugs":[1108035],"version":"37.0a1","events":1},
+    {"sha":"720489fc57ce07b60fa309707216ca52ee2a712a","date":"2014-12-12T22:34:02Z","subject":"Bug 1111046 - Remove SPS preferences from libpref. r=mstange","bugs":[1111046],"version":"37.0a1","events":3}
+  ],
+  "events": [
+    {"commit":"c537230dee6f952256a16a113f79e3c4e448742b","flag":"browser.search.geoSpecificDefaults","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"45d5855d14228b1e6a33bb2da9b5b4381657a1b9","flag":"layers.dump-texture","source":"all-js","action":"removed","before":[{"when":"defined(MOZ_DUMP_PAINTING)","value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"7df5cae6d0bb6d5582b411976da0c9b3a37ed0f9","flag":"media.navigator.video.max_fr","source":"all-js","action":"changed","before":[{"when":"defined(MOZ_WEBRTC) && !defined(MOZ_WIDGET_GONK)","value":"60","type":"int","kind":"pref"},{"when":"defined(MOZ_WEBRTC) && defined(MOZ_WIDGET_GONK)","value":"30","type":"int","kind":"pref"}],"after":[{"when":"defined(MOZ_WEBRTC) && !defined(MOZ_WIDGET_GONK)","value":"0","type":"int","kind":"pref"},{"when":"defined(MOZ_WEBRTC) && defined(MOZ_WIDGET_GONK)","value":"30","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"7df5cae6d0bb6d5582b411976da0c9b3a37ed0f9","flag":"media.navigator.video.max_fs","source":"all-js","action":"changed","before":[{"when":"defined(MOZ_WEBRTC) && !defined(MOZ_WIDGET_GONK)","value":"12288","type":"int","kind":"pref"},{"when":"defined(MOZ_WEBRTC) && defined(MOZ_WIDGET_GONK)","value":"1200","type":"int","kind":"pref"}],"after":[{"when":"defined(MOZ_WEBRTC) && !defined(MOZ_WIDGET_GONK)","value":"0","type":"int","kind":"pref"},{"when":"defined(MOZ_WEBRTC) && defined(MOZ_WIDGET_GONK)","value":"1200","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"a64e68352d634f53196ab62f877420e6a7d8ef5b","flag":"selectioncaret.noneditable","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"6c0473d9b4c7cb3c260a34aaa83df24f15f9d2fe","flag":"webgl.angle.try-d3d11","source":"all-js","action":"changed","before":[{"when":"defined(XP_WIN)","value":"false","type":"bool","kind":"pref"}],"after":[{"when":"defined(XP_WIN)","value":"true","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"3de8eecbb92ee04f1eadb75daca48acaa619a276","flag":"layers.dump-texture","source":"all-js","action":"removed","before":[{"when":"defined(MOZ_DUMP_PAINTING)","value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"e16f5e38d822e357698f120ce002ce8dce431d29","flag":"dom.image.srcset.enabled","source":"all-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"ec46f6f6d318429ec1269b2a41acb2899fe26dc4","flag":"dom.image.picture.enabled","source":"all-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"0a47176c20c8f9f04900f226742081899d5a8dc4","flag":"devtools.remote.tls-handshake-timeout","source":"all-js","action":"added","after":[{"value":"10000","type":"int","kind":"pref"}]},
+    {"commit":"bc087702c39d66459d57eb3fd3efaf86621551ba","flag":"dom.indexedDB.logging.details","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"bc087702c39d66459d57eb3fd3efaf86621551ba","flag":"dom.indexedDB.logging.enabled","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"bc087702c39d66459d57eb3fd3efaf86621551ba","flag":"dom.indexedDB.logging.profiler-marks","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"0ba8df48bfe90f8ec3186b6a4d4a267ca6c2ece3","flag":"camera.control.autofocus_moving_callback.enabled","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"955e341e058838bd752dd6007e7d9c812114d671","flag":"ui.plugin.panel.min-width","source":"all-js","action":"removed","before":[{"when":"defined(XP_MACOSX)","value":"500","type":"int","kind":"pref"}]},
+    {"commit":"c5bf7a3d7737761f779317f522c99dfc7ad1fc6f","flag":"dom.ipc.plugins.flash.disable-protected-mode","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"720489fc57ce07b60fa309707216ca52ee2a712a","flag":"profiler.enabled","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"720489fc57ce07b60fa309707216ca52ee2a712a","flag":"profiler.entries","source":"all-js","action":"removed","before":[{"value":"100000","type":"int","kind":"pref"}]},
+    {"commit":"720489fc57ce07b60fa309707216ca52ee2a712a","flag":"profiler.interval","source":"all-js","action":"removed","before":[{"value":"10","type":"int","kind":"pref"}]}
+  ]
+}

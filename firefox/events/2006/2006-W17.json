@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2006-W17",
+  "commits": [
+    {"sha":"9cef4d44e77d5db0078bf580ebcfe77608270e1b","date":"2006-04-27T03:05:10Z","subject":"Bug 329045 - Firefox 2.0 Extension Manager user interface update (browser). r=mconnor","bugs":[329045],"version":"3.0a1","events":4},
+    {"sha":"0e6389a4334ac106326c8d9f3c79644f11a2e079","date":"2006-04-28T10:55:29Z","subject":"Bug 331099: Add .cat to IDN whitelist. Patch by gerv; a=darin.","bugs":[331099],"version":"3.0a1","events":1},
+    {"sha":"9665e71e3b7ec984fd7b1b5a4e5f5359871aa49a","date":"2006-04-29T16:00:57Z","subject":"[BeOS]Bug 335076. Fixing rendering of point-sized text. p=sergei_d, r=[email], r=dbaron. BeOS-only change","bugs":[335076],"version":"3.0a1","events":1}
+  ],
+  "events": [
+    {"commit":"9cef4d44e77d5db0078bf580ebcfe77608270e1b","flag":"xpinstall.dialog.progress.chrome","source":"firefox-js","action":"changed","before":[{"value":"\"chrome://mozapps/content/extensions/extensions.xul?type=extensions\"","type":"string","kind":"pref"}],"after":[{"value":"\"chrome://mozapps/content/extensions/extensions.xul?view=installs\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"9cef4d44e77d5db0078bf580ebcfe77608270e1b","flag":"xpinstall.dialog.progress.skin","source":"firefox-js","action":"changed","before":[{"value":"\"chrome://mozapps/content/extensions/extensions.xul?type=themes\"","type":"string","kind":"pref"}],"after":[{"value":"\"chrome://mozapps/content/extensions/extensions.xul?view=installs\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"9cef4d44e77d5db0078bf580ebcfe77608270e1b","flag":"xpinstall.dialog.progress.type.chrome","source":"firefox-js","action":"changed","before":[{"value":"\"Extension:Manager-extensions\"","type":"string","kind":"pref"}],"after":[{"value":"\"Extension:Manager\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"9cef4d44e77d5db0078bf580ebcfe77608270e1b","flag":"xpinstall.dialog.progress.type.skin","source":"firefox-js","action":"changed","before":[{"value":"\"Extension:Manager-themes\"","type":"string","kind":"pref"}],"after":[{"value":"\"Extension:Manager\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"0e6389a4334ac106326c8d9f3c79644f11a2e079","flag":"network.IDN.whitelist.cat","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"9665e71e3b7ec984fd7b1b5a4e5f5359871aa49a","flag":"layout.css.dpi","source":"all-js","action":"changed","before":[{"when":"!defined(XP_MACOSX) && defined(XP_UNIX)","value":"-1","type":"int","kind":"pref"},{"when":"XP_OS2","value":"-1","type":"int","kind":"pref"}],"after":[{"when":"!defined(XP_MACOSX) && defined(XP_UNIX)","value":"-1","type":"int","kind":"pref"},{"when":"XP_BEOS","value":"-1","type":"int","kind":"pref"},{"when":"XP_OS2","value":"-1","type":"int","kind":"pref"}],"changes":["condition"]}
+  ]
+}

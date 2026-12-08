@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2002-W03",
+  "commits": [
+    {"sha":"cdc3879fc6c9db7cc57b7cb8e76b2e4f1d97bb48","date":"2002-01-16T07:07:49Z","subject":"97157: pref for new faster find code. r=jfrancis sr=kin","bugs":[],"events":1},
+    {"sha":"a120d783907c766f411064c0e4a279077e95ca4f","date":"2002-01-16T09:27:57Z","subject":"97157: fix typo","bugs":[],"events":2},
+    {"sha":"bde531816f214b8768d64ae7bc4bc17363b2b5e6","date":"2002-01-19T21:53:59Z","subject":"Bug 120949, disable favicons for moz1.0, r=pav, sr=blake","bugs":[120949],"events":1}
+  ],
+  "events": [
+    {"commit":"cdc3879fc6c9db7cc57b7cb8e76b2e4f1d97bb48","flag":"browser..new_find","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"a120d783907c766f411064c0e4a279077e95ca4f","flag":"browser..new_find","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"a120d783907c766f411064c0e4a279077e95ca4f","flag":"browser.new_find","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"bde531816f214b8768d64ae7bc4bc17363b2b5e6","flag":"browser.chrome.favicons","source":"all-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["value"]}
+  ]
+}

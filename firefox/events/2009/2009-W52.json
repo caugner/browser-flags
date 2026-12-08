@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2009-W52",
+  "commits": [
+    {"sha":"8d6f1fbaabfccb933b1181ae10b5d744697ab732","date":"2009-12-22T12:05:01Z","subject":"Bug 520165 - Part1: expose default pref for cache to memory percentage, r=mano","bugs":[520165],"version":"3.7a1pre","events":1},
+    {"sha":"e3c088c50729404745a6b69a802f6dcca876be64","date":"2009-12-23T00:52:13Z","subject":"Bug 508562.  Make it possible to not have js strict warnings in debug builds.  r=bzbarsky, sr=jst","bugs":[508562],"version":"3.7a1pre","events":1},
+    {"sha":"bdfc266a3b3aadbd1c77efdb15ad2698be6cdfe5","date":"2009-12-24T00:35:56Z","subject":"Bug 534871: add mozparam pref for Yahoo Japan search plugins","bugs":[534871],"version":"3.7a1pre","events":2},
+    {"sha":"0961e8992158c8da0592b2c4fc8d13cc4d3b38b2","date":"2009-12-24T01:49:39Z","subject":"Bug 534871: update Yahoo Japan search parameter","bugs":[534871],"events":1}
+  ],
+  "events": [
+    {"commit":"8d6f1fbaabfccb933b1181ae10b5d744697ab732","flag":"places.database.cache_to_memory_percentage","source":"firefox-js","action":"added","after":[{"value":"6","type":"int","kind":"pref"}]},
+    {"commit":"e3c088c50729404745a6b69a802f6dcca876be64","flag":"javascript.options.strict.debug","source":"all-js","action":"added","after":[{"when":"defined(DEBUG)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"bdfc266a3b3aadbd1c77efdb15ad2698be6cdfe5","flag":"browser.search.param.yahoo-fr-ja","source":"branding-nightly-js","action":"added","after":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"bdfc266a3b3aadbd1c77efdb15ad2698be6cdfe5","flag":"browser.search.param.yahoo-fr-ja","source":"branding-unofficial-js","action":"added","after":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"0961e8992158c8da0592b2c4fc8d13cc4d3b38b2","flag":"browser.search.param.yahoo-fr-ja","source":"xul-mobile-js","action":"added","after":[{"when":"defined(MOZ_OFFICIAL_BRANDING)","value":"\"mozff\"","type":"string","kind":"pref"}]}
+  ]
+}

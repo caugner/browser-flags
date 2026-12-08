@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2001-W32",
+  "commits": [
+    {"sha":"e86a94ad0a408e8ea99f253e966513199005abd7","date":"2001-08-09T06:41:11Z","subject":"84809 - autocomplete prefs customization, r=matt, sr=blake","bugs":[],"events":3},
+    {"sha":"f2034cc6e8fdcd9a6fb453f694d172775b441ab8","date":"2001-08-10T01:33:14Z","subject":"Sidebar should not appear when I use a web search site; turning off pref by default (56996). r=matt sr=ben","bugs":[],"events":1},
+    {"sha":"ffde9f8c26b63f5f3069a1fecda7b95c6b241de7","date":"2001-08-10T01:49:39Z","subject":"bug 85747, There is no difference between \"OK\" and \"Cancel\" when change Preferences | Fonts language,","bugs":[85747],"events":1}
+  ],
+  "events": [
+    {"commit":"e86a94ad0a408e8ea99f253e966513199005abd7","flag":"browser.urlbar.autoFill","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"e86a94ad0a408e8ea99f253e966513199005abd7","flag":"browser.urlbar.showPopup","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"e86a94ad0a408e8ea99f253e966513199005abd7","flag":"browser.urlbar.showSearch","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"f2034cc6e8fdcd9a6fb453f694d172775b441ab8","flag":"browser.search.opensidebarsearchpanel","source":"all-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"ffde9f8c26b63f5f3069a1fecda7b95c6b241de7","flag":"font.language.group","source":"all-js","action":"added","after":[{"value":"\"chrome://navigator/locale/navigator.properties\"","type":"string","kind":"pref"}]}
+  ]
+}

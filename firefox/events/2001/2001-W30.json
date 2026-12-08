@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2001-W30",
+  "commits": [
+    {"sha":"0ba1784839fc0edd1ee5b653a5d474e1b97e6530","date":"2001-07-24T00:37:16Z","subject":"bug 89525 r=mcafee sr=ben adding new link for tabs directory","bugs":[89525],"events":1},
+    {"sha":"645b91b96408ddc0430ee3e834d83076aa298dad","date":"2001-07-25T00:28:28Z","subject":"Checking in for [email]","bugs":[],"events":1},
+    {"sha":"a07eb298b600ba5a32408a1c93fb596892ba033a","date":"2001-07-25T00:46:35Z","subject":"Fixes bug 58037 \"Accept-encoding: \"identity\" in  not needed, \"compress\" should be depreciated\"","bugs":[58037],"events":1}
+  ],
+  "events": [
+    {"commit":"0ba1784839fc0edd1ee5b653a5d474e1b97e6530","flag":"sidebar.customize.directory.url","source":"all-js","action":"added","after":[{"value":"\"http://dmoz.org/Netscape/Sidebar/\"","type":"string","kind":"pref"}]},
+    {"commit":"645b91b96408ddc0430ee3e834d83076aa298dad","flag":"network.proxy.socks_version","source":"all-js","action":"added","after":[{"value":"5","type":"int","kind":"pref"}]},
+    {"commit":"a07eb298b600ba5a32408a1c93fb596892ba033a","flag":"network.http.accept-encoding","source":"all-js","action":"changed","before":[{"value":"\"gzip,deflate,compress,identity\"","type":"string","kind":"pref"}],"after":[{"value":"\"gzip, deflate, compress;q=0.9\"","type":"string","kind":"pref"}],"changes":["value"]}
+  ]
+}

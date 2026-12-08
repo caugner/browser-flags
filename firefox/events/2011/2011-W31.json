@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2011-W31",
+  "commits": [
+    {"sha":"16c513b30e0cec93b190cd8dcf99670e8bec179e","date":"2011-08-02T17:23:11Z","subject":"Backing out cfea4859f458, 883e581e0849 due to permaorange on moth opt.","bugs":[],"version":"8.0a1","backout":true,"events":2},
+    {"sha":"c281d54db8be408c960d32b891df97a95133260b","date":"2011-08-02T17:34:58Z","subject":"Bug 676003 - Add browser.dom.window.dump.enabled preference for Fennec, disabled by default [r=mbrubeck]","bugs":[676003],"version":"8.0a1","events":1},
+    {"sha":"43be2caecaf9233a29480a9b315f2ae7d81b7635","date":"2011-08-02T19:35:42Z","subject":"Bug 666748 - Optionally support a pool of content processes instead of a single one. r=jdm The followup patch for 669640 must land together with this one.","bugs":[666748],"version":"8.0a1","events":1},
+    {"sha":"cc6363aa3292e5f0e55d7acef77627f3e03315bb","date":"2011-08-03T00:12:25Z","subject":"Bug 647391 - Increase maximum size for objects stored in disk cache. r=michal","bugs":[647391],"version":"8.0a1","events":1},
+    {"sha":"4071677b97295bcf1df70716ecc6edd6e9c084cf","date":"2011-08-03T02:59:22Z","subject":"Back out 52702d275995 (bug 647391) because of xpcshell test failures","bugs":[647391],"version":"8.0a1","backout":true,"events":1},
+    {"sha":"b8620a0b67bdb2e97345257780f91073e59985d6","date":"2011-08-03T03:39:02Z","subject":"Bug 675865 backout new dragginf for selection handling code from Mozilla8 r=smaug (backed out patches are: bug 552707, bug 644621, bug 670058, bug 670508, bug 671319)","bugs":[675865,552707,644621,670058,670508,671319],"version":"8.0a1","events":2},
+    {"sha":"db208e4ff96f642be33f99188f5c6df545c80cde","date":"2011-08-05T23:01:33Z","subject":"Bug 656329 - Use a Honeycomb-style action bar on tablets (preffed off by default) [r=mfinkle]","bugs":[656329],"version":"8.0a1","events":1}
+  ],
+  "events": [
+    {"commit":"16c513b30e0cec93b190cd8dcf99670e8bec179e","flag":"browser.sessionhistory.optimize_eviction","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"16c513b30e0cec93b190cd8dcf99670e8bec179e","flag":"browser.sessionhistory.optimize_eviction","source":"xul-mobile-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"c281d54db8be408c960d32b891df97a95133260b","flag":"browser.dom.window.dump.enabled","source":"xul-mobile-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"43be2caecaf9233a29480a9b315f2ae7d81b7635","flag":"dom.ipc.processCount","source":"all-js","action":"added","after":[{"value":"1","type":"int","kind":"pref"}]},
+    {"commit":"cc6363aa3292e5f0e55d7acef77627f3e03315bb","flag":"browser.cache.disk.max_entry_size","source":"all-js","action":"changed","before":[{"value":"5120","type":"int","kind":"pref"}],"after":[{"value":"51200","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"4071677b97295bcf1df70716ecc6edd6e9c084cf","flag":"browser.cache.disk.max_entry_size","source":"all-js","action":"changed","before":[{"value":"51200","type":"int","kind":"pref"}],"after":[{"value":"5120","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"b8620a0b67bdb2e97345257780f91073e59985d6","flag":"layout.selection.drag.autoscroll.edge_scroll_amount","source":"all-js","action":"removed","before":[{"value":"8","type":"int","kind":"pref"}]},
+    {"commit":"b8620a0b67bdb2e97345257780f91073e59985d6","flag":"layout.selection.drag.autoscroll.edge_width","source":"all-js","action":"removed","before":[{"value":"32","type":"int","kind":"pref"}]},
+    {"commit":"db208e4ff96f642be33f99188f5c6df545c80cde","flag":"browser.ui.layout.tablet","source":"xul-mobile-js","action":"added","after":[{"value":"0","type":"int","kind":"pref"}]}
+  ]
+}

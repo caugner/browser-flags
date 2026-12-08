@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2009-W53",
+  "commits": [
+    {"sha":"b9b367472f8d889e88bab5096101431744e5acd1","date":"2009-12-31T19:44:46Z","subject":"Bug 535408 - Increase Sessionstore interval to 15s [r=dietrich]","bugs":[535408],"version":"3.7a1pre","events":1}
+  ],
+  "events": [
+    {"commit":"b9b367472f8d889e88bab5096101431744e5acd1","flag":"browser.sessionstore.interval","source":"firefox-js","action":"changed","before":[{"value":"10000","type":"int","kind":"pref"},{"when":"defined(WINCE)","value":"60000","type":"int","kind":"pref"}],"after":[{"value":"15000","type":"int","kind":"pref"},{"when":"defined(WINCE)","value":"60000","type":"int","kind":"pref"}],"changes":["value"]}
+  ]
+}

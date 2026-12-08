@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "1998-W32",
+  "commits": [
+    {"sha":"4f7205619a0a5938d965816a513713a27e044c9e","date":"1998-08-03T23:32:13Z","subject":"Added privacy.warn_no_policy preference; default is off.","bugs":[],"events":1},
+    {"sha":"7fd06f982de793f16cd9438ae686d22f2e94191e","date":"1998-08-07T03:13:05Z","subject":"changes for single signon","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"4f7205619a0a5938d965816a513713a27e044c9e","flag":"privacy.warn_no_policy","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"7fd06f982de793f16cd9438ae686d22f2e94191e","flag":"network.signon.rememberSignons","source":"all-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]}
+  ]
+}

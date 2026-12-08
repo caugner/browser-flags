@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2004-W24",
+  "commits": [
+    {"sha":"e6e8b1165c0a79c29435743d511c7cdf6ff46d22","date":"2004-06-07T14:46:15Z","subject":"bug 245062 InstallTrigger should CheckLoadURI","bugs":[245062],"version":"0.8.0+","events":2}
+  ],
+  "events": [
+    {"commit":"e6e8b1165c0a79c29435743d511c7cdf6ff46d22","flag":"network.protocol-handler.external.afp","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"e6e8b1165c0a79c29435743d511c7cdf6ff46d22","flag":"network.protocol-handler.external.disks","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2003-W32",
+  "commits": [
+    {"sha":"1187d20f19299337c11db5c19809196285e23c37","date":"2003-08-04T22:33:07Z","subject":"app/profile/all.js","bugs":[],"events":1},
+    {"sha":"e9815417b34b78da76748476bab67a17cda480d5","date":"2003-08-08T08:01:24Z","subject":"Add autoscroll pref to advanced.  For now, autoscroll is on by default on linux because we haven't forked the linux prefs override file, unix.js.","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"1187d20f19299337c11db5c19809196285e23c37","flag":"general.useragent.vendorSub","source":"firefox-js","action":"changed","before":[{"value":"\"0.6.1\"","type":"string","kind":"pref"}],"after":[{"value":"\"0.6.1+\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"e9815417b34b78da76748476bab67a17cda480d5","flag":"general.autoScroll","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

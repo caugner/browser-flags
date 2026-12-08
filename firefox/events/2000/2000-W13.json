@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2000-W13",
+  "commits": [
+    {"sha":"6ad8c58589a19b784f62c3ef04fcccb499ca7580","date":"2000-03-28T22:14:43Z","subject":"Turning http 1.1 support by default. This may cause leaks to go up slightly","bugs":[],"events":2},
+    {"sha":"0c9496bc498fe695a6098a562206dcfddff196db","date":"2000-03-30T22:25:20Z","subject":"Add a few new prefs for the future pipelining landing","bugs":[],"events":2},
+    {"sha":"4117a6f591bab656747ccc42cd0b6d48d8a8e8f4","date":"2000-04-01T09:37:27Z","subject":"Get hard-coded beta1 search URLs out of the tip.","bugs":[],"events":1},
+    {"sha":"505958c76376a55a9290debc7fb07962561ad98b","date":"2000-04-01T13:31:23Z","subject":"Updating the DOM Node interface to match the DOM Level 2 interface, only stub implemetations so far.","bugs":[],"events":6},
+    {"sha":"9461a54181d1c5aed5d5f122b12fe6f1fc1851e7","date":"2000-04-02T17:46:30Z","subject":"Updating the interfaces Document and HTMLDocument to comply with DOM Level 2, only stubs for new methods for now.","bugs":[],"events":6}
+  ],
+  "events": [
+    {"commit":"6ad8c58589a19b784f62c3ef04fcccb499ca7580","flag":"network.http.accept-encoding","source":"all-js","action":"added","after":[{"value":"\"gzip,deflate,compress,identity\"","type":"string","kind":"pref"}]},
+    {"commit":"6ad8c58589a19b784f62c3ef04fcccb499ca7580","flag":"network.http.version","source":"all-js","action":"added","after":[{"value":"\"1.1\"","type":"string","kind":"pref"}]},
+    {"commit":"0c9496bc498fe695a6098a562206dcfddff196db","flag":"network.http.accept-encoding","source":"all-js","action":"removed","before":[{"value":"\"gzip,deflate,compress,identity\"","type":"string","kind":"pref"}]},
+    {"commit":"0c9496bc498fe695a6098a562206dcfddff196db","flag":"network.http.version","source":"all-js","action":"removed","before":[{"value":"\"1.1\"","type":"string","kind":"pref"}]},
+    {"commit":"4117a6f591bab656747ccc42cd0b6d48d8a8e8f4","flag":"browser.search.defaulturl","source":"all-js","action":"changed","before":[{"value":"\"http://info.netscape.com/fwd/sidb1dnet/http://search.netscape.com/cgi-bin/search?search=\"","type":"string","kind":"pref"}],"after":[{"value":"\"http://search.netscape.com/cgi-bin/search?search=\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"505958c76376a55a9290debc7fb07962561ad98b","flag":"security.policy.default.element.normalize","source":"all-js","action":"removed","before":[{"value":"\"sameOrigin\"","type":"string","kind":"pref"}]},
+    {"commit":"505958c76376a55a9290debc7fb07962561ad98b","flag":"security.policy.default.node.localname","source":"all-js","action":"added","after":[{"value":"\"sameOrigin\"","type":"string","kind":"pref"}]},
+    {"commit":"505958c76376a55a9290debc7fb07962561ad98b","flag":"security.policy.default.node.namespaceuri","source":"all-js","action":"added","after":[{"value":"\"sameOrigin\"","type":"string","kind":"pref"}]},
+    {"commit":"505958c76376a55a9290debc7fb07962561ad98b","flag":"security.policy.default.node.normalize","source":"all-js","action":"added","after":[{"value":"\"sameOrigin\"","type":"string","kind":"pref"}]},
+    {"commit":"505958c76376a55a9290debc7fb07962561ad98b","flag":"security.policy.default.node.prefix","source":"all-js","action":"added","after":[{"value":"\"sameOrigin\"","type":"string","kind":"pref"}]},
+    {"commit":"505958c76376a55a9290debc7fb07962561ad98b","flag":"security.policy.default.node.supports","source":"all-js","action":"added","after":[{"value":"\"sameOrigin\"","type":"string","kind":"pref"}]},
+    {"commit":"9461a54181d1c5aed5d5f122b12fe6f1fc1851e7","flag":"security.policy.default.document.createattributens","source":"all-js","action":"added","after":[{"value":"\"sameOrigin\"","type":"string","kind":"pref"}]},
+    {"commit":"9461a54181d1c5aed5d5f122b12fe6f1fc1851e7","flag":"security.policy.default.document.createelementns","source":"all-js","action":"added","after":[{"value":"\"sameOrigin\"","type":"string","kind":"pref"}]},
+    {"commit":"9461a54181d1c5aed5d5f122b12fe6f1fc1851e7","flag":"security.policy.default.document.getelementbyid","source":"all-js","action":"added","after":[{"value":"\"sameOrigin\"","type":"string","kind":"pref"}]},
+    {"commit":"9461a54181d1c5aed5d5f122b12fe6f1fc1851e7","flag":"security.policy.default.document.getelementsbytagnamens","source":"all-js","action":"added","after":[{"value":"\"sameOrigin\"","type":"string","kind":"pref"}]},
+    {"commit":"9461a54181d1c5aed5d5f122b12fe6f1fc1851e7","flag":"security.policy.default.document.importnode","source":"all-js","action":"added","after":[{"value":"\"sameOrigin\"","type":"string","kind":"pref"}]},
+    {"commit":"9461a54181d1c5aed5d5f122b12fe6f1fc1851e7","flag":"security.policy.default.htmldocument.getelementbyid","source":"all-js","action":"removed","before":[{"value":"\"sameOrigin\"","type":"string","kind":"pref"}]}
+  ]
+}

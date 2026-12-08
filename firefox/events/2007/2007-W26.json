@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2007-W26",
+  "commits": [
+    {"sha":"57a83eefd944878d0fd9afab4e8ec70d3e80d78b","date":"2007-06-27T22:31:06Z","subject":"Bug 366797: revise the location bar (highlight effective domain, decode URLs, add overflow ellipsis and tooltip), patch by Dão Gottwald <[email]>, r=me","bugs":[366797],"version":"3.0a6pre","events":2}
+  ],
+  "events": [
+    {"commit":"57a83eefd944878d0fd9afab4e8ec70d3e80d78b","flag":"browser.urlbar.animateBlend","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"57a83eefd944878d0fd9afab4e8ec70d3e80d78b","flag":"browser.urlbar.hideProtocols","source":"firefox-js","action":"added","after":[{"value":"\"\"","type":"string","kind":"pref"}]}
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2011-W10",
+  "commits": [
+    {"sha":"a48e414b7a47b2594a84c38592998ed19073fbe6","date":"2011-03-07T06:57:13Z","subject":"[INFER] Turn inference on by default, fold JS_DefinePropertyWithType into JS_DefineProperty, bug 619693.","bugs":[619693],"version":"4.0b12pre","events":1},
+    {"sha":"a98a8af14dadcee3ed2073486ece54f6b1ca9308","date":"2011-03-10T18:57:52Z","subject":"Bug 624454 - Increase cache ratio height [r=stechz, a=blocking-fennec]","bugs":[624454],"events":1},
+    {"sha":"ea0d407de1274b24719a14e177fbe486a67b107c","date":"2011-03-11T05:42:29Z","subject":"bug 623820 - Text zoom reflow messes up layout on AMO and other sites r=mfinkle a=blocking-fennec","bugs":[623820],"events":1},
+    {"sha":"4ccb0b769c6b116421f35257a53b6fff3d38fe1a","date":"2011-03-11T17:54:40Z","subject":"Bug 640500 - Long tap on a website from Awesomelist doesn't open the context menu [r=mfinkle,mbrubeck,a=approval2.0+]","bugs":[640500],"events":3}
+  ],
+  "events": [
+    {"commit":"a48e414b7a47b2594a84c38592998ed19073fbe6","flag":"javascript.options.typeinference","source":"all-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"a98a8af14dadcee3ed2073486ece54f6b1ca9308","flag":"toolkit.browser.cacheRatioHeight","source":"xul-mobile-js","action":"changed","before":[{"value":"2000","type":"int","kind":"pref"}],"after":[{"value":"3000","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"ea0d407de1274b24719a14e177fbe486a67b107c","flag":"browser.ui.zoom.reflow.fontSize","source":"xul-mobile-js","action":"added","after":[{"value":"720","type":"int","kind":"pref"}]},
+    {"commit":"4ccb0b769c6b116421f35257a53b6fff3d38fe1a","flag":"ui.dragThreshold","source":"xul-mobile-js","action":"removed","before":[{"value":"24","type":"int","kind":"pref"}]},
+    {"commit":"4ccb0b769c6b116421f35257a53b6fff3d38fe1a","flag":"ui.dragThresholdX","source":"xul-mobile-js","action":"added","after":[{"value":"25","type":"int","kind":"pref"}]},
+    {"commit":"4ccb0b769c6b116421f35257a53b6fff3d38fe1a","flag":"ui.dragThresholdY","source":"xul-mobile-js","action":"added","after":[{"value":"25","type":"int","kind":"pref"}]}
+  ]
+}

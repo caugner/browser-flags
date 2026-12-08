@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2011-W51",
+  "commits": [
+    {"sha":"26bba884f65e549688d12e87bfcf6a41566d4113","date":"2011-12-19T09:11:16Z","subject":"Bug 707734 - Disable 'click and drag' text selection in nsFrame.cpp for touch enable devices r=roc","bugs":[707734],"version":"11.0a1","events":1},
+    {"sha":"5f566ddb8b9801423eac78eafcaabc91f235f8c2","date":"2011-12-20T08:20:12Z","subject":"Bug 711205: Increase inbound WebSocket message size from 16MB to whatever malloc can handle. r=mcmanus","bugs":[711205],"version":"11.0a1","events":1},
+    {"sha":"da1e45ec8130edf45974452cb6b3b7cd6b15a600","date":"2011-12-20T12:30:14Z","subject":"Bug 636564 - Make scroll frames deal correctly with scrollbars that overlay content. r=roc","bugs":[636564],"version":"11.0a1","events":1},
+    {"sha":"212da4106bf1d6563f5951015dc6a3ec73c2cfd9","date":"2011-12-20T12:30:15Z","subject":"Bug 711986 - [b2g] Use semi-transparent floating scrollbars for scrollable frames r=cjones","bugs":[711986],"version":"11.0a1","events":1},
+    {"sha":"302dc6b4447de27363e8762d3f903653de23984d","date":"2011-12-21T05:04:26Z","subject":"Bug 712358 - Enable asynchronous I/O sqlite backend.  This should improvement perf, but not preserve the durable property. The plan is to collect data only on m-c.  if the data looks good, then we should consider uplifting.  If the data doesn't look good, we back out.  r=taras/blassey","bugs":[712358],"version":"11.0a1","events":1},
+    {"sha":"139b93eaba4d7976227d0c9b030fb7c1696429b3","date":"2011-12-22T16:51:00Z","subject":"Bug 707893 - Ignore X-Frame-Options on b2g. r=bz","bugs":[707893],"version":"12.0a1","events":1}
+  ],
+  "events": [
+    {"commit":"26bba884f65e549688d12e87bfcf6a41566d4113","flag":"browser.ignoreNativeFrameTextSelection","source":"b2g-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"5f566ddb8b9801423eac78eafcaabc91f235f8c2","flag":"network.websocket.max-message-size","source":"all-js","action":"changed","before":[{"value":"16000000","type":"int","kind":"pref"}],"after":[{"value":"2147483647","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"da1e45ec8130edf45974452cb6b3b7cd6b15a600","flag":"ui.scrollbarsCanOverlapContent","source":"xul-mobile-js","action":"removed","before":[{"value":"1","type":"int","kind":"pref"}]},
+    {"commit":"212da4106bf1d6563f5951015dc6a3ec73c2cfd9","flag":"ui.scrollbarsCanOverlapContent","source":"b2g-js","action":"removed","before":[{"value":"1","type":"int","kind":"pref"}]},
+    {"commit":"302dc6b4447de27363e8762d3f903653de23984d","flag":"toolkit.storage.synchronous","source":"android-mobile-js","action":"added","after":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"139b93eaba4d7976227d0c9b030fb7c1696429b3","flag":"b2g.ignoreXFrameOptions","source":"b2g-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

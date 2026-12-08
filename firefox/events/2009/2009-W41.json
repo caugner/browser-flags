@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2009-W41",
+  "commits": [
+    {"sha":"a43a037cc071aa0f3f49e03cc286b15961369856","date":"2009-10-06T04:26:15Z","subject":"Bug 474056 - Implement optional preview per tab r=dao,rflint,mconnor","bugs":[474056],"version":"3.7a1pre","events":3},
+    {"sha":"e086dbe4022a3e9605e59e7d54d5a4c13c444488","date":"2009-10-06T19:57:20Z","subject":"Bug 520724 - Aero Peek preview prefs should be better defined/classified r=rflint","bugs":[520724],"version":"3.7a1pre","events":6},
+    {"sha":"3c6b7629cfd27891a5a73dc5536bf41adec07141","date":"2009-10-07T04:19:04Z","subject":"Mouse wheel scrolling broken with Katmouse enabled - bug 514927 r+a=roc","bugs":[514927],"version":"3.7a1pre","events":1},
+    {"sha":"5382238c7f503759bf37b8abd16f00872aeef239","date":"2009-10-07T09:09:11Z","subject":"Bug 518666 - Add Firefox win7 jump list support. r=sdwilsh, r=dao.","bugs":[518666],"version":"3.7a1pre","events":5},
+    {"sha":"53faf3e70e7668a9ec7439bfe3d86835d17e820b","date":"2009-10-07T17:16:52Z","subject":"bug 449292 - part 7 - implement gfxHarfBuzzShaper and provide pref to use this or platform back-end. r=jdaggett sr=roc","bugs":[449292],"version":"3.7a6pre","events":1},
+    {"sha":"5e2dfec853e5cc2c030c15b5f2b87b444088c603","date":"2009-10-08T00:26:16Z","subject":"Bug 520444 - \"Update plugin update URL pref (plugins.update.url) to real URL\" [r=gavin]","bugs":[520444],"version":"3.7a1pre","events":1}
+  ],
+  "events": [
+    {"commit":"a43a037cc071aa0f3f49e03cc286b15961369856","flag":"aeropeek.cachetime","source":"firefox-js","action":"added","after":[{"when":"defined(WINNT)","value":"20","type":"int","kind":"pref"}]},
+    {"commit":"a43a037cc071aa0f3f49e03cc286b15961369856","flag":"aeropeek.enable","source":"firefox-js","action":"added","after":[{"when":"defined(WINNT)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"a43a037cc071aa0f3f49e03cc286b15961369856","flag":"aeropeek.maxpreviews","source":"firefox-js","action":"added","after":[{"when":"defined(WINNT)","value":"20","type":"int","kind":"pref"}]},
+    {"commit":"e086dbe4022a3e9605e59e7d54d5a4c13c444488","flag":"aeropeek.cachetime","source":"firefox-js","action":"removed","before":[{"when":"defined(WINNT)","value":"20","type":"int","kind":"pref"}]},
+    {"commit":"e086dbe4022a3e9605e59e7d54d5a4c13c444488","flag":"aeropeek.enable","source":"firefox-js","action":"removed","before":[{"when":"defined(WINNT)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"e086dbe4022a3e9605e59e7d54d5a4c13c444488","flag":"aeropeek.maxpreviews","source":"firefox-js","action":"removed","before":[{"when":"defined(WINNT)","value":"20","type":"int","kind":"pref"}]},
+    {"commit":"e086dbe4022a3e9605e59e7d54d5a4c13c444488","flag":"browser.taskbar.previews.cachetime","source":"firefox-js","action":"added","after":[{"when":"defined(XP_WIN) && !defined(WINCE)","value":"20","type":"int","kind":"pref"}]},
+    {"commit":"e086dbe4022a3e9605e59e7d54d5a4c13c444488","flag":"browser.taskbar.previews.enable","source":"firefox-js","action":"added","after":[{"when":"defined(XP_WIN) && !defined(WINCE)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"e086dbe4022a3e9605e59e7d54d5a4c13c444488","flag":"browser.taskbar.previews.max","source":"firefox-js","action":"added","after":[{"when":"defined(XP_WIN) && !defined(WINCE)","value":"20","type":"int","kind":"pref"}]},
+    {"commit":"3c6b7629cfd27891a5a73dc5536bf41adec07141","flag":"ui.trackpoint_hack.enabled","source":"all-js","action":"added","after":[{"when":"defined(XP_WIN)","value":"-1","type":"int","kind":"pref"}]},
+    {"commit":"5382238c7f503759bf37b8abd16f00872aeef239","flag":"browser.taskbar.lists.enabled","source":"firefox-js","action":"added","after":[{"when":"defined(XP_WIN) && !defined(WINCE)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"5382238c7f503759bf37b8abd16f00872aeef239","flag":"browser.taskbar.lists.frequent.enabled","source":"firefox-js","action":"added","after":[{"when":"defined(XP_WIN) && !defined(WINCE)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"5382238c7f503759bf37b8abd16f00872aeef239","flag":"browser.taskbar.lists.maxListItemCount","source":"firefox-js","action":"added","after":[{"when":"defined(XP_WIN) && !defined(WINCE)","value":"7","type":"int","kind":"pref"}]},
+    {"commit":"5382238c7f503759bf37b8abd16f00872aeef239","flag":"browser.taskbar.lists.recent.enabled","source":"firefox-js","action":"added","after":[{"when":"defined(XP_WIN) && !defined(WINCE)","value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"5382238c7f503759bf37b8abd16f00872aeef239","flag":"browser.taskbar.lists.tasks.enabled","source":"firefox-js","action":"added","after":[{"when":"defined(XP_WIN) && !defined(WINCE)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"53faf3e70e7668a9ec7439bfe3d86835d17e820b","flag":"gfx.font_rendering.harfbuzz.level","source":"all-js","action":"added","after":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"5e2dfec853e5cc2c030c15b5f2b87b444088c603","flag":"plugins.update.url","source":"firefox-js","action":"changed","before":[{"value":"\"https://www.mozilla.com/%LOCALE%/plugins/\"","type":"string","kind":"pref"}],"after":[{"value":"\"https://www.mozilla.com/%LOCALE%/plugincheck/\"","type":"string","kind":"pref"}],"changes":["value"]}
+  ]
+}

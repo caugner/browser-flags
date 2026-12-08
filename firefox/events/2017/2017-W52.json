@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2017-W52",
+  "commits": [
+    {"sha":"160f78c20ef54422ba997fb543f2bb39fdfa25ad","date":"2017-12-31T08:00:57Z","subject":"Bug 1427471 - Set app.update.enabled to false when building with --disable-updater. r=rhelmer","bugs":[1427471],"version":"59.0a1","events":1}
+  ],
+  "events": [
+    {"commit":"160f78c20ef54422ba997fb543f2bb39fdfa25ad","flag":"app.update.enabled","source":"firefox-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"when":"!defined(MOZ_UPDATER)","value":"false","type":"bool","kind":"pref"},{"when":"defined(MOZ_UPDATER)","value":"true","type":"bool","kind":"pref"}],"changes":["condition","value"]}
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2005-W33",
+  "commits": [
+    {"sha":"a173e7352ee79bbe1109e27f50c6b4185a14ed70","date":"2005-08-15T22:45:23Z","subject":"Fix for bug 304362: makes feedview parse W3C-DTF dates correctly; also, fixes several regressions from the checkin for bug 303848, specifically: uncomments call to Feed.init() so feeds get initialized (and dates show up and refresh works); calls the refresh function appropriately so refresh works; d","bugs":[304362,303848],"version":"1.0+","events":7},
+    {"sha":"4b3779bb7464032867943f114a9796aee6d62f89","date":"2005-08-16T19:28:01Z","subject":"Bug 304476 (and 304478) - remove app.extensions.version from default prefs - r=chase","bugs":[304476],"version":"1.6a1","events":1},
+    {"sha":"41640a117814bdfe92f5d7f55ec755284fd80bc8","date":"2005-08-16T23:07:09Z","subject":"Bug 304277: add .cl and .fi to IDN whitelist. Patch by gerv; r=jshin, a=asa.","bugs":[304277],"version":"1.6a1","events":2},
+    {"sha":"810fe6fc70302bb27f0f45edbb3dd14fc0423920","date":"2005-08-18T17:09:16Z","subject":"Bug 32807. Make triple-click select paragraphs, not lines. Patch by uriber, r+sr=roc","bugs":[32807],"version":"1.6a1","events":1},
+    {"sha":"a80fce6b13adbeb372a6441e2a069cfa16e5bd1c","date":"2005-08-19T14:25:22Z","subject":"add optional support for mit kerberos for windows, patches by [email], r=darin, sr=bienvenu 280792","bugs":[],"version":"1.6a1","events":1},
+    {"sha":"d0fba049699a0cd4f389f9a19db03f9d5f53199c","date":"2005-08-19T15:40:17Z","subject":"bug 304833 allow loading help: uris on non-mac systems","bugs":[304833],"version":"1.6a1","events":1}
+  ],
+  "events": [
+    {"commit":"a173e7352ee79bbe1109e27f50c6b4185a14ed70","flag":"browser.feedview.articleLength","source":"firefox-js","action":"removed","before":[{"value":"50","type":"int","kind":"pref"}]},
+    {"commit":"a173e7352ee79bbe1109e27f50c6b4185a14ed70","flag":"browser.feedview.externalCSS","source":"firefox-js","action":"removed","before":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"a173e7352ee79bbe1109e27f50c6b4185a14ed70","flag":"browser.feedview.reloadInterval","source":"firefox-js","action":"added","after":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"a173e7352ee79bbe1109e27f50c6b4185a14ed70","flag":"browser.feedview.showBar","source":"firefox-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"a173e7352ee79bbe1109e27f50c6b4185a14ed70","flag":"browser.feedview.showImage","source":"firefox-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"a173e7352ee79bbe1109e27f50c6b4185a14ed70","flag":"browser.feedview.showMenu","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"a173e7352ee79bbe1109e27f50c6b4185a14ed70","flag":"browser.feedview.timerInterval","source":"firefox-js","action":"removed","before":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"4b3779bb7464032867943f114a9796aee6d62f89","flag":"app.extensions.version","source":"firefox-js","action":"removed","before":[{"value":"\"1.0+\"","type":"string","kind":"pref"}]},
+    {"commit":"41640a117814bdfe92f5d7f55ec755284fd80bc8","flag":"network.IDN.whitelist.cl","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"41640a117814bdfe92f5d7f55ec755284fd80bc8","flag":"network.IDN.whitelist.fi","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"810fe6fc70302bb27f0f45edbb3dd14fc0423920","flag":"browser.triple_click_selects_paragraph","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"a80fce6b13adbeb372a6441e2a069cfa16e5bd1c","flag":"network.auth.use-sspi","source":"all-js","action":"added","after":[{"when":"defined(XP_WIN)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"d0fba049699a0cd4f389f9a19db03f9d5f53199c","flag":"network.protocol-handler.external.help","source":"all-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"when":"defined(XP_MACOSX)","value":"false","type":"bool","kind":"pref"}],"changes":["condition"]}
+  ]
+}

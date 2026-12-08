@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2008-W02",
+  "commits": [
+    {"sha":"fbeb0b77002dea240c2e349e45276d599c011f8d","date":"2008-01-09T07:37:06Z","subject":"Bug 391598 - \"make upgrade/update process smoother and avoid confusing/modal dialogs\" [p=[email] (Dão Gottwald) r=sspitzer ui-r=beltzner a=blocking-firefox3+]","bugs":[391598],"version":"3.0b3pre","events":3},
+    {"sha":"185787871223ca847930bc64bf67895233039651","date":"2008-01-09T20:28:46Z","subject":"Bug 398807 ? session restore accounts for 2-3% of talos pageload (make it faster) (r=zeniko)","bugs":[398807],"version":"3.0b3pre","events":1},
+    {"sha":"7037976249ebf2bcfef70d5fbe99ab2a4a2481ba","date":"2008-01-12T22:22:03Z","subject":"Bug 402610: Allow safebrowsing servers to specify separate URLs for chunk data.  r=tony, blocking=beltzner","bugs":[402610],"version":"3.0b3pre","events":1}
+  ],
+  "events": [
+    {"commit":"fbeb0b77002dea240c2e349e45276d599c011f8d","flag":"app.update.nagTimer.download","source":"firefox-js","action":"removed","before":[{"value":"86400","type":"int","kind":"pref"}]},
+    {"commit":"fbeb0b77002dea240c2e349e45276d599c011f8d","flag":"app.update.nagTimer.restart","source":"firefox-js","action":"changed","before":[{"value":"1800","type":"int","kind":"pref"}],"after":[{"value":"86400","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"fbeb0b77002dea240c2e349e45276d599c011f8d","flag":"app.update.promptWaitTime","source":"firefox-js","action":"added","after":[{"value":"43200","type":"int","kind":"pref"}]},
+    {"commit":"185787871223ca847930bc64bf67895233039651","flag":"browser.sessionstore.max_tab_back_history","source":"firefox-js","action":"added","after":[{"value":"10","type":"int","kind":"pref"}]},
+    {"commit":"7037976249ebf2bcfef70d5fbe99ab2a4a2481ba","flag":"browser.safebrowsing.provider.0.updateURL","source":"firefox-js","action":"changed","before":[{"when":"defined(MOZ_SAFE_BROWSING)","value":"\"http://sb.google.com/safebrowsing/downloads?client={moz:client}&appver={moz:version}&pver=2.0\"","type":"string","kind":"pref"}],"after":[{"when":"defined(MOZ_SAFE_BROWSING)","value":"\"http://sb.google.com/safebrowsing/downloads?client={moz:client}&appver={moz:version}&pver=2.1\"","type":"string","kind":"pref"}],"changes":["value"]}
+  ]
+}

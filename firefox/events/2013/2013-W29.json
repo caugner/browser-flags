@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2013-W29",
+  "commits": [
+    {"sha":"04900cca98e61b076f546a33efca84c390d671ae","date":"2013-07-15T07:39:00Z","subject":"Bug 981869 - Blacklist crashy flump3dec gstreamer plugin - r=kinetik","bugs":[981869],"version":"38.0a1","events":1},
+    {"sha":"6e0697cba1cfed4bc137fe89dc1eb309b4bd2a5b","date":"2013-07-15T20:26:57Z","subject":"Bug 863398 - Optimize B2G's GC settings for responsiveness and benchmarks. r=gwagner f=jlebar","bugs":[863398],"version":"25.0a1","events":3},
+    {"sha":"ef61db520eb5c28c7b7696cd000607c6943a294f","date":"2013-07-16T01:17:46Z","subject":"Bug 889503 - Move Settings API to WebIDL. r=gwagner r=bz","bugs":[889503],"version":"25.0a1","events":1},
+    {"sha":"c82993fdc4f247c4b60c7f5766ab7afdc2b7ed8b","date":"2013-07-16T13:12:56Z","subject":"Bug 834613 - Hook up prefs formhelper.mode and formhelper.autozoom. Remove formhelper.autozoom.caret and formhelper.restore. r=kats","bugs":[834613],"version":"25.0a1","events":2},
+    {"sha":"064707f0b9c2344a5ad007a053b54c28590a3a67","date":"2013-07-16T20:17:18Z","subject":"Bug 873378 - Add a limit on mobile of 20 layers per container layer. r=roc","bugs":[873378],"version":"26.0a1","events":2},
+    {"sha":"311b8ba662e689eee1a1192ba75916b5a2159c56","date":"2013-07-16T20:17:18Z","subject":"Bug 873378 - Add a limit on mobile of 20 layers per container layer. r=roc","bugs":[873378],"version":"25.0a1","events":2},
+    {"sha":"5f5bf7eca554c092eba907310a8d010093d8f2b2","date":"2013-07-18T20:17:41Z","subject":"Bug 890909 - [Contacts API] migration code problem when matching using the substringMatching pref (eg in Brazil). r=gwagner","bugs":[890909],"version":"25.0a1","events":1},
+    {"sha":"7133504ba6fcf11279751abb62bccae06f4fd805","date":"2013-07-18T22:01:00Z","subject":"Bug 857730 - Part 3: Add contacts API Javascript to Android. r=cpeterson","bugs":[857730],"version":"25.0a1","events":6},
+    {"sha":"babf05d4041d1991adb3032fb28d8165f4144d00","date":"2013-07-19T10:27:04Z","subject":"Backed out changeset 4303c1af09f6 (bug 895409) for Android 2.2 reftest failures on a CLOSED TREE","bugs":[895409],"version":"25.0a1","backout":true,"events":2},
+    {"sha":"6b82bc24b364b849b377642826e3949bbe4790c3","date":"2013-07-19T18:03:46Z","subject":"Bug 895409 - Enable SkiaGL canvas on Android r=blassey","bugs":[895409],"version":"25.0a1","events":2}
+  ],
+  "events": [
+    {"commit":"04900cca98e61b076f546a33efca84c390d671ae","flag":"media.gstreamer.enable-blacklist","source":"all-js","action":"added","after":[{"when":"defined(MOZ_GSTREAMER)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"6e0697cba1cfed4bc137fe89dc1eb309b4bd2a5b","flag":"javascript.options.mem.gc_high_frequency_heap_growth_max","source":"b2g-js","action":"changed","before":[{"value":"150","type":"int","kind":"pref"}],"after":[{"value":"300","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"6e0697cba1cfed4bc137fe89dc1eb309b4bd2a5b","flag":"javascript.options.mem.gc_high_frequency_low_limit_mb","source":"b2g-js","action":"changed","before":[{"value":"10","type":"int","kind":"pref"}],"after":[{"value":"0","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"6e0697cba1cfed4bc137fe89dc1eb309b4bd2a5b","flag":"javascript.options.mem.gc_high_frequency_time_limit_ms","source":"b2g-js","action":"added","after":[{"value":"1500","type":"int","kind":"pref"}]},
+    {"commit":"ef61db520eb5c28c7b7696cd000607c6943a294f","flag":"dom.navigator-property.disable.mozSettings","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"c82993fdc4f247c4b60c7f5766ab7afdc2b7ed8b","flag":"formhelper.autozoom.caret","source":"android-mobile-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"c82993fdc4f247c4b60c7f5766ab7afdc2b7ed8b","flag":"formhelper.restore","source":"android-mobile-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"064707f0b9c2344a5ad007a053b54c28590a3a67","flag":"layers.max-active","source":"all-js","action":"added","after":[{"value":"-1","type":"int","kind":"pref"}]},
+    {"commit":"064707f0b9c2344a5ad007a053b54c28590a3a67","flag":"layers.max-active","source":"android-mobile-js","action":"added","after":[{"value":"20","type":"int","kind":"pref"}]},
+    {"commit":"311b8ba662e689eee1a1192ba75916b5a2159c56","flag":"layers.max-active","source":"all-js","action":"added","after":[{"value":"-1","type":"int","kind":"pref"}]},
+    {"commit":"311b8ba662e689eee1a1192ba75916b5a2159c56","flag":"layers.max-active","source":"android-mobile-js","action":"added","after":[{"value":"20","type":"int","kind":"pref"}]},
+    {"commit":"5f5bf7eca554c092eba907310a8d010093d8f2b2","flag":"ril.lastKnownMcc","source":"b2g-js","action":"removed","before":[{"when":"defined(MOZ_B2G_RIL)","value":"\"724\"","type":"string","kind":"pref"}]},
+    {"commit":"7133504ba6fcf11279751abb62bccae06f4fd805","flag":"dom.global-constructor.disable.mozContact","source":"android-mobile-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"7133504ba6fcf11279751abb62bccae06f4fd805","flag":"dom.mozContacts.enabled","source":"android-mobile-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"7133504ba6fcf11279751abb62bccae06f4fd805","flag":"dom.navigator-property.disable.mozContacts","source":"android-mobile-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"7133504ba6fcf11279751abb62bccae06f4fd805","flag":"dom.phonenumber.substringmatching.BR","source":"android-mobile-js","action":"added","after":[{"value":"8","type":"int","kind":"pref"}]},
+    {"commit":"7133504ba6fcf11279751abb62bccae06f4fd805","flag":"dom.phonenumber.substringmatching.CO","source":"android-mobile-js","action":"added","after":[{"value":"10","type":"int","kind":"pref"}]},
+    {"commit":"7133504ba6fcf11279751abb62bccae06f4fd805","flag":"dom.phonenumber.substringmatching.VE","source":"android-mobile-js","action":"added","after":[{"value":"7","type":"int","kind":"pref"}]},
+    {"commit":"babf05d4041d1991adb3032fb28d8165f4144d00","flag":"gfx.canvas.azure.accelerated","source":"android-mobile-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"babf05d4041d1991adb3032fb28d8165f4144d00","flag":"gfx.canvas.azure.backends","source":"android-mobile-js","action":"removed","before":[{"value":"\"skia\"","type":"string","kind":"pref"}]},
+    {"commit":"6b82bc24b364b849b377642826e3949bbe4790c3","flag":"gfx.canvas.azure.accelerated","source":"android-mobile-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"6b82bc24b364b849b377642826e3949bbe4790c3","flag":"gfx.canvas.azure.backends","source":"android-mobile-js","action":"added","after":[{"value":"\"skia\"","type":"string","kind":"pref"}]}
+  ]
+}

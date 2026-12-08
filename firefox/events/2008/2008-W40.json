@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2008-W40",
+  "commits": [
+    {"sha":"dd1e30b51ae2ffc8df972b7b7a6efa8c5be2d33e","date":"2008-09-29T13:53:49Z","subject":"Bug 457326: refactor deckbrowser layout to better support canvas sized relative to the viewport (and other minor cleanup), r=mfinkle","bugs":[457326],"events":3},
+    {"sha":"7f4a6a218f94dd3967108198488dc8bdcd0c3445","date":"2008-09-29T13:59:25Z","subject":"Revert unintentional change from 6beda8b6019a","bugs":[],"backout":true,"events":3},
+    {"sha":"6e43b8783a04c810f9414887dbd521464b35bc9d","date":"2008-10-01T03:01:53Z","subject":"Bug 441473. Implement user font set object. r+sr=roc","bugs":[441473],"version":"3.1b1pre","events":2},
+    {"sha":"1435b4054bede29a41e3dc7d73cdfbc0bda0e0e7","date":"2008-10-01T17:39:21Z","subject":"Rename _browserToCanvas2 to _redrawRect (no bug)","bugs":[],"events":2},
+    {"sha":"e41a895431deed39fa3d21219de081f45cef4a54","date":"2008-10-01T17:40:50Z","subject":"Backed out changeset f6d05472cffc","bugs":[],"backout":true,"events":2},
+    {"sha":"2459315a21d1576337a0406a2594aa24a296d53a","date":"2008-10-02T21:33:29Z","subject":"Bug 452313: add first run page for fennec, r=mfinkle","bugs":[452313],"events":1}
+  ],
+  "events": [
+    {"commit":"dd1e30b51ae2ffc8df972b7b7a6efa8c5be2d33e","flag":"browser.dom.window.dump.enabled","source":"xul-mobile-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"dd1e30b51ae2ffc8df972b7b7a6efa8c5be2d33e","flag":"browser.ui.cursor","source":"xul-mobile-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"dd1e30b51ae2ffc8df972b7b7a6efa8c5be2d33e","flag":"javascript.options.showInConsole","source":"xul-mobile-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"7f4a6a218f94dd3967108198488dc8bdcd0c3445","flag":"browser.dom.window.dump.enabled","source":"xul-mobile-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"7f4a6a218f94dd3967108198488dc8bdcd0c3445","flag":"browser.ui.cursor","source":"xul-mobile-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"7f4a6a218f94dd3967108198488dc8bdcd0c3445","flag":"javascript.options.showInConsole","source":"xul-mobile-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"6e43b8783a04c810f9414887dbd521464b35bc9d","flag":"gfx.downloadable_fonts.enabled","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"6e43b8783a04c810f9414887dbd521464b35bc9d","flag":"gfx.downloadable_fonts.enforce_same_site_origin","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"1435b4054bede29a41e3dc7d73cdfbc0bda0e0e7","flag":"browser.dom.window.dump.enabled","source":"xul-mobile-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"1435b4054bede29a41e3dc7d73cdfbc0bda0e0e7","flag":"javascript.options.showInConsole","source":"xul-mobile-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"e41a895431deed39fa3d21219de081f45cef4a54","flag":"browser.dom.window.dump.enabled","source":"xul-mobile-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"e41a895431deed39fa3d21219de081f45cef4a54","flag":"javascript.options.showInConsole","source":"xul-mobile-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"2459315a21d1576337a0406a2594aa24a296d53a","flag":"browser.startup.homepage","source":"xul-mobile-js","action":"changed","before":[{"value":"\"http://www.mozilla.org/\"","type":"string","kind":"pref"}],"after":[{"value":"\"about:firstrun\"","type":"string","kind":"pref"}],"changes":["value"]}
+  ]
+}

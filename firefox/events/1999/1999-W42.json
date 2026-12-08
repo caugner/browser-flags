@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "1999-W42",
+  "commits": [
+    {"sha":"8e1071568431a4f2fe185eaabcece58c2fbb16af","date":"1999-10-19T20:28:24Z","subject":"7261 Connect XPConnect visibility filter to query principals","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"8e1071568431a4f2fe185eaabcece58c2fbb16af","flag":"security.checkxpconnect","source":"all-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]}
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2008-W43",
+  "commits": [
+    {"sha":"6a4eb5ac8df064fdd53b13ddacb316f1c193ede7","date":"2008-10-21T07:15:03Z","subject":"Add a preference for visited link support.  (Bug 147777)  r+sr=bzbarsky","bugs":[147777],"version":"3.1b2pre","events":1},
+    {"sha":"4a0d62d8550493a2e0625219a532a3422891a72e","date":"2008-10-21T18:28:08Z","subject":"Bug 456083, set extra preference to force windows with features set to open in new tabs as well, r=mfinkle","bugs":[456083],"events":1},
+    {"sha":"a2bd7b5445cfc746928c853447e8fbc0cf9b1df5","date":"2008-10-23T01:21:51Z","subject":"Enable JIT by default for content (r=danderson).","bugs":[],"version":"3.1b2pre","events":1},
+    {"sha":"ded7a6bd48949660e22c57844814419acf55a089","date":"2008-10-23T01:46:41Z","subject":"Backed out changeset 91277d409f44 (accidentally also touched Makefile.ref and config/Darwin.mk)","bugs":[],"version":"3.1b2pre","backout":true,"events":1},
+    {"sha":"86097da5ca9459733bb16d0f5c07b110e658430e","date":"2008-10-23T01:48:16Z","subject":"Enable JIT by default for content (r=danderson).","bugs":[],"version":"3.1b2pre","events":1}
+  ],
+  "events": [
+    {"commit":"6a4eb5ac8df064fdd53b13ddacb316f1c193ede7","flag":"layout.css.visited_links_enabled","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"4a0d62d8550493a2e0625219a532a3422891a72e","flag":"browser.link.open_newwindow.restriction","source":"xul-mobile-js","action":"added","after":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"a2bd7b5445cfc746928c853447e8fbc0cf9b1df5","flag":"javascript.options.jit.content","source":"all-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"ded7a6bd48949660e22c57844814419acf55a089","flag":"javascript.options.jit.content","source":"all-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"86097da5ca9459733bb16d0f5c07b110e658430e","flag":"javascript.options.jit.content","source":"all-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]}
+  ]
+}

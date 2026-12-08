@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "1998-W22",
+  "commits": [
+    {"sha":"7556c9378a539fdad6c7eac8aeafb44e0b115afa","date":"1998-05-27T07:24:36Z","subject":"bug 122126, reviewed by aoki","bugs":[122126],"events":2}
+  ],
+  "events": [
+    {"commit":"7556c9378a539fdad6c7eac8aeafb44e0b115afa","flag":"network.padPacURL","source":"all-js","action":"changed","before":[{"value":"\"http://supernova:8080\"","type":"string","kind":"pref"}],"after":[{"value":"\"\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"7556c9378a539fdad6c7eac8aeafb44e0b115afa","flag":"network.signon.rememberSignons","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

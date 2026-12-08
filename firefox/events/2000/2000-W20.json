@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2000-W20",
+  "commits": [
+    {"sha":"1ba7cbb521e261de05f54f4cdff3fb8b12d077e0","date":"2000-05-15T02:10:11Z","subject":"Hook up text enlarge/reduce with ctrl+mousewheel.  bug","bugs":[],"events":1},
+    {"sha":"efa33de8c1e522c5731b351c0aa2c2ef326dfcc9","date":"2000-05-15T21:07:34Z","subject":"turn on image blocking feature for the mozilla builds.  bug #35981","bugs":[35981],"events":1},
+    {"sha":"544f9010ec3b2513776c60f2999f49543d9dfc9e","date":"2000-05-17T00:13:44Z","subject":"Removing activation related prefs.","bugs":[],"events":6},
+    {"sha":"99366c9f2e8c6a7011adc064077cafd0c96db46e","date":"2000-05-17T02:38:22Z","subject":"Allow scripting of plugins by untrusted web scripts. Bug 36375.","bugs":[36375],"events":1},
+    {"sha":"54a0f2c947f1c9b84d01d5feebf6616adc5d0eec","date":"2000-05-18T03:19:00Z","subject":"Renaming prefs to live in the browser.display namespace: background_color, foreground_color, use_document_fonts, use_document_colors, base_font_scaler, wfe.use_windows>colors, screen_resolution. r=alecf, a=chofmann (31136)","bugs":[],"events":10}
+  ],
+  "events": [
+    {"commit":"1ba7cbb521e261de05f54f4cdff3fb8b12d077e0","flag":"mousewheel.withcontrolkey.action","source":"all-js","action":"changed","before":[{"value":"1","type":"int","kind":"pref"}],"after":[{"value":"3","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"efa33de8c1e522c5731b351c0aa2c2ef326dfcc9","flag":"imageblocker.enabled","source":"all-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"544f9010ec3b2513776c60f2999f49543d9dfc9e","flag":"browser.registration.acceptdomain","source":"all-js","action":"removed","before":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"544f9010ec3b2513776c60f2999f49543d9dfc9e","flag":"browser.registration.domain","source":"all-js","action":"removed","before":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"544f9010ec3b2513776c60f2999f49543d9dfc9e","flag":"browser.registration.enable","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"544f9010ec3b2513776c60f2999f49543d9dfc9e","flag":"browser.registration.mailservername","source":"all-js","action":"removed","before":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"544f9010ec3b2513776c60f2999f49543d9dfc9e","flag":"browser.registration.mailservertype","source":"all-js","action":"removed","before":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"544f9010ec3b2513776c60f2999f49543d9dfc9e","flag":"browser.registration.url","source":"all-js","action":"removed","before":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"99366c9f2e8c6a7011adc064077cafd0c96db46e","flag":"security.xpconnect.plugin.unrestricted","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"54a0f2c947f1c9b84d01d5feebf6616adc5d0eec","flag":"browser.background_color","source":"all-js","action":"removed","before":[{"value":"\"#C0C0C0\"","type":"string","kind":"pref"}]},
+    {"commit":"54a0f2c947f1c9b84d01d5feebf6616adc5d0eec","flag":"browser.display.background_color","source":"all-js","action":"added","after":[{"value":"\"#C0C0C0\"","type":"string","kind":"pref"}]},
+    {"commit":"54a0f2c947f1c9b84d01d5feebf6616adc5d0eec","flag":"browser.display.foreground_color","source":"all-js","action":"added","after":[{"value":"\"#000000\"","type":"string","kind":"pref"}]},
+    {"commit":"54a0f2c947f1c9b84d01d5feebf6616adc5d0eec","flag":"browser.display.use_document_colors","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"54a0f2c947f1c9b84d01d5feebf6616adc5d0eec","flag":"browser.display.use_document_fonts","source":"all-js","action":"added","after":[{"value":"1","type":"int","kind":"pref"}]},
+    {"commit":"54a0f2c947f1c9b84d01d5feebf6616adc5d0eec","flag":"browser.display.wfe.use_windows_colors","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"54a0f2c947f1c9b84d01d5feebf6616adc5d0eec","flag":"browser.foreground_color","source":"all-js","action":"removed","before":[{"value":"\"#000000\"","type":"string","kind":"pref"}]},
+    {"commit":"54a0f2c947f1c9b84d01d5feebf6616adc5d0eec","flag":"browser.use_document_colors","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"54a0f2c947f1c9b84d01d5feebf6616adc5d0eec","flag":"browser.use_document_fonts","source":"all-js","action":"removed","before":[{"value":"1","type":"int","kind":"pref"}]},
+    {"commit":"54a0f2c947f1c9b84d01d5feebf6616adc5d0eec","flag":"browser.wfe.use_windows_colors","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

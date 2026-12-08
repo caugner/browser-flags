@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2011-W37",
+  "commits": [
+    {"sha":"6cc21bdc7b9d7702f75d0106eeafbff2824ae7b1","date":"2011-09-12T18:30:31Z","subject":"Bug 680255 - Add Urdu to the list of RTL languages; r=Pike,smontagu","bugs":[680255],"version":"9.0a1","events":1},
+    {"sha":"754cd327e95ebd1caf43cf58f87d32127d3694fb","date":"2011-09-13T14:10:11Z","subject":"Bug 686450 - Hard-code layout DPI on Maemo [r=mbrubeck]","bugs":[686450],"version":"9.0a1","events":1},
+    {"sha":"82dcbf897c5193c62245447b4e8500a77cbe522f","date":"2011-09-13T19:24:01Z","subject":"Bug 647391 - Increase maximum size for objects stored in disk cache.","bugs":[647391],"version":"9.0a1","events":1},
+    {"sha":"d561772b83ba419d433e5475fc5077b57b64c256","date":"2011-09-13T22:14:01Z","subject":"Bug 682478. Wait longer to get correct filename for \"save link as\". r=limi","bugs":[682478],"version":"9.0a1","events":1}
+  ],
+  "events": [
+    {"commit":"6cc21bdc7b9d7702f75d0106eeafbff2824ae7b1","flag":"intl.uidirection.ur","source":"all-js","action":"added","after":[{"value":"\"rtl\"","type":"string","kind":"pref"}]},
+    {"commit":"754cd327e95ebd1caf43cf58f87d32127d3694fb","flag":"layout.css.dpi","source":"xul-mobile-js","action":"changed","before":[{"when":"!defined(ANDROID) && !defined(MOZ_PLATFORM_MAEMO)","value":"160","type":"int","kind":"pref"}],"after":[{"when":"!defined(ANDROID) && !defined(MOZ_PLATFORM_MAEMO)","value":"160","type":"int","kind":"pref"},{"when":"!defined(ANDROID) && defined(MOZ_PLATFORM_MAEMO)","value":"240","type":"int","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"82dcbf897c5193c62245447b4e8500a77cbe522f","flag":"browser.cache.disk.max_entry_size","source":"all-js","action":"changed","before":[{"value":"5120","type":"int","kind":"pref"}],"after":[{"value":"51200","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"d561772b83ba419d433e5475fc5077b57b64c256","flag":"browser.download.saveLinkAsFilenameTimeout","source":"firefox-js","action":"changed","before":[{"value":"1000","type":"int","kind":"pref"}],"after":[{"value":"4000","type":"int","kind":"pref"}],"changes":["value"]}
+  ]
+}

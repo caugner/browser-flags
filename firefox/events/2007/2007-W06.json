@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2007-W06",
+  "commits": [
+    {"sha":"4edda22120f5c6c76f94ac9f7facf33286c990f1","date":"2007-02-08T13:15:50Z","subject":"Bug 83265 - Add a way to disable HTTP-EQUIV=refresh. patch from Mark Pilgrim <[email]>, r=biesi,mano,mento. sr=bz.","bugs":[83265],"version":"3.0a3pre","events":1},
+    {"sha":"e1b01bbf25b7f7014024da0d032d2170bcc9b53a","date":"2007-02-10T12:32:47Z","subject":"Bug 250910 - ind toolbar: initialize with the current selection. patch by Michael Ventnor <[email]>, r=me, ui-r=mconnor.","bugs":[250910],"version":"3.0a3pre","events":1}
+  ],
+  "events": [
+    {"commit":"4edda22120f5c6c76f94ac9f7facf33286c990f1","flag":"accessibility.blockautorefresh","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"e1b01bbf25b7f7014024da0d032d2170bcc9b53a","flag":"accessibility.typeaheadfind.prefillwithselection","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

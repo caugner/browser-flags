@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2008-W44",
+  "commits": [
+    {"sha":"c2284306bda4de144949f2cc8cd916598b2d443d","date":"2008-10-27T07:52:10Z","subject":"Bug 460517: Add .ar to IDN TLD list. a=dveditz.","bugs":[460517],"version":"3.1b2pre","events":1},
+    {"sha":"d2a9908fab15ce6ada54f05e1eba4b4c326c2825","date":"2008-10-27T19:36:46Z","subject":"Add escape & appeal buttons to phishing/malware clickthrough bar.  r=gavin r=tony ui-r=beltzner b=441624","bugs":[441624],"version":"3.1b2pre","events":2},
+    {"sha":"87425e4c64dff55494ddfd7676635095e5852305","date":"2008-10-29T15:54:51Z","subject":"Redesign certificate error page for Firefox as about:certerror.  b=431826, r=gavin, ui-r=beltzner","bugs":[431826],"version":"3.1b2pre","events":2},
+    {"sha":"035a579117127313bf0c65f37eea17a0b49f740b","date":"2008-10-31T06:42:02Z","subject":"Bug 456439 - add about:rights and a \"Know Your Rights\" infobar to Firefox. r=gavin, ui-r=beltzner","bugs":[456439],"version":"3.1b2pre","events":5},
+    {"sha":"9c977b26d4444ed85ada1d52be45c6086b6da718","date":"2008-11-01T15:47:07Z","subject":"Bug 461376 - Allow customization of multi-touch actions by preference. r=sdwilsh","bugs":[461376],"version":"3.1b2pre","events":10},
+    {"sha":"a8644a6bbc4564bee075467b015aff048439b347","date":"2008-11-02T01:34:45Z","subject":"Bug 455906: Support severities for blocklist entries. r=robstrong, r=jst","bugs":[455906],"version":"3.1b2pre","events":1},
+    {"sha":"f122720d787ce08ce430fb4be88172ad8fe3967f","date":"2008-11-02T03:27:18Z","subject":"Backed out changeset bbccbf2c7456","bugs":[],"version":"3.1b2pre","backout":true,"events":1},
+    {"sha":"8dacf2bf988905b19a66c78d6ec1299877dbb1c1","date":"2008-11-02T12:13:48Z","subject":"Bug 455906: Support severities for blocklist entries. r=robstrong, r=jst","bugs":[455906],"version":"3.1b2pre","events":1}
+  ],
+  "events": [
+    {"commit":"c2284306bda4de144949f2cc8cd916598b2d443d","flag":"network.IDN.whitelist.ar","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"d2a9908fab15ce6ada54f05e1eba4b4c326c2825","flag":"browser.safebrowsing.provider.0.reportMalwareErrorURL","source":"firefox-js","action":"added","after":[{"when":"defined(MOZ_SAFE_BROWSING)","value":"\"http://{moz:locale}.malware-error.mozilla.com/?hl={moz:locale}\"","type":"string","kind":"pref"}]},
+    {"commit":"d2a9908fab15ce6ada54f05e1eba4b4c326c2825","flag":"browser.safebrowsing.provider.0.reportMalwareURL","source":"firefox-js","action":"added","after":[{"when":"defined(MOZ_SAFE_BROWSING)","value":"\"http://{moz:locale}.malware-report.mozilla.com/?hl={moz:locale}\"","type":"string","kind":"pref"}]},
+    {"commit":"87425e4c64dff55494ddfd7676635095e5852305","flag":"browser.ssl_override_behavior","source":"firefox-js","action":"changed","before":[{"value":"1","type":"int","kind":"pref"}],"after":[{"value":"2","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"87425e4c64dff55494ddfd7676635095e5852305","flag":"security.alternate_certificate_error_page","source":"firefox-js","action":"added","after":[{"value":"\"certerror\"","type":"string","kind":"pref"}]},
+    {"commit":"035a579117127313bf0c65f37eea17a0b49f740b","flag":"browser.EULA.3.accepted","source":"firefox-js","action":"removed","before":[{"when":"!defined(XP_MACOSX) && !defined(XP_WIN)","value":"false","type":"bool","kind":"pref"},{"when":"!defined(XP_MACOSX) && defined(XP_WIN)","value":"true","type":"bool","kind":"pref"},{"when":"defined(XP_MACOSX)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"035a579117127313bf0c65f37eea17a0b49f740b","flag":"browser.EULA.override","source":"firefox-js","action":"removed","before":[{"when":"defined(DEBUG)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"035a579117127313bf0c65f37eea17a0b49f740b","flag":"browser.rights.3.shown","source":"firefox-js","action":"added","after":[{"when":"!defined(XP_MACOSX) && !defined(XP_WIN)","value":"false","type":"bool","kind":"pref"},{"when":"!defined(XP_MACOSX) && defined(XP_WIN)","value":"true","type":"bool","kind":"pref"},{"when":"defined(XP_MACOSX)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"035a579117127313bf0c65f37eea17a0b49f740b","flag":"browser.rights.override","source":"firefox-js","action":"added","after":[{"when":"defined(DEBUG)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"035a579117127313bf0c65f37eea17a0b49f740b","flag":"browser.rights.version","source":"firefox-js","action":"added","after":[{"value":"3","type":"int","kind":"pref"}]},
+    {"commit":"9c977b26d4444ed85ada1d52be45c6086b6da718","flag":"browser.gesture.pinch.in","source":"firefox-js","action":"added","after":[{"value":"\"cmd_fullZoomReduce\"","type":"string","kind":"pref"}]},
+    {"commit":"9c977b26d4444ed85ada1d52be45c6086b6da718","flag":"browser.gesture.pinch.in.shift","source":"firefox-js","action":"added","after":[{"value":"\"cmd_fullZoomReset\"","type":"string","kind":"pref"}]},
+    {"commit":"9c977b26d4444ed85ada1d52be45c6086b6da718","flag":"browser.gesture.pinch.out","source":"firefox-js","action":"added","after":[{"value":"\"cmd_fullZoomEnlarge\"","type":"string","kind":"pref"}]},
+    {"commit":"9c977b26d4444ed85ada1d52be45c6086b6da718","flag":"browser.gesture.pinch.out.shift","source":"firefox-js","action":"added","after":[{"value":"\"cmd_fullZoomReset\"","type":"string","kind":"pref"}]},
+    {"commit":"9c977b26d4444ed85ada1d52be45c6086b6da718","flag":"browser.gesture.swipe.down","source":"firefox-js","action":"added","after":[{"value":"\"cmd_scrollBottom\"","type":"string","kind":"pref"}]},
+    {"commit":"9c977b26d4444ed85ada1d52be45c6086b6da718","flag":"browser.gesture.swipe.left","source":"firefox-js","action":"added","after":[{"value":"\"Browser:BackOrBackDuplicate\"","type":"string","kind":"pref"}]},
+    {"commit":"9c977b26d4444ed85ada1d52be45c6086b6da718","flag":"browser.gesture.swipe.right","source":"firefox-js","action":"added","after":[{"value":"\"Browser:ForwardOrForwardDuplicate\"","type":"string","kind":"pref"}]},
+    {"commit":"9c977b26d4444ed85ada1d52be45c6086b6da718","flag":"browser.gesture.swipe.up","source":"firefox-js","action":"added","after":[{"value":"\"cmd_scrollTop\"","type":"string","kind":"pref"}]},
+    {"commit":"9c977b26d4444ed85ada1d52be45c6086b6da718","flag":"browser.gesture.twist.left","source":"firefox-js","action":"added","after":[{"value":"\"Browser:PrevTab\"","type":"string","kind":"pref"}]},
+    {"commit":"9c977b26d4444ed85ada1d52be45c6086b6da718","flag":"browser.gesture.twist.right","source":"firefox-js","action":"added","after":[{"value":"\"Browser:NextTab\"","type":"string","kind":"pref"}]},
+    {"commit":"a8644a6bbc4564bee075467b015aff048439b347","flag":"extensions.blocklist.level","source":"firefox-js","action":"added","after":[{"value":"2","type":"int","kind":"pref"}]},
+    {"commit":"f122720d787ce08ce430fb4be88172ad8fe3967f","flag":"extensions.blocklist.level","source":"firefox-js","action":"removed","before":[{"value":"2","type":"int","kind":"pref"}]},
+    {"commit":"8dacf2bf988905b19a66c78d6ec1299877dbb1c1","flag":"extensions.blocklist.level","source":"firefox-js","action":"added","after":[{"value":"2","type":"int","kind":"pref"}]}
+  ]
+}

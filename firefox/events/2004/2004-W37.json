@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2004-W37",
+  "commits": [
+    {"sha":"e95757eed2582074e3e94e0945d78f7e17d9ea67","date":"2004-09-06T23:23:54Z","subject":"22183 - UI spoofing can cause user to mistake content for chrome. force the location bar to always be present.","bugs":[],"version":"0.9.1+","events":2},
+    {"sha":"a52d2be03c9e42bb16c2394817b59888966497c2","date":"2004-09-07T17:55:57Z","subject":"Fixing incorrect time unit assumption in my fix for bug 252326. Thanks to [email] for spotting the problem.","bugs":[252326],"version":"0.9.1+","events":1},
+    {"sha":"886cc252ba81ebffe0cf5951d9fb502e0ea047a5","date":"2004-09-08T22:38:15Z","subject":"Fixing bug 258499. Gmail invite window treated as a popup, and is blocked. Need to permit popups from mousedown with the new popup blocker. r+sr=[email]","bugs":[258499],"version":"0.9.1+","events":1},
+    {"sha":"8110bc8b7957b2dbee66935756c63c8aa3814d25","date":"2004-09-09T14:27:52Z","subject":"bug 157354 suppress display of user:pass (pref controlled) to help with spoofing; r=caillon,sr=bz,a=asa","bugs":[157354],"version":"0.9.1+","events":1},
+    {"sha":"10b5e3b2205f9fa523d199361280ad3d68276106","date":"2004-09-10T04:27:28Z","subject":"Backing out the fix for bug 258499 as we don't believe it should be fixed to begin with.","bugs":[258499],"version":"0.9.1+","backout":true,"events":1},
+    {"sha":"79b84ebc9a6d4ca20f287a8c257e3c269096db3b","date":"2004-09-10T23:24:49Z","subject":"bug 173010 prompt before launching external protocol handler,r=mscott,sr=darin/jst","bugs":[173010],"version":"0.9.1+","events":1},
+    {"sha":"299c633b0544972bc948ae653a46de2be1907098","date":"2004-09-11T07:13:12Z","subject":"Bug 16940, XP API to disable input methods for password fields. Patch by Masayuki Nakano, [email]; see bug for reviewers.","bugs":[16940],"version":"0.9.1+","events":2},
+    {"sha":"071b15661ac63b6ec6a01f2e0058b8d4879a4ab1","date":"2004-09-11T07:48:29Z","subject":"Backout last checkin because of build bustage","bugs":[],"version":"0.9.1+","backout":true,"events":2},
+    {"sha":"28ff85236cbc27e15ac06a0dadf0005d69e3f0e3","date":"2004-09-12T05:00:57Z","subject":"bug 16940: need an XP API to disable input methods for password fields (r/sr : various people : see bugzilla), patch by Masayuki Nakano <[email]>","bugs":[16940],"version":"0.9.1+","events":2}
+  ],
+  "events": [
+    {"commit":"e95757eed2582074e3e94e0945d78f7e17d9ea67","flag":"dom.disable_window_open_feature.location","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"e95757eed2582074e3e94e0945d78f7e17d9ea67","flag":"dom.disable_window_status_change","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"a52d2be03c9e42bb16c2394817b59888966497c2","flag":"dom.disable_open_click_delay","source":"all-js","action":"changed","before":[{"value":"1","type":"int","kind":"pref"}],"after":[{"value":"1000","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"886cc252ba81ebffe0cf5951d9fb502e0ea047a5","flag":"dom.popup_allowed_events","source":"all-js","action":"changed","before":[{"value":"\"change click dblclick mouseup reset submit\"","type":"string","kind":"pref"}],"after":[{"value":"\"change click dblclick mousedown mouseup reset submit\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"8110bc8b7957b2dbee66935756c63c8aa3814d25","flag":"browser.fixup.hide_user_pass","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"10b5e3b2205f9fa523d199361280ad3d68276106","flag":"dom.popup_allowed_events","source":"all-js","action":"changed","before":[{"value":"\"change click dblclick mousedown mouseup reset submit\"","type":"string","kind":"pref"}],"after":[{"value":"\"change click dblclick mouseup reset submit\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"79b84ebc9a6d4ca20f287a8c257e3c269096db3b","flag":"network.protocol-handler.external-default","source":"all-js","action":"added","after":[{"value":"2","type":"int","kind":"pref"}]},
+    {"commit":"299c633b0544972bc948ae653a46de2be1907098","flag":"ime.password.onBlur.dontCare","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"299c633b0544972bc948ae653a46de2be1907098","flag":"ime.password.onFocus.dontCare","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"071b15661ac63b6ec6a01f2e0058b8d4879a4ab1","flag":"ime.password.onBlur.dontCare","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"071b15661ac63b6ec6a01f2e0058b8d4879a4ab1","flag":"ime.password.onFocus.dontCare","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"28ff85236cbc27e15ac06a0dadf0005d69e3f0e3","flag":"ime.password.onBlur.dontCare","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"28ff85236cbc27e15ac06a0dadf0005d69e3f0e3","flag":"ime.password.onFocus.dontCare","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2005-W36",
+  "commits": [
+    {"sha":"7196d2c9f7271921a2c212c226cb4542ac2e64bc","date":"2005-09-06T12:33:11Z","subject":"Bug 301694: change to more human-readable format for IDN character blacklist. Patch by [email]; r=gerv, sr=darin, a=asa.","bugs":[301694],"version":"1.6a1","events":1},
+    {"sha":"57adb83f0f9ed89ca9ee0bc01c65c6c562c8e6e3","date":"2005-09-08T00:32:14Z","subject":"backing out fix for bug 301694 since it doesn't work","bugs":[301694],"version":"1.6a1","backout":true,"events":1}
+  ],
+  "events": [
+    {"commit":"7196d2c9f7271921a2c212c226cb4542ac2e64bc","flag":"network.IDN.blacklist_chars","source":"all-js","action":"changed","before":[{"value":"\"⁄∕\"","type":"string","kind":"pref"}],"after":[{"value":"\"̷̸⁄∕⎮⧶⧸⫻⫽／\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"57adb83f0f9ed89ca9ee0bc01c65c6c562c8e6e3","flag":"network.IDN.blacklist_chars","source":"all-js","action":"changed","before":[{"value":"\"̷̸⁄∕⎮⧶⧸⫻⫽／\"","type":"string","kind":"pref"}],"after":[{"value":"\"⁄∕\"","type":"string","kind":"pref"}],"changes":["value"]}
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2001-W22",
+  "commits": [
+    {"sha":"e77aefbb8da5a34011184e5819225e021734e90e","date":"2001-06-03T07:42:53Z","subject":"New Accept: header. Reviewed by n.p.m.netlib, r=bbaetz, sr=darin, a=asa. Bug 83458.","bugs":[83458],"events":1}
+  ],
+  "events": [
+    {"commit":"e77aefbb8da5a34011184e5819225e021734e90e","flag":"network.http.accept.default","source":"all-js","action":"changed","before":[{"value":"\"text/xml;q=1, text/html;q=0.9, image/png;q=1, image/jpeg;q=1, image/gif;q=0.9, text/plain;q=0.8, text/css;q=1, */*;q=0.01\"","type":"string","kind":"pref"}],"after":[{"value":"\"text/xml, application/xml, application/xhtml+xml, text/html;q=0.9, image/png, image/jpeg, image/gif;q=0.2, text/plain;q=0.8, text/css, */*;q=0.1\"","type":"string","kind":"pref"}],"changes":["value"]}
+  ]
+}

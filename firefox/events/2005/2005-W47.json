@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2005-W47",
+  "commits": [
+    {"sha":"993a9830bae7c04b7b51b6fedc5a56d8ea18bc74","date":"2005-11-22T05:36:48Z","subject":"Bug 172817: Allow external source viewer/editor, patch by Jason Barnabe (np) <[email]>, r=mconnor","bugs":[172817],"version":"1.6a1","events":2}
+  ],
+  "events": [
+    {"commit":"993a9830bae7c04b7b51b6fedc5a56d8ea18bc74","flag":"view_source.editor.external","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"993a9830bae7c04b7b51b6fedc5a56d8ea18bc74","flag":"view_source.editor.path","source":"firefox-js","action":"added","after":[{"value":"\"\"","type":"string","kind":"pref"}]}
+  ]
+}

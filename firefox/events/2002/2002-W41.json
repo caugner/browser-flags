@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2002-W41",
+  "commits": [
+    {"sha":"cfb877d9a42b8da64d1dd1567f6b7561bff2bf4f","date":"2002-10-08T00:11:15Z","subject":"Checking in the UI for the popups prefs panel.","bugs":[],"events":2},
+    {"sha":"713628f88fc39ef5a028536600f46f146d5dd3ba","date":"2002-10-08T01:44:42Z","subject":"Tweak pref settings.","bugs":[],"events":1},
+    {"sha":"5d220cfce800cd3feacb149cdc504af0611a4519","date":"2002-10-08T06:03:35Z","subject":"fixes bug 173147 \"increase redirection limit\" r=dougt sr=heikki","bugs":[173147],"events":1},
+    {"sha":"583b80c9527e0db1f74f5013eda25236e5da8313","date":"2002-10-08T23:24:03Z","subject":"POPUP WHITELISTING LIVES!","bugs":[],"events":1},
+    {"sha":"6a0310d3c10f84e944ff59121f5e784c7367a6af","date":"2002-10-09T00:54:43Z","subject":"Bug 163648 - Disable specific external protocol handlers with known security","bugs":[163648],"events":5},
+    {"sha":"8d2b7c769a7e030410295c3e02922389026decae","date":"2002-10-09T01:15:41Z","subject":"Bug 157246 Move Windows prefs to winpref.js","bugs":[157246],"events":2},
+    {"sha":"f382af118a4a25c17974e7ac57a14b7157bcf3ca","date":"2002-10-09T01:16:21Z","subject":"Landing first time dialog. Still working on it.","bugs":[],"events":1},
+    {"sha":"5159af94028e7febab617c8d7c21b3538f6d1ef8","date":"2002-10-09T01:31:47Z","subject":"bug 31510: changes default manual proxy config so localhost and 127.0.0.1 are not proxied","bugs":[31510],"events":1},
+    {"sha":"b48e87b672ec2e2a04016c9934e10ee384b87b6e","date":"2002-10-09T20:02:41Z","subject":"Port change over to Phoenix from trunk.","bugs":[],"events":1},
+    {"sha":"92fe0903fc881153352088c4c4afbb52212248bf","date":"2002-10-11T21:03:28Z","subject":"adding pref append/replace when opening a bookmark folder","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"cfb877d9a42b8da64d1dd1567f6b7561bff2bf4f","flag":"privacy.popups.policy","source":"firefox-js","action":"added","after":[{"value":"2","type":"int","kind":"pref"}]},
+    {"commit":"cfb877d9a42b8da64d1dd1567f6b7561bff2bf4f","flag":"privacy.popups.usecustom","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"713628f88fc39ef5a028536600f46f146d5dd3ba","flag":"privacy.popups.policy","source":"firefox-js","action":"changed","before":[{"value":"2","type":"int","kind":"pref"}],"after":[{"value":"1","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"5d220cfce800cd3feacb149cdc504af0611a4519","flag":"network.http.redirection-limit","source":"all-js","action":"changed","before":[{"value":"10","type":"int","kind":"pref"}],"after":[{"value":"20","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"583b80c9527e0db1f74f5013eda25236e5da8313","flag":"privacy.popups.usecustom","source":"firefox-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"6a0310d3c10f84e944ff59121f5e784c7367a6af","flag":"network.protocol-handler.external.hcp","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"6a0310d3c10f84e944ff59121f5e784c7367a6af","flag":"network.protocol-handler.external.javascript","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"6a0310d3c10f84e944ff59121f5e784c7367a6af","flag":"network.protocol-handler.external.ms-help","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"6a0310d3c10f84e944ff59121f5e784c7367a6af","flag":"network.protocol-handler.external.vbscript","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"6a0310d3c10f84e944ff59121f5e784c7367a6af","flag":"network.protocol-handler.external.vnd.ms.radio","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"8d2b7c769a7e030410295c3e02922389026decae","flag":"advanced.system.supportDDEExec","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"8d2b7c769a7e030410295c3e02922389026decae","flag":"network.autodial-helper.enabled","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"f382af118a4a25c17974e7ac57a14b7157bcf3ca","flag":"privacy.popups.firstTime","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"5159af94028e7febab617c8d7c21b3538f6d1ef8","flag":"network.proxy.no_proxies_on","source":"all-js","action":"changed","before":[{"value":"\"\"","type":"string","kind":"pref"}],"after":[{"value":"\"localhost, 127.0.0.1\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"b48e87b672ec2e2a04016c9934e10ee384b87b6e","flag":"network.proxy.no_proxies_on","source":"firefox-js","action":"changed","before":[{"value":"\"\"","type":"string","kind":"pref"}],"after":[{"value":"\"localhost, 127.0.0.1\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"92fe0903fc881153352088c4c4afbb52212248bf","flag":"browser.tabs.loadFolderAndReplace","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

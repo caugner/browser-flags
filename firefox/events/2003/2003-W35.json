@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2003-W35",
+  "commits": [
+    {"sha":"64e090347f469c1c423a0228c1d982271101cbc2","date":"2003-08-28T07:57:21Z","subject":"Shorten vendor token to be a valid US token (217407, r=ben).","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"64e090347f469c1c423a0228c1d982271101cbc2","flag":"general.useragent.vendor","source":"firefox-js","action":"changed","before":[{"value":"\"Mozilla Firebird\"","type":"string","kind":"pref"}],"after":[{"value":"\"Firebird\"","type":"string","kind":"pref"}],"changes":["value"]}
+  ]
+}

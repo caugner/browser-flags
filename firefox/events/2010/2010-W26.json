@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2010-W26",
+  "commits": [
+    {"sha":"fd20e096a7b98058542b70e2692d159dc5436fe9","date":"2010-06-29T14:49:36Z","subject":"Bug 571898 - port 1.4 Sync UI for Fennec to mobile-browser [r=mbrubeck]","bugs":[571898],"events":3},
+    {"sha":"3f2399ae53c11cc118894044fc661bd8123233a0","date":"2010-06-29T23:46:10Z","subject":"Browser prefs for enabling methodjit","bugs":[],"version":"3.7a5pre","events":6},
+    {"sha":"2b4649412c0b19de5333863e984ccc71b1786263","date":"2010-07-01T15:15:55Z","subject":"Bug 576033  - Accept-Encoding syntax causes upstream cache inefficiency.  r=jduell","bugs":[576033],"version":"4.0b2pre","events":1}
+  ],
+  "events": [
+    {"commit":"fd20e096a7b98058542b70e2692d159dc5436fe9","flag":"services.sync.autoconnectDelay","source":"xul-mobile-js","action":"added","after":[{"value":"5","type":"int","kind":"pref"}]},
+    {"commit":"fd20e096a7b98058542b70e2692d159dc5436fe9","flag":"services.sync.client.type","source":"xul-mobile-js","action":"added","after":[{"value":"\"mobile\"","type":"string","kind":"pref"}]},
+    {"commit":"fd20e096a7b98058542b70e2692d159dc5436fe9","flag":"services.sync.registerEngines","source":"xul-mobile-js","action":"added","after":[{"value":"\"Tab,Bookmarks,Form,History,Password\"","type":"string","kind":"pref"}]},
+    {"commit":"3f2399ae53c11cc118894044fc661bd8123233a0","flag":"javascript.options.jit.chrome","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"3f2399ae53c11cc118894044fc661bd8123233a0","flag":"javascript.options.jit.content","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"3f2399ae53c11cc118894044fc661bd8123233a0","flag":"javascript.options.methodjit.chrome","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"3f2399ae53c11cc118894044fc661bd8123233a0","flag":"javascript.options.methodjit.content","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"3f2399ae53c11cc118894044fc661bd8123233a0","flag":"javascript.options.tracejit.chrome","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"3f2399ae53c11cc118894044fc661bd8123233a0","flag":"javascript.options.tracejit.content","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"2b4649412c0b19de5333863e984ccc71b1786263","flag":"network.http.accept-encoding","source":"all-js","action":"changed","before":[{"value":"\"gzip,deflate\"","type":"string","kind":"pref"}],"after":[{"value":"\"gzip, deflate\"","type":"string","kind":"pref"}],"changes":["value"]}
+  ]
+}

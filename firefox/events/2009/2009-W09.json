@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2009-W09",
+  "commits": [
+    {"sha":"e0da620a73de059807752a43eb8869aa160a2470","date":"2009-02-24T06:36:20Z","subject":"Bug 478146 [TSF] When dragging application window, candidate window is not moved with application window r=chenn, sr=roc","bugs":[478146],"version":"3.2a1pre","events":1},
+    {"sha":"cc22368e562759ffd7ef337dbd01c738853a2125","date":"2009-02-24T16:50:51Z","subject":"Bug 479336 - \"IDN blacklist needs to include box-drawing characters\" [r=dveditz]","bugs":[479336],"version":"3.2a1pre","events":1},
+    {"sha":"7ec9ca0fdbb375c32900da066f7395c0ad02c208","date":"2009-02-24T19:46:51Z","subject":"Bug 479521: Don't follow unsafe same-site to cross-site redirects. Also fix a bug where reusing a XHR object that had been used cross site could result in the second request being more restrictive than it should be. r/sr=jst","bugs":[479521],"version":"3.2a1pre","events":1},
+    {"sha":"db5c12bf9f057e4ada6ee20ec0b0d1ca86f79c24","date":"2009-02-24T19:46:51Z","subject":"Bug 479521: Don't follow unsafe same-site to cross-site redirects. Also fix a bug where reusing a XHR object that had been used cross site could result in the second request being more restrictive than it should be. r/sr=jst","bugs":[479521],"version":"3.2a1pre","events":1},
+    {"sha":"8011609465838551c273abf85bbd167abd333315","date":"2009-02-24T23:38:40Z","subject":"Backed out changeset 4130ff1e52f3 (bug 479521) due to test failures.","bugs":[479521],"version":"3.2a1pre","backout":true,"events":1},
+    {"sha":"7b66aeddfea70a9f7bd37138bdef2c52df151c76","date":"2009-02-26T20:04:37Z","subject":"b=479525; fix nanojit on Windows CE (calling conventions, disable regexp double-char optimization); r=dmandelin","bugs":[479525],"version":"3.2a1pre","events":1},
+    {"sha":"cd74367f1dad574c32c88d2c6980035bf8fa356e","date":"2009-02-27T01:27:39Z","subject":"Bug 480151 -  remember the last field modified first in the Add Bookmark dialog and start with focus there next time. r=dietrich.","bugs":[480151],"version":"3.2a1pre","events":1},
+    {"sha":"75ebfd0756d007a9a79146dce4031a52709aadda","date":"2009-03-01T08:45:24Z","subject":"bug 480357 change default ssl domain display, r/ui-r/a=mconnor","bugs":[480357],"version":"3.2a1pre","events":1},
+    {"sha":"19b52899b74d025a3b487d362f98ae4280d26325","date":"2009-03-01T11:22:44Z","subject":"Bug 419612 - pref to not update site-specific zoom for existing background tabs. r=gavin","bugs":[419612],"version":"3.2a1pre","events":1}
+  ],
+  "events": [
+    {"commit":"e0da620a73de059807752a43eb8869aa160a2470","flag":"intl.tsf.on_layout_change_interval","source":"all-js","action":"added","after":[{"when":"defined(XP_WIN)","value":"100","type":"int","kind":"pref"}]},
+    {"commit":"cc22368e562759ffd7ef337dbd01c738853a2125","flag":"network.IDN.blacklist_chars","source":"all-js","action":"changed","before":[{"value":"\"  ¼½ǃ̷̸׃״۔܂ᅟᅠ           ​․‧   ‹›⁄ ⅔⅕⅖⅙⅚⅛⅟∕⎮⧶⧸⫻⫽⿰⿱⿲⿳⿴⿵⿶⿷⿸⿹⿺⿻　。〔〕〳ㅤ㈝㈞㎮㎯㏆㏟︔︕︿﹝﹞﻿．／｡ﾠ￹￺￻￼�\"","type":"string","kind":"pref"}],"after":[{"value":"\"  ¼½¾ǃː̷̸։׃״؉؊٪۔܁܂܃܄ᅟᅠ᜵           ​․‧   ‹›⁁⁄⁒ ⅓⅔⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞⅟∕∶⎮╱⧶⧸⫻⫽⿰⿱⿲⿳⿴⿵⿶⿷⿸⿹⿺⿻　。〔〕〳ㅤ㈝㈞㎮㎯㏆㏟꞉︔︕︿﹝﹞﻿．／｡ﾠ￹￺￻￼�\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"7ec9ca0fdbb375c32900da066f7395c0ad02c208","flag":"network.http.prompt-temp-redirect","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"db5c12bf9f057e4ada6ee20ec0b0d1ca86f79c24","flag":"network.http.prompt-temp-redirect","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"8011609465838551c273abf85bbd167abd333315","flag":"network.http.prompt-temp-redirect","source":"all-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"7b66aeddfea70a9f7bd37138bdef2c52df151c76","flag":"javascript.options.jit.content","source":"all-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"},{"when":"defined(WINCE)","value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"cd74367f1dad574c32c88d2c6980035bf8fa356e","flag":"browser.bookmarks.editDialog.firstEditField","source":"firefox-js","action":"added","after":[{"value":"\"namePicker\"","type":"string","kind":"pref"}]},
+    {"commit":"75ebfd0756d007a9a79146dce4031a52709aadda","flag":"browser.identity.ssl_domain_display","source":"firefox-js","action":"changed","before":[{"value":"0","type":"int","kind":"pref"}],"after":[{"value":"1","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"19b52899b74d025a3b487d362f98ae4280d26325","flag":"browser.zoom.updateBackgroundTabs","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

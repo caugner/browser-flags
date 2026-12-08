@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2008-W22",
+  "commits": [
+    {"sha":"d18719e5b532ba6dcb4040209319e662aa4d9c51","date":"2008-05-28T18:49:32Z","subject":"Bug 433615: Firefox should send version numbers to PFS not just build ids, patch by Dave Townsend <[email]>, r=me, a=beltzner","bugs":[433615],"version":"3.0pre","events":1}
+  ],
+  "events": [
+    {"commit":"d18719e5b532ba6dcb4040209319e662aa4d9c51","flag":"pfs.datasource.url","source":"firefox-js","action":"changed","before":[{"value":"\"https://pfs.mozilla.org/plugins/PluginFinderService.php?mimetype=%PLUGIN_MIMETYPE%&appID=%APP_ID%&appVersion=%APP_VERSION%&clientOS=%CLIENT_OS%&chromeLocale=%CHROME_LOCALE%\"","type":"string","kind":"pref"}],"after":[{"value":"\"https://pfs.mozilla.org/plugins/PluginFinderService.php?mimetype=%PLUGIN_MIMETYPE%&appID=%APP_ID%&appVersion=%APP_VERSION%&clientOS=%CLIENT_OS%&chromeLocale=%CHROME_LOCALE%&appRelease=%APP_RELEASE%\"","type":"string","kind":"pref"}],"changes":["value"]}
+  ]
+}

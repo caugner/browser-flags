@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2005-W49",
+  "commits": [
+    {"sha":"ac217ed48153bab8f4c832a0db7e783ffa693cc7","date":"2005-12-05T18:18:11Z","subject":"Bug 302050 inline spellchecking for text boxes r=bryner, sr=beng","bugs":[302050],"version":"1.6a1","events":1},
+    {"sha":"2df4fd38a1e2c771f24b6da870105b9b94b45744","date":"2005-12-05T19:13:33Z","subject":"Nothing window.Components shouldn't be special for cross-domain access","bugs":[],"version":"1.6a1","events":1}
+  ],
+  "events": [
+    {"commit":"ac217ed48153bab8f4c832a0db7e783ffa693cc7","flag":"layout.textarea.spellcheckDefault","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"2df4fd38a1e2c771f24b6da870105b9b94b45744","flag":"capability.policy.default.Window.Components","source":"all-js","action":"removed","before":[{"value":"\"allAccess\"","type":"string","kind":"pref"}]}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2003-W33",
+  "commits": [
+    {"sha":"5458ee4b5192bb158190229e01fe1ac6e4f05831","date":"2003-08-11T06:54:55Z","subject":"Add the pref for a hidden window. Code that uses the pref is not landed yet.  It's waiting for drivers approval.","bugs":[],"events":1},
+    {"sha":"4190e79d194fe3f22d50a37322161a3d85cf5490","date":"2003-08-12T05:22:10Z","subject":"Enable new password manager for Firebird.","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"5458ee4b5192bb158190229e01fe1ac6e4f05831","flag":"browser.hiddenWindowChromeURL","source":"firefox-js","action":"added","after":[{"value":"\"chrome://browser/content/hiddenWindow.xul\"","type":"string","kind":"pref"}]},
+    {"commit":"4190e79d194fe3f22d50a37322161a3d85cf5490","flag":"signon.SignonFileName","source":"firefox-js","action":"added","after":[{"value":"\"signons.txt\"","type":"string","kind":"pref"}]}
+  ]
+}

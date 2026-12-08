@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2005-W27",
+  "commits": [
+    {"sha":"64c7dfba56038cdef1f223ab58c037d82ad3e4c2","date":"2005-07-08T14:20:27Z","subject":"bug 299927 : add .hu and .museum to the list of TLDs for which IDN is safe : r=gerv, sr=darin, a=shaver","bugs":[299927],"version":"1.0+","events":2}
+  ],
+  "events": [
+    {"commit":"64c7dfba56038cdef1f223ab58c037d82ad3e4c2","flag":"network.IDN.whitelist.hu","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"64c7dfba56038cdef1f223ab58c037d82ad3e4c2","flag":"network.IDN.whitelist.museum","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

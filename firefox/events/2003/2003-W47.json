@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2003-W47",
+  "commits": [
+    {"sha":"f4fa28353e0a9a63792f70e93c5ae94dd4dfa64a","date":"2003-11-18T04:45:02Z","subject":"bug 124029 Roaming - 4.x-HTTP-compatible","bugs":[124029],"events":2},
+    {"sha":"16a82147d3ce44a102768788acaacdeda41f26e1","date":"2003-11-19T03:20:37Z","subject":"Bug 135181 Add Translate Page to the Tools menu","bugs":[135181],"events":2},
+    {"sha":"9c50a608a1e3957928d605031b27d802ce29b19a","date":"2003-11-21T00:09:50Z","subject":"fixes bug 226071 \"xremote: openURL doesn't work well when multiple apps with different capabilities are present\" r=bz,blizzard sr=bryner a=asa","bugs":[226071],"events":3}
+  ],
+  "events": [
+    {"commit":"f4fa28353e0a9a63792f70e93c5ae94dd4dfa64a","flag":"roaming.default.files","source":"all-js","action":"added","after":[{"value":"\"bookmarks.html,abook.mab,cookies.txt\"","type":"string","kind":"pref"}]},
+    {"commit":"f4fa28353e0a9a63792f70e93c5ae94dd4dfa64a","flag":"roaming.showInitialWarning","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"16a82147d3ce44a102768788acaacdeda41f26e1","flag":"browser.translation.service","source":"all-js","action":"changed","before":[{"value":"\"http://www.teletranslator.com:8120/?AlisUI=frames_ex/moz_home&alis_info=moz&AlisTargetURI=\"","type":"string","kind":"pref"}],"after":[{"value":"\"http://translate.google.com/translate?prev=/language_tools&u=\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"16a82147d3ce44a102768788acaacdeda41f26e1","flag":"browser.translation.serviceDomain","source":"all-js","action":"changed","before":[{"value":"\"teletranslator.com\"","type":"string","kind":"pref"}],"after":[{"value":"\"translate.google.com\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"9c50a608a1e3957928d605031b27d802ce29b19a","flag":"network.protocol-handler.expose-all","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"9c50a608a1e3957928d605031b27d802ce29b19a","flag":"network.protocol-handler.expose-all","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"9c50a608a1e3957928d605031b27d802ce29b19a","flag":"network.protocols.useSystemDefaults","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

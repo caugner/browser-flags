@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "1999-W34",
+  "commits": [
+    {"sha":"3640ea7d658c496602ca7a022da268650e76ff52","date":"1999-08-27T06:09:25Z","subject":"fix for #12556.  change homepage back to www.mozilla.org now that bug #7417 is fixed","bugs":[7417],"events":1}
+  ],
+  "events": [
+    {"commit":"3640ea7d658c496602ca7a022da268650e76ff52","flag":"browser.startup.homepage","source":"all-js","action":"changed","before":[{"value":"\"http://www.mozillazine.org/\"","type":"string","kind":"pref"}],"after":[{"value":"\"http://www.mozilla.org/\"","type":"string","kind":"pref"}],"changes":["value"]}
+  ]
+}

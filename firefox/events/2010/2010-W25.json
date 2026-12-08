@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2010-W25",
+  "commits": [
+    {"sha":"52e8537cd4c7f293f7429e68a859ddb709652762","date":"2010-06-23T23:38:04Z","subject":"Bug 569531 - Enable harfbuzz by default for simple scripts on Mac OS X only; r=roc","bugs":[569531],"version":"3.7a6pre","events":1},
+    {"sha":"ccb38a82a2269cf3f421abbf500f65a22ab68b58","date":"2010-06-24T03:42:38Z","subject":"Bug 574248 - Use preprocessor to set browser.tabs.remote correctly [r=mbrubeck]","bugs":[574248],"events":1},
+    {"sha":"18fd2c87af02f1821c49479db6ae2cd4522e31bf","date":"2010-06-24T12:09:05Z","subject":"Bug 564214 - Add .<Emarat> to IDN whitelist.","bugs":[564214],"version":"3.7a6pre","events":1},
+    {"sha":"d74c3385a3219c0c5890c8d6d2a427c7781b0891","date":"2010-06-24T18:33:34Z","subject":"Bug 573629 - gDiscardable and gDecodeOnDraw should be prefs. r=vlad","bugs":[573629],"version":"3.7a6pre","events":2},
+    {"sha":"327a299683391a8b612aa48224d32b021d184025","date":"2010-06-25T21:16:01Z","subject":"Bug 437957 - Animate zoom [r=mfinkle]","bugs":[437957],"events":5},
+    {"sha":"0209105be06e2b3bd8be978458b300797e229de5","date":"2010-06-26T21:45:56Z","subject":"Bug 574905 - Increase hang detector timeout. r,sr=shaver","bugs":[574905],"version":"3.7a6pre","events":1}
+  ],
+  "events": [
+    {"commit":"52e8537cd4c7f293f7429e68a859ddb709652762","flag":"gfx.font_rendering.harfbuzz.level","source":"all-js","action":"changed","before":[{"value":"0","type":"int","kind":"pref"}],"after":[{"when":"!defined(XP_MACOSX)","value":"0","type":"int","kind":"pref"},{"when":"defined(XP_MACOSX)","value":"1","type":"int","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"ccb38a82a2269cf3f421abbf500f65a22ab68b58","flag":"browser.tabs.remote","source":"xul-mobile-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"when":"!defined(MOZ_IPC)","value":"false","type":"bool","kind":"pref"},{"when":"defined(MOZ_IPC)","value":"true","type":"bool","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"18fd2c87af02f1821c49479db6ae2cd4522e31bf","flag":"network.IDN.whitelist.xn--mgbaam7a8h","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"d74c3385a3219c0c5890c8d6d2a427c7781b0891","flag":"image.mem.decodeondraw","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"d74c3385a3219c0c5890c8d6d2a427c7781b0891","flag":"image.mem.discardable","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"327a299683391a8b612aa48224d32b021d184025","flag":"browser.ui.pinch.maxGrowth","source":"xul-mobile-js","action":"added","after":[{"value":"150","type":"int","kind":"pref"}]},
+    {"commit":"327a299683391a8b612aa48224d32b021d184025","flag":"browser.ui.pinch.maxShrink","source":"xul-mobile-js","action":"added","after":[{"value":"200","type":"int","kind":"pref"}]},
+    {"commit":"327a299683391a8b612aa48224d32b021d184025","flag":"browser.ui.pinch.scalingFactor","source":"xul-mobile-js","action":"added","after":[{"value":"500","type":"int","kind":"pref"}]},
+    {"commit":"327a299683391a8b612aa48224d32b021d184025","flag":"browser.ui.zoom.animationDuration","source":"xul-mobile-js","action":"added","after":[{"value":"350","type":"int","kind":"pref"}]},
+    {"commit":"327a299683391a8b612aa48224d32b021d184025","flag":"browser.ui.zoom.animationFps","source":"xul-mobile-js","action":"added","after":[{"value":"60","type":"int","kind":"pref"}]},
+    {"commit":"0209105be06e2b3bd8be978458b300797e229de5","flag":"dom.ipc.plugins.timeoutSecs","source":"all-js","action":"changed","before":[{"when":"!defined(DEBUG)","value":"10","type":"int","kind":"pref"},{"when":"defined(DEBUG)","value":"0","type":"int","kind":"pref"}],"after":[{"when":"!defined(DEBUG)","value":"45","type":"int","kind":"pref"},{"when":"defined(DEBUG)","value":"0","type":"int","kind":"pref"}],"changes":["value"]}
+  ]
+}

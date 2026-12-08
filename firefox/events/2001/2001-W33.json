@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2001-W33",
+  "commits": [
+    {"sha":"6c8b8a5addfe050d99cb105a04b1b1f66d64c843","date":"2001-08-16T03:21:40Z","subject":"Enabling and disabling turbo should not require a restart (89504). Also fixes 85437, 81715, 91221, 91350, 92292. r=ccarlen sr=ben","bugs":[],"events":1},
+    {"sha":"4a3f00c3a1c0955449d35d7c7ad06e9438270cc2","date":"2001-08-16T04:21:06Z","subject":"Turning off turbo by default for now to avoid slew of bug reports tomorrow about how \"turbo was on even though I didn't ask for it!\"","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"6c8b8a5addfe050d99cb105a04b1b1f66d64c843","flag":"browser.turbo.enabled","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"4a3f00c3a1c0955449d35d7c7ad06e9438270cc2","flag":"browser.turbo.enabled","source":"all-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["value"]}
+  ]
+}

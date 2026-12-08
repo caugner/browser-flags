@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2007-W43",
+  "commits": [
+    {"sha":"b930171252c51093dc036248cd1632fae6691524","date":"2007-10-22T03:30:23Z","subject":"bug 383183 - relanding Larry, round 324","bugs":[383183],"version":"3.0a9pre","events":1},
+    {"sha":"595d64fa48e18e6ee35db4f2a8453726e796c1a1","date":"2007-10-22T15:24:59Z","subject":"this wasn't supposed to be landed as part of larry. a=beltzner","bugs":[],"version":"3.0a9pre","events":1},
+    {"sha":"3e281411a8ce61658ea223d886a84d4ddde81787","date":"2007-10-22T18:07:01Z","subject":"Bug 394881 - [Mac] Prefpanes should specify heights.  r=mconnor","bugs":[394881],"version":"3.0a9pre","events":1},
+    {"sha":"52202c13cbcee07399750759f50c0e1ba4a634e7","date":"2007-10-25T23:02:20Z","subject":"Bug 389628 - \"Implement UI for full page zoom\" [p=dao r=mconnor r+sr=sicking (for content/events/) a=blocking-firefox3+ for M9]","bugs":[389628],"version":"3.0a9pre","events":3},
+    {"sha":"db926aa0b1bc147f596e28ae77666c42fa0315ca","date":"2007-10-26T02:53:01Z","subject":"Bug 400809 - \"remove unneeded/unused parts from the urlbar binding\" [p=dao r=gavin aM9=mconnor]","bugs":[400809],"version":"3.0a9pre","events":2}
+  ],
+  "events": [
+    {"commit":"b930171252c51093dc036248cd1632fae6691524","flag":"browser.urlbar.hideProtocols","source":"firefox-js","action":"changed","before":[{"value":"\"\"","type":"string","kind":"pref"}],"after":[{"value":"\"http https\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"595d64fa48e18e6ee35db4f2a8453726e796c1a1","flag":"browser.urlbar.hideProtocols","source":"firefox-js","action":"changed","before":[{"value":"\"http https\"","type":"string","kind":"pref"}],"after":[{"value":"\"\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"3e281411a8ce61658ea223d886a84d4ddde81787","flag":"browser.preferences.animateFadeIn","source":"firefox-js","action":"changed","before":[{"when":"!defined(XP_MACOSX)","value":"false","type":"bool","kind":"pref"},{"when":"defined(XP_MACOSX)","value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"52202c13cbcee07399750759f50c0e1ba4a634e7","flag":"fullZoom.maxPercent","source":"all-js","action":"added","after":[{"value":"300","type":"int","kind":"pref"}]},
+    {"commit":"52202c13cbcee07399750759f50c0e1ba4a634e7","flag":"fullZoom.minPercent","source":"all-js","action":"added","after":[{"value":"50","type":"int","kind":"pref"}]},
+    {"commit":"52202c13cbcee07399750759f50c0e1ba4a634e7","flag":"toolkit.zoomManager.fullZoomValues","source":"all-js","action":"added","after":[{"value":"\".5,.75,1,1.25,1.5,2,3\"","type":"string","kind":"pref"}]},
+    {"commit":"db926aa0b1bc147f596e28ae77666c42fa0315ca","flag":"browser.urlbar.animateBlend","source":"firefox-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"db926aa0b1bc147f596e28ae77666c42fa0315ca","flag":"browser.urlbar.hideProtocols","source":"firefox-js","action":"removed","before":[{"value":"\"\"","type":"string","kind":"pref"}]}
+  ]
+}

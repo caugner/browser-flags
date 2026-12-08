@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2010-W39",
+  "commits": [
+    {"sha":"f194a55d105b22d99f48bd22bf174ffc34a00115","date":"2010-09-27T20:42:43Z","subject":"Bug 596762: Allow specification of differing IPC preferences for each architecture in a universal binary. r=josh a=blocking-b7","bugs":[596762],"version":"4.0b7pre","events":8},
+    {"sha":"2afcac93d674bf9231ff635f82fd9c72242fa829","date":"2010-09-27T22:36:36Z","subject":"Bug 599794 - Disable plugins for b1 [r=mfinkle]","bugs":[599794],"events":2},
+    {"sha":"156ac1a6ce8ed1d0b59d640012e81e83e4c0b9e2","date":"2010-09-29T19:43:45Z","subject":"Bug 600033 - add PING_COUNT to blocklist URL [r=mbrubeck]","bugs":[600033],"events":1},
+    {"sha":"0d35876774c29d46a3d7810d3198638ef96d8872","date":"2010-09-29T19:54:46Z","subject":"Bug 600256 - Disable microsummary support in Fennec [r=vingtetun]","bugs":[600256],"events":3},
+    {"sha":"a66079178c776bb451df04a301df738d9d5e9054","date":"2010-09-30T22:53:53Z","subject":"Bug 546514 - Part 5: Allow turning on D3D10 layers through a pref. r=vlad a=vlad","bugs":[546514],"version":"4.0b7pre","events":1}
+  ],
+  "events": [
+    {"commit":"f194a55d105b22d99f48bd22bf174ffc34a00115","flag":"dom.ipc.plugins.enabled","source":"firefox-js","action":"changed","before":[{"when":"!defined(XP_MACOSX) && !defined(MOZ_IPC)","value":"false","type":"bool","kind":"pref"},{"when":"!defined(XP_MACOSX) && defined(MOZ_IPC)","value":"true","type":"bool","kind":"pref"},{"when":"defined(XP_MACOSX)","value":"false","type":"bool","kind":"pref"}],"after":[{"when":"!defined(XP_MACOSX) && !defined(MOZ_IPC)","value":"false","type":"bool","kind":"pref"},{"when":"!defined(XP_MACOSX) && defined(MOZ_IPC)","value":"true","type":"bool","kind":"pref"}],"changes":["condition"]},
+    {"commit":"f194a55d105b22d99f48bd22bf174ffc34a00115","flag":"dom.ipc.plugins.enabled.flash player.plugin","source":"firefox-js","action":"removed","before":[{"when":"defined(XP_MACOSX)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"f194a55d105b22d99f48bd22bf174ffc34a00115","flag":"dom.ipc.plugins.enabled.i386","source":"firefox-js","action":"added","after":[{"when":"defined(XP_MACOSX)","value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"f194a55d105b22d99f48bd22bf174ffc34a00115","flag":"dom.ipc.plugins.enabled.i386.flash player.plugin","source":"firefox-js","action":"added","after":[{"when":"defined(XP_MACOSX)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"f194a55d105b22d99f48bd22bf174ffc34a00115","flag":"dom.ipc.plugins.enabled.i386.javaplugin2_npapi.plugin","source":"firefox-js","action":"added","after":[{"when":"defined(XP_MACOSX)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"f194a55d105b22d99f48bd22bf174ffc34a00115","flag":"dom.ipc.plugins.enabled.javaplugin2_npapi.plugin","source":"firefox-js","action":"removed","before":[{"when":"defined(XP_MACOSX)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"f194a55d105b22d99f48bd22bf174ffc34a00115","flag":"dom.ipc.plugins.enabled.x86_64","source":"firefox-js","action":"added","after":[{"when":"defined(XP_MACOSX)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"f194a55d105b22d99f48bd22bf174ffc34a00115","flag":"dom.ipc.plugins.enabled.x86_64.test.plugin","source":"firefox-js","action":"added","after":[{"when":"defined(XP_MACOSX)","value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"2afcac93d674bf9231ff635f82fd9c72242fa829","flag":"dom.ipc.plugins.enabled","source":"xul-mobile-js","action":"changed","before":[{"when":"!(ANDROID)","value":"true","type":"bool","kind":"pref"},{"when":"ANDROID","value":"false","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"2afcac93d674bf9231ff635f82fd9c72242fa829","flag":"plugin.disable","source":"xul-mobile-js","action":"changed","before":[{"when":"!(ANDROID)","value":"false","type":"bool","kind":"pref"},{"when":"ANDROID","value":"true","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"156ac1a6ce8ed1d0b59d640012e81e83e4c0b9e2","flag":"extensions.blocklist.url","source":"xul-mobile-js","action":"changed","before":[{"value":"\"https://addons.mozilla.org/blocklist/3/%APP_ID%/%APP_VERSION%/%PRODUCT%/%BUILD_ID%/%BUILD_TARGET%/%LOCALE%/%CHANNEL%/%OS_VERSION%/%DISTRIBUTION%/%DISTRIBUTION_VERSION%/\"","type":"string","kind":"pref"}],"after":[{"value":"\"https://addons.mozilla.org/blocklist/3/%APP_ID%/%APP_VERSION%/%PRODUCT%/%BUILD_ID%/%BUILD_TARGET%/%LOCALE%/%CHANNEL%/%OS_VERSION%/%DISTRIBUTION%/%DISTRIBUTION_VERSION%/%PING_COUNT%/\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"0d35876774c29d46a3d7810d3198638ef96d8872","flag":"browser.microsummary.enabled","source":"xul-mobile-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"0d35876774c29d46a3d7810d3198638ef96d8872","flag":"browser.microsummary.updateGenerators","source":"xul-mobile-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"0d35876774c29d46a3d7810d3198638ef96d8872","flag":"layout.css.devPixelsPerPx","source":"xul-mobile-js","action":"removed","before":[{"when":"defined(WINCE)","value":"\"1\"","type":"string","kind":"pref"}]},
+    {"commit":"a66079178c776bb451df04a301df738d9d5e9054","flag":"layers.use-d3d10","source":"all-js","action":"added","after":[{"when":"defined(XP_WIN) && !defined(WINCE)","value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

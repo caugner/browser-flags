@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2009-W51",
+  "commits": [
+    {"sha":"d775d3cfdc43182991f1061ad5f965a8b39ab50f","date":"2009-12-15T06:28:40Z","subject":"Bug 531703 - Minimize disk space usage on Windows CE. r+a=vladimir","bugs":[531703],"version":"3.7a1pre","events":6},
+    {"sha":"7c93bad3a0ad79f83b4d99034bc3ad1e27c99e73","date":"2009-12-17T22:21:11Z","subject":"bug 531667, single-locale builds should not have matchOS on, r=mfinkle","bugs":[531667],"events":1},
+    {"sha":"b4c6988481c46cf1075e63842396794c318f20ad","date":"2009-12-18T20:19:57Z","subject":"Bug 535735 - [Regression] Content sink preference names need to be updated [r=stuart]","bugs":[535735],"events":11}
+  ],
+  "events": [
+    {"commit":"d775d3cfdc43182991f1061ad5f965a8b39ab50f","flag":"browser.cache.disk.capacity","source":"all-js","action":"changed","before":[{"value":"51200","type":"int","kind":"pref"},{"when":"OS_ARCH==OpenVMS","value":"4096","type":"int","kind":"pref"}],"after":[{"when":"!defined(WINCE)","value":"51200","type":"int","kind":"pref"},{"when":"OS_ARCH==OpenVMS","value":"4096","type":"int","kind":"pref"},{"when":"defined(WINCE)","value":"20000","type":"int","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"d775d3cfdc43182991f1061ad5f965a8b39ab50f","flag":"browser.cache.offline.capacity","source":"all-js","action":"changed","before":[{"value":"512000","type":"int","kind":"pref"}],"after":[{"when":"!defined(WINCE)","value":"512000","type":"int","kind":"pref"},{"when":"defined(WINCE)","value":"15000","type":"int","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"d775d3cfdc43182991f1061ad5f965a8b39ab50f","flag":"browser.history_expire_days","source":"firefox-js","action":"changed","before":[{"value":"180","type":"int","kind":"pref"}],"after":[{"when":"!defined(WINCE)","value":"180","type":"int","kind":"pref"},{"when":"defined(WINCE)","value":"90","type":"int","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"d775d3cfdc43182991f1061ad5f965a8b39ab50f","flag":"browser.history_expire_days_min","source":"firefox-js","action":"changed","before":[{"value":"90","type":"int","kind":"pref"}],"after":[{"when":"!defined(WINCE)","value":"90","type":"int","kind":"pref"},{"when":"defined(WINCE)","value":"45","type":"int","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"d775d3cfdc43182991f1061ad5f965a8b39ab50f","flag":"offline-apps.quota.max","source":"all-js","action":"changed","before":[{"value":"204800","type":"int","kind":"pref"}],"after":[{"when":"!defined(WINCE)","value":"204800","type":"int","kind":"pref"},{"when":"defined(WINCE)","value":"7000","type":"int","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"d775d3cfdc43182991f1061ad5f965a8b39ab50f","flag":"offline-apps.quota.warn","source":"all-js","action":"changed","before":[{"value":"51200","type":"int","kind":"pref"}],"after":[{"when":"!defined(WINCE)","value":"51200","type":"int","kind":"pref"},{"when":"defined(WINCE)","value":"4000","type":"int","kind":"pref"}],"changes":["condition","value"]},
+    {"commit":"7c93bad3a0ad79f83b4d99034bc3ad1e27c99e73","flag":"intl.locale.matchOS","source":"xul-mobile-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"b4c6988481c46cf1075e63842396794c318f20ad","flag":"content.max.deflected.tokens","source":"xul-mobile-js","action":"removed","before":[{"value":"10","type":"int","kind":"pref"}]},
+    {"commit":"b4c6988481c46cf1075e63842396794c318f20ad","flag":"content.max.tokenizing.time","source":"xul-mobile-js","action":"removed","before":[{"value":"50000","type":"int","kind":"pref"}]},
+    {"commit":"b4c6988481c46cf1075e63842396794c318f20ad","flag":"content.sink.enable_perf_mode","source":"xul-mobile-js","action":"added","after":[{"value":"1","type":"int","kind":"pref"}]},
+    {"commit":"b4c6988481c46cf1075e63842396794c318f20ad","flag":"content.sink.event_probe_rate","source":"xul-mobile-js","action":"added","after":[{"value":"5","type":"int","kind":"pref"}]},
+    {"commit":"b4c6988481c46cf1075e63842396794c318f20ad","flag":"content.sink.initial_perf_time","source":"xul-mobile-js","action":"added","after":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"b4c6988481c46cf1075e63842396794c318f20ad","flag":"content.sink.interactive_deflect_count","source":"xul-mobile-js","action":"added","after":[{"value":"10","type":"int","kind":"pref"}]},
+    {"commit":"b4c6988481c46cf1075e63842396794c318f20ad","flag":"content.sink.interactive_parse_time","source":"xul-mobile-js","action":"added","after":[{"value":"50000","type":"int","kind":"pref"}]},
+    {"commit":"b4c6988481c46cf1075e63842396794c318f20ad","flag":"content.sink.interactive_time","source":"xul-mobile-js","action":"added","after":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"b4c6988481c46cf1075e63842396794c318f20ad","flag":"content.sink.pending_event_mode","source":"xul-mobile-js","action":"added","after":[{"value":"2","type":"int","kind":"pref"}]},
+    {"commit":"b4c6988481c46cf1075e63842396794c318f20ad","flag":"content.sink.perf_deflect_count","source":"xul-mobile-js","action":"added","after":[{"value":"10","type":"int","kind":"pref"}]},
+    {"commit":"b4c6988481c46cf1075e63842396794c318f20ad","flag":"content.sink.perf_parse_time","source":"xul-mobile-js","action":"added","after":[{"value":"50000","type":"int","kind":"pref"}]}
+  ]
+}

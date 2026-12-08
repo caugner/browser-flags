@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2006-W36",
+  "commits": [
+    {"sha":"154efe0bb537f598e96dca52437bb06b4c5e94ad","date":"2006-09-08T01:24:03Z","subject":"bug 350422: move google anti-phishing privacy policy out of source","bugs":[350422],"version":"3.0a1","events":2},
+    {"sha":"6115b960796bd1a7c65be5a52a9e0b2e5cedd298","date":"2006-09-08T19:27:29Z","subject":"Bug 351817 - implement pref-based search parameters, r=gavin","bugs":[351817],"version":"3.0a1","events":2}
+  ],
+  "events": [
+    {"commit":"154efe0bb537f598e96dca52437bb06b4c5e94ad","flag":"browser.safebrowsing.provider.0.privacy.fallbackurl","source":"firefox-js","action":"added","after":[{"when":"defined(MOZ_SAFE_BROWSING)","value":"\"chrome://browser/content/preferences/phishEULA.xhtml\"","type":"string","kind":"pref"}]},
+    {"commit":"154efe0bb537f598e96dca52437bb06b4c5e94ad","flag":"browser.safebrowsing.provider.0.privacy.url","source":"firefox-js","action":"changed","before":[{"when":"defined(MOZ_SAFE_BROWSING)","value":"\"chrome://browser/content/preferences/phishEULA.xhtml\"","type":"string","kind":"pref"}],"after":[{"when":"defined(MOZ_SAFE_BROWSING)","value":"\"http://www.google.com/tools/firefox/firefox_privacy.html?hl=%LOCALE%\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"6115b960796bd1a7c65be5a52a9e0b2e5cedd298","flag":"browser.search.param.yahoo-fr","source":"firefox-js","action":"added","after":[{"value":"\"moz2\"","type":"string","kind":"pref"}]},
+    {"commit":"6115b960796bd1a7c65be5a52a9e0b2e5cedd298","flag":"browser.search.param.yahoo-fr-cjkt","source":"firefox-js","action":"added","after":[{"value":"\"fx2-moz-1\"","type":"string","kind":"pref"}]}
+  ]
+}

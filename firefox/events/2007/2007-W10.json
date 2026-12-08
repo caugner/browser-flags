@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2007-W10",
+  "commits": [
+    {"sha":"15bfee850219de6348f99c52386a14546e29853d","date":"2007-03-07T22:55:01Z","subject":"bug 361892 restore application/xhtml+xml back to q=1.0 now that we have","bugs":[361892],"version":"3.0a3pre","events":1}
+  ],
+  "events": [
+    {"commit":"15bfee850219de6348f99c52386a14546e29853d","flag":"network.http.accept.default","source":"all-js","action":"changed","before":[{"value":"\"text/html,application/xhtml+xml;q=0.9,application/xml;q=0.8,*/*;q=0.7\"","type":"string","kind":"pref"}],"after":[{"value":"\"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\"","type":"string","kind":"pref"}],"changes":["value"]}
+  ]
+}

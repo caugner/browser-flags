@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2007-W24",
+  "commits": [
+    {"sha":"d86ffa558129fd7b91c37072aacfaf26f0c62654","date":"2007-06-11T06:01:55Z","subject":"Bug 380931 - password manager rewrite-cleanup, move prefs from firefox.js to all.js, patch by Justin Dolske <[email]>, r=gavin","bugs":[380931],"version":"3.0a6pre","events":6},
+    {"sha":"3bf906a08e50f6d0113aab48841282af8d1da9b7","date":"2007-06-11T06:25:52Z","subject":"cvs removing unbuilt and unmaintained p3p module. bug 366611.","bugs":[366611],"version":"3.0a6pre","events":2},
+    {"sha":"0251575d8878a7b6fe24a32daf0a1d1464e283c6","date":"2007-06-13T18:02:58Z","subject":"Bye bye Xprint. b=326716 r+sr=dbaron","bugs":[326716],"version":"3.0a6pre","events":3},
+    {"sha":"726e76f9ce31dc6bb8bd2ae6e11b5fc755723448","date":"2007-06-15T18:01:25Z","subject":"Bug 383760, Add quit confirmation dialog, r=Mano, ui-r=beltzner","bugs":[383760],"version":"3.0a6pre","events":1}
+  ],
+  "events": [
+    {"commit":"d86ffa558129fd7b91c37072aacfaf26f0c62654","flag":"signon.SignonFileName","source":"all-js","action":"moved","from":"firefox-js","before":[{"value":"\"signons.txt\"","type":"string","kind":"pref"}],"after":[{"value":"\"signons.txt\"","type":"string","kind":"pref"}],"changes":[]},
+    {"commit":"d86ffa558129fd7b91c37072aacfaf26f0c62654","flag":"signon.SignonFileName2","source":"all-js","action":"moved","from":"firefox-js","before":[{"value":"\"signons2.txt\"","type":"string","kind":"pref"}],"after":[{"value":"\"signons2.txt\"","type":"string","kind":"pref"}],"changes":[]},
+    {"commit":"d86ffa558129fd7b91c37072aacfaf26f0c62654","flag":"signon.autofillForms","source":"all-js","action":"moved","from":"firefox-js","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":[]},
+    {"commit":"d86ffa558129fd7b91c37072aacfaf26f0c62654","flag":"signon.debug","source":"all-js","action":"moved","from":"firefox-js","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":[]},
+    {"commit":"d86ffa558129fd7b91c37072aacfaf26f0c62654","flag":"signon.expireMasterPassword","source":"all-js","action":"moved","from":"firefox-js","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":[]},
+    {"commit":"d86ffa558129fd7b91c37072aacfaf26f0c62654","flag":"signon.rememberSignons","source":"all-js","action":"moved","from":"firefox-js","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":[]},
+    {"commit":"3bf906a08e50f6d0113aab48841282af8d1da9b7","flag":"network.cookie.p3p","source":"all-js","action":"removed","before":[{"value":"\"ffffaaaa\"","type":"string","kind":"pref"}]},
+    {"commit":"3bf906a08e50f6d0113aab48841282af8d1da9b7","flag":"network.cookie.p3plevel","source":"all-js","action":"removed","before":[{"value":"1","type":"int","kind":"pref"}]},
+    {"commit":"0251575d8878a7b6fe24a32daf0a1d1464e283c6","flag":"print.xprint.font.acceptfontpattern","source":"all-js","action":"removed","before":[{"when":"!defined(XP_MACOSX) && defined(XP_UNIX)","value":"\".*\"","type":"string","kind":"pref"}]},
+    {"commit":"0251575d8878a7b6fe24a32daf0a1d1464e283c6","flag":"print.xprint.font.force_outline_scaled_fonts","source":"all-js","action":"removed","before":[{"when":"!defined(XP_MACOSX) && defined(XP_UNIX)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"0251575d8878a7b6fe24a32daf0a1d1464e283c6","flag":"print.xprint.font.rejectfontpattern","source":"all-js","action":"removed","before":[{"when":"!defined(XP_MACOSX) && defined(XP_UNIX)","value":"\"fname=-dt-.*;scalable=.*;outline_scaled=false;xdisplay=.*;xdpy=.*;ydpy=.*;xdevice=.*\"","type":"string","kind":"pref"}]},
+    {"commit":"726e76f9ce31dc6bb8bd2ae6e11b5fc755723448","flag":"browser.warnOnQuit","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

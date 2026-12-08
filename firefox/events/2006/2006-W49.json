@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2006-W49",
+  "commits": [
+    {"sha":"c31141eaf31f97bcecb7f1f52e896fc82a6c114d","date":"2006-12-04T09:43:52Z","subject":"Correct stupid typo in default font names. Bug 362709, r=mano","bugs":[362709],"version":"3.0a1","events":2},
+    {"sha":"38c70ca5b185629db323d6f80e9032b5c374e616","date":"2006-12-07T19:46:47Z","subject":"Bug 358764. Make backspace do nothing on Linux. r=caillon,mconnor","bugs":[358764],"version":"3.0a1","events":1},
+    {"sha":"f26932860825e7ba8298b28086a806ea00376d5f","date":"2006-12-08T19:56:31Z","subject":"fix for bug #359349:","bugs":[359349],"version":"3.0a1","events":1}
+  ],
+  "events": [
+    {"commit":"c31141eaf31f97bcecb7f1f52e896fc82a6c114d","flag":"font.name-list.cursive.he","source":"all-js","action":"changed","before":[{"when":"defined(XP_WIN)","value":"\"Gutmann Yad, Ktav, Arial\"","type":"string","kind":"pref"}],"after":[{"when":"defined(XP_WIN)","value":"\"Guttman Yad, Ktav, Arial\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"c31141eaf31f97bcecb7f1f52e896fc82a6c114d","flag":"font.name.cursive.he","source":"all-js","action":"changed","before":[{"when":"defined(XP_MACOSX)","value":"\"XXX.cursive\"","type":"string","kind":"pref"},{"when":"defined(XP_WIN)","value":"\"Gutmann Yad\"","type":"string","kind":"pref"}],"after":[{"when":"defined(XP_MACOSX)","value":"\"XXX.cursive\"","type":"string","kind":"pref"},{"when":"defined(XP_WIN)","value":"\"Guttman Yad\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"38c70ca5b185629db323d6f80e9032b5c374e616","flag":"browser.backspace_action","source":"firefox-js","action":"changed","before":[{"when":"!defined(UNIX_BUT_NOT_MAC)","value":"0","type":"int","kind":"pref"},{"when":"defined(UNIX_BUT_NOT_MAC)","value":"1","type":"int","kind":"pref"}],"after":[{"when":"!defined(UNIX_BUT_NOT_MAC)","value":"0","type":"int","kind":"pref"},{"when":"defined(UNIX_BUT_NOT_MAC)","value":"2","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"f26932860825e7ba8298b28086a806ea00376d5f","flag":"browser.history.showSessions","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

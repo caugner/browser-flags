@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2010-W18",
+  "commits": [
+    {"sha":"6b321f865382cdfde2da3056c06e159d0250f6e6","date":"2010-05-05T19:51:55Z","subject":"Bug 561455 - Change the ratio of CSS/viewport px to physical pixels on high density screens [r=mfinkle r=stechz]","bugs":[561455],"events":1}
+  ],
+  "events": [
+    {"commit":"6b321f865382cdfde2da3056c06e159d0250f6e6","flag":"zoom.dpiScale","source":"xul-mobile-js","action":"added","after":[{"value":"150","type":"int","kind":"pref"}]}
+  ]
+}

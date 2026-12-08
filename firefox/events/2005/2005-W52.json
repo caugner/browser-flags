@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2005-W52",
+  "commits": [
+    {"sha":"e29d087695b7072743954f607b51fae551dc76f0","date":"2005-12-27T22:03:29Z","subject":"Add pref for CSS error reporting and mark as warnings rather than errors.  b=264162  r=shaver  sr=bzbarsky","bugs":[264162],"version":"1.6a1","events":1}
+  ],
+  "events": [
+    {"commit":"e29d087695b7072743954f607b51fae551dc76f0","flag":"layout.css.report_errors","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

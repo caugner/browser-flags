@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2010-W03",
+  "commits": [
+    {"sha":"297e32acf8258e4270cca09b15801ee76e2eb049","date":"2010-01-21T17:48:08Z","subject":"bug 537181 - Add required prefs and set proper config options to support app updating r=mfinkle a=stuart","bugs":[537181],"events":15},
+    {"sha":"faf8a6caab22ea5c377d66c1d740288a5f22eae4","date":"2010-01-21T18:41:24Z","subject":"bug 515433: CSP Core patch by sstamm and bsterne, r=mrbkap, sr=jst","bugs":[515433],"version":"3.7a1pre","events":1}
+  ],
+  "events": [
+    {"commit":"297e32acf8258e4270cca09b15801ee76e2eb049","flag":"app.update.auto","source":"xul-mobile-js","action":"added","after":[{"when":"defined(MOZ_UPDATER)","value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"297e32acf8258e4270cca09b15801ee76e2eb049","flag":"app.update.channel","source":"xul-mobile-js","action":"added","after":[{"when":"defined(MOZ_UPDATER)","value":"\"@MOZ_UPDATE_CHANNEL@\"","type":"string","kind":"pref"}]},
+    {"commit":"297e32acf8258e4270cca09b15801ee76e2eb049","flag":"app.update.download.backgroundInterval","source":"xul-mobile-js","action":"added","after":[{"when":"defined(MOZ_UPDATER) && defined(MOZ_OFFICIAL_BRANDING)","value":"600","type":"int","kind":"pref"}]},
+    {"commit":"297e32acf8258e4270cca09b15801ee76e2eb049","flag":"app.update.idletime","source":"xul-mobile-js","action":"added","after":[{"when":"defined(MOZ_UPDATER)","value":"60","type":"int","kind":"pref"}]},
+    {"commit":"297e32acf8258e4270cca09b15801ee76e2eb049","flag":"app.update.incompatible.mode","source":"xul-mobile-js","action":"added","after":[{"when":"defined(MOZ_UPDATER)","value":"0","type":"int","kind":"pref"}]},
+    {"commit":"297e32acf8258e4270cca09b15801ee76e2eb049","flag":"app.update.interval","source":"xul-mobile-js","action":"added","after":[{"when":"defined(MOZ_UPDATER) && !defined(MOZ_OFFICIAL_BRANDING)","value":"28800","type":"int","kind":"pref"},{"when":"defined(MOZ_UPDATER) && defined(MOZ_OFFICIAL_BRANDING)","value":"86400","type":"int","kind":"pref"}]},
+    {"commit":"297e32acf8258e4270cca09b15801ee76e2eb049","flag":"app.update.mode","source":"xul-mobile-js","action":"added","after":[{"when":"defined(MOZ_UPDATER)","value":"1","type":"int","kind":"pref"}]},
+    {"commit":"297e32acf8258e4270cca09b15801ee76e2eb049","flag":"app.update.nagTimer.restart","source":"xul-mobile-js","action":"added","after":[{"when":"defined(MOZ_UPDATER)","value":"86400","type":"int","kind":"pref"}]},
+    {"commit":"297e32acf8258e4270cca09b15801ee76e2eb049","flag":"app.update.promptWaitTime","source":"xul-mobile-js","action":"added","after":[{"when":"defined(MOZ_UPDATER)","value":"43200","type":"int","kind":"pref"}]},
+    {"commit":"297e32acf8258e4270cca09b15801ee76e2eb049","flag":"app.update.showInstalledUI","source":"xul-mobile-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"},{"when":"defined(MOZ_UPDATER)","value":"false","type":"bool","kind":"pref"}],"changes":["condition"]},
+    {"commit":"297e32acf8258e4270cca09b15801ee76e2eb049","flag":"app.update.silent","source":"xul-mobile-js","action":"added","after":[{"when":"defined(MOZ_UPDATER)","value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"297e32acf8258e4270cca09b15801ee76e2eb049","flag":"app.update.timer","source":"xul-mobile-js","action":"added","after":[{"when":"defined(MOZ_UPDATER)","value":"600000","type":"int","kind":"pref"}]},
+    {"commit":"297e32acf8258e4270cca09b15801ee76e2eb049","flag":"app.update.url","source":"xul-mobile-js","action":"added","after":[{"when":"defined(MOZ_UPDATER)","value":"\"https://aus2.mozilla.org/update/3/%APP_ID%/%VERSION%/%GRE_MILESTONE%/%BUILD_ID%/%BUILD_TARGET%/%LOCALE%/%CHANNEL%/%OS_VERSION%/%DISTRIBUTION%/%DISTRIBUTION_VERSION%/update.xml\"","type":"string","kind":"pref"}]},
+    {"commit":"297e32acf8258e4270cca09b15801ee76e2eb049","flag":"app.update.url.details","source":"xul-mobile-js","action":"added","after":[{"when":"defined(MOZ_UPDATER) && defined(MOZ_OFFICIAL_BRANDING)","value":"\"http://www.mozilla.com/%LOCALE%/mobile/releases/\"","type":"string","kind":"pref"}]},
+    {"commit":"297e32acf8258e4270cca09b15801ee76e2eb049","flag":"app.update.url.manual","source":"xul-mobile-js","action":"added","after":[{"when":"defined(MOZ_UPDATER) && defined(MOZ_OFFICIAL_BRANDING)","value":"\"http://www.mozilla.com/%LOCALE%/m/\"","type":"string","kind":"pref"}]},
+    {"commit":"faf8a6caab22ea5c377d66c1d740288a5f22eae4","flag":"security.csp.enable","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

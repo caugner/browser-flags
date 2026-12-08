@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2004-W02",
+  "commits": [
+    {"sha":"b6219f3995faf9c8e55a5783b8d6674e3661bd8c","date":"2004-01-08T07:23:49Z","subject":"Bug 224818 - centralize firebird version string and use it where appropriate","bugs":[224818],"version":"0.8.0+","events":1},
+    {"sha":"270768580516654ccdfb7337953c2a8543ebe21d","date":"2004-01-10T13:01:05Z","subject":"bug 119825 : url(location) bar keyword search : use google instead of keyword.netscape.com (r=smontagu, sr=brendan)","bugs":[119825],"version":"0.8.0+","events":1}
+  ],
+  "events": [
+    {"commit":"b6219f3995faf9c8e55a5783b8d6674e3661bd8c","flag":"general.useragent.vendorSub","source":"firefox-js","action":"changed","before":[{"value":"\"0.7+\"","type":"string","kind":"pref"}],"after":[{"value":"__APP_VERSION__","type":"expr","kind":"pref"}],"changes":["value","type"]},
+    {"commit":"270768580516654ccdfb7337953c2a8543ebe21d","flag":"keyword.URL","source":"all-js","action":"changed","before":[{"value":"\"http://keyword.netscape.com/keyword/\"","type":"string","kind":"pref"}],"after":[{"value":"\"http://www.google.com/search?ie=UTF-8&oe=utf-8&q=\"","type":"string","kind":"pref"}],"changes":["value"]}
+  ]
+}

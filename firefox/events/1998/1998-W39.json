@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "1998-W39",
+  "commits": [
+    {"sha":"fb55a11138824c368272b2917c31421c70223314","date":"1998-09-21T04:44:42Z","subject":"Merging SmartBrowsing prefs in from Nova.","bugs":[],"events":6},
+    {"sha":"0d3313afac4c2e324a3738d99c7743249190a683","date":"1998-09-22T04:17:52Z","subject":"Turn on the autoupdate preference by default. OK'ed by cathleen and jar. At this point, this is more for demo of Autoupdate feature on windows","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"fb55a11138824c368272b2917c31421c70223314","flag":"browser.goBrowsing.enabled","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"fb55a11138824c368272b2917c31421c70223314","flag":"browser.related.autoload","source":"all-js","action":"added","after":[{"value":"1","type":"int","kind":"pref"}]},
+    {"commit":"fb55a11138824c368272b2917c31421c70223314","flag":"browser.related.detailsProvider","source":"all-js","action":"added","after":[{"value":"\"http://cgi.netscape.com/cgi-bin/rlcgi.cgi?URL=\"","type":"string","kind":"pref"}]},
+    {"commit":"fb55a11138824c368272b2917c31421c70223314","flag":"browser.related.disabledForDomains","source":"all-js","action":"added","after":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"fb55a11138824c368272b2917c31421c70223314","flag":"browser.related.enabled","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"fb55a11138824c368272b2917c31421c70223314","flag":"browser.related.provider","source":"all-js","action":"added","after":[{"value":"\"http://www-rl.netscape.com/wtgn?\"","type":"string","kind":"pref"}]},
+    {"commit":"0d3313afac4c2e324a3738d99c7743249190a683","flag":"autoupdate.background_download_enabled","source":"all-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2006-W06",
+  "commits": [
+    {"sha":"82e433dc8b3717e5e46bf2762a42e7e24777d3b0","date":"2006-02-07T18:20:03Z","subject":"fixes bug 324645 \"<a ping> support should be opt-in, not opt-out, for Gecko-based apps\" r+sr=bzbarsky","bugs":[324645],"version":"1.6a1","events":2},
+    {"sha":"7331bb0ea034a9746c28370a70ad14175a1216d5","date":"2006-02-09T03:50:53Z","subject":"Make it possible to enable spell-check for text inputs too (not just","bugs":[],"version":"1.6a1","events":2}
+  ],
+  "events": [
+    {"commit":"82e433dc8b3717e5e46bf2762a42e7e24777d3b0","flag":"browser.send_pings","source":"all-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"82e433dc8b3717e5e46bf2762a42e7e24777d3b0","flag":"browser.send_pings","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"7331bb0ea034a9746c28370a70ad14175a1216d5","flag":"layout.spellcheckDefault","source":"firefox-js","action":"added","after":[{"value":"1","type":"int","kind":"pref"}]},
+    {"commit":"7331bb0ea034a9746c28370a70ad14175a1216d5","flag":"layout.textarea.spellcheckDefault","source":"firefox-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

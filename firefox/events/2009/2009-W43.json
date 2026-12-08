@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2009-W43",
+  "commits": [
+    {"sha":"886c9806ba2165876db2ce46dbd4d078059a1bd5","date":"2009-10-19T20:22:17Z","subject":"Bug 522514: Make tile capacity a preference [r=stechz]","bugs":[522514],"events":1},
+    {"sha":"29f12433346c3c6ec6c3cfd6bf9919ac253a162e","date":"2009-10-21T19:36:44Z","subject":"Bug 517525: add favicons for default Fennec bookmarks, r=mfinkle","bugs":[517525],"events":1},
+    {"sha":"d74fe16816fc510d5b117b95cbf34d22c8fc8b6a","date":"2009-10-22T22:51:23Z","subject":"Bug 482402: Enable \"svg.smil.enabled\" pref by default (enabling SMIL in nightly builds). r=roc","bugs":[482402],"version":"3.7a1pre","events":1}
+  ],
+  "events": [
+    {"commit":"886c9806ba2165876db2ce46dbd4d078059a1bd5","flag":"tile.cache.size","source":"xul-mobile-js","action":"added","after":[{"when":"!defined(WINCE)","value":"30","type":"int","kind":"pref"},{"when":"defined(WINCE)","value":"15","type":"int","kind":"pref"}]},
+    {"commit":"29f12433346c3c6ec6c3cfd6bf9919ac253a162e","flag":"places.favicons.optimizeToDimension","source":"xul-mobile-js","action":"added","after":[{"value":"32","type":"int","kind":"pref"}]},
+    {"commit":"d74fe16816fc510d5b117b95cbf34d22c8fc8b6a","flag":"svg.smil.enabled","source":"all-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]}
+  ]
+}

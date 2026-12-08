@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2008-W29",
+  "commits": [
+    {"sha":"108d9a64313bc17d87204e683a02cc41d0c6b638","date":"2008-07-15T15:21:39Z","subject":"b=445327, r=gavin. Cleanup goToURI code","bugs":[445327],"events":2},
+    {"sha":"52cc7de7dad897f78554a12ab6a4d98159bacee6","date":"2008-07-15T16:11:00Z","subject":"Bug 395980 - Implement MRU order Ctrl+Tab panel with previews. r=mconnor","bugs":[395980],"version":"3.1a1pre","events":2},
+    {"sha":"31267dd600fde03e192558cf0b9088c050c77dd4","date":"2008-07-16T15:41:38Z","subject":"Bug 431842, support autocomplete list and findbar, r=gavin","bugs":[431842],"events":13},
+    {"sha":"108876aa176d6969f8e428e437f9508c8dce4b52","date":"2008-07-16T17:05:37Z","subject":"Use browse-by-name for keyword.URL. b=445529, r=mfinkle","bugs":[445529],"events":1},
+    {"sha":"f765f20db01a5ad7e16ee70db357b1fb72e3d968","date":"2008-07-19T08:51:34Z","subject":"Bug 395161 - Make it possible to restrict the url bar autocomplete results to bookmarks/tagged/history entries and match only url/title. r=dietrich","bugs":[395161],"version":"3.1a1pre","events":5},
+    {"sha":"793caa64b5fcbde0f19d8d0abc9e3e36d4e9f5db","date":"2008-07-19T09:19:59Z","subject":"Bug 445476 – Need a pref to disable the new ctrl+tab preview panel. r=gavin","bugs":[445476],"version":"3.1a1pre","events":1}
+  ],
+  "events": [
+    {"commit":"108d9a64313bc17d87204e683a02cc41d0c6b638","flag":"keyword.URL","source":"xul-mobile-js","action":"added","after":[{"value":"\"http://www.google.com/search?q=\"","type":"string","kind":"pref"}]},
+    {"commit":"108d9a64313bc17d87204e683a02cc41d0c6b638","flag":"keyword.enabled","source":"xul-mobile-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"52cc7de7dad897f78554a12ab6a4d98159bacee6","flag":"browser.ctrlTab.previewsCount","source":"firefox-js","action":"added","after":[{"value":"3","type":"int","kind":"pref"}]},
+    {"commit":"52cc7de7dad897f78554a12ab6a4d98159bacee6","flag":"browser.ctrlTab.smoothScroll","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"31267dd600fde03e192558cf0b9088c050c77dd4","flag":"accessibility.typeaheadfind","source":"xul-mobile-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"31267dd600fde03e192558cf0b9088c050c77dd4","flag":"accessibility.typeaheadfind.casesensitive","source":"xul-mobile-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"31267dd600fde03e192558cf0b9088c050c77dd4","flag":"accessibility.typeaheadfind.flashBar","source":"xul-mobile-js","action":"added","after":[{"value":"1","type":"int","kind":"pref"}]},
+    {"commit":"31267dd600fde03e192558cf0b9088c050c77dd4","flag":"accessibility.typeaheadfind.linksonly","source":"xul-mobile-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"31267dd600fde03e192558cf0b9088c050c77dd4","flag":"accessibility.typeaheadfind.timeout","source":"xul-mobile-js","action":"added","after":[{"value":"5000","type":"int","kind":"pref"}]},
+    {"commit":"31267dd600fde03e192558cf0b9088c050c77dd4","flag":"browser.search.defaultenginename","source":"xul-mobile-js","action":"added","after":[{"value":"\"chrome://browser/locale/region.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"31267dd600fde03e192558cf0b9088c050c77dd4","flag":"browser.search.log","source":"xul-mobile-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"31267dd600fde03e192558cf0b9088c050c77dd4","flag":"browser.search.order.1","source":"xul-mobile-js","action":"added","after":[{"value":"\"chrome://browser/locale/region.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"31267dd600fde03e192558cf0b9088c050c77dd4","flag":"browser.search.order.2","source":"xul-mobile-js","action":"added","after":[{"value":"\"chrome://browser/locale/region.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"31267dd600fde03e192558cf0b9088c050c77dd4","flag":"browser.search.suggest.enabled","source":"xul-mobile-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"31267dd600fde03e192558cf0b9088c050c77dd4","flag":"browser.search.update","source":"xul-mobile-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"31267dd600fde03e192558cf0b9088c050c77dd4","flag":"browser.search.update.log","source":"xul-mobile-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"31267dd600fde03e192558cf0b9088c050c77dd4","flag":"browser.search.updateinterval","source":"xul-mobile-js","action":"added","after":[{"value":"6","type":"int","kind":"pref"}]},
+    {"commit":"108876aa176d6969f8e428e437f9508c8dce4b52","flag":"keyword.URL","source":"xul-mobile-js","action":"changed","before":[{"value":"\"http://www.google.com/search?q=\"","type":"string","kind":"pref"}],"after":[{"value":"\"http://www.google.com/search?ie=UTF-8&oe=UTF-8&sourceid=navclient&gfns=1&q=\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"f765f20db01a5ad7e16ee70db357b1fb72e3d968","flag":"browser.urlbar.match.title","source":"firefox-js","action":"added","after":[{"value":"\"#\"","type":"string","kind":"pref"}]},
+    {"commit":"f765f20db01a5ad7e16ee70db357b1fb72e3d968","flag":"browser.urlbar.match.url","source":"firefox-js","action":"added","after":[{"value":"\"@\"","type":"string","kind":"pref"}]},
+    {"commit":"f765f20db01a5ad7e16ee70db357b1fb72e3d968","flag":"browser.urlbar.restrict.bookmark","source":"firefox-js","action":"added","after":[{"value":"\"*\"","type":"string","kind":"pref"}]},
+    {"commit":"f765f20db01a5ad7e16ee70db357b1fb72e3d968","flag":"browser.urlbar.restrict.history","source":"firefox-js","action":"added","after":[{"value":"\"^\"","type":"string","kind":"pref"}]},
+    {"commit":"f765f20db01a5ad7e16ee70db357b1fb72e3d968","flag":"browser.urlbar.restrict.tag","source":"firefox-js","action":"added","after":[{"value":"\"+\"","type":"string","kind":"pref"}]},
+    {"commit":"793caa64b5fcbde0f19d8d0abc9e3e36d4e9f5db","flag":"browser.ctrlTab.mostRecentlyUsed","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

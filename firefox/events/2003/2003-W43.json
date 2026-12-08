@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2003-W43",
+  "commits": [
+    {"sha":"6e3fbfacd6f07ddf9d421d12476607b82c730f6b","date":"2003-10-20T22:23:09Z","subject":"Bug 222419.  remove wallet.TutorialFromMenu key from all.js.  r=neil, sr=bienvenu.","bugs":[222419],"events":1},
+    {"sha":"18c965f4ad71f7bcd11aa0d120d71cf75625c949","date":"2003-10-21T17:00:37Z","subject":"Bug 143687 Bring back site icons (favicons) in personal toolbar","bugs":[143687],"events":1},
+    {"sha":"e6fee87e8f8da80f7dd9bfc92337ac68c9555ba6","date":"2003-10-21T23:36:47Z","subject":"Bug #214400 --> allow distributors to allow 4.x profile migration via a pref instead of forcing it to be off for thunderbird and firebird.","bugs":[214400],"events":1},
+    {"sha":"bd3357113613efe6c38e681891274265d39bf379","date":"2003-10-24T07:41:43Z","subject":"MacOS X Firebird updates:","bugs":[],"events":2}
+  ],
+  "events": [
+    {"commit":"6e3fbfacd6f07ddf9d421d12476607b82c730f6b","flag":"wallet.TutorialFromMenu","source":"all-js","action":"removed","before":[{"value":"\"chrome://navigator/locale/navigator.properties\"","type":"string","kind":"pref"}]},
+    {"commit":"18c965f4ad71f7bcd11aa0d120d71cf75625c949","flag":"browser.chrome.load_toolbar_icons","source":"all-js","action":"added","after":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"e6fee87e8f8da80f7dd9bfc92337ac68c9555ba6","flag":"profile.allow_automigration","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"bd3357113613efe6c38e681891274265d39bf379","flag":"browser.download.folderList","source":"firefox-js","action":"added","after":[{"value":"0","type":"int","kind":"pref"}]},
+    {"commit":"bd3357113613efe6c38e681891274265d39bf379","flag":"browser.download.useDownloadDir","source":"firefox-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]}
+  ]
+}

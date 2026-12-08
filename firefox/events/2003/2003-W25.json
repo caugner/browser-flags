@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2003-W25",
+  "commits": [
+    {"sha":"fd3cd149059a0e2b9696e3708e3e937d3e17a3d4","date":"2003-06-18T23:10:22Z","subject":"Bump gecko version to 1.5a.  Bug 186680, patch by [email].","bugs":[186680],"events":1}
+  ],
+  "events": [
+    {"commit":"fd3cd149059a0e2b9696e3708e3e937d3e17a3d4","flag":"general.useragent.misc","source":"firefox-js","action":"changed","before":[{"value":"\"rv:1.4b\"","type":"string","kind":"pref"}],"after":[{"value":"\"rv:1.5a\"","type":"string","kind":"pref"}],"changes":["value"]}
+  ]
+}

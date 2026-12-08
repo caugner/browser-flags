@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2000-W23",
+  "commits": [
+    {"sha":"811915dc143687e4aae1498d731c3695557970e0","date":"2000-06-06T23:14:47Z","subject":"Added pref to do autocopy by default only on UNIX. Part of fix to 41045. r=mjudge, a=beppe","bugs":[],"events":1},
+    {"sha":"56c269edfd354a52a168959ef6710fa09e02646f","date":"2000-06-10T02:14:01Z","subject":"WIP on 40203, a=gagan","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"811915dc143687e4aae1498d731c3695557970e0","flag":"clipboard.autocopy","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"56c269edfd354a52a168959ef6710fa09e02646f","flag":"network.http.proxy.ssl.connect","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]}
+  ]
+}

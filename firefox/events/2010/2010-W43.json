@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2010-W43",
+  "commits": [
+    {"sha":"345180dc6cf39dd68c9d366c8e01834b56c6e69d","date":"2010-10-25T14:11:27Z","subject":"Bug 580161 - Add .<Qatar> to IDN whitelist. a=beltzner.","bugs":[580161],"version":"4.0b8pre","events":1},
+    {"sha":"ba8b3cb84ed3a4807dc7eae1e913cae7b9fc213e","date":"2010-10-25T14:11:48Z","subject":"Bug 597030 - Add .il to IDN whitelist. a=beltzner.","bugs":[597030],"version":"4.0b8pre","events":1},
+    {"sha":"0eb0ac0693128287ccc1dc56a4be68aae96eecae","date":"2010-10-26T19:12:42Z","subject":"Bug 595233 - Fennec FormHelper does not zoom to the correct position on all platforms [r=mfinkle]","bugs":[595233],"events":4},
+    {"sha":"17b4967d4b9cad58ee5abefa4efa80bc78a6cbb6","date":"2010-10-26T21:06:20Z","subject":"Bug 596075 - Move First-Run Video To Be A Tab Pointing To A Mozilla-Hosted Web Page [r=dolske, a=blocking2.0:betaN+]","bugs":[596075],"version":"4.0b8pre","events":2},
+    {"sha":"29fba0cc3adc8711b06e55c39b7dd2cadaeeb2ca","date":"2010-10-28T22:43:17Z","subject":"Bug 607634: Shrink our prefetch region to reduce memory usage. r=mbrubeck a=blocking-fennec","bugs":[607634],"events":2}
+  ],
+  "events": [
+    {"commit":"345180dc6cf39dd68c9d366c8e01834b56c6e69d","flag":"network.IDN.whitelist.xn--wgbl6a","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"ba8b3cb84ed3a4807dc7eae1e913cae7b9fc213e","flag":"network.IDN.whitelist.il","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"0eb0ac0693128287ccc1dc56a4be68aae96eecae","flag":"formhelper.caretLines.landscape","source":"xul-mobile-js","action":"removed","before":[{"value":"1","type":"int","kind":"pref"}]},
+    {"commit":"0eb0ac0693128287ccc1dc56a4be68aae96eecae","flag":"formhelper.caretLines.portrait","source":"xul-mobile-js","action":"removed","before":[{"value":"4","type":"int","kind":"pref"}]},
+    {"commit":"0eb0ac0693128287ccc1dc56a4be68aae96eecae","flag":"formhelper.harmonizeValue","source":"xul-mobile-js","action":"removed","before":[{"value":"10","type":"int","kind":"pref"}]},
+    {"commit":"0eb0ac0693128287ccc1dc56a4be68aae96eecae","flag":"formhelper.margin","source":"xul-mobile-js","action":"removed","before":[{"value":"15","type":"int","kind":"pref"}]},
+    {"commit":"17b4967d4b9cad58ee5abefa4efa80bc78a6cbb6","flag":"browser.panorama.welcome_url","source":"branding-nightly-js","action":"added","after":[{"value":"\"http://www.mozilla.com/firefox/panorama/\"","type":"string","kind":"pref"}]},
+    {"commit":"17b4967d4b9cad58ee5abefa4efa80bc78a6cbb6","flag":"browser.panorama.welcome_url","source":"branding-unofficial-js","action":"added","after":[{"value":"\"http://www.mozilla.com/firefox/panorama/\"","type":"string","kind":"pref"}]},
+    {"commit":"29fba0cc3adc8711b06e55c39b7dd2cadaeeb2ca","flag":"toolkit.browser.cachePixelX","source":"xul-mobile-js","action":"changed","before":[{"value":"800","type":"int","kind":"pref"}],"after":[{"value":"580","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"29fba0cc3adc8711b06e55c39b7dd2cadaeeb2ca","flag":"toolkit.browser.cachePixelY","source":"xul-mobile-js","action":"changed","before":[{"value":"2000","type":"int","kind":"pref"}],"after":[{"value":"1000","type":"int","kind":"pref"}],"changes":["value"]}
+  ]
+}

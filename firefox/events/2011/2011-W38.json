@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2011-W38",
+  "commits": [
+    {"sha":"a49e97a99382b77be92ed77d80535f59a3e80344","date":"2011-09-20T10:09:04Z","subject":"Bug 686571 - Expose new javascript.options.pccounts.(content|chrome) prefs defaults; r=dmandelin","bugs":[686571],"version":"9.0a1","events":2},
+    {"sha":"fb5495f788b5387cd4dc2af15416b6affad2e99c","date":"2011-09-20T21:04:57Z","subject":"687295 - disable websockets deprecated deflate-stream extension due to thin vnc interop problem r=bz","bugs":[],"version":"9.0a1","events":1},
+    {"sha":"aa6a63cb10ba9dc7058df5f34dd321f2d34827dd","date":"2011-09-21T16:19:45Z","subject":"Bug 573583. Enable decode-on-draw. r=jrmuizel","bugs":[573583],"version":"9.0a1","events":1},
+    {"sha":"fbfe416c55d99f6a507dc6a73d19a5c2343f060c","date":"2011-09-23T20:16:38Z","subject":"Bug 688783 - Back out bug 641836 to fix keyboard issues until bug 669995 is fixed [r=mfinkle]","bugs":[688783,641836,669995],"version":"9.0a1","events":1},
+    {"sha":"eb3e5d2a2bf6c2c6bdb1166c9318775cef1b4852","date":"2011-09-23T20:17:58Z","subject":"Bug 669199 - Remove ability to enable/disable sync from preferences UI (r=mbrubeck)","bugs":[669199],"version":"9.0a1","events":1}
+  ],
+  "events": [
+    {"commit":"a49e97a99382b77be92ed77d80535f59a3e80344","flag":"javascript.options.pccounts.chrome","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"a49e97a99382b77be92ed77d80535f59a3e80344","flag":"javascript.options.pccounts.content","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"fb5495f788b5387cd4dc2af15416b6affad2e99c","flag":"network.websocket.extensions.stream-deflate","source":"all-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"aa6a63cb10ba9dc7058df5f34dd321f2d34827dd","flag":"image.mem.decodeondraw","source":"all-js","action":"changed","before":[{"value":"false","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref"}],"changes":["value"]},
+    {"commit":"fbfe416c55d99f6a507dc6a73d19a5c2343f060c","flag":"content.ime.strict_policy","source":"xul-mobile-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"eb3e5d2a2bf6c2c6bdb1166c9318775cef1b4852","flag":"browser.sync.enabled","source":"xul-mobile-js","action":"removed","before":[{"when":"defined(MOZ_SERVICES_SYNC)","value":"true","type":"bool","kind":"pref"}]}
+  ]
+}

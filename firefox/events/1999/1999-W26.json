@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "1999-W26",
+  "commits": [
+    {"sha":"b5144569e6e9ebe777ba9ce72ef0aea1eacebd79","date":"1999-07-02T06:39:40Z","subject":"fix for #9143.  make the default start page the home page.  remove that browser.startup.splash crap.  make the default home page http://www.mozillazine.org/ for now.","bugs":[],"events":3}
+  ],
+  "events": [
+    {"commit":"b5144569e6e9ebe777ba9ce72ef0aea1eacebd79","flag":"browser.startup.homepage","source":"all-js","action":"changed","before":[{"value":"\"http://www.mozilla.org/\"","type":"string","kind":"pref"}],"after":[{"value":"\"http://www.mozillazine.org/\"","type":"string","kind":"pref"}],"changes":["value"]},
+    {"commit":"b5144569e6e9ebe777ba9ce72ef0aea1eacebd79","flag":"browser.startup.page","source":"all-js","action":"changed","before":[{"value":"3","type":"int","kind":"pref"}],"after":[{"value":"1","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"b5144569e6e9ebe777ba9ce72ef0aea1eacebd79","flag":"browser.startup.splash","source":"all-js","action":"removed","before":[{"value":"\"http://www.mozillazine.org/\"","type":"string","kind":"pref"}]}
+  ]
+}

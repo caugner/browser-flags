@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2007-W15",
+  "commits": [
+    {"sha":"e3b6495c91b5693c4bf32beef08ea5b31cee431f","date":"2007-04-12T00:36:40Z","subject":"Bug 377181 - 'Jump to here' system preference is not followed by (new) non-native scrollbars. r-cbarrett, sr=roc.","bugs":[377181],"version":"3.0a4pre","events":1}
+  ],
+  "events": [
+    {"commit":"e3b6495c91b5693c4bf32beef08ea5b31cee431f","flag":"ui.scrollToClick","source":"all-js","action":"added","after":[{"when":"!defined(XP_MACOSX)","value":"0","type":"int","kind":"pref"}]}
+  ]
+}

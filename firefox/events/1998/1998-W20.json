@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "1998-W20",
+  "commits": [
+    {"sha":"55b111a8dec57150ded35dffa87bad28b7b3c072","date":"1998-05-13T18:40:30Z","subject":"added cookie filter pref name to the default list","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"55b111a8dec57150ded35dffa87bad28b7b3c072","flag":"network.cookie.filterName","source":"all-js","action":"added","after":[{"value":"\"\"","type":"string","kind":"pref"}]}
+  ]
+}
