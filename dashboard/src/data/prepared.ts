@@ -1,3 +1,4 @@
+import type { ValueType } from "../lib/values.ts";
 import type { Commit, FlagEvent, Meta, Ref, SourceSpec, Variant, WeekLabel } from "./contract.ts";
 
 /** Types of the files written by `scripts/prepare-data.ts` into `public/data/`. */
@@ -28,6 +29,7 @@ export const FLAG_COLS = [
   "last",
   "removed",
   "bucket",
+  "types",
 ] as const;
 
 export type FlagRowTuple = [
@@ -39,6 +41,7 @@ export type FlagRowTuple = [
   last: CompactRef | null,
   removed: CompactRef | null,
   bucket: string,
+  types: ValueType[],
 ];
 
 /** `<browser>/flags.json`, columnar and sorted by name. */
@@ -59,6 +62,8 @@ export interface FlagRow {
   last: CompactRef | null;
   removed: CompactRef | null;
   bucket: string;
+  /** Value types across the current (or, once removed, last) definitions. */
+  types: ValueType[];
 }
 
 /** An event with its commit inlined; the flag is the key of the enclosing entry. */

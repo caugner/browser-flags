@@ -46,7 +46,17 @@ describe("createApi", () => {
       commit: "c",
       cols: FLAG_COLS,
       rows: [
-        ["a.b", "active", ["all-js"], "true", ["2023-01-01T00:00:00Z", "1"], null, null, "0a"],
+        [
+          "a.b",
+          "active",
+          ["all-js"],
+          "true",
+          ["2023-01-01T00:00:00Z", "1"],
+          null,
+          null,
+          "0a",
+          ["boolean"],
+        ],
       ],
     };
     const fetchFn = vi.fn(async () => json(table));

@@ -159,7 +159,7 @@ export class BfFlagsView extends LitElement {
   private filtered(): FlagRow[] {
     const rows = this.rows!;
     const p = this.params;
-    const key = [rows, p.q, p.status, p.source, p.tier, p.sort];
+    const key = [rows, p.q, p.status, p.source, p.tier, p.type, p.sort];
     if (key.every((v, i) => v === this.resultKey[i])) return this.results;
     const tierOf = new Map((this.browser?.sources ?? []).map((s) => [s.id, s.tier]));
     const matches = search(this.index!, p.q).filter(({ index }) => {
@@ -167,6 +167,7 @@ export class BfFlagsView extends LitElement {
       if (p.status !== "all" && r.status !== p.status) return false;
       if (p.source.length && !r.sources.some((s) => p.source.includes(s))) return false;
       if (p.tier.length && !r.sources.some((s) => p.tier.includes(tierOf.get(s)!))) return false;
+      if (p.type.length && !r.types.some((t) => p.type.includes(t))) return false;
       return true;
     });
     if (p.sort === "last") {
@@ -266,6 +267,7 @@ export class BfFlagsView extends LitElement {
         .sources=${b.sources}
         .selectedSources=${p.source}
         .selectedTiers=${p.tier}
+        .selectedTypes=${p.type}
         @bf-filter=${(e: CustomEvent<FilterPatch>) => this.setParams(e.detail)}
       >
         <div class="field">

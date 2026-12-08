@@ -1,5 +1,26 @@
 import type { Variant } from "../data/contract.ts";
 
+export type ValueType = "boolean" | "number" | "string";
+export const VALUE_TYPES: readonly ValueType[] = ["boolean", "number", "string"];
+
+/** `bool`, `RelaxedAtomicBool` -> boolean; `int32_t`, `AtomicFloat` -> number; `String` -> string. */
+export function valueType(type: string): ValueType | null {
+  if (/bool$/i.test(type)) return "boolean";
+  if (/(int\d*(_t)?|float)$/i.test(type)) return "number";
+  if (/string$/i.test(type)) return "string";
+  return null;
+}
+
+/** Value types present in some variants, in `VALUE_TYPES` order. */
+export function valueTypes(variants: Iterable<Variant>): ValueType[] {
+  const found = new Set<ValueType>();
+  for (const v of variants) {
+    const t = valueType(v.type);
+    if (t) found.add(t);
+  }
+  return VALUE_TYPES.filter((t) => found.has(t));
+}
+
 const ENV_NAMES: Record<string, string> = {
   NIGHTLY_BUILD: "Nightly",
   NIGHTLY_OR_DEV_EDITION: "Nightly or Developer Edition",

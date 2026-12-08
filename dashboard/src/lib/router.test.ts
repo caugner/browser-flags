@@ -25,7 +25,7 @@ describe("parseHash", () => {
     },
     {
       name: "changes with all filters",
-      hash: "#/firefox/changes?weeks=16&source=all-js,static-prefs&tier=core&action=added,changed&backouts=1&q=web%20gpu&group=bug&sort=date",
+      hash: "#/firefox/changes?weeks=16&source=all-js,static-prefs&tier=core&action=added,changed&type=boolean,string&backouts=1&q=web%20gpu&group=bug&sort=date",
       want: {
         name: "changes",
         browser: "firefox",
@@ -34,6 +34,7 @@ describe("parseHash", () => {
           source: ["all-js", "static-prefs"],
           tier: ["core"],
           action: ["added", "changed"],
+          type: ["boolean", "string"],
           backouts: true,
           q: "web gpu",
           group: "bug",
@@ -43,16 +44,23 @@ describe("parseHash", () => {
     },
     {
       name: "invalid values fall back to defaults",
-      hash: "#/firefox/changes?weeks=-3&tier=bogus&action=nope",
+      hash: "#/firefox/changes?weeks=-3&tier=bogus&action=nope&type=float",
       want: { name: "changes", browser: "firefox", params: defaultChangesParams() },
     },
     {
       name: "flags with filters",
-      hash: "#/firefox/flags?q=webgpu&status=all&sort=last&source=all-js",
+      hash: "#/firefox/flags?q=webgpu&status=all&sort=last&source=all-js&type=number",
       want: {
         name: "flags",
         browser: "firefox",
-        params: { q: "webgpu", status: "all", source: ["all-js"], tier: [], sort: "last" },
+        params: {
+          q: "webgpu",
+          status: "all",
+          source: ["all-js"],
+          tier: [],
+          type: ["number"],
+          sort: "last",
+        },
       },
     },
     {
@@ -133,6 +141,7 @@ describe("round trips", () => {
           source: ["all-js", "static-prefs"],
           tier: ["core", "legacy"],
           action: ["removed", "moved"],
+          type: ["number"],
           backouts: true,
           q: "a&b=c, d",
           group: "bug",
@@ -150,6 +159,7 @@ describe("round trips", () => {
           status: "removed",
           source: ["devtools-js"],
           tier: ["extra"],
+          type: ["string"],
           sort: "last",
         },
       } as Route,

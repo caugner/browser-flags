@@ -80,12 +80,17 @@ describe("prepareData on fixtures", () => {
       "last",
       "removed",
       "bucket",
+      "types",
     ]);
     expect(table.rows.map((r) => r[0])).toEqual(source.flags.map((f) => f.name));
     for (const row of table.rows) {
       expect(row[7]).toBe(bucketOf(row[0]));
       expect(row[4] === null || row[4].length === 2).toBe(true);
     }
+    const types = Object.fromEntries(table.rows.map((r) => [r[0], r[8]]));
+    expect(types["dom.webgpu.enabled"]).toEqual(["boolean"]);
+    expect(types["devtools.theme"]).toEqual(["string"]);
+    expect(types["network.buffer.cache.size"]).toEqual([]);
     const removed = table.rows.filter((r) => r[1] === "removed");
     expect(removed.length).toBeGreaterThan(0);
     expect(removed.every((r) => r[6] !== null)).toBe(true);

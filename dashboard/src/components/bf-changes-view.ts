@@ -113,7 +113,17 @@ export class BfChangesView extends LitElement {
     const b = this.browser!;
     const p = this.params;
     const shards = b.weeks.map((w) => this.shards.get(w.week)).filter((s): s is Shard => !!s);
-    const key = [shards.length, this.shards, p.source, p.tier, p.action, p.backouts, p.q, p.sort];
+    const key = [
+      shards.length,
+      this.shards,
+      p.source,
+      p.tier,
+      p.type,
+      p.action,
+      p.backouts,
+      p.q,
+      p.sort,
+    ];
     if (key.every((v, i) => v === this.groupsKey[i])) return this.groupsValue;
     this.groupsKey = key;
     this.groupsValue = groupWeeks(shards, b.sources, p);
@@ -154,6 +164,7 @@ export class BfChangesView extends LitElement {
         .sources=${b.sources}
         .selectedSources=${p.source}
         .selectedTiers=${p.tier}
+        .selectedTypes=${p.type}
         @bf-filter=${this.onFilter}
       >
         <fieldset class="controls" style="border:0;margin:0;padding:0">

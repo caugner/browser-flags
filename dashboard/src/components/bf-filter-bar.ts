@@ -1,17 +1,20 @@
 import { css, html, LitElement, nothing } from "lit";
 import type { SourceSpec, Tier } from "../data/contract.ts";
 import { TIERS } from "../lib/router.ts";
+import { VALUE_TYPES } from "../lib/values.ts";
+import type { ValueType } from "../lib/values.ts";
 import { sharedStyles } from "../styles/shared.ts";
 
 export interface FilterPatch {
   q?: string;
   source?: string[];
   tier?: Tier[];
+  type?: ValueType[];
 }
 
 const DEBOUNCE_MS = 100;
 
-/** Text filter plus tier and source filters; view-specific controls go in the default slot. */
+/** Text filter plus tier, type and source filters; view-specific controls go in the default slot. */
 export class BfFilterBar extends LitElement {
   static override properties = {
     q: {},
@@ -20,6 +23,7 @@ export class BfFilterBar extends LitElement {
     sources: { attribute: false },
     selectedSources: { attribute: false },
     selectedTiers: { attribute: false },
+    selectedTypes: { attribute: false },
     draft: { state: true },
   };
   declare q: string;
@@ -28,6 +32,7 @@ export class BfFilterBar extends LitElement {
   declare sources: readonly SourceSpec[];
   declare selectedSources: readonly string[];
   declare selectedTiers: readonly Tier[];
+  declare selectedTypes: readonly ValueType[];
   declare draft: string;
   private timer: ReturnType<typeof setTimeout> | undefined;
 
@@ -39,6 +44,7 @@ export class BfFilterBar extends LitElement {
     this.sources = [];
     this.selectedSources = [];
     this.selectedTiers = [];
+    this.selectedTypes = [];
     this.draft = "";
   }
 
@@ -211,6 +217,29 @@ export class BfFilterBar extends LitElement {
             </fieldset>`
           : nothing
       }
+      <fieldset class="field">
+        <legend>Type</legend>
+        <div class="checks">
+          ${VALUE_TYPES.map(
+            (t) =>
+              html`<label>
+                <input
+                  type="checkbox"
+                  .checked=${this.selectedTypes.includes(t)}
+                  @change=${(e: Event) =>
+                    this.emit({
+                      type: this.toggle(
+                        this.selectedTypes,
+                        t,
+                        (e.target as HTMLInputElement).checked,
+                      ).sort((a, b) => VALUE_TYPES.indexOf(a) - VALUE_TYPES.indexOf(b)),
+                    })}
+                />
+                ${t}
+              </label>`,
+          )}
+        </div>
+      </fieldset>
       ${
         this.sources.length > 1
           ? html`<div class="field">

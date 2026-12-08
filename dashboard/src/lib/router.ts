@@ -1,4 +1,6 @@
 import type { Action, Tier } from "../data/contract.ts";
+import { VALUE_TYPES } from "./values.ts";
+import type { ValueType } from "./values.ts";
 
 export const WEEKS_PAGE = 8;
 export const ACTIONS: readonly Action[] = ["added", "removed", "changed", "moved"];
@@ -13,6 +15,7 @@ export interface ChangesParams {
   source: string[];
   tier: Tier[];
   action: Action[];
+  type: ValueType[];
   /** True shows backouts and the commits they revert, which are hidden by default. */
   backouts: boolean;
   q: string;
@@ -29,6 +32,7 @@ export interface FlagsParams {
   status: FlagStatusFilter;
   source: string[];
   tier: Tier[];
+  type: ValueType[];
   sort: FlagSort;
 }
 
@@ -44,6 +48,7 @@ export const defaultChangesParams = (): ChangesParams => ({
   source: [],
   tier: [],
   action: [],
+  type: [],
   backouts: false,
   q: "",
   group: "flag",
@@ -55,6 +60,7 @@ export const defaultFlagsParams = (): FlagsParams => ({
   status: "active",
   source: [],
   tier: [],
+  type: [],
   sort: "name",
 });
 
@@ -70,6 +76,7 @@ function parseChanges(q: URLSearchParams): ChangesParams {
     source: list(q.get("source")),
     tier: pick(list(q.get("tier")), TIERS),
     action: pick(list(q.get("action")), ACTIONS),
+    type: pick(list(q.get("type")), VALUE_TYPES),
     backouts: q.get("backouts") === "1",
     q: q.get("q") ?? "",
     group: q.get("group") === "bug" ? "bug" : "flag",
@@ -85,6 +92,7 @@ function parseFlags(q: URLSearchParams): FlagsParams {
     status: status === "removed" || status === "all" ? status : "active",
     source: list(q.get("source")),
     tier: pick(list(q.get("tier")), TIERS),
+    type: pick(list(q.get("type")), VALUE_TYPES),
     sort: sort === "last" ? "last" : "name",
   };
 }
@@ -134,6 +142,7 @@ export function formatRoute(route: Route): string {
         ["source", p.source.join(",")],
         ["tier", p.tier.join(",")],
         ["action", p.action.join(",")],
+        ["type", p.type.join(",")],
         ["backouts", p.backouts ? "1" : undefined],
         ["q", p.q],
         ["group", p.group !== "flag" ? p.group : undefined],
@@ -147,6 +156,7 @@ export function formatRoute(route: Route): string {
         ["status", p.status !== "active" ? p.status : undefined],
         ["source", p.source.join(",")],
         ["tier", p.tier.join(",")],
+        ["type", p.type.join(",")],
         ["sort", p.sort !== "name" ? p.sort : undefined],
       ])}`;
     }

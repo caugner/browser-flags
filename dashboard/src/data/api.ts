@@ -11,7 +11,7 @@ export class FetchError extends Error {
 }
 
 export function decodeFlags(file: FlagsTableFile): FlagRow[] {
-  return file.rows.map(([name, status, sources, display, first, last, removed, bucket]) => ({
+  return file.rows.map(([name, status, sources, display, first, last, removed, bucket, types]) => ({
     name,
     status,
     sources,
@@ -20,6 +20,7 @@ export function decodeFlags(file: FlagsTableFile): FlagRow[] {
     last,
     removed,
     bucket,
+    types,
   }));
 }
 

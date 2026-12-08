@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { Variant } from "../data/contract.ts";
 import {
   conditionLabel,
+  valueType,
   substitutionLabel,
   summarizeDefs,
   summarizeVariants,
@@ -102,6 +103,26 @@ describe("summarizeVariants", () => {
     },
   ])("$name", ({ variants, want }) => {
     expect(summarizeVariants(variants)).toBe(want);
+  });
+});
+
+describe("valueType", () => {
+  it.each([
+    ["bool", "boolean"],
+    ["RelaxedAtomicBool", "boolean"],
+    ["SequentiallyConsistentAtomicBool", "boolean"],
+    ["int", "number"],
+    ["int32_t", "number"],
+    ["uint32_t", "number"],
+    ["RelaxedAtomicUint32", "number"],
+    ["AtomicFloat", "number"],
+    ["float", "number"],
+    ["string", "string"],
+    ["String", "string"],
+    ["DataMutexString", "string"],
+    ["expr", null],
+  ] as const)("%s", (type, want) => {
+    expect(valueType(type)).toBe(want);
   });
 });
 

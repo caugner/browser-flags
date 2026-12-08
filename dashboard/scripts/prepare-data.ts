@@ -13,7 +13,7 @@ import type {
   HistoryFile,
   IndexFile,
 } from "../src/data/prepared.ts";
-import { summarizeDefs } from "../src/lib/values.ts";
+import { summarizeDefs, valueTypes } from "../src/lib/values.ts";
 
 export const BUCKETS = 256;
 const READ_BATCH = 32;
@@ -198,6 +198,7 @@ async function prepareBrowser(
       compactRef(flag.last),
       compactRef(flag.removed),
       bucket,
+      valueTypes(Object.values(flag.defs).flat()),
     ]);
     const events = history.get(flag.name) ?? [];
     consumed += events.length;

@@ -2,11 +2,15 @@ import type { Action, Commit, FlagEvent, Shard, SourceSpec, Tier } from "../data
 import { ACTIONS } from "./router.ts";
 import type { ChangeSort } from "./router.ts";
 import { matchesTokens, tokenize } from "./search.ts";
+import { valueTypes } from "./values.ts";
+import type { ValueType } from "./values.ts";
 
 export interface ChangeFilters {
   source: readonly string[];
   tier: readonly Tier[];
   action: readonly Action[];
+  /** Matches events with any before or after variant of these types. */
+  type: readonly ValueType[];
   backouts: boolean;
   q: string;
   sort: ChangeSort;
@@ -176,6 +180,10 @@ export function groupWeeks(
     (!filters.action.length || filters.action.includes(e.action)) &&
     (!filters.source.length || filters.source.includes(e.source)) &&
     (!filters.tier.length || filters.tier.includes(tierOf.get(e.source) as Tier)) &&
+    (!filters.type.length ||
+      valueTypes([...(e.before ?? []), ...(e.after ?? [])]).some((t) =>
+        filters.type.includes(t),
+      )) &&
     (!tokens.length || matchesTokens(e.flag.toLowerCase(), tokens));
 
   return shards.map((shard) => {

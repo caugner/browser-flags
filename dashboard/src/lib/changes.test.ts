@@ -35,7 +35,15 @@ const shard = (week: string, commits: Commit[], events: FlagEvent[]): Shard => (
   commits,
   events,
 });
-const base = { source: [], tier: [], action: [], backouts: true, q: "", sort: "date" } as const;
+const base = {
+  source: [],
+  tier: [],
+  action: [],
+  type: [],
+  backouts: true,
+  q: "",
+  sort: "date",
+} as const;
 
 const newer = shard(
   "2023-W39",
@@ -109,6 +117,28 @@ describe("groupWeeks", () => {
       ["x", [5, 7]],
       ["y", [6]],
     ]);
+  });
+
+  it.each([
+    { type: ["boolean"], want: ["bool.flag", "int-to-bool"] },
+    { type: ["number"], want: ["int-to-bool"] },
+    { type: ["string"], want: ["str.flag"] },
+  ] as const)("type filter $type matches before or after variants", ({ type, want }) => {
+    const week = shard(
+      "2023-W40",
+      [commit(5)],
+      [
+        { ...ev(5, "bool.flag"), after: [{ value: "true", type: "RelaxedAtomicBool" }] },
+        { ...ev(5, "str.flag", "all-js", "removed"), before: [{ value: '"a"', type: "String" }] },
+        {
+          ...ev(5, "int-to-bool", "all-js", "changed"),
+          before: [{ value: "1", type: "int32_t" }],
+          after: [{ value: "true", type: "bool" }],
+        },
+      ],
+    );
+    const [w40] = groupWeeks([week], sources, { ...base, type });
+    expect(w40!.flags.map((f) => f.flag).sort()).toEqual(want);
   });
 
   it("counts events by action after filtering", () => {
