@@ -1,0 +1,114 @@
+:root {
+  color-scheme: light dark;
+
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono:
+    ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  --bg: #ffffff;
+  --surface: #f6f8fa;
+  --surface-2: #eaeef2;
+  --border: #d0d7de;
+  --text: #1f2328;
+  --muted: #59636e;
+  --link: #0550ae;
+  --focus: #0969da;
+  --accent: #0969da;
+  --accent-text: #ffffff;
+
+  --added-bg: #dafbe1;
+  --added-fg: #0f5323;
+  --removed-bg: #ffebe9;
+  --removed-fg: #82071e;
+  --changed-bg: #fff8c5;
+  --changed-fg: #6a4600;
+  --moved-bg: #ddf4ff;
+  --moved-fg: #0a3069;
+  --backout-bg: #ffeddb;
+  --backout-fg: #8a3b00;
+
+  --radius: 6px;
+  --space: 0.5rem;
+  --content-width: 72rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface-2: #21262d;
+    --border: #3d444d;
+    --text: #e6edf3;
+    --muted: #9ba3ad;
+    --link: #79c0ff;
+    --focus: #58a6ff;
+    --accent: #1f6feb;
+    --accent-text: #ffffff;
+
+    --added-bg: #12341d;
+    --added-fg: #7ee787;
+    --removed-bg: #4a1218;
+    --removed-fg: #ffa198;
+    --changed-bg: #3b2e00;
+    --changed-fg: #f2cc60;
+    --moved-bg: #0c2d57;
+    --moved-fg: #a5d6ff;
+    --backout-bg: #4a2208;
+    --backout-fg: #ffb77c;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0d1117;
+  --surface: #161b22;
+  --surface-2: #21262d;
+  --border: #3d444d;
+  --text: #e6edf3;
+  --muted: #9ba3ad;
+  --link: #79c0ff;
+  --focus: #58a6ff;
+  --accent: #1f6feb;
+  --accent-text: #ffffff;
+
+  --added-bg: #12341d;
+  --added-fg: #7ee787;
+  --removed-bg: #4a1218;
+  --removed-fg: #ffa198;
+  --changed-bg: #3b2e00;
+  --changed-fg: #f2cc60;
+  --moved-bg: #0c2d57;
+  --moved-fg: #a5d6ff;
+  --backout-bg: #4a2208;
+  --backout-fg: #ffb77c;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.45;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

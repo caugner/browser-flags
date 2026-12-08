@@ -1,0 +1,76 @@
+import type { Commit, FlagEvent, Meta, Ref, SourceSpec, Variant, WeekLabel } from "./contract.ts";
+
+/** Types of the files written by `scripts/prepare-data.ts` into `public/data/`. */
+
+export interface BrowserIndex {
+  id: string;
+  meta: Meta;
+  sources: SourceSpec[];
+  /** Newest first. */
+  weeks: { week: WeekLabel; commits: number; events: number }[];
+}
+
+/** `index.json` */
+export interface IndexFile {
+  schema: 1;
+  browsers: BrowserIndex[];
+}
+
+/** `[date, version]` with an empty string when the version is unknown. */
+export type CompactRef = [date: string, version: string];
+
+export const FLAG_COLS = [
+  "name",
+  "status",
+  "sources",
+  "display",
+  "first",
+  "last",
+  "removed",
+  "bucket",
+] as const;
+
+export type FlagRowTuple = [
+  name: string,
+  status: "active" | "removed",
+  sources: string[],
+  display: string,
+  first: CompactRef | null,
+  last: CompactRef | null,
+  removed: CompactRef | null,
+  bucket: string,
+];
+
+/** `<browser>/flags.json`, columnar and sorted by name. */
+export interface FlagsTableFile {
+  schema: 1;
+  browser: string;
+  commit: string;
+  cols: typeof FLAG_COLS;
+  rows: FlagRowTuple[];
+}
+
+export interface FlagRow {
+  name: string;
+  status: "active" | "removed";
+  sources: string[];
+  display: string;
+  first: CompactRef | null;
+  last: CompactRef | null;
+  removed: CompactRef | null;
+  bucket: string;
+}
+
+/** An event with its commit inlined; the flag is the key of the enclosing entry. */
+export type HistoryEvent = Omit<FlagEvent, "commit" | "flag"> & { commit: Commit };
+
+export interface HistoryEntry {
+  defs: Record<string, Variant[]>;
+  /** Chronological (oldest first). */
+  events: HistoryEvent[];
+}
+
+/** `<browser>/history/<bb>.json` */
+export type HistoryFile = Record<string, HistoryEntry>;
+
+export type { Ref };

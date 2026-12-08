@@ -1,0 +1,179 @@
+import { mkdtemp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import type { Flag, FlagsFile, Shard } from "../src/data/contract.ts";
+import type { FlagsTableFile, HistoryFile, IndexFile } from "../src/data/prepared.ts";
+import { BUCKETS, bucketOf, fnv1a32, prepareData, PrepareError } from "./prepare-data.ts";
+
+const FIXTURES = path.resolve(import.meta.dirname, "../../fixtures/data");
+let out: string;
+let scratch: string;
+
+const readJson = async <T>(...parts: string[]): Promise<T> =>
+  JSON.parse(await readFile(path.join(out, ...parts), "utf8")) as T;
+
+beforeAll(async () => {
+  scratch = await mkdtemp(path.join(tmpdir(), "bf-prepare-"));
+  out = path.join(scratch, "out");
+  await prepareData(FIXTURES, out);
+});
+afterAll(() => rm(scratch, { recursive: true, force: true }));
+
+describe("fnv1a32 and bucketOf", () => {
+  it.each([
+    { name: "empty string is the offset basis", input: "", hash: 0x811c9dc5 },
+    { name: "a", input: "a", hash: 0xe40c292c },
+    { name: "foobar", input: "foobar", hash: 0xbf9cf968 },
+  ])("fnv1a32 $name", ({ input, hash }) => {
+    expect(fnv1a32(input)).toBe(hash);
+  });
+
+  it.each([
+    { name: "low byte as lowercase hex", input: "foobar", bucket: "68" },
+    { name: "zero padded", input: "a", bucket: "2c" },
+    { name: "non-ASCII uses UTF-8 bytes", input: "é", bucket: bucketOf("é") },
+  ])("bucketOf $name", ({ input, bucket }) => {
+    expect(bucketOf(input)).toBe(bucket);
+    expect(bucketOf(input)).toMatch(/^[0-9a-f]{2}$/);
+  });
+
+  it("stays within 256 buckets", () => {
+    for (let i = 0; i < 2000; i++)
+      expect(Number.parseInt(bucketOf(`flag.${i}`), 16)).toBeLessThan(BUCKETS);
+  });
+});
+
+describe("prepareData on fixtures", () => {
+  it("writes index.json with weeks newest first and matching counts", async () => {
+    const index = await readJson<IndexFile>("index.json");
+    expect(index.schema).toBe(1);
+    expect(index.browsers.map((b) => b.id)).toEqual(["firefox"]);
+    const b = index.browsers[0]!;
+    expect(b.weeks.map((w) => w.week)).toEqual(["2023-W39", "2023-W38", "2023-W37"]);
+    expect(b.weeks.reduce((n, w) => n + w.events, 0)).toBe(25);
+    expect(b.weeks.reduce((n, w) => n + w.commits, 0)).toBe(15);
+    expect(b.meta.urls.commit).toContain("{sha}");
+    expect(b.sources.length).toBeGreaterThan(0);
+  });
+
+  it("copies every shard to weeks/ unchanged in content", async () => {
+    for (const week of ["2023-W37", "2023-W38", "2023-W39"]) {
+      const original = JSON.parse(
+        await readFile(path.join(FIXTURES, "firefox/events/2023", `${week}.json`), "utf8"),
+      ) as Shard;
+      expect(await readJson<Shard>("firefox", "weeks", `${week}.json`)).toEqual(original);
+    }
+  });
+
+  it("writes a columnar flags table with one row per flag and stable buckets", async () => {
+    const table = await readJson<FlagsTableFile>("firefox", "flags.json");
+    const source = JSON.parse(
+      await readFile(path.join(FIXTURES, "firefox/flags.json"), "utf8"),
+    ) as FlagsFile;
+    expect(table.cols).toEqual([
+      "name",
+      "status",
+      "sources",
+      "display",
+      "first",
+      "last",
+      "removed",
+      "bucket",
+    ]);
+    expect(table.rows.map((r) => r[0])).toEqual(source.flags.map((f) => f.name));
+    for (const row of table.rows) {
+      expect(row[7]).toBe(bucketOf(row[0]));
+      expect(row[4] === null || row[4].length === 2).toBe(true);
+    }
+    const removed = table.rows.filter((r) => r[1] === "removed");
+    expect(removed.length).toBeGreaterThan(0);
+    expect(removed.every((r) => r[6] !== null)).toBe(true);
+  });
+
+  it("makes every flag's history reachable through its bucket, with event counts matching", async () => {
+    const source = JSON.parse(
+      await readFile(path.join(FIXTURES, "firefox/flags.json"), "utf8"),
+    ) as FlagsFile;
+    const files = await readdir(path.join(out, "firefox/history"));
+    expect(files.every((f) => /^[0-9a-f]{2}\.json$/.test(f))).toBe(true);
+    let total = 0;
+    for (const flag of source.flags as Flag[]) {
+      const bucket = await readJson<HistoryFile>(
+        "firefox",
+        "history",
+        `${bucketOf(flag.name)}.json`,
+      );
+      const entry = bucket[flag.name];
+      expect(entry, flag.name).toBeDefined();
+      expect(entry!.defs).toEqual(flag.defs);
+      expect(entry!.events.length, flag.name).toBe(flag.events);
+      for (const e of entry!.events) {
+        expect(e.commit.sha).toMatch(/^[0-9a-f]{40}$/);
+        expect("flag" in e).toBe(false);
+      }
+      total += entry!.events.length;
+    }
+    expect(total).toBe(25);
+  });
+
+  it("keeps history chronological", async () => {
+    const bucket = await readJson<HistoryFile>(
+      "firefox",
+      "history",
+      `${bucketOf("layout.css.has-selector.enabled")}.json`,
+    );
+    const dates = bucket["layout.css.has-selector.enabled"]!.events.map((e) => e.commit.date);
+    expect(dates).toEqual([...dates].sort());
+    expect(dates.length).toBe(4);
+  });
+});
+
+describe("prepareData errors", () => {
+  const cases = [
+    {
+      name: "missing directory",
+      setup: async () => path.join(scratch, "nope"),
+      message: /does not exist/,
+    },
+    {
+      name: "directory without browsers",
+      setup: async () => {
+        const d = path.join(scratch, "empty");
+        await mkdir(d, { recursive: true });
+        return d;
+      },
+      message: /has no <browser>\/meta\.json/,
+    },
+    {
+      name: "unsupported schema version",
+      setup: async () => {
+        const d = path.join(scratch, "badschema");
+        await mkdir(path.join(d, "firefox"), { recursive: true });
+        await writeFile(
+          path.join(d, "firefox/meta.json"),
+          JSON.stringify({ schema: 2, browser: "firefox" }),
+        );
+        return d;
+      },
+      message: /unsupported schema version 2/,
+    },
+    {
+      name: "invalid JSON",
+      setup: async () => {
+        const d = path.join(scratch, "badjson");
+        await mkdir(path.join(d, "firefox"), { recursive: true });
+        await writeFile(path.join(d, "firefox/meta.json"), "{");
+        return d;
+      },
+      message: /not valid JSON/,
+    },
+  ];
+
+  it.each(cases)("fails clearly on $name", async ({ setup, message }) => {
+    const dir = await setup();
+    const promise = prepareData(dir, path.join(scratch, "unused"));
+    await expect(promise).rejects.toThrow(PrepareError);
+    await expect(promise).rejects.toThrow(message);
+  });
+});

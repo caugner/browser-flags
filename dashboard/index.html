@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Browser flags and preferences: recent changes and full history."
+    />
+    <title>Browser flags</title>
+    <script>
+      try {
+        var t = localStorage.getItem("bf-theme");
+        if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+      } catch (e) {
+        /* storage unavailable: follow the system theme */
+      }
+    </script>
+  </head>
+  <body>
+    <bf-app></bf-app>
+    <noscript>This dashboard needs JavaScript.</noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
