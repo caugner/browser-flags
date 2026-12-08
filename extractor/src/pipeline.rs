@@ -306,11 +306,12 @@ pub fn extract(
         by_commit[ci].push(d);
     }
     let order = spec.source_ids();
+    let unpaired = spec.unpaired_source_ids();
     Ok(prepared
         .into_iter()
         .zip(by_commit)
         .map(|(p, diffs)| CommitResult {
-            events: diff::combine(&p.info.sha, diffs, &order),
+            events: diff::combine(&p.info.sha, diffs, &order, &unpaired),
             info: p.info,
             version: p.version,
         })

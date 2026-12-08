@@ -112,6 +112,12 @@ pub struct SourceSpec {
 }
 
 impl SourceSpec {
+    /// Sources whose entries are overrides of prefs defined elsewhere, so a removal or addition
+    /// there is never the other half of a move.
+    pub fn pairs_moves(&self) -> bool {
+        self.format != Format::LookAndFeelCpp
+    }
+
     /// The `static-yaml` source also covers `.h` paths; the format follows the extension.
     pub fn format_for_path(&self, path: &str) -> Format {
         if self.format == Format::StaticYaml && path.ends_with(".h") {

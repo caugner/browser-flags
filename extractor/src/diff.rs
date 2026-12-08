@@ -112,9 +112,14 @@ pub fn classify_changes(before: &[Variant], after: &[Variant]) -> Vec<Change> {
     changes
 }
 
-/// Pairs moves across sources of one commit; `order` is the registry order of source ids.
-/// Output is sorted by (flag, source, action).
-pub fn combine(commit: &str, diffs: Vec<SourceDiff>, order: &[&str]) -> Vec<Event> {
+/// Pairs moves across sources of one commit; `order` is the registry order of source ids and
+/// `unpaired` the sources that never take part in a move. Output is sorted by (flag, source, action).
+pub fn combine(
+    commit: &str,
+    diffs: Vec<SourceDiff>,
+    order: &[&str],
+    unpaired: &[&str],
+) -> Vec<Event> {
     let rank = |source: &str| {
         order
             .iter()
@@ -154,10 +159,13 @@ pub fn combine(commit: &str, diffs: Vec<SourceDiff>, order: &[&str]) -> Vec<Even
     // unpaired addition of the same name.
     let mut paired = vec![false; additions.len()];
     for (_, from, name, before) in removals {
-        let slot = additions
-            .iter()
-            .enumerate()
-            .position(|(i, a)| !paired[i] && a.2 == name && a.1 != from);
+        let slot = if unpaired.contains(&from.as_str()) {
+            None
+        } else {
+            additions.iter().enumerate().position(|(i, a)| {
+                !paired[i] && a.2 == name && a.1 != from && !unpaired.contains(&a.1.as_str())
+            })
+        };
         match slot {
             Some(i) => {
                 paired[i] = true;
@@ -480,7 +488,14 @@ mod tests {
     #[test]
     fn combine_pairs_moves() {
         use Action::*;
-        let order = ["static-prefs", "all-js", "firefox-js", "devtools-js"];
+        let order = [
+            "static-prefs",
+            "all-js",
+            "firefox-js",
+            "devtools-js",
+            "lookandfeel",
+        ];
+        let unpaired = ["lookandfeel"];
         let cases = [
             CombineCase {
                 name: "plain events pass through, sorted by flag",
@@ -555,9 +570,43 @@ mod tests {
                     ("old", "all-js", Removed, None, None),
                 ],
             },
+            CombineCase {
+                name: "removal from android-mobile-js + addition in lookandfeel stays removed + added",
+                diffs: vec![
+                    sd("devtools-js", &[], &[("x", "true")], &[]),
+                    sd("lookandfeel", &[("x", "true")], &[], &[]),
+                ],
+                want: vec![
+                    ("x", "devtools-js", Removed, None, None),
+                    ("x", "lookandfeel", Added, None, None),
+                ],
+            },
+            CombineCase {
+                name: "removal from lookandfeel + addition elsewhere stays removed + added",
+                diffs: vec![
+                    sd("lookandfeel", &[], &[("x", "true")], &[]),
+                    sd("static-prefs", &[("x", "true")], &[], &[]),
+                ],
+                want: vec![
+                    ("x", "lookandfeel", Removed, None, None),
+                    ("x", "static-prefs", Added, None, None),
+                ],
+            },
+            CombineCase {
+                name: "all-js -> static-prefs move unaffected by a lookandfeel removal in the same commit",
+                diffs: vec![
+                    sd("lookandfeel", &[], &[("x", "true")], &[]),
+                    sd("all-js", &[], &[("x", "true")], &[]),
+                    sd("static-prefs", &[("x", "true")], &[], &[]),
+                ],
+                want: vec![
+                    ("x", "lookandfeel", Removed, None, None),
+                    ("x", "static-prefs", Moved, Some("all-js"), Some(vec![])),
+                ],
+            },
         ];
         for case in cases {
-            let events = combine("c", case.diffs, &order);
+            let events = combine("c", case.diffs, &order, &unpaired);
             let got: Vec<_> = events
                 .iter()
                 .map(|e| {
@@ -584,6 +633,7 @@ mod tests {
                 sd("firefox-js", &[("x", "false"), ("y", "true")], &[], &[]),
             ],
             &["firefox-js", "devtools-js"],
+            &[],
         );
         let moved = &events[0];
         assert_eq!(moved.before, Some(vec![js("true")]));

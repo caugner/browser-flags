@@ -9,7 +9,8 @@
     {"sha":"0ca548d0b5d0e5b8bb2c63381708503666afa559","date":"2023-09-20T10:11:12Z","subject":"Bug 1602880 - Rename dom.webgpu.enable to dom.webgpu.enabled and move it to StaticPrefList. r=jimb","bugs":[1602880],"revision":"D187811","version":"120.0a1","events":2},
     {"sha":"0555e2de9f0237504189ed9771ead230c469256c","date":"2023-09-21T13:40:00Z","subject":"Bug 1854100 - Move devtools prefs to all.js and firefox.js. r=jdescottes","bugs":[1854100],"revision":"D188011","version":"120.0a1","events":2},
     {"sha":"9ec4acd98beed9122b4aa34db8d5e0a1c87cfbae","date":"2023-09-22T09:00:30Z","subject":"Bug 1854200 - Make checkDefaultBrowser sticky. r=mconley","bugs":[1854200],"revision":"D188100","version":"120.0a1","events":1},
-    {"sha":"b2a3983db92741d25655d6e1fb627483985da473","date":"2023-09-22T17:25:44Z","subject":"Bug 1854300 - Lock app.update.auto and raise the connection limit. r=valentin","bugs":[1854300],"events":2}
+    {"sha":"b2a3983db92741d25655d6e1fb627483985da473","date":"2023-09-22T17:25:44Z","subject":"Bug 1854300 - Lock app.update.auto and raise the connection limit. r=valentin","bugs":[1854300],"events":2},
+    {"sha":"3f9c2a7d41b86e05a1d7c4e92b68f03d5a7e1c84","date":"2023-09-23T08:15:00Z","subject":"Bug 1854400 - Read ui.SpellCheckerUnderlineStyle in LookAndFeel. r=emilio","bugs":[1854400],"revision":"D188200","version":"120.0a1","events":1}
   ],
   "events": [
     {"commit":"b392b72f058ef8683075d97e8bc36cfdab1dc521","flag":"layout.css.has-selector.enabled","source":"static-prefs","action":"changed","before":[{"value":"false","type":"RelaxedAtomicBool","mirror":"always"}],"after":[{"value":"@IS_NIGHTLY_BUILD@","type":"RelaxedAtomicBool","mirror":"always"}],"changes":["value"]},
@@ -21,6 +22,7 @@
     {"commit":"0555e2de9f0237504189ed9771ead230c469256c","flag":"devtools.toolbox.footer.height","source":"all-js","action":"moved","from":"devtools-js","before":[{"value":"250","type":"int","kind":"pref"}],"after":[{"value":"300","type":"int","kind":"pref"}],"changes":["value"]},
     {"commit":"9ec4acd98beed9122b4aa34db8d5e0a1c87cfbae","flag":"browser.shell.checkDefaultBrowser","source":"firefox-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref","sticky":true}],"changes":["attrs"]},
     {"commit":"b2a3983db92741d25655d6e1fb627483985da473","flag":"app.update.auto","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"lockPref","locked":true}]},
-    {"commit":"b2a3983db92741d25655d6e1fb627483985da473","flag":"network.http.max-persistent-connections-per-server","source":"all-js","action":"changed","before":[{"value":"6","type":"int","kind":"pref"}],"after":[{"value":"8","type":"int","kind":"pref"}],"changes":["value"]}
+    {"commit":"b2a3983db92741d25655d6e1fb627483985da473","flag":"network.http.max-persistent-connections-per-server","source":"all-js","action":"changed","before":[{"value":"6","type":"int","kind":"pref"}],"after":[{"value":"8","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"3f9c2a7d41b86e05a1d7c4e92b68f03d5a7e1c84","flag":"ui.SpellCheckerUnderlineStyle","source":"lookandfeel","action":"added","after":[{"value":"","type":"int"}]}
   ]
 }

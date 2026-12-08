@@ -60,6 +60,7 @@ const OLD_ALL_JS: &str = "modules/libpref/src/init/all.js";
 const ALL_JS: &str = "modules/libpref/init/all.js";
 const STATIC_YAML: &str = "modules/libpref/init/StaticPrefList.yaml";
 const FIREFOX_JS: &str = "browser/app/profile/firefox.js";
+const LOOKANDFEEL: &str = "widget/nsXPLookAndFeel.cpp";
 const VERSION: &str = "browser/config/version.txt";
 
 struct History {
@@ -157,6 +158,18 @@ fn build_repo(dir: &Path) -> History {
     sha.insert(
         "firefox",
         repo.commit("Bug 106 - Add f.x. r=a", "2023-09-28T08:00:00Z"),
+    );
+    repo.write(FIREFOX_JS, "");
+    repo.write(
+        LOOKANDFEEL,
+        "static const char sIntPrefs[][42] = {\n    \"f.x\", \"ui.y\"};\n",
+    );
+    sha.insert(
+        "lookandfeel",
+        repo.commit(
+            "Bug 107 - Read f.x in LookAndFeel. r=a",
+            "2023-09-28T09:00:00Z",
+        ),
     );
     repo.git(
         &["merge", "-q", "--no-ff", "-m", "Merge side", "side"],
@@ -293,6 +306,10 @@ fn full_history_produces_the_expected_events() {
         ),
         x("side", "a.s", "all-js", Added, None, None),
         x("firefox", "f.x", "firefox-js", Added, None, None),
+        // Moves are never paired into or out of lookandfeel.
+        x("lookandfeel", "f.x", "firefox-js", Removed, None, None),
+        x("lookandfeel", "f.x", "lookandfeel", Added, None, None),
+        x("lookandfeel", "ui.y", "lookandfeel", Added, None, None),
         // "merge" produces nothing.
     ];
     let got = all_events(&data);
@@ -410,7 +427,7 @@ fn flags_and_meta_describe_the_ref() {
     let flags = store::read_flags(&data, "firefox").unwrap().unwrap();
     assert_eq!(flags.commit, h.sha["merge"]);
     let names: Vec<_> = flags.flags.iter().map(|f| f.name.as_str()).collect();
-    assert_eq!(names, ["a.b", "a.c", "a.d", "a.s", "a.w", "f.x"]);
+    assert_eq!(names, ["a.b", "a.c", "a.d", "a.s", "a.w", "f.x", "ui.y"]);
     assert!(flags.flags.iter().all(|f| f.status == Status::Active));
     let a_b = &flags.flags[0];
     assert_eq!(a_b.sources, vec!["static-prefs"]);

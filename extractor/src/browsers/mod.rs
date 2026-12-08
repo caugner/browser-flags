@@ -26,6 +26,14 @@ impl BrowserSpec {
         self.sources.iter().map(|s| s.id.as_str()).collect()
     }
 
+    pub fn unpaired_source_ids(&self) -> Vec<&str> {
+        self.sources
+            .iter()
+            .filter(|s| !s.pairs_moves())
+            .map(|s| s.id.as_str())
+            .collect()
+    }
+
     /// Every path of every source, in registry order (the pathspec for `rev-list`).
     pub fn all_paths(&self) -> Vec<&str> {
         self.sources

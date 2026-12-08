@@ -51,8 +51,8 @@ describe("prepareData on fixtures", () => {
     expect(index.browsers.map((b) => b.id)).toEqual(["firefox"]);
     const b = index.browsers[0]!;
     expect(b.weeks.map((w) => w.week)).toEqual(["2023-W39", "2023-W38", "2023-W37"]);
-    expect(b.weeks.reduce((n, w) => n + w.events, 0)).toBe(25);
-    expect(b.weeks.reduce((n, w) => n + w.commits, 0)).toBe(15);
+    expect(b.weeks.reduce((n, w) => n + w.events, 0)).toBe(26);
+    expect(b.weeks.reduce((n, w) => n + w.commits, 0)).toBe(16);
     expect(b.meta.urls.commit).toContain("{sha}");
     expect(b.sources.length).toBeGreaterThan(0);
   });
@@ -125,7 +125,7 @@ describe("prepareData on fixtures", () => {
       }
       total += entry!.events.length;
     }
-    expect(total).toBe(25);
+    expect(total).toBe(26);
   });
 
   it.each([

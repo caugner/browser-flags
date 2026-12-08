@@ -12,7 +12,7 @@ struct Def {
     paths: &'static [&'static str],
 }
 
-use Format::{PrefsJs, StaticYaml};
+use Format::{LookAndFeelCpp, PrefsJs, StaticYaml};
 use Tier::{Core, Extra, Legacy};
 
 /// Registry order is significant: it is the move-pairing order.
@@ -183,6 +183,17 @@ const REGISTRY: &[Def] = &[
         tier: Extra,
         paths: &["toolkit/components/backgroundtasks/defaults/backgroundtasks_browser.js"],
     },
+    Def {
+        id: "lookandfeel",
+        label: "nsXPLookAndFeel.cpp",
+        format: LookAndFeelCpp,
+        tier: Extra,
+        paths: &[
+            "widget/nsXPLookAndFeel.cpp",
+            "widget/xpwidgets/nsXPLookAndFeel.cpp",
+            "widget/src/xpwidgets/nsXPLookAndFeel.cpp",
+        ],
+    },
 ];
 
 pub fn sources() -> Vec<SourceSpec> {
@@ -228,8 +239,8 @@ mod tests {
         let paths = spec.all_paths();
         let unique: HashSet<_> = paths.iter().collect();
         assert_eq!(unique.len(), paths.len(), "path listed twice");
-        assert_eq!(spec.sources.len(), 22);
-        assert_eq!(paths.len(), 27);
+        assert_eq!(spec.sources.len(), 23);
+        assert_eq!(paths.len(), 30);
     }
 
     #[test]
@@ -240,5 +251,12 @@ mod tests {
         assert_eq!(s.format_for_path(&s.paths[1]), Format::StaticH);
         let a = spec.source("all-js").unwrap();
         assert_eq!(a.format_for_path(&a.paths[0]), Format::PrefsJs);
+        let l = spec.source("lookandfeel").unwrap();
+        assert_eq!(l.format_for_path(&l.paths[0]), Format::LookAndFeelCpp);
+    }
+
+    #[test]
+    fn only_lookandfeel_is_unpaired() {
+        assert_eq!(spec().unpaired_source_ids(), vec!["lookandfeel"]);
     }
 }
