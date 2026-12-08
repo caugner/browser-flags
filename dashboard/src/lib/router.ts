@@ -1,9 +1,10 @@
-import type { Action, Tier } from "../data/contract.ts";
+import type { Tier } from "../data/contract.ts";
+import { KINDS } from "./kinds.ts";
+import type { ChangeKind } from "./kinds.ts";
 import { VALUE_TYPES } from "./values.ts";
 import type { ValueType } from "./values.ts";
 
 export const WEEKS_PAGE = 8;
-export const ACTIONS: readonly Action[] = ["added", "removed", "changed", "moved"];
 export const TIERS: readonly Tier[] = ["core", "extra", "legacy"];
 
 export type ChangeGrouping = "flag" | "bug";
@@ -14,7 +15,7 @@ export interface ChangesParams {
   weeks: number;
   source: string[];
   tier: Tier[];
-  action: Action[];
+  action: ChangeKind[];
   type: ValueType[];
   /** True shows backouts and the commits they revert, which are hidden by default. */
   backouts: boolean;
@@ -75,7 +76,7 @@ function parseChanges(q: URLSearchParams): ChangesParams {
     weeks: Number.isFinite(weeks) && weeks > 0 ? Math.min(weeks, 5000) : d.weeks,
     source: list(q.get("source")),
     tier: pick(list(q.get("tier")), TIERS),
-    action: pick(list(q.get("action")), ACTIONS),
+    action: pick(list(q.get("action")), KINDS),
     type: pick(list(q.get("type")), VALUE_TYPES),
     backouts: q.get("backouts") === "1",
     q: q.get("q") ?? "",

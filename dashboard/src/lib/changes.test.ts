@@ -143,7 +143,15 @@ describe("groupWeeks", () => {
 
   it("counts events by action after filtering", () => {
     const [w39] = groupWeeks([newer, older], sources, base);
-    expect(w39!.counts).toEqual({ added: 1, removed: 0, changed: 1, moved: 0 });
+    expect(w39!.counts).toEqual({
+      added: 1,
+      removed: 0,
+      enabled: 0,
+      shipping: 0,
+      disabled: 0,
+      changed: 1,
+      moved: 0,
+    });
     expect(w39!.total).toBe(2);
   });
 });

@@ -63,6 +63,18 @@ export const sharedStyles = css`
     background: var(--changed-bg);
     color: var(--changed-fg);
   }
+  .badge.enabled {
+    background: var(--enabled-bg);
+    color: var(--enabled-fg);
+  }
+  .badge.shipping {
+    background: var(--shipping-bg);
+    color: var(--shipping-fg);
+  }
+  .badge.disabled {
+    background: var(--disabled-bg);
+    color: var(--disabled-fg);
+  }
   .badge.moved {
     background: var(--moved-bg);
     color: var(--moved-fg);

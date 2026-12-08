@@ -1,5 +1,6 @@
-import type { Action, Commit, FlagEvent, Shard, SourceSpec, Tier } from "../data/contract.ts";
-import { ACTIONS } from "./router.ts";
+import type { Commit, FlagEvent, Shard, SourceSpec, Tier } from "../data/contract.ts";
+import { changeKind, emptyCounts, KINDS } from "./kinds.ts";
+import type { ChangeKind } from "./kinds.ts";
 import type { ChangeSort } from "./router.ts";
 import { matchesTokens, tokenize } from "./search.ts";
 import { valueTypes } from "./values.ts";
@@ -8,7 +9,7 @@ import type { ValueType } from "./values.ts";
 export interface ChangeFilters {
   source: readonly string[];
   tier: readonly Tier[];
-  action: readonly Action[];
+  action: readonly ChangeKind[];
   /** Matches events with any before or after variant of these types. */
   type: readonly ValueType[];
   backouts: boolean;
@@ -55,7 +56,7 @@ export interface WeekGroup {
   groups: PrefixGroup[];
   /** `commits` grouped by bug, in the requested order. */
   bugs: BugGroup[];
-  counts: Record<Action, number>;
+  counts: Record<ChangeKind, number>;
   total: number;
 }
 
@@ -177,7 +178,7 @@ export function groupWeeks(
   const tokens = tokenize(filters.q);
 
   const keep = (e: FlagEvent): boolean =>
-    (!filters.action.length || filters.action.includes(e.action)) &&
+    (!filters.action.length || filters.action.includes(changeKind(e))) &&
     (!filters.source.length || filters.source.includes(e.source)) &&
     (!filters.tier.length || filters.tier.includes(tierOf.get(e.source) as Tier)) &&
     (!filters.type.length ||
@@ -194,12 +195,12 @@ export function groupWeeks(
       if (list) list.push(e);
       else byCommit.set(e.commit, [e]);
     }
-    const counts = Object.fromEntries(ACTIONS.map((a) => [a, 0])) as Record<Action, number>;
+    const counts = emptyCounts();
     const commits: CommitGroup[] = [];
     for (const commit of shard.commits) {
       const events = byCommit.get(commit.sha);
       if (!events) continue;
-      for (const e of events) counts[e.action]++;
+      for (const e of events) counts[changeKind(e)]++;
       commits.push({ commit, events });
     }
     commits.reverse();
@@ -211,7 +212,7 @@ export function groupWeeks(
       groups: groupByPrefix(flags, filters.sort),
       bugs: groupByBug(commits, filters.sort),
       counts,
-      total: ACTIONS.reduce((n, a) => n + counts[a], 0),
+      total: KINDS.reduce((n, k) => n + counts[k], 0),
     };
   });
 }

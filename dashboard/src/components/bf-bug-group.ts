@@ -1,10 +1,10 @@
 import { css, html, LitElement, nothing } from "lit";
 import { repeat } from "lit/directives/repeat.js";
-import type { Action, Meta, SourceSpec } from "../data/contract.ts";
+import type { Meta, SourceSpec } from "../data/contract.ts";
 import type { BugGroup } from "../lib/changes.ts";
 import { formatDate, plural } from "../lib/format.ts";
 import { bugUrl } from "../lib/links.ts";
-import { ACTIONS } from "../lib/router.ts";
+import { changeKind, emptyCounts, KINDS } from "../lib/kinds.ts";
 import { disclosureStyles, sharedStyles } from "../styles/shared.ts";
 import "./bf-commit-card.ts";
 
@@ -89,11 +89,11 @@ export class BfBugGroup extends LitElement {
   override render() {
     const g = this.group;
     if (!g) return nothing;
-    const counts = Object.fromEntries(ACTIONS.map((a) => [a, 0])) as Record<Action, number>;
+    const counts = emptyCounts();
     const flags = new Set<string>();
     for (const c of g.commits) {
       for (const e of c.events) {
-        counts[e.action]++;
+        counts[changeKind(e)]++;
         flags.add(e.flag);
       }
     }
@@ -113,7 +113,7 @@ export class BfBugGroup extends LitElement {
         </h3>
         <span class="subject" title=${first.subject}>${stripBug(first.subject, g.bug)}</span>
         <span class="counts">
-          ${ACTIONS.filter((a) => counts[a] > 0).map(
+          ${KINDS.filter((a) => counts[a] > 0).map(
             (a) => html`<span class="badge ${a}">${counts[a].toLocaleString("en-US")} ${a}</span>`,
           )}
         </span>

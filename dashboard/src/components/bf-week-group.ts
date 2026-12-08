@@ -4,7 +4,7 @@ import type { Meta, SourceSpec } from "../data/contract.ts";
 import type { WeekGroup } from "../lib/changes.ts";
 import { plural } from "../lib/format.ts";
 import { formatWeekRange } from "../lib/isoweek.ts";
-import { ACTIONS } from "../lib/router.ts";
+import { KINDS } from "../lib/kinds.ts";
 import { sharedStyles } from "../styles/shared.ts";
 import type { ChangeGrouping } from "../lib/router.ts";
 import "./bf-bug-group.ts";
@@ -85,7 +85,7 @@ export class BfWeekGroup extends LitElement {
       <header>
         <h2 id="h">${g.week} <small>(${formatWeekRange(g.week)})</small></h2>
         <span class="counts">
-          ${ACTIONS.filter((a) => g.counts[a] > 0).map(
+          ${KINDS.filter((a) => g.counts[a] > 0).map(
             (a) =>
               html`<span class="badge ${a}">${g.counts[a].toLocaleString("en-US")} ${a}</span>`,
           )}

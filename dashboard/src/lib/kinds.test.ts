@@ -1,0 +1,93 @@
+import { describe, expect, it } from "vitest";
+import type { FlagEvent, Variant } from "../data/contract.ts";
+import { changeKind } from "./kinds.ts";
+import type { ChangeKind } from "./kinds.ts";
+
+const b = (value: string, when?: string): Variant => ({
+  value,
+  type: "bool",
+  ...(when && { when }),
+});
+const nightlyOnly = [b("false", "!defined(NIGHTLY_BUILD)"), b("true", "defined(NIGHTLY_BUILD)")];
+const windowsOnly = [b("false", "!defined(XP_WIN)"), b("true", "defined(XP_WIN)")];
+
+describe("changeKind", () => {
+  it.each<{
+    name: string;
+    event: Pick<FlagEvent, "action" | "before" | "after">;
+    want: ChangeKind;
+  }>([
+    { name: "added stays added", event: { action: "added", after: [b("true")] }, want: "added" },
+    {
+      name: "false -> true",
+      event: { action: "changed", before: [b("false")], after: [b("true")] },
+      want: "enabled",
+    },
+    {
+      name: "true -> false",
+      event: { action: "changed", before: [b("true")], after: [b("false")] },
+      want: "disabled",
+    },
+    {
+      name: "false -> Nightly only",
+      event: { action: "changed", before: [b("false")], after: nightlyOnly },
+      want: "enabled",
+    },
+    {
+      name: "Nightly only -> true",
+      event: { action: "changed", before: nightlyOnly, after: [b("true")] },
+      want: "shipping",
+    },
+    {
+      name: "@IS_NIGHTLY_BUILD@ -> true",
+      event: { action: "changed", before: [b("@IS_NIGHTLY_BUILD@")], after: [b("true")] },
+      want: "shipping",
+    },
+    {
+      name: "Windows only -> true",
+      event: { action: "changed", before: windowsOnly, after: [b("true")] },
+      want: "enabled",
+    },
+    {
+      name: "true -> Nightly only",
+      event: { action: "changed", before: [b("true")], after: nightlyOnly },
+      want: "disabled",
+    },
+    {
+      name: "Nightly only -> false",
+      event: { action: "changed", before: nightlyOnly, after: [b("false")] },
+      want: "disabled",
+    },
+    {
+      name: "Nightly only -> Windows only",
+      event: { action: "changed", before: nightlyOnly, after: windowsOnly },
+      want: "changed",
+    },
+    {
+      name: "same value, other attributes",
+      event: { action: "changed", before: [b("true")], after: [b("true")] },
+      want: "changed",
+    },
+    {
+      name: "non-boolean",
+      event: {
+        action: "changed",
+        before: [{ value: "0", type: "int" }],
+        after: [{ value: "1", type: "int" }],
+      },
+      want: "changed",
+    },
+    {
+      name: "boolean expression stays changed",
+      event: { action: "changed", before: [b("false")], after: [b("!foo")] },
+      want: "changed",
+    },
+    {
+      name: "type change from int",
+      event: { action: "changed", before: [{ value: "0", type: "int" }], after: [b("true")] },
+      want: "changed",
+    },
+  ])("$name", ({ event, want }) => {
+    expect(changeKind(event)).toBe(want);
+  });
+});

@@ -3,6 +3,7 @@ import { repeat } from "lit/directives/repeat.js";
 import type { Meta, SourceSpec } from "../data/contract.ts";
 import type { FlagGroup } from "../lib/changes.ts";
 import { formatDate } from "../lib/format.ts";
+import { changeKind } from "../lib/kinds.ts";
 import { flagHref } from "../lib/router.ts";
 import { disclosureStyles, sharedStyles } from "../styles/shared.ts";
 import { renderCommitMeta } from "./bf-commit-card.ts";
@@ -97,8 +98,8 @@ export class BfFlagCard extends LitElement {
         <span class="actions">
           ${g.changes.map(
             (c) =>
-              html`<span class="badge ${c.commit.backout ? "backout" : c.event.action}"
-                >${c.event.action}</span
+              html`<span class="badge ${c.commit.backout ? "backout" : changeKind(c.event)}"
+                >${changeKind(c.event)}</span
               >`,
           )}
         </span>

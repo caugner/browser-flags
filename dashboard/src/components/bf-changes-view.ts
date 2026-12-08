@@ -1,12 +1,14 @@
 import { css, html, LitElement, nothing } from "lit";
 import { repeat } from "lit/directives/repeat.js";
 import { api } from "../data/api.ts";
-import type { Action, Shard, SourceSpec } from "../data/contract.ts";
+import type { Shard, SourceSpec } from "../data/contract.ts";
 import type { BrowserIndex } from "../data/prepared.ts";
 import { groupWeeks } from "../lib/changes.ts";
 import type { WeekGroup } from "../lib/changes.ts";
 import { plural } from "../lib/format.ts";
-import { ACTIONS, navigate, WEEKS_PAGE } from "../lib/router.ts";
+import { KINDS } from "../lib/kinds.ts";
+import type { ChangeKind } from "../lib/kinds.ts";
+import { navigate, WEEKS_PAGE } from "../lib/router.ts";
 import type { ChangeGrouping, ChangeSort, ChangesParams } from "../lib/router.ts";
 import { sharedStyles } from "../styles/shared.ts";
 import type { FilterPatch } from "./bf-filter-bar.ts";
@@ -140,11 +142,11 @@ export class BfChangesView extends LitElement {
 
   private onFilter = (e: CustomEvent<FilterPatch>) => this.setParams(e.detail);
 
-  private toggleAction(a: Action, on: boolean) {
+  private toggleAction(a: ChangeKind, on: boolean) {
     const set = new Set(this.params.action);
     if (on) set.add(a);
     else set.delete(a);
-    this.setParams({ action: ACTIONS.filter((x) => set.has(x)) });
+    this.setParams({ action: KINDS.filter((x) => set.has(x)) });
   }
 
   override render() {
@@ -169,7 +171,7 @@ export class BfChangesView extends LitElement {
       >
         <fieldset class="controls" style="border:0;margin:0;padding:0">
           <legend class="visually-hidden">Actions</legend>
-          ${ACTIONS.map(
+          ${KINDS.map(
             (a) =>
               html`<label>
                 <input

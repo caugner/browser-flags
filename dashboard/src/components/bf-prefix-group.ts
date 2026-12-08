@@ -1,8 +1,8 @@
 import { css, html, LitElement, nothing } from "lit";
-import type { Action, Meta, SourceSpec } from "../data/contract.ts";
+import type { Meta, SourceSpec } from "../data/contract.ts";
 import type { PrefixGroup } from "../lib/changes.ts";
 import { formatDate, plural } from "../lib/format.ts";
-import { ACTIONS } from "../lib/router.ts";
+import { changeKind, emptyCounts, KINDS } from "../lib/kinds.ts";
 import { disclosureStyles, sharedStyles } from "../styles/shared.ts";
 import "./bf-flag-list.ts";
 
@@ -64,11 +64,11 @@ export class BfPrefixGroup extends LitElement {
   override render() {
     const g = this.group;
     if (!g) return nothing;
-    const counts = Object.fromEntries(ACTIONS.map((a) => [a, 0])) as Record<Action, number>;
+    const counts = emptyCounts();
     let last = "";
     for (const f of g.flags) {
       for (const c of f.changes) {
-        counts[c.event.action]++;
+        counts[changeKind(c.event)]++;
         if (c.commit.date > last) last = c.commit.date;
       }
     }
@@ -76,7 +76,7 @@ export class BfPrefixGroup extends LitElement {
       <summary>
         ${g.prefix === null ? html`<h3>Other</h3>` : html`<h3 class="prefix">${g.prefix}.*</h3>`}
         <span class="counts">
-          ${ACTIONS.filter((a) => counts[a] > 0).map(
+          ${KINDS.filter((a) => counts[a] > 0).map(
             (a) => html`<span class="badge ${a}">${counts[a].toLocaleString("en-US")} ${a}</span>`,
           )}
         </span>
