@@ -173,6 +173,7 @@ fn options(repo: &Path, data: &Path, git_ref: &str, full: bool) -> UpdateOptions
     UpdateOptions {
         browser: "firefox".into(),
         repo: repo.to_path_buf(),
+        graph_repo: None,
         data: data.to_path_buf(),
         git_ref: git_ref.into(),
         full,

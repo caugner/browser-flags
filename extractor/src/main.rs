@@ -23,6 +23,9 @@ enum Command {
         browser: String,
         #[arg(long)]
         repo: PathBuf,
+        /// Full-history clone (may be treeless) for the replay order, when `--repo` is shallow.
+        #[arg(long)]
+        graph_repo: Option<PathBuf>,
         #[arg(long, default_value = "data")]
         data: PathBuf,
         #[arg(long = "ref", default_value = "origin/main")]
@@ -71,6 +74,7 @@ fn run(cli: Cli) -> Result<()> {
         Command::Update {
             browser,
             repo,
+            graph_repo,
             data,
             git_ref,
             full,
@@ -79,6 +83,7 @@ fn run(cli: Cli) -> Result<()> {
             pipeline::update(&UpdateOptions {
                 browser,
                 repo,
+                graph_repo,
                 data,
                 git_ref,
                 full,

@@ -161,7 +161,7 @@ fn validate_browser(
             .with_context(|| format!("unknown browser `{browser}` in data"))?;
         let git = Git::new(repo);
         let defs = pipeline::definitions_at(&git, &spec, &meta.last_commit, parse_fn)?;
-        let positions = git.topo_index(&meta.last_commit, &spec.all_paths())?;
+        let positions = pipeline::replay_positions(&git, &meta.last_commit, &shards)?;
         replay_check(&shards, &defs, &positions, report);
     }
     Ok(())
@@ -309,7 +309,8 @@ fn replay_check(
 ) {
     let mut state: BTreeMap<(String, String), Vec<Variant>> = BTreeMap::new();
     let mut replay: Vec<&Event> = shards.iter().flat_map(|s| s.events.iter()).collect();
-    replay.sort_by_key(|e| positions.get(&e.commit).copied().unwrap_or(usize::MAX));
+    // Like `store::build_flags`: commits beyond a shallow boundary are older, so they go first.
+    replay.sort_by_key(|e| positions.get(&e.commit).map_or(0, |p| p + 1));
     for e in replay {
         let key = (e.flag.clone(), e.source.clone());
         match e.action {

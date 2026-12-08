@@ -238,7 +238,8 @@ struct Acc {
 /// `docs` the comments at the ref (flag -> source -> text, active flags only), the shards supply
 /// history, and `order` is the registry order of source ids. Events are
 /// replayed by `positions` (topological index of each commit), as commit dates are not monotonic
-/// in old history; commits without a position, or an empty map, fall back to shard order.
+/// in old history. Commits without a position (beyond a shallow clone's boundary, so older than
+/// every positioned one) come first, in shard order; an empty map means shard order throughout.
 pub fn build_flags(
     browser: &str,
     commit: &str,
@@ -263,7 +264,7 @@ pub fn build_flags(
     };
 
     let mut replay: Vec<&Event> = shards.iter().flat_map(|s| s.events.iter()).collect();
-    replay.sort_by_key(|e| positions.get(&e.commit).copied().unwrap_or(usize::MAX));
+    replay.sort_by_key(|e| positions.get(&e.commit).map_or(0, |p| p + 1));
     let mut accs: BTreeMap<&str, Acc> = BTreeMap::new();
     for (n, e) in replay.into_iter().enumerate() {
         let acc = accs.entry(&e.flag).or_default();
@@ -662,6 +663,39 @@ mod tests {
             assert_eq!(f.last.as_ref().unwrap().commit, c.last, "{}", c.name);
             assert_eq!(f.removed.as_ref().unwrap().commit, c.removed, "{}", c.name);
         }
+    }
+
+    #[test]
+    fn build_flags_replays_commits_beyond_a_shallow_boundary_first() {
+        let old = merge_shard(
+            None,
+            "firefox",
+            "2011-W12",
+            vec![commit("add", "2011-03-21T00:00:00Z")],
+            vec![added("add", "f", "a")],
+        );
+        let new = merge_shard(
+            None,
+            "firefox",
+            "2026-W50",
+            vec![commit("rm", "2026-12-08T00:00:00Z")],
+            vec![removed("rm", "f", "a")],
+        );
+        // Only the commit inside the shallow clone has a position.
+        let positions = HashMap::from([("rm".to_string(), 0)]);
+        let flags = build_flags(
+            "firefox",
+            "cc",
+            &[old, new],
+            &BTreeMap::new(),
+            &BTreeMap::new(),
+            &positions,
+            &["a"],
+        );
+        let f = &flags.flags[0];
+        assert_eq!(f.first.as_ref().unwrap().commit, "add");
+        assert_eq!(f.last.as_ref().unwrap().commit, "rm");
+        assert_eq!(f.status, Status::Removed);
     }
 
     #[test]

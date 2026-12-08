@@ -103,15 +103,14 @@ impl Git {
             .collect())
     }
 
-    /// Position of each commit (merges included) in `--topo-order --reverse` history of `rev`
-    /// limited to `paths`.
-    pub fn topo_index(&self, rev: &str, paths: &[&str]) -> Result<HashMap<String, usize>> {
-        let mut args = vec!["rev-list", "--topo-order", "--reverse", rev, "--"];
-        args.extend_from_slice(paths);
-        let out = self.run(&args)?;
+    /// Position of each `wanted` commit in the `--topo-order --reverse` history of `rev`. Not
+    /// path-limited, so it needs only the commit graph and works in a treeless clone.
+    pub fn topo_index(&self, rev: &str, wanted: &HashSet<&str>) -> Result<HashMap<String, usize>> {
+        let out = self.run(["rev-list", "--topo-order", "--reverse", rev])?;
         Ok(String::from_utf8_lossy(&out)
             .lines()
             .enumerate()
+            .filter(|(_, sha)| wanted.contains(sha))
             .map(|(i, sha)| (sha.to_string(), i))
             .collect())
     }

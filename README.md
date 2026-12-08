@@ -26,7 +26,7 @@ cargo run --release -- validate --data data
 cargo run --release -- stats --data data
 ```
 
-Add `--full` to rebuild from the start of history. Exit codes: 0 ok, 2 usage, 3 state commit missing or not an ancestor, 4 shallow boundary hit.
+Add `--full` to rebuild from the start of history. With a shallow `--repo`, pass `--graph-repo` with a full-history clone (a treeless `--filter=tree:0` clone is enough, see `scripts/fetch-firefox-graph.sh`): `flags.json` replays events in topological order, which a shallow clone cannot provide. Exit codes: 0 ok, 2 usage, 3 state commit missing or not an ancestor, 4 shallow boundary hit.
 
 Checks: `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, `cargo test`.
 

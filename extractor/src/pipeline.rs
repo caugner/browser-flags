@@ -14,7 +14,7 @@ use crate::browsers::{self, BrowserSpec};
 use crate::commit_meta;
 use crate::diff::{self, SourceDiff};
 use crate::git::{CommitInfo, Git, PathResolver};
-use crate::model::{CommitRecord, Event, Format, ParseOutput, ParsedFile, Variant};
+use crate::model::{CommitRecord, Event, Format, ParseOutput, ParsedFile, Shard, Variant};
 use crate::parse;
 use crate::store;
 use crate::week;
@@ -26,6 +26,9 @@ pub type ParseFn = fn(Format, &str) -> ParseOutput;
 pub struct UpdateOptions {
     pub browser: String,
     pub repo: PathBuf,
+    /// Clone with the full commit graph (it may be treeless) for the replay order of
+    /// `flags.json`, when `repo` is shallow; defaults to `repo`.
+    pub graph_repo: Option<PathBuf>,
     pub data: PathBuf,
     pub git_ref: String,
     pub full: bool,
@@ -366,6 +369,29 @@ fn version_at(git: &Git, spec: &BrowserSpec, rev: &str) -> Result<String> {
     })
 }
 
+/// Topological positions of the commits in `shards`, warning when the clone misses some of them
+/// (a shallow clone without `--graph-repo`), as `flags.json` then depends on the clone depth.
+pub fn replay_positions(
+    graph: &Git,
+    head: &str,
+    shards: &[Shard],
+) -> Result<HashMap<String, usize>> {
+    let wanted: HashSet<&str> = shards
+        .iter()
+        .flat_map(|s| s.commits.iter().map(|c| c.sha.as_str()))
+        .collect();
+    let positions = graph.topo_index(head, &wanted)?;
+    let missing = wanted.len() - positions.len();
+    if missing > 0 {
+        eprintln!(
+            "warning: {missing} of {} commits are not in the history of {head} in {}; pass --graph-repo with a full-history clone",
+            wanted.len(),
+            graph.repo.display()
+        );
+    }
+    Ok(positions)
+}
+
 pub fn update(opts: &UpdateOptions) -> Result<UpdateSummary> {
     update_with(opts, parse::parse)
 }
@@ -456,7 +482,8 @@ fn run_update(opts: &UpdateOptions, parse_fn: ParseFn) -> Result<UpdateSummary> 
 
     let (defs, docs) = definitions_and_docs_at(&git, &spec, &head, parse_fn)?;
     let shards = store::read_shards(data, &spec.id)?;
-    let positions = git.topo_index(&head, &spec.all_paths())?;
+    let graph_git = opts.graph_repo.as_deref().map(Git::new);
+    let positions = replay_positions(graph_git.as_ref().unwrap_or(&git), &head, &shards)?;
     let flags = store::build_flags(
         &spec.id,
         &head,
