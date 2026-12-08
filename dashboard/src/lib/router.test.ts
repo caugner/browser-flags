@@ -25,7 +25,7 @@ describe("parseHash", () => {
     },
     {
       name: "changes with all filters",
-      hash: "#/firefox/changes?weeks=16&source=all-js,static-prefs&tier=core&action=added,changed&backouts=0&q=web%20gpu",
+      hash: "#/firefox/changes?weeks=16&source=all-js,static-prefs&tier=core&action=added,changed&backouts=1&q=web%20gpu",
       want: {
         name: "changes",
         browser: "firefox",
@@ -34,7 +34,7 @@ describe("parseHash", () => {
           source: ["all-js", "static-prefs"],
           tier: ["core"],
           action: ["added", "changed"],
-          backouts: false,
+          backouts: true,
           q: "web gpu",
         },
       },
@@ -92,13 +92,13 @@ describe("formatRoute", () => {
       want: "#/firefox/flags",
     },
     {
-      name: "hide backouts",
+      name: "show backouts",
       route: {
         name: "changes",
         browser: "firefox",
-        params: { ...defaultChangesParams(), backouts: false },
+        params: { ...defaultChangesParams(), backouts: true },
       } as Route,
-      want: "#/firefox/changes?backouts=0",
+      want: "#/firefox/changes?backouts=1",
     },
     {
       name: "flag name is encoded",
@@ -131,7 +131,7 @@ describe("round trips", () => {
           source: ["all-js", "static-prefs"],
           tier: ["core", "legacy"],
           action: ["removed", "moved"],
-          backouts: false,
+          backouts: true,
           q: "a&b=c, d",
         },
       } as Route,

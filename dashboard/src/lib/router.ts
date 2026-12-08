@@ -10,7 +10,7 @@ export interface ChangesParams {
   source: string[];
   tier: Tier[];
   action: Action[];
-  /** False hides backouts and the commits they revert. */
+  /** True shows backouts and the commits they revert, which are hidden by default. */
   backouts: boolean;
   q: string;
 }
@@ -38,7 +38,7 @@ export const defaultChangesParams = (): ChangesParams => ({
   source: [],
   tier: [],
   action: [],
-  backouts: true,
+  backouts: false,
   q: "",
 });
 
@@ -62,7 +62,7 @@ function parseChanges(q: URLSearchParams): ChangesParams {
     source: list(q.get("source")),
     tier: pick(list(q.get("tier")), TIERS),
     action: pick(list(q.get("action")), ACTIONS),
-    backouts: q.get("backouts") !== "0",
+    backouts: q.get("backouts") === "1",
     q: q.get("q") ?? "",
   };
 }
@@ -124,7 +124,7 @@ export function formatRoute(route: Route): string {
         ["source", p.source.join(",")],
         ["tier", p.tier.join(",")],
         ["action", p.action.join(",")],
-        ["backouts", p.backouts ? undefined : "0"],
+        ["backouts", p.backouts ? "1" : undefined],
         ["q", p.q],
       ])}`;
     }

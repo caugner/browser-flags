@@ -171,10 +171,10 @@ export class BfChangesView extends LitElement {
           <label>
             <input
               type="checkbox"
-              .checked=${!p.backouts}
-              @change=${(e: Event) => this.setParams({ backouts: !(e.target as HTMLInputElement).checked })}
+              .checked=${p.backouts}
+              @change=${(e: Event) => this.setParams({ backouts: (e.target as HTMLInputElement).checked })}
             />
-            Hide backouts
+            Show backouts
           </label>
         </fieldset>
       </bf-filter-bar>
