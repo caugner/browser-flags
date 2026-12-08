@@ -1,3 +1,4 @@
+pub mod lookandfeel;
 pub mod prefs_js;
 pub mod preprocessor;
 pub mod static_h;
@@ -12,6 +13,7 @@ pub fn parse(format: Format, text: &str) -> ParseOutput {
         Format::PrefsJs => prefs_js::parse(text),
         Format::StaticYaml => static_yaml::parse(text),
         Format::StaticH => static_h::parse(text),
+        Format::LookAndFeelCpp => lookandfeel::parse(text),
     }
 }
 
@@ -55,8 +57,15 @@ mod tests {
             "\u{feff}\u{fffd}\u{fffd}\r\r\n\n",
             "pref(\"\\x",
             "pref(\"\\ud83d",
+            "sIntPrefs[] = {",
+            "sColorPrefs[][4] = {\"ui.a",
         ];
-        for fmt in [Format::PrefsJs, Format::StaticYaml, Format::StaticH] {
+        for fmt in [
+            Format::PrefsJs,
+            Format::StaticYaml,
+            Format::StaticH,
+            Format::LookAndFeelCpp,
+        ] {
             for input in inputs {
                 let _ = parse(fmt, input);
             }

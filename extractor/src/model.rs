@@ -55,6 +55,8 @@ pub enum Format {
     StaticYaml,
     #[serde(rename = "static-h")]
     StaticH,
+    #[serde(rename = "lookandfeel-cpp")]
+    LookAndFeelCpp,
 }
 
 impl Format {
@@ -63,6 +65,7 @@ impl Format {
             Format::PrefsJs => "prefs-js",
             Format::StaticYaml => "static-yaml",
             Format::StaticH => "static-h",
+            Format::LookAndFeelCpp => "lookandfeel-cpp",
         }
     }
 }
@@ -81,8 +84,9 @@ impl FromStr for Format {
             "prefs-js" => Ok(Format::PrefsJs),
             "static-yaml" => Ok(Format::StaticYaml),
             "static-h" => Ok(Format::StaticH),
+            "lookandfeel-cpp" => Ok(Format::LookAndFeelCpp),
             other => Err(format!(
-                "unknown format `{other}` (expected prefs-js, static-yaml or static-h)"
+                "unknown format `{other}` (expected prefs-js, static-yaml, static-h or lookandfeel-cpp)"
             )),
         }
     }
@@ -319,6 +323,41 @@ mod tests {
             let back: Variant = serde_json::from_str(&got).unwrap();
             assert_eq!(back, case.variant, "{}", case.name);
         }
+    }
+
+    #[test]
+    fn format_names_round_trip() {
+        struct Case {
+            format: Format,
+            name: &'static str,
+        }
+        let cases = [
+            Case {
+                format: Format::PrefsJs,
+                name: "prefs-js",
+            },
+            Case {
+                format: Format::StaticYaml,
+                name: "static-yaml",
+            },
+            Case {
+                format: Format::StaticH,
+                name: "static-h",
+            },
+            Case {
+                format: Format::LookAndFeelCpp,
+                name: "lookandfeel-cpp",
+            },
+        ];
+        for c in cases {
+            assert_eq!(c.format.as_str(), c.name);
+            assert_eq!(c.name.parse::<Format>(), Ok(c.format));
+            let json = format!("\"{}\"", c.name);
+            assert_eq!(serde_json::to_string(&c.format).unwrap(), json);
+            assert_eq!(serde_json::from_str::<Format>(&json).unwrap(), c.format);
+        }
+        let err = "nope".parse::<Format>().unwrap_err();
+        assert!(err.ends_with("static-h or lookandfeel-cpp)"), "{err}");
     }
 
     #[test]

@@ -1,6 +1,6 @@
 // Mirrors schema/*.schema.json. Keep in sync with schema/ and extractor/src/model.rs.
 
-export type Format = "prefs-js" | "static-yaml" | "static-h";
+export type Format = "prefs-js" | "static-yaml" | "static-h" | "lookandfeel-cpp";
 export type Tier = "core" | "legacy" | "extra";
 export type Action = "added" | "removed" | "changed" | "moved";
 export type Change = "condition" | "value" | "type" | "attrs" | "meta";

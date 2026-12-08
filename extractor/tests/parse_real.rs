@@ -275,6 +275,115 @@ fn history_static_h() {
     check(&st, "h", 40, 0.001);
 }
 
+const LAF_PATHS: [&str; 3] = [
+    "widget/nsXPLookAndFeel.cpp",
+    "widget/xpwidgets/nsXPLookAndFeel.cpp",
+    "widget/src/xpwidgets/nsXPLookAndFeel.cpp",
+];
+
+/// `(name, type)` pairs found by a regex over the raw table text, independent of the parser.
+fn independent_laf_names(text: &str) -> BTreeSet<(String, String)> {
+    static TABLE: LazyLock<Regex> = LazyLock::new(|| {
+        Regex::new(r"(?s)s(Int|Float|Color|Font)Prefs\s*(\[\w*\])+\s*=\s*\{(.*?)\}\s*;").unwrap()
+    });
+    static NAME: LazyLock<Regex> = LazyLock::new(|| Regex::new(r#""([^"]+)""#).unwrap());
+    let mut out = BTreeSet::new();
+    for t in TABLE.captures_iter(text) {
+        let ty = t[1].to_lowercase();
+        for n in NAME.captures_iter(&t[3]) {
+            out.insert((n[1].to_string(), ty.clone()));
+        }
+    }
+    out
+}
+
+fn laf_names(text: &str) -> BTreeSet<(String, String)> {
+    let out = parse(Format::LookAndFeelCpp, text);
+    assert!(out.warnings.is_empty(), "{:?}", out.warnings);
+    out.prefs
+        .iter()
+        .flat_map(|(n, vs)| vs.iter().map(move |v| (n.clone(), v.ty.clone())))
+        .collect()
+}
+
+fn laf_blob(repo: &PathBuf, rev: &str) -> String {
+    LAF_PATHS
+        .iter()
+        .find_map(|p| blob(repo, rev, p))
+        .unwrap_or_else(|| panic!("{rev}: no nsXPLookAndFeel.cpp"))
+}
+
+fn count_of(names: &BTreeSet<(String, String)>, ty: &str) -> usize {
+    names.iter().filter(|(_, t)| t == ty).count()
+}
+
+#[test]
+fn head_lookandfeel() {
+    let Some(repo) = repo() else { return };
+    let text = blob(&repo, PINNED, LAF_PATHS[0]).expect("pinned file exists");
+    let got = laf_names(&text);
+    assert_eq!(got, independent_laf_names(&text));
+    let counts: Vec<usize> = ["int", "float", "color", "font"]
+        .iter()
+        .map(|t| count_of(&got, t))
+        .collect();
+    assert_eq!(counts, [70, 5, 103, 10]);
+}
+
+#[test]
+fn history_lookandfeel() {
+    let Some(repo) = repo() else { return };
+    let mut all = BTreeSet::new();
+    let mut revisions = 0;
+    for path in LAF_PATHS {
+        for sha in sample(&repo, path, samples() / LAF_PATHS.len()) {
+            let Some(text) = blob(&repo, &sha, path) else {
+                continue;
+            };
+            let got = laf_names(&text);
+            assert_eq!(got, independent_laf_names(&text), "{} {path}", &sha[..12]);
+            assert!(
+                got.len() >= 20,
+                "{} {path}: {} names",
+                &sha[..12],
+                got.len()
+            );
+            all.extend(got.into_iter().map(|(n, _)| n));
+            revisions += 1;
+        }
+    }
+    if std::env::var_os("PARSE_REAL_VERBOSE").is_some() {
+        eprintln!(
+            "lookandfeel: {revisions} revisions, {} distinct names",
+            all.len()
+        );
+    }
+    assert!(revisions >= 40, "only {revisions} revisions");
+}
+
+#[test]
+fn lookandfeel_pinned_revisions() {
+    let Some(repo) = repo() else { return };
+    let has = |rev: &str, name: &str, ty: &str| {
+        laf_names(&laf_blob(&repo, rev)).contains(&(name.to_string(), ty.to_string()))
+    };
+
+    let first = laf_names(&laf_blob(&repo, "1c0f3bd108d0"));
+    assert_eq!(
+        (count_of(&first, "int"), count_of(&first, "float")),
+        (22, 8)
+    );
+    assert_eq!(count_of(&first, "color"), 0);
+
+    assert!(has("3e0289c7a6bf", "ui.windowBackground", "color"));
+    assert!(has("95ecf8f7a620", "ui.titlebarRadius", "float"));
+    assert!(!has("95ecf8f7a620", "ui.titlebarRadius", "int"));
+    assert!(has("ba2afe8f455c", "ui.titlebarRadius", "int"));
+    assert!(!has("ba2afe8f455c", "ui.titlebarRadius", "float"));
+    assert!(has("87eeb156af51^", "accessibility.tabfocus", "int"));
+    assert!(!has("87eeb156af51", "accessibility.tabfocus", "int"));
+}
+
 mod fixtures {
     use super::*;
 

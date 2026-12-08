@@ -8,15 +8,15 @@ use super::value::{Comment, Lit, classify, decode_string_literals, normalize_exp
 use super::{finish, warn};
 use crate::model::{ParseOutput, Variant};
 
-struct Scanner<'a> {
-    s: &'a str,
-    b: &'a [u8],
-    i: usize,
-    line: usize,
+pub(super) struct Scanner<'a> {
+    pub(super) s: &'a str,
+    pub(super) b: &'a [u8],
+    pub(super) i: usize,
+    pub(super) line: usize,
 }
 
 impl Scanner<'_> {
-    fn adv(&mut self) {
+    pub(super) fn adv(&mut self) {
         if self.b[self.i] == b'\n' {
             self.line += 1;
         }
@@ -28,7 +28,7 @@ impl Scanner<'_> {
     }
 
     /// Skips a comment if one starts here.
-    fn comment(&mut self) -> bool {
+    pub(super) fn comment(&mut self) -> bool {
         if self.at("//") {
             while self.i < self.b.len() && self.b[self.i] != b'\n' {
                 self.i += 1;
@@ -47,7 +47,7 @@ impl Scanner<'_> {
     }
 
     /// Skips a string or character literal starting at the current quote.
-    fn literal(&mut self) -> bool {
+    pub(super) fn literal(&mut self) -> bool {
         let q = self.b[self.i];
         self.adv();
         while self.i < self.b.len() {
@@ -70,7 +70,7 @@ impl Scanner<'_> {
         false
     }
 
-    fn skip_trivia(&mut self) {
+    pub(super) fn skip_trivia(&mut self) {
         while self.i < self.b.len() {
             if self.b[self.i].is_ascii_whitespace() {
                 self.adv();
@@ -135,7 +135,7 @@ fn is_macro_name(s: &str) -> bool {
     s.ends_with("PREF") && s.bytes().all(|c| c.is_ascii_uppercase() || c == b'_')
 }
 
-fn when_of(lines: &[PpLine<'_>], line: usize) -> Option<String> {
+pub(super) fn when_of(lines: &[PpLine<'_>], line: usize) -> Option<String> {
     lines
         .get(line.wrapping_sub(1))
         .and_then(|l| l.when.as_deref())
