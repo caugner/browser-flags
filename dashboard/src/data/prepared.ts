@@ -77,6 +77,8 @@ export interface HistoryEntry {
   defs: Record<string, Variant[]>;
   /** Comment above the pref, by source id; absent when none. */
   doc?: Record<string, string>;
+  /** 1-based line of each variant in the source's first path, by source id; absent when unknown. */
+  lines?: Record<string, number[]>;
   /** Chronological (oldest first). */
   events: HistoryEvent[];
 }

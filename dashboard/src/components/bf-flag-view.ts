@@ -4,7 +4,7 @@ import { api } from "../data/api.ts";
 import type { Commit, SourceSpec, Variant } from "../data/contract.ts";
 import type { BrowserIndex, FlagRow, HistoryEntry, HistoryEvent } from "../data/prepared.ts";
 import { formatDate, plural } from "../lib/format.ts";
-import { commitUrl, fileUrl } from "../lib/links.ts";
+import { commitUrl, fileUrl, lineUrl } from "../lib/links.ts";
 import { formatRoute } from "../lib/router.ts";
 import { defaultFlagsParams } from "../lib/router.ts";
 import { variantAttrs } from "../lib/values.ts";
@@ -220,6 +220,7 @@ export class BfFlagView extends LitElement {
       // Active flags link to the file at the data's last commit; removed ones to their last definition.
       const sha = row.status === "active" ? b.meta.last_commit : this.lastSha(id);
       const path = spec?.paths[0];
+      const lines = row.status === "active" && sha && path ? entry.lines?.[id] : undefined;
       return html`<div class="table-wrap">
         <table>
           <caption>
@@ -241,16 +242,32 @@ export class BfFlagView extends LitElement {
               <th scope="col">Value</th>
               <th scope="col">Type</th>
               <th scope="col">Attributes</th>
+              ${lines ? html`<th scope="col">Line</th>` : nothing}
             </tr>
           </thead>
           <tbody>
             ${variants.map(
-              (v) =>
+              (v, i) =>
                 html`<tr>
                   <td class="cond">${v.when ?? html`<span class="muted">always</span>`}</td>
                   <td>${renderValue(v.value)}</td>
                   <td class="type"><code>${v.type}</code></td>
                   <td>${variantAttrs(v).join(", ") || html`<span class="muted">none</span>`}</td>
+                  ${
+                    lines
+                      ? html`<td>
+                          ${
+                            lines[i] !== undefined
+                              ? html`<a
+                                  href=${lineUrl(b.meta.urls, sha!, path!, lines[i]!)}
+                                  aria-label="Line ${lines[i]} of ${path}"
+                                  >${lines[i]}</a
+                                >`
+                              : nothing
+                          }
+                        </td>`
+                      : nothing
+                  }
                 </tr>`,
             )}
           </tbody>

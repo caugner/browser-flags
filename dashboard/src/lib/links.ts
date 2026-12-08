@@ -8,3 +8,6 @@ export const revisionUrl = (urls: Urls, revision: string): string =>
   urls.revision.replace("{revision}", revision);
 export const fileUrl = (urls: Urls, sha: string, path: string): string =>
   urls.file.replace("{sha}", sha).replace("{path}", encodeURI(path));
+/** The `#L<n>` anchor assumes a GitHub-style file URL. */
+export const lineUrl = (urls: Urls, sha: string, path: string, line: number): string =>
+  `${fileUrl(urls, sha, path)}#L${line}`;

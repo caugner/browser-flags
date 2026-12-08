@@ -1,4 +1,4 @@
-import { mkdtemp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
+import { cp, mkdtemp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
@@ -155,6 +155,60 @@ describe("prepareData on fixtures", () => {
     const dates = bucket["layout.css.has-selector.enabled"]!.events.map((e) => e.commit.date);
     expect(dates).toEqual([...dates].sort());
     expect(dates.length).toBe(4);
+  });
+});
+
+describe("prepareData lines", () => {
+  const FLAG = "dom.webgpu.enabled";
+
+  // Prepares a copy of the fixtures whose flags.json gets `lines` for FLAG.
+  async function prepareWithLines(name: string, lines: Record<string, number[]> | undefined) {
+    const data = path.join(scratch, `${name}-data`);
+    await cp(FIXTURES, data, { recursive: true });
+    const file = path.join(data, "firefox/flags.json");
+    const flags = JSON.parse(await readFile(file, "utf8")) as FlagsFile;
+    const flag = (flags.flags as Flag[]).find((f) => f.name === FLAG)!;
+    if (lines) flag.lines = lines;
+    else delete flag.lines;
+    await writeFile(file, JSON.stringify(flags));
+    const dest = path.join(scratch, `${name}-out`);
+    await prepareData(data, dest);
+    const bucket = JSON.parse(
+      await readFile(path.join(dest, "firefox/history", `${bucketOf(FLAG)}.json`), "utf8"),
+    ) as HistoryFile;
+    return { entry: bucket[FLAG]!, flag, dest };
+  }
+
+  it("carries lines into the history bucket after doc and before events", async () => {
+    const lines = { "static-prefs": [10, 20] };
+    const { entry } = await prepareWithLines("carried", lines);
+    expect(entry.lines).toEqual(lines);
+    expect(Object.keys(entry)).toEqual(["defs", "doc", "lines", "events"]);
+  });
+
+  it("omits the key when the flag has no lines", async () => {
+    const { entry } = await prepareWithLines("absent", undefined);
+    expect("lines" in entry).toBe(false);
+  });
+
+  it("keeps lines out of the columnar flags table", async () => {
+    const { dest } = await prepareWithLines("columnar", { "static-prefs": [1, 2] });
+    const table = JSON.parse(
+      await readFile(path.join(dest, "firefox/flags.json"), "utf8"),
+    ) as FlagsTableFile;
+    const baseline = await readJson<FlagsTableFile>("firefox", "flags.json");
+    expect(table.cols).not.toContain("lines");
+    expect(table.cols).toEqual(baseline.cols);
+    expect(table.rows).toEqual(baseline.rows);
+  });
+
+  it.each<{ name: string; lines: Record<string, number[]> }>([
+    { name: "source missing from defs", lines: { nope: [1, 2] } },
+    { name: "length differs from defs", lines: { "static-prefs": [1] } },
+  ])("throws when lines do not match defs: $name", async ({ name, lines }) => {
+    await expect(prepareWithLines(`bad-${name.replaceAll(" ", "-")}`, lines)).rejects.toThrow(
+      PrepareError,
+    );
   });
 });
 

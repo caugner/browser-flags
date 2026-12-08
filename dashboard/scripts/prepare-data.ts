@@ -123,6 +123,17 @@ export interface BrowserSummary {
   orphanEvents: number;
 }
 
+function checkLines(flag: Flag): void {
+  for (const [source, lines] of Object.entries(flag.lines ?? {})) {
+    const defs = flag.defs[source];
+    if (!defs || defs.length !== lines.length) {
+      throw new PrepareError(
+        `flags.json: ${flag.name} has ${lines.length} lines for source "${source}" but ${defs?.length ?? 0} definitions`,
+      );
+    }
+  }
+}
+
 async function prepareBrowser(
   id: string,
   dataDir: string,
@@ -208,9 +219,13 @@ async function prepareBrowser(
     consumed += events.length;
     let file = buckets.get(bucket);
     if (!file) buckets.set(bucket, (file = {}));
-    file[flag.name] = flag.doc
-      ? { defs: flag.defs, doc: flag.doc, events }
-      : { defs: flag.defs, events };
+    if (flag.lines) checkLines(flag);
+    file[flag.name] = {
+      defs: flag.defs,
+      ...(flag.doc && { doc: flag.doc }),
+      ...(flag.lines && { lines: flag.lines }),
+      events,
+    };
   }
   const table: FlagsTableFile = {
     schema: 1,
