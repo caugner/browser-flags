@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "label": "Firefox",
+  "repo": "https://github.com/mozilla-firefox/firefox",
+  "ref": "main",
+  "last_commit": "c74156c7f033286208863562c6603e18f571c77f",
+  "last_commit_date": "2023-09-30T10:05:21Z",
+  "version": "120.0a1",
+  "urls": {
+    "commit": "https://github.com/mozilla-firefox/firefox/commit/{sha}",
+    "bug": "https://bugzilla.mozilla.org/show_bug.cgi?id={bug}",
+    "revision": "https://phabricator.services.mozilla.com/{revision}",
+    "file": "https://github.com/mozilla-firefox/firefox/blob/{sha}/{path}"
+  }
+}

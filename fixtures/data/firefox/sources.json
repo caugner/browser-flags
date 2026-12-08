@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "sources": [
+    {"id":"static-prefs","label":"StaticPrefList.yaml","format":"static-yaml","tier":"core","paths":["modules/libpref/init/StaticPrefList.yaml","modules/libpref/init/StaticPrefList.h"]},
+    {"id":"all-js","label":"all.js","format":"prefs-js","tier":"core","paths":["modules/libpref/init/all.js","modules/libpref/src/init/all.js"]},
+    {"id":"firefox-js","label":"firefox.js","format":"prefs-js","tier":"core","paths":["browser/app/profile/firefox.js","browser/app/profile/firebird.js"]},
+    {"id":"geckoview-prefs-js","label":"geckoview-prefs.js","format":"prefs-js","tier":"core","paths":["mobile/android/app/geckoview-prefs.js"]},
+    {"id":"android-mobile-js","label":"mobile.js (Android)","format":"prefs-js","tier":"core","paths":["mobile/android/app/mobile.js"]},
+    {"id":"ios-mobile-js","label":"mobile.js (iOS)","format":"prefs-js","tier":"core","paths":["mobile/ios/app/mobile.js"]},
+    {"id":"xul-mobile-js","label":"mobile.js (XUL)","format":"prefs-js","tier":"legacy","paths":["mobile/xul/app/mobile.js","mobile/app/mobile.js"]},
+    {"id":"b2g-js","label":"b2g.js","format":"prefs-js","tier":"legacy","paths":["b2g/app/b2g.js"]},
+    {"id":"b2gdroid-js","label":"b2gdroid.js","format":"prefs-js","tier":"legacy","paths":["mobile/android/b2gdroid/app/b2gdroid.js"]},
+    {"id":"devtools-js","label":"devtools.js","format":"prefs-js","tier":"extra","paths":["devtools/client/preferences/devtools.js","devtools/client/preferences/devtools-client.js"]},
+    {"id":"devtools-debugger-js","label":"debugger.js","format":"prefs-js","tier":"extra","paths":["devtools/client/preferences/debugger.js"]},
+    {"id":"devtools-shared-js","label":"devtools-shared.js","format":"prefs-js","tier":"extra","paths":["devtools/shared/preferences/devtools-shared.js"]},
+    {"id":"devtools-startup-js","label":"devtools-startup.js","format":"prefs-js","tier":"extra","paths":["devtools/startup/preferences/devtools-startup.js"]},
+    {"id":"webide-js","label":"webide.js","format":"prefs-js","tier":"extra","paths":["devtools/client/webide/preferences/webide.js"]},
+    {"id":"pdfjs-js","label":"PdfJsDefaultPrefs.js","format":"prefs-js","tier":"extra","paths":["toolkit/components/pdfjs/PdfJsDefaultPrefs.js"]},
+    {"id":"channel-prefs-js","label":"channel-prefs.js","format":"prefs-js","tier":"extra","paths":["browser/app/profile/channel-prefs.js"]},
+    {"id":"branding-official-js","label":"firefox-branding.js (official)","format":"prefs-js","tier":"extra","paths":["browser/branding/official/pref/firefox-branding.js"]},
+    {"id":"branding-aurora-js","label":"firefox-branding.js (aurora)","format":"prefs-js","tier":"extra","paths":["browser/branding/aurora/pref/firefox-branding.js"]},
+    {"id":"branding-nightly-js","label":"firefox-branding.js (nightly)","format":"prefs-js","tier":"extra","paths":["browser/branding/nightly/pref/firefox-branding.js"]},
+    {"id":"branding-unofficial-js","label":"firefox-branding.js (unofficial)","format":"prefs-js","tier":"extra","paths":["browser/branding/unofficial/pref/firefox-branding.js"]},
+    {"id":"backgroundtasks-js","label":"backgroundtasks.js","format":"prefs-js","tier":"extra","paths":["toolkit/components/backgroundtasks/defaults/backgroundtasks.js"]},
+    {"id":"backgroundtasks-browser-js","label":"backgroundtasks_browser.js","format":"prefs-js","tier":"extra","paths":["toolkit/components/backgroundtasks/defaults/backgroundtasks_browser.js"]}
+  ]
+}

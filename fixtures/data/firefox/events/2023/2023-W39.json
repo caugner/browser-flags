@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2023-W39",
+  "commits": [
+    {"sha":"42f2fa44b6d144bb1357ee537809e9048a5bd58d","date":"2023-09-25T11:20:00Z","subject":"Bug 1855000 - Enable WebGPU on Windows. r=jimb","bugs":[1855000],"revision":"D188500","version":"120.0a1","events":1},
+    {"sha":"728a23cd9e9d29b539068821f7430c3b76bee818","date":"2023-09-27T15:55:40Z","subject":"Bug 1855111 - Add prefs to firefox.js and all.js. r=mstange","bugs":[1855111],"revision":"D188621","version":"120.0a1","events":3},
+    {"sha":"0b9b6e534cd0f83b9e83d9bf9cec118d67a1aa2b","date":"2023-09-29T07:45:09Z","subject":"Bug 1855222 - Mark gfx.webrender.compositor as do_not_use_directly. r=jrmuizel","bugs":[1855222],"revision":"D188700","version":"120.0a1","events":1},
+    {"sha":"c74156c7f033286208863562c6603e18f571c77f","date":"2023-09-30T10:05:21Z","subject":"Backed out changeset 0123456789ab (bug 1855222) for build bustage","bugs":[1855222],"version":"120.0a1","backout":true,"events":1}
+  ],
+  "events": [
+    {"commit":"42f2fa44b6d144bb1357ee537809e9048a5bd58d","flag":"dom.webgpu.enabled","source":"static-prefs","action":"changed","before":[{"value":"false","type":"RelaxedAtomicBool","mirror":"always"}],"after":[{"when":"!defined(XP_WIN)","value":"false","type":"RelaxedAtomicBool","mirror":"always"},{"when":"defined(XP_WIN)","value":"true","type":"RelaxedAtomicBool","mirror":"always"}],"changes":["condition","value"]},
+    {"commit":"728a23cd9e9d29b539068821f7430c3b76bee818","flag":"browser.urlbar.quicksuggest.scenario","source":"firefox-js","action":"added","after":[{"value":"\"history\"","type":"string","kind":"pref"}]},
+    {"commit":"728a23cd9e9d29b539068821f7430c3b76bee818","flag":"general.smoothScroll","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"728a23cd9e9d29b539068821f7430c3b76bee818","flag":"network.buffer.cache.size","source":"all-js","action":"added","after":[{"value":"16 * 1024","type":"expr","kind":"pref"}]},
+    {"commit":"0b9b6e534cd0f83b9e83d9bf9cec118d67a1aa2b","flag":"gfx.webrender.compositor","source":"static-prefs","action":"changed","before":[{"value":"true","type":"RelaxedAtomicBool","mirror":"once","meta":{"rust":"true"}}],"after":[{"value":"true","type":"RelaxedAtomicBool","mirror":"once","meta":{"do_not_use_directly":"true","rust":"true"}}],"changes":["meta"]},
+    {"commit":"c74156c7f033286208863562c6603e18f571c77f","flag":"gfx.webrender.compositor","source":"static-prefs","action":"changed","before":[{"value":"true","type":"RelaxedAtomicBool","mirror":"once","meta":{"do_not_use_directly":"true","rust":"true"}}],"after":[{"value":"true","type":"RelaxedAtomicBool","mirror":"once","meta":{"rust":"true"}}],"changes":["meta"]}
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://browser-flags.invalid/schema/sources.schema.json",
+  "title": "sources.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "sources"],
+  "properties": {
+    "schema": { "const": 1 },
+    "sources": {
+      "type": "array",
+      "description": "In registry order.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "label", "format", "tier", "paths"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+          "label": { "type": "string", "minLength": 1 },
+          "format": { "enum": ["prefs-js", "static-yaml", "static-h"] },
+          "tier": { "enum": ["core", "legacy", "extra"] },
+          "paths": {
+            "type": "array",
+            "description": "Priority order: the first path that exists in a tree is the effective file.",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    }
+  }
+}

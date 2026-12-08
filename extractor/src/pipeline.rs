@@ -1,0 +1,498 @@
+use std::collections::{BTreeMap, HashMap, HashSet};
+use std::fmt;
+use std::num::NonZeroUsize;
+use std::path::PathBuf;
+use std::sync::Arc;
+use std::sync::atomic::{AtomicUsize, Ordering};
+use std::time::Instant;
+
+use anyhow::{Context, Result, bail};
+use lru::LruCache;
+use rayon::prelude::*;
+
+use crate::browsers::{self, BrowserSpec};
+use crate::commit_meta;
+use crate::diff::{self, SourceDiff};
+use crate::git::{CommitInfo, Git, PathResolver};
+use crate::model::{CommitRecord, Event, Format, ParseOutput, ParsedFile, Variant};
+use crate::parse;
+use crate::store;
+use crate::week;
+
+/// Signature of `parse::parse`, injectable for tests.
+pub type ParseFn = fn(Format, &str) -> ParseOutput;
+
+#[derive(Clone, Debug)]
+pub struct UpdateOptions {
+    pub browser: String,
+    pub repo: PathBuf,
+    pub data: PathBuf,
+    pub git_ref: String,
+    pub full: bool,
+    pub jobs: Option<usize>,
+}
+
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct UpdateSummary {
+    pub commits: usize,
+    pub events: usize,
+    pub shards_written: usize,
+}
+
+/// Failures with a dedicated process exit code.
+#[derive(Debug, PartialEq, Eq)]
+pub enum UpdateError {
+    /// Exit code 3: the state commit is missing or not an ancestor of the ref.
+    StateCommitMissing(String),
+    /// Exit code 4: a commit in range (or its parent) is a shallow boundary.
+    ShallowBoundary(String),
+}
+
+impl UpdateError {
+    pub fn exit_code(&self) -> u8 {
+        match self {
+            UpdateError::StateCommitMissing(_) => 3,
+            UpdateError::ShallowBoundary(_) => 4,
+        }
+    }
+}
+
+impl fmt::Display for UpdateError {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            UpdateError::StateCommitMissing(sha) => {
+                write!(
+                    f,
+                    "state commit {sha} is missing or not an ancestor of the ref"
+                )
+            }
+            UpdateError::ShallowBoundary(sha) => {
+                write!(
+                    f,
+                    "commit {sha} is at the shallow boundary, deepen the clone"
+                )
+            }
+        }
+    }
+}
+
+impl std::error::Error for UpdateError {}
+
+/// Definitions by flag, then by source id.
+pub type Definitions = BTreeMap<String, BTreeMap<String, Vec<Variant>>>;
+
+/// The events of one commit, with what is needed to store its record.
+#[derive(Clone, Debug)]
+pub struct CommitResult {
+    pub info: CommitInfo,
+    pub version: Option<String>,
+    pub events: Vec<Event>,
+}
+
+/// The blob that represents a source at one revision.
+#[derive(Clone, Debug)]
+struct Effective {
+    oid: String,
+    path: String,
+}
+
+struct Prepared {
+    info: CommitInfo,
+    version: Option<String>,
+    /// Per touched source index: (before, after).
+    touched: Vec<(usize, Option<Effective>, Option<Effective>)>,
+}
+
+struct Progress {
+    start: Instant,
+    label: &'static str,
+    total: usize,
+    done: AtomicUsize,
+}
+
+impl Progress {
+    fn new(start: Instant, label: &'static str, total: usize) -> Self {
+        Progress {
+            start,
+            label,
+            total,
+            done: AtomicUsize::new(0),
+        }
+    }
+
+    fn tick(&self) {
+        let done = self.done.fetch_add(1, Ordering::Relaxed) + 1;
+        let step = (self.total / 20).max(500);
+        if done.is_multiple_of(step) && done != self.total {
+            self.report(done);
+        }
+    }
+
+    fn report(&self, done: usize) {
+        eprintln!(
+            "[{:>7.1}s] {}: {done}/{}",
+            self.start.elapsed().as_secs_f64(),
+            self.label,
+            self.total
+        );
+    }
+
+    fn finish(&self) {
+        self.report(self.total);
+    }
+}
+
+fn effective(
+    resolver: &mut PathResolver,
+    spec: &browsers::SourceSpec,
+    rev: &str,
+) -> Result<Option<Effective>> {
+    for path in &spec.paths {
+        if let Some(oid) = resolver.resolve(rev, path)? {
+            return Ok(Some(Effective {
+                oid,
+                path: path.clone(),
+            }));
+        }
+    }
+    Ok(None)
+}
+
+fn pool(jobs: Option<usize>) -> Result<rayon::ThreadPool> {
+    let mut builder = rayon::ThreadPoolBuilder::new();
+    if let Some(n) = jobs {
+        builder = builder.num_threads(n.max(1));
+    }
+    Ok(builder.build()?)
+}
+
+/// Pure function of (parent tree, commit tree) per commit: events for each of `commits`.
+pub fn extract(
+    git: &Git,
+    spec: &BrowserSpec,
+    commits: &[String],
+    parse_fn: ParseFn,
+    guard_shallow: bool,
+    start: Instant,
+) -> Result<Vec<CommitResult>> {
+    let paths = spec.all_paths();
+    let touched = git.touched(commits, &paths)?;
+    let shallow = if guard_shallow {
+        git.shallow_commits()?
+    } else {
+        HashSet::new()
+    };
+
+    let threads = rayon::current_num_threads();
+    let chunk = (commits.len() / (threads * 4)).max(256);
+    let progress = Progress::new(start, "commits resolved", commits.len());
+    let chunks: Vec<Vec<Prepared>> = commits
+        .par_chunks(chunk)
+        .map(|shas| -> Result<Vec<Prepared>> {
+            let mut reader = git.commit_reader()?;
+            let mut resolver = git.path_resolver()?;
+            let mut blobs = git.blob_reader()?;
+            let mut versions: HashMap<String, Option<String>> = HashMap::new();
+            let mut out = Vec::with_capacity(shas.len());
+            for sha in shas {
+                progress.tick();
+                let info = reader.read(sha)?;
+                if shallow.contains(sha) || info.parents.iter().any(|p| shallow.contains(p)) {
+                    return Err(UpdateError::ShallowBoundary(sha.clone()).into());
+                }
+                let parent = info.parents.first();
+                let paths_touched = touched.get(sha).map(Vec::as_slice).unwrap_or_default();
+                let mut per_source = Vec::new();
+                for (i, source) in spec.sources.iter().enumerate() {
+                    if !source.paths.iter().any(|p| paths_touched.contains(p)) {
+                        continue;
+                    }
+                    let after = effective(&mut resolver, source, sha)?;
+                    let before = match parent {
+                        Some(p) => effective(&mut resolver, source, p)?,
+                        None => None,
+                    };
+                    per_source.push((i, before, after));
+                }
+                let version = match resolver.resolve(sha, &spec.version_path)? {
+                    Some(oid) => match versions.get(&oid) {
+                        Some(v) => v.clone(),
+                        None => {
+                            let text = blobs.read(&oid)?;
+                            let v = Some(text.trim().to_string()).filter(|v| !v.is_empty());
+                            versions.insert(oid, v.clone());
+                            v
+                        }
+                    },
+                    None => None,
+                };
+                out.push(Prepared {
+                    info,
+                    version,
+                    touched: per_source,
+                });
+            }
+            Ok(out)
+        })
+        .collect::<Result<_>>()?;
+    progress.finish();
+    let prepared: Vec<Prepared> = chunks.into_iter().flatten().collect();
+
+    let warnings = AtomicUsize::new(0);
+    let work: usize = prepared.iter().map(|p| p.touched.len()).sum();
+    let progress = Progress::new(start, "source diffs", work);
+    let per_source: Vec<Vec<(usize, SourceDiff)>> = spec
+        .sources
+        .par_iter()
+        .enumerate()
+        .map(|(si, source)| -> Result<Vec<(usize, SourceDiff)>> {
+            let mut jobs = prepared.iter().enumerate().filter_map(|(ci, p)| {
+                p.touched
+                    .iter()
+                    .find(|(i, _, _)| *i == si)
+                    .map(|(_, b, a)| (ci, b, a))
+            });
+            let Some(first) = jobs.next() else {
+                return Ok(vec![]);
+            };
+            let mut reader = git.blob_reader()?;
+            let mut cache: LruCache<(String, Format), Arc<ParsedFile>> =
+                LruCache::new(NonZeroUsize::new(16).unwrap());
+            let mut load = |eff: &Option<Effective>| -> Result<Arc<ParsedFile>> {
+                let Some(eff) = eff else {
+                    return Ok(Arc::new(ParsedFile::new()));
+                };
+                let format = source.format_for_path(&eff.path);
+                let key = (eff.oid.clone(), format);
+                if let Some(hit) = cache.get(&key) {
+                    return Ok(hit.clone());
+                }
+                let text = reader.read(&eff.oid)?;
+                let out = parse_fn(format, &text);
+                warnings.fetch_add(out.warnings.len(), Ordering::Relaxed);
+                let parsed = Arc::new(out.prefs);
+                cache.put(key, parsed.clone());
+                Ok(parsed)
+            };
+            let mut diffs = Vec::new();
+            for (ci, before, after) in std::iter::once(first).chain(jobs) {
+                progress.tick();
+                if before.as_ref().map(|e| &e.oid) == after.as_ref().map(|e| &e.oid) {
+                    continue;
+                }
+                let b = load(before)?;
+                let a = load(after)?;
+                let d = diff::diff_source(&source.id, &b, &a);
+                if !d.is_empty() {
+                    diffs.push((ci, d));
+                }
+            }
+            Ok(diffs)
+        })
+        .collect::<Result<_>>()?;
+    progress.finish();
+    let warned = warnings.load(Ordering::Relaxed);
+    if warned > 0 {
+        eprintln!("parser warnings: {warned}");
+    }
+
+    let mut by_commit: Vec<Vec<SourceDiff>> = vec![Vec::new(); prepared.len()];
+    for (ci, d) in per_source.into_iter().flatten() {
+        by_commit[ci].push(d);
+    }
+    let order = spec.source_ids();
+    Ok(prepared
+        .into_iter()
+        .zip(by_commit)
+        .map(|(p, diffs)| CommitResult {
+            events: diff::combine(&p.info.sha, diffs, &order),
+            info: p.info,
+            version: p.version,
+        })
+        .collect())
+}
+
+/// Definitions at `rev`: a fresh parse of each source's effective blob.
+pub fn definitions_at(
+    git: &Git,
+    spec: &BrowserSpec,
+    rev: &str,
+    parse_fn: ParseFn,
+) -> Result<Definitions> {
+    let parsed: Vec<(String, ParsedFile)> = spec
+        .sources
+        .par_iter()
+        .map(|source| -> Result<(String, ParsedFile)> {
+            let mut resolver = git.path_resolver()?;
+            let Some(eff) = effective(&mut resolver, source, rev)? else {
+                return Ok((source.id.clone(), ParsedFile::new()));
+            };
+            let text = git.blob_reader()?.read(&eff.oid)?;
+            let out = parse_fn(source.format_for_path(&eff.path), &text);
+            Ok((source.id.clone(), out.prefs))
+        })
+        .collect::<Result<_>>()?;
+    let mut defs = Definitions::new();
+    for (source, prefs) in parsed {
+        for (flag, variants) in prefs {
+            defs.entry(flag)
+                .or_default()
+                .insert(source.clone(), variants);
+        }
+    }
+    Ok(defs)
+}
+
+fn version_at(git: &Git, spec: &BrowserSpec, rev: &str) -> Result<String> {
+    let mut resolver = git.path_resolver()?;
+    Ok(match resolver.resolve(rev, &spec.version_path)? {
+        Some(oid) => git.blob_reader()?.read(&oid)?.trim().to_string(),
+        None => String::new(),
+    })
+}
+
+pub fn update(opts: &UpdateOptions) -> Result<UpdateSummary> {
+    update_with(opts, parse::parse)
+}
+
+pub fn update_with(opts: &UpdateOptions, parse_fn: ParseFn) -> Result<UpdateSummary> {
+    pool(opts.jobs)?.install(|| run_update(opts, parse_fn))
+}
+
+fn run_update(opts: &UpdateOptions, parse_fn: ParseFn) -> Result<UpdateSummary> {
+    let start = Instant::now();
+    let spec = browsers::get(&opts.browser)
+        .with_context(|| format!("unknown browser `{}`", opts.browser))?;
+    let git = Git::new(&opts.repo);
+    let head = git
+        .resolve(&opts.git_ref)
+        .with_context(|| format!("cannot resolve ref `{}`", opts.git_ref))?;
+    let data = &opts.data;
+
+    let state = if opts.full {
+        None
+    } else {
+        store::read_meta(data, &spec.id)?
+    };
+    let range = match &state {
+        Some(meta) => {
+            if meta.last_commit == head {
+                eprintln!("up to date at {head}");
+                return Ok(UpdateSummary::default());
+            }
+            let last = &meta.last_commit;
+            if !git.commit_exists(last) || !git.is_ancestor(last, &head)? {
+                return Err(UpdateError::StateCommitMissing(last.clone()).into());
+            }
+            format!("{last}..{head}")
+        }
+        None => head.clone(),
+    };
+
+    let commits = git.rev_list(&range, &spec.all_paths())?;
+    eprintln!(
+        "[{:>7.1}s] {} commits in {range}",
+        start.elapsed().as_secs_f64(),
+        commits.len()
+    );
+    let results = extract(&git, &spec, &commits, parse_fn, true, start)?;
+
+    let mut weeks: BTreeMap<String, (Vec<CommitRecord>, Vec<Event>)> = BTreeMap::new();
+    let mut event_count = 0;
+    for r in results.into_iter().filter(|r| !r.events.is_empty()) {
+        event_count += r.events.len();
+        let entry = weeks.entry(week::iso_week(r.info.time)).or_default();
+        entry.0.push(commit_meta::record(
+            &r.info,
+            r.version,
+            r.events.len() as u32,
+        ));
+        entry.1.extend(r.events);
+    }
+
+    let mut shards_written = 0;
+    let mut produced = HashSet::new();
+    for (week, (commits, events)) in weeks {
+        let existing = if opts.full {
+            None
+        } else {
+            store::read_shard(&store::shard_path(data, &spec.id, &week))?
+        };
+        let shard = store::merge_shard(existing, &spec.id, &week, commits, events);
+        produced.insert(store::shard_path(data, &spec.id, &week));
+        if store::write_shard(data, &shard)? {
+            shards_written += 1;
+        }
+    }
+    if opts.full {
+        let removed = store::remove_stale_shards(data, &spec.id, &produced)?;
+        if removed > 0 {
+            eprintln!("removed {removed} stale shard files");
+        }
+    }
+
+    let defs = definitions_at(&git, &spec, &head, parse_fn)?;
+    let shards = store::read_shards(data, &spec.id)?;
+    let positions = git.topo_index(&head, &spec.all_paths())?;
+    let flags = store::build_flags(
+        &spec.id,
+        &head,
+        &shards,
+        &defs,
+        &positions,
+        &spec.source_ids(),
+    );
+    store::write_flags(data, &flags)?;
+    store::write_sources(data, &spec.id, &spec.sources_file())?;
+
+    let head_info = git.commit_reader()?.read(&head)?;
+    let meta = spec.meta(
+        &head,
+        &week::iso_datetime(head_info.time),
+        &version_at(&git, &spec, &head)?,
+    );
+    store::write_meta(data, &meta)?;
+
+    eprintln!(
+        "[{:>7.1}s] done: {} commits, {} events, {} shards written, {} flags",
+        start.elapsed().as_secs_f64(),
+        commits.len(),
+        event_count,
+        shards_written,
+        flags.flags.len()
+    );
+    Ok(UpdateSummary {
+        commits: commits.len(),
+        events: event_count,
+        shards_written,
+    })
+}
+
+/// Events of a single commit, nothing written.
+pub fn show_commit(
+    repo: &std::path::Path,
+    browser: &str,
+    rev: &str,
+    parse_fn: ParseFn,
+) -> Result<(CommitRecord, Vec<Event>)> {
+    let spec = browsers::get(browser).with_context(|| format!("unknown browser `{browser}`"))?;
+    let git = Git::new(repo);
+    let sha = git.resolve(rev)?;
+    let info = git.commit_reader()?.read(&sha)?;
+    if info.parents.len() > 1 {
+        bail!("{sha} is a merge commit, which is never diffed");
+    }
+    let mut results = pool(None)?.install(|| {
+        extract(
+            &git,
+            &spec,
+            std::slice::from_ref(&sha),
+            parse_fn,
+            false,
+            Instant::now(),
+        )
+    })?;
+    let r = results.pop().context("no result for commit")?;
+    let record = commit_meta::record(&r.info, r.version, r.events.len() as u32);
+    Ok((record, r.events))
+}

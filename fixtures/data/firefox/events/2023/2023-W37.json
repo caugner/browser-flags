@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2023-W37",
+  "commits": [
+    {"sha":"226abc7960c494943ba9fd9ccc803399c7655463","date":"2023-09-11T14:02:11Z","subject":"Bug 1850123 - Add canvas, networking and WebGPU prefs to all.js. r=jgilbert","bugs":[1850123],"revision":"D187001","version":"120.0a1","events":4},
+    {"sha":"0939d53550ae709ad61f0deeebfde4564d2bc446","date":"2023-09-13T08:30:45Z","subject":"Bug 1850777 - Add browser.shell.checkDefaultBrowser to firefox.js. r=mconley","bugs":[1850777],"revision":"D187240","version":"120.0a1","events":1},
+    {"sha":"4a404cfc83c1d5578ad48186a92d0a1c3ab5683a","date":"2023-09-14T10:15:30Z","subject":"Bug 1851002 - Add devtools theme and footer prefs. r=nchevobbe","bugs":[1851002],"revision":"D187333","version":"120.0a1","events":2},
+    {"sha":"22d207d9d294746fa3f427470cf15fe265991e70","date":"2023-09-15T21:17:09Z","subject":"Bug 1851234 - Add layout.css.has-selector.enabled and gfx.webrender.compositor static prefs. r=emilio","bugs":[1851234],"revision":"D187500","version":"120.0a1","events":2}
+  ],
+  "events": [
+    {"commit":"226abc7960c494943ba9fd9ccc803399c7655463","flag":"dom.webgpu.enable","source":"all-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"226abc7960c494943ba9fd9ccc803399c7655463","flag":"general.smoothScroll","source":"all-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"226abc7960c494943ba9fd9ccc803399c7655463","flag":"gfx.canvas.accelerated","source":"all-js","action":"added","after":[{"when":"!(defined(XP_WIN) || defined(XP_MACOSX))","value":"false","type":"bool","kind":"pref"},{"when":"(defined(XP_WIN) || defined(XP_MACOSX)) && !defined(MOZ_ASAN)","value":"true","type":"bool","kind":"pref"},{"when":"(defined(XP_WIN) || defined(XP_MACOSX)) && defined(MOZ_ASAN)","value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"226abc7960c494943ba9fd9ccc803399c7655463","flag":"network.http.max-persistent-connections-per-server","source":"all-js","action":"added","after":[{"value":"6","type":"int","kind":"pref"}]},
+    {"commit":"0939d53550ae709ad61f0deeebfde4564d2bc446","flag":"browser.shell.checkDefaultBrowser","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"4a404cfc83c1d5578ad48186a92d0a1c3ab5683a","flag":"devtools.theme","source":"devtools-js","action":"added","after":[{"value":"\"auto\"","type":"string","kind":"pref"}]},
+    {"commit":"4a404cfc83c1d5578ad48186a92d0a1c3ab5683a","flag":"devtools.toolbox.footer.height","source":"devtools-js","action":"added","after":[{"value":"250","type":"int","kind":"pref"}]},
+    {"commit":"22d207d9d294746fa3f427470cf15fe265991e70","flag":"gfx.webrender.compositor","source":"static-prefs","action":"added","after":[{"value":"true","type":"RelaxedAtomicBool","mirror":"once","meta":{"rust":"true"}}]},
+    {"commit":"22d207d9d294746fa3f427470cf15fe265991e70","flag":"layout.css.has-selector.enabled","source":"static-prefs","action":"added","after":[{"value":"false","type":"RelaxedAtomicBool","mirror":"always"}]}
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2023-W38",
+  "commits": [
+    {"sha":"b392b72f058ef8683075d97e8bc36cfdab1dc521","date":"2023-09-18T16:45:14Z","subject":"Bug 1853701: Enable `:has` on Nightly. r=emilio","bugs":[1853701],"revision":"D188384","version":"120.0a1","events":1},
+    {"sha":"96feb8a914773f1df717106528c31e1ac3d1392d","date":"2023-09-18T19:02:51Z","subject":"Revert \"Bug 1853701: Enable `:has` on Nightly. r=emilio\" for reftest failures","bugs":[1853701],"version":"120.0a1","backout":true,"reverts":["b392b72f058ef8683075d97e8bc36cfdab1dc521"],"events":1},
+    {"sha":"f114d5e9b59f9fff50deffc8e92ebaa90fac0d4b","date":"2023-09-19T09:28:03Z","subject":"Bug 1853701: Enable `:has` on Nightly. r=emilio","bugs":[1853701],"revision":"D188384","version":"120.0a1","events":1},
+    {"sha":"0ca548d0b5d0e5b8bb2c63381708503666afa559","date":"2023-09-20T10:11:12Z","subject":"Bug 1602880 - Rename dom.webgpu.enable to dom.webgpu.enabled and move it to StaticPrefList. r=jimb","bugs":[1602880],"revision":"D187811","version":"120.0a1","events":2},
+    {"sha":"0555e2de9f0237504189ed9771ead230c469256c","date":"2023-09-21T13:40:00Z","subject":"Bug 1854100 - Move devtools prefs to all.js and firefox.js. r=jdescottes","bugs":[1854100],"revision":"D188011","version":"120.0a1","events":2},
+    {"sha":"9ec4acd98beed9122b4aa34db8d5e0a1c87cfbae","date":"2023-09-22T09:00:30Z","subject":"Bug 1854200 - Make checkDefaultBrowser sticky. r=mconley","bugs":[1854200],"revision":"D188100","version":"120.0a1","events":1},
+    {"sha":"b2a3983db92741d25655d6e1fb627483985da473","date":"2023-09-22T17:25:44Z","subject":"Bug 1854300 - Lock app.update.auto and raise the connection limit. r=valentin","bugs":[1854300],"events":2}
+  ],
+  "events": [
+    {"commit":"b392b72f058ef8683075d97e8bc36cfdab1dc521","flag":"layout.css.has-selector.enabled","source":"static-prefs","action":"changed","before":[{"value":"false","type":"RelaxedAtomicBool","mirror":"always"}],"after":[{"value":"@IS_NIGHTLY_BUILD@","type":"RelaxedAtomicBool","mirror":"always"}],"changes":["value"]},
+    {"commit":"96feb8a914773f1df717106528c31e1ac3d1392d","flag":"layout.css.has-selector.enabled","source":"static-prefs","action":"changed","before":[{"value":"@IS_NIGHTLY_BUILD@","type":"RelaxedAtomicBool","mirror":"always"}],"after":[{"value":"false","type":"RelaxedAtomicBool","mirror":"always"}],"changes":["value"]},
+    {"commit":"f114d5e9b59f9fff50deffc8e92ebaa90fac0d4b","flag":"layout.css.has-selector.enabled","source":"static-prefs","action":"changed","before":[{"value":"false","type":"RelaxedAtomicBool","mirror":"always"}],"after":[{"value":"@IS_NIGHTLY_BUILD@","type":"RelaxedAtomicBool","mirror":"always"}],"changes":["value"]},
+    {"commit":"0ca548d0b5d0e5b8bb2c63381708503666afa559","flag":"dom.webgpu.enable","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"0ca548d0b5d0e5b8bb2c63381708503666afa559","flag":"dom.webgpu.enabled","source":"static-prefs","action":"added","after":[{"value":"false","type":"RelaxedAtomicBool","mirror":"always"}]},
+    {"commit":"0555e2de9f0237504189ed9771ead230c469256c","flag":"devtools.theme","source":"firefox-js","action":"moved","from":"devtools-js","before":[{"value":"\"auto\"","type":"string","kind":"pref"}],"after":[{"value":"\"auto\"","type":"string","kind":"pref"}],"changes":[]},
+    {"commit":"0555e2de9f0237504189ed9771ead230c469256c","flag":"devtools.toolbox.footer.height","source":"all-js","action":"moved","from":"devtools-js","before":[{"value":"250","type":"int","kind":"pref"}],"after":[{"value":"300","type":"int","kind":"pref"}],"changes":["value"]},
+    {"commit":"9ec4acd98beed9122b4aa34db8d5e0a1c87cfbae","flag":"browser.shell.checkDefaultBrowser","source":"firefox-js","action":"changed","before":[{"value":"true","type":"bool","kind":"pref"}],"after":[{"value":"true","type":"bool","kind":"pref","sticky":true}],"changes":["attrs"]},
+    {"commit":"b2a3983db92741d25655d6e1fb627483985da473","flag":"app.update.auto","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"lockPref","locked":true}]},
+    {"commit":"b2a3983db92741d25655d6e1fb627483985da473","flag":"network.http.max-persistent-connections-per-server","source":"all-js","action":"changed","before":[{"value":"6","type":"int","kind":"pref"}],"after":[{"value":"8","type":"int","kind":"pref"}],"changes":["value"]}
+  ]
+}

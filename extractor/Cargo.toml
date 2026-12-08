@@ -1,0 +1,29 @@
+[package]
+name = "browser-flags"
+version = "0.1.0"
+edition = "2024"
+description = "Extracts the history of browser preferences from the Firefox git repository"
+publish = false
+
+[lib]
+name = "browser_flags"
+path = "src/lib.rs"
+
+[[bin]]
+name = "browser-flags"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1.0.105"
+chrono = "0.4.45"
+clap = { version = "4.6.10", features = ["derive"] }
+jsonschema = { version = "0.65.0", default-features = false }
+lru = "0.19.2"
+rayon = "1.12.0"
+regex = "1.13.2"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.157"
+
+[dev-dependencies]
+pretty_assertions = "1.4.1"
+tempfile = "3.27.0"
