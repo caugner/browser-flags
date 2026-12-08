@@ -389,27 +389,35 @@ fn run_update(opts: &UpdateOptions, parse_fn: ParseFn) -> Result<UpdateSummary> 
     } else {
         store::read_meta(data, &spec.id)?
     };
+    // `None` when already up to date: no commits to extract, but the files derived from the
+    // head revision are still rebuilt, so extractor changes reach them without a new commit.
     let range = match &state {
+        Some(meta) if meta.last_commit == head => None,
         Some(meta) => {
-            if meta.last_commit == head {
-                eprintln!("up to date at {head}");
-                return Ok(UpdateSummary::default());
-            }
             let last = &meta.last_commit;
             if !git.commit_exists(last) || !git.is_ancestor(last, &head)? {
                 return Err(UpdateError::StateCommitMissing(last.clone()).into());
             }
-            format!("{last}..{head}")
+            Some(format!("{last}..{head}"))
         }
-        None => head.clone(),
+        None => Some(head.clone()),
     };
 
-    let commits = git.rev_list(&range, &spec.all_paths())?;
-    eprintln!(
-        "[{:>7.1}s] {} commits in {range}",
-        start.elapsed().as_secs_f64(),
-        commits.len()
-    );
+    let commits = match &range {
+        Some(range) => {
+            let commits = git.rev_list(range, &spec.all_paths())?;
+            eprintln!(
+                "[{:>7.1}s] {} commits in {range}",
+                start.elapsed().as_secs_f64(),
+                commits.len()
+            );
+            commits
+        }
+        None => {
+            eprintln!("up to date at {head}, rebuilding derived files");
+            Vec::new()
+        }
+    };
     let results = extract(&git, &spec, &commits, parse_fn, true, start)?;
 
     let mut weeks: BTreeMap<String, (Vec<CommitRecord>, Vec<Event>)> = BTreeMap::new();

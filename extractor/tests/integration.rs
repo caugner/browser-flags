@@ -447,6 +447,22 @@ fn incremental_equals_full_and_second_run_is_a_no_op() {
 }
 
 #[test]
+fn up_to_date_run_rebuilds_derived_files() {
+    let tmp = tempfile::tempdir().unwrap();
+    let h = build_repo(&tmp.path().join("repo"));
+    let data = tmp.path().join("data");
+    update(&h.repo.dir, &data, "main", true);
+    let good = snapshot(&data);
+
+    // As if written by an older extractor that lacked a field.
+    let flags = data.join("firefox/flags.json");
+    fs::write(&flags, "{}\n").unwrap();
+    let summary = update(&h.repo.dir, &data, "main", false);
+    assert_eq!(summary, pipeline::UpdateSummary::default());
+    assert_eq!(snapshot(&data), good);
+}
+
+#[test]
 fn full_deletes_stale_shards() {
     let tmp = tempfile::tempdir().unwrap();
     let h = build_repo(&tmp.path().join("repo"));
