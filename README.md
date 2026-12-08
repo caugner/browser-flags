@@ -1,0 +1,49 @@
+# browser-flags
+
+A history of browser preferences (flags). The extractor walks the Firefox git history, parses the pref files of every commit, and records when each flag was added, removed, changed or moved. A static dashboard presents the changes by week, a searchable flag list, and the timeline of a single flag.
+
+## Layout
+
+```
+extractor/            Rust crate `browser-flags` (CLI + library)
+schema/               JSON Schemas (2020-12), the contract between extractor and dashboard
+fixtures/data/        hand-written mini dataset used by tests and the dashboard build
+data/                 checkout of the `data` branch (generated dataset, not tracked on `main`)
+dashboard/            Vite + Lit + TypeScript site
+```
+
+The generated dataset lives on the orphan `data` branch, whose root holds one directory per browser. Check it out next to the code with `git worktree add data data`.
+
+Data format: `data/<browser>/{meta,sources,flags}.json` and weekly event shards in `data/<browser>/events/<isoYear>/<isoYear>-W<ww>.json`. See `schema/` for the exact shape.
+
+## Extractor
+
+Requires a local Firefox checkout (a blobless clone is enough for incremental runs).
+
+```sh
+cargo run --release -- update --browser firefox --repo ~/path/to/firefox --ref origin/main --data data
+cargo run --release -- validate --data data
+cargo run --release -- stats --data data
+```
+
+Add `--full` to rebuild from the start of history. Exit codes: 0 ok, 2 usage, 3 state commit missing or not an ancestor, 4 shallow boundary hit.
+
+Checks: `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, `cargo test`.
+
+## Dashboard
+
+```sh
+cd dashboard
+npm ci
+npm run dev                          # uses ../data
+DATA_DIR=../fixtures/data npm run dev  # uses the fixtures
+npm run build
+```
+
+## Scheduled updates
+
+A daily workflow (`update-data.yml`) extracts new commits, pushes the result to the `data` branch, and redeploys the dashboard to GitHub Pages (Pages source must be set to "GitHub Actions"). GitHub disables scheduled workflows after 60 days without repository activity; re-enable the workflow manually if that happens.
+
+## License
+
+[MPL-2.0](LICENSE), for code and data. The data is derived from the Firefox source code.
