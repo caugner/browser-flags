@@ -76,15 +76,19 @@ export function groupByFlag(commits: readonly CommitGroup[]): FlagGroup[] {
 export const MIN_PREFIX_GROUP = 3;
 
 /**
- * Groups flags sharing their first two name segments, then the remaining ones sharing
- * their first segment, whenever at least `MIN_PREFIX_GROUP` flags share them. Groups are
- * labelled with the members' longest common dotted prefix; the rest go last as Other.
+ * Groups flags sharing their first two name segments when at least `MIN_PREFIX_GROUP` do,
+ * then the remaining ones by their first segment, however few. Groups are labelled with the
+ * members' longest common dotted prefix, so a lone flag shows its full parent path. Names
+ * without a dot go last as Other.
  */
 export function groupByPrefix(flags: readonly FlagGroup[], sort: ChangeSort): PrefixGroup[] {
   const order = new Map(flags.map((f, i) => [f, i]));
   const groups: PrefixGroup[] = [];
   let rest: FlagGroup[] = [...flags];
-  for (const depth of [2, 1]) {
+  for (const [depth, min] of [
+    [2, MIN_PREFIX_GROUP],
+    [1, 1],
+  ]) {
     const byKey = new Map<string, FlagGroup[]>();
     for (const f of rest) {
       const parts = f.flag.split(".");
@@ -96,7 +100,7 @@ export function groupByPrefix(flags: readonly FlagGroup[], sort: ChangeSort): Pr
     }
     rest = [];
     for (const [key, members] of byKey) {
-      if (key && members.length >= MIN_PREFIX_GROUP) {
+      if (key && members.length >= min!) {
         groups.push({ prefix: commonPrefix(members.map((m) => m.flag)), flags: members });
       } else rest.push(...members);
     }

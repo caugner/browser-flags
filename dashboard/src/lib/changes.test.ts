@@ -172,8 +172,8 @@ describe("groupByPrefix", () => {
       name: "groups three flags sharing two segments, newest group first",
       flags: ["c.d.e", "a.b.x", "a.b.y", "a.b.z"],
       want: [
+        ["c.d", ["c.d.e"]],
         ["a.b", ["a.b.x", "a.b.y", "a.b.z"]],
-        ["Other", ["c.d.e"]],
       ],
     },
     {
@@ -182,9 +182,13 @@ describe("groupByPrefix", () => {
       want: [["a.b.c", ["a.b.c.x", "a.b.c.y", "a.b.c.z"]]],
     },
     {
-      name: "puts smaller sets into Other, in original order",
+      name: "groups smaller sets by first segment, a lone flag under its parent path",
       flags: ["a.b.x", "c", "c.d.x", "a.b.y"],
-      want: [["Other", ["a.b.x", "c", "c.d.x", "a.b.y"]]],
+      want: [
+        ["a.b", ["a.b.x", "a.b.y"]],
+        ["c.d", ["c.d.x"]],
+        ["Other", ["c"]],
+      ],
     },
     {
       name: "lets a parent group take the flags its subgroups left over",
@@ -192,7 +196,7 @@ describe("groupByPrefix", () => {
       want: [
         ["m.x", ["m.x.a", "m.x.b", "m.x.c"]],
         ["m", ["m.y", "m.w.b", "m.z.c"]],
-        ["Other", ["n.p"]],
+        ["n", ["n.p"]],
       ],
     },
     {
