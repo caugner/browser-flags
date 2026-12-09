@@ -227,7 +227,15 @@ export class BfFlagView extends LitElement {
             ${spec?.label ?? id}
             ${
               sha && path
-                ? html`<a class="muted" href=${fileUrl(b.meta.urls, sha, path)}>(view file)</a>`
+                ? html`<a
+                    class="muted"
+                    href=${
+                      lines?.length
+                        ? lineUrl(b.meta.urls, sha, path, Math.min(...lines))
+                        : fileUrl(b.meta.urls, sha, path)
+                    }
+                    >(view file)</a
+                  >`
                 : nothing
             }
             ${
