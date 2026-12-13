@@ -76,7 +76,8 @@
     {"sha":"741d023dc24e90275d8acd134a327efa9e8a3477","date":"2026-12-11T20:39:02Z","subject":"Revert \"Bug 1094305 - Support edgeMode for feGaussianBlur r=emilio,webidl,smaug\" for causing reftest failures @feGaussianBlur-1.svg.","bugs":[1094305],"version":"164.0a1","backout":true,"reverts":["d3e77df16ab807678951f8851db7697f3b050b04"],"events":1},
     {"sha":"53eafc08a895a0b1de5e7b0c63f9fd05b2e3b072","date":"2026-12-11T21:00:44Z","subject":"Bug 2046842 - [Research Agent][Models] Phase 2 research loop runtime and FE contract. r=tetchart,ngrato","bugs":[2046842],"revision":"D347536","version":"164.0a1","events":1},
     {"sha":"ee5375a69378666bd8d55c11b6965de4e1c59f04","date":"2026-12-11T21:06:06Z","subject":"Bug 2102321 - Add browser rules section to Manage VPN rules subpane - r=ip-protection-reviewers,settings-reviewers,hjones,mcleinman","bugs":[2102321],"revision":"D350874","version":"164.0a1","events":1},
-    {"sha":"4a104a0caa2ffa3873f09604638d06ee81456744","date":"2026-12-11T23:07:28Z","subject":"Bug 2103464 - Remove the Nightly restriction on generated widgets. r=nina-py,settings-reviewers,mkennedy","bugs":[2103464],"revision":"D351457","version":"164.0a1","events":1}
+    {"sha":"4a104a0caa2ffa3873f09604638d06ee81456744","date":"2026-12-11T23:07:28Z","subject":"Bug 2103464 - Remove the Nightly restriction on generated widgets. r=nina-py,settings-reviewers,mkennedy","bugs":[2103464],"revision":"D351457","version":"164.0a1","events":1},
+    {"sha":"67eb1d0756175d1280e080ed25780ce39670df93","date":"2026-12-12T11:28:10Z","subject":"Bug 1094305 - Support edgeMode for feGaussianBlur r=emilio,webidl,smaug","bugs":[1094305],"revision":"D351109","version":"164.0a1","events":1}
   ],
   "events": [
     {"commit":"7afd324807d43526a8554cfea0643e9e77052814","flag":"widget.macos.single-menubar","source":"static-prefs","action":"added","after":[{"when":"defined(XP_MACOSX)","value":"false","type":"bool","mirror":"always"}]},
@@ -168,6 +169,7 @@
     {"commit":"741d023dc24e90275d8acd134a327efa9e8a3477","flag":"gfx.webrender.svg-filter-effects.fegaussianblur-edgemode","source":"static-prefs","action":"removed","before":[{"value":"false","type":"RelaxedAtomicBool","mirror":"always"}]},
     {"commit":"53eafc08a895a0b1de5e7b0c63f9fd05b2e3b072","flag":"browser.smartwindow.research.logLevel","source":"firefox-js","action":"added","after":[{"value":"\"Error\"","type":"string","kind":"pref"}]},
     {"commit":"ee5375a69378666bd8d55c11b6965de4e1c59f04","flag":"browser.ipProtection.autoStartPrivateEnabled","source":"firefox-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
-    {"commit":"4a104a0caa2ffa3873f09604638d06ee81456744","flag":"extensions.widgets.generated.enabled","source":"all-js","action":"changed","before":[{"when":"!defined(NIGHTLY_BUILD)","value":"false","type":"bool","kind":"pref","locked":true},{"when":"defined(NIGHTLY_BUILD)","value":"false","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["condition","attrs"]}
+    {"commit":"4a104a0caa2ffa3873f09604638d06ee81456744","flag":"extensions.widgets.generated.enabled","source":"all-js","action":"changed","before":[{"when":"!defined(NIGHTLY_BUILD)","value":"false","type":"bool","kind":"pref","locked":true},{"when":"defined(NIGHTLY_BUILD)","value":"false","type":"bool","kind":"pref"}],"after":[{"value":"false","type":"bool","kind":"pref"}],"changes":["condition","attrs"]},
+    {"commit":"67eb1d0756175d1280e080ed25780ce39670df93","flag":"gfx.webrender.svg-filter-effects.fegaussianblur-edgemode","source":"static-prefs","action":"added","after":[{"value":"false","type":"RelaxedAtomicBool","mirror":"always"}]}
   ]
 }
