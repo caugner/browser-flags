@@ -111,6 +111,9 @@ struct Effective {
     path: String,
 }
 
+/// One source diff to compute: (commit index, before, after).
+type DiffJob<'a> = (usize, &'a Option<Effective>, &'a Option<Effective>);
+
 struct Prepared {
     info: CommitInfo,
     version: Option<String>,
@@ -256,22 +259,29 @@ pub fn extract(
     let prepared: Vec<Prepared> = chunks.into_iter().flatten().collect();
 
     let warnings = AtomicUsize::new(0);
-    let work: usize = prepared.iter().map(|p| p.touched.len()).sum();
-    let progress = Progress::new(start, "source diffs", work);
-    let per_source: Vec<Vec<(usize, SourceDiff)>> = spec
-        .sources
-        .par_iter()
+    // Per source, the (commit index, before, after) whose blobs differ, in commit order.
+    let mut per_source_jobs: Vec<Vec<DiffJob>> = vec![Vec::new(); spec.sources.len()];
+    for (ci, p) in prepared.iter().enumerate() {
+        for (si, b, a) in &p.touched {
+            if b.as_ref().map(|e| &e.oid) != a.as_ref().map(|e| &e.oid) {
+                per_source_jobs[*si].push((ci, b, a));
+            }
+        }
+    }
+    let work: usize = per_source_jobs.iter().map(Vec::len).sum();
+    // Contiguous chunks keep consecutive revisions (and their cached parses) together; each
+    // chunk boundary costs at most one extra parse.
+    let chunk = (work / (threads * 4)).max(128);
+    let units: Vec<(usize, &[DiffJob])> = per_source_jobs
+        .iter()
         .enumerate()
-        .map(|(si, source)| -> Result<Vec<(usize, SourceDiff)>> {
-            let mut jobs = prepared.iter().enumerate().filter_map(|(ci, p)| {
-                p.touched
-                    .iter()
-                    .find(|(i, _, _)| *i == si)
-                    .map(|(_, b, a)| (ci, b, a))
-            });
-            let Some(first) = jobs.next() else {
-                return Ok(vec![]);
-            };
+        .flat_map(|(si, jobs)| jobs.chunks(chunk).map(move |c| (si, c)))
+        .collect();
+    let progress = Progress::new(start, "source diffs", work);
+    let per_unit: Vec<Vec<(usize, SourceDiff)>> = units
+        .par_iter()
+        .map(|&(si, jobs)| -> Result<Vec<(usize, SourceDiff)>> {
+            let source = &spec.sources[si];
             let mut reader = git.blob_reader()?;
             let mut cache: LruCache<(String, Format), Arc<ParsedFile>> =
                 LruCache::new(NonZeroUsize::new(16).unwrap());
@@ -292,11 +302,8 @@ pub fn extract(
                 Ok(parsed)
             };
             let mut diffs = Vec::new();
-            for (ci, before, after) in std::iter::once(first).chain(jobs) {
+            for &(ci, before, after) in jobs {
                 progress.tick();
-                if before.as_ref().map(|e| &e.oid) == after.as_ref().map(|e| &e.oid) {
-                    continue;
-                }
                 let b = load(before)?;
                 let a = load(after)?;
                 let d = diff::diff_source(&source.id, source.format.meta_rule(), &b, &a);
@@ -314,7 +321,7 @@ pub fn extract(
     }
 
     let mut by_commit: Vec<Vec<SourceDiff>> = vec![Vec::new(); prepared.len()];
-    for (ci, d) in per_source.into_iter().flatten() {
+    for (ci, d) in per_unit.into_iter().flatten() {
         by_commit[ci].push(d);
     }
     let rules = spec.source_rules();
