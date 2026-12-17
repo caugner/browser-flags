@@ -117,7 +117,14 @@
     {"sha":"00ab3f6a8b8ea33c13fde8bb769075902153dba1","date":"2026-12-16T23:57:40Z","subject":"Make current filter animations imply will-change containing block","bugs":[41412936],"revision":"8030901","position":1775447,"events":1},
     {"sha":"693c4e6456d9e8a5bccad8f272113e5cb26a1bf8","date":"2026-12-17T00:15:27Z","subject":"Reland \"[ChromeCodeHealth] Remove `AndroidDownloadableFontsMatching` feature\"","bugs":[356623894],"revision":"8995537","position":1775475,"events":1},
     {"sha":"dd06f8b3e9b10232c062d3d3108e1df0cf0ae327","date":"2026-12-17T01:39:07Z","subject":"[AF] Clean up AutofillUpstreamEnforceStrikeDelay (NOT launched)","bugs":[40912817],"revision":"8866284","position":1775579,"events":2},
-    {"sha":"fd8e72e891ca0dc1e631a88a48d1e5a2c9fa6dea","date":"2026-12-17T02:25:59Z","subject":"[Blink] Skip inert kDataState markup in HTMLPreloadScanner","bugs":[],"revision":"8963058","position":1775614,"events":1}
+    {"sha":"fd8e72e891ca0dc1e631a88a48d1e5a2c9fa6dea","date":"2026-12-17T02:25:59Z","subject":"[Blink] Skip inert kDataState markup in HTMLPreloadScanner","bugs":[],"revision":"8963058","position":1775614,"events":1},
+    {"sha":"8923a3a097a7293ecd6dfdc78fa364cddbe0209c","date":"2026-12-17T03:29:36Z","subject":"[iOS][actor] Remove kGeminiActorFRE and add kForceGeminiActorFRE","bugs":[565826307],"revision":"8991434","position":1775654,"events":2},
+    {"sha":"d8eb76b3ecbc52af44325da787c5b2ee61fdccf3","date":"2026-12-17T03:41:03Z","subject":"tab strip: Add TabStripSwitchTabOnMouseDown feature flag","bugs":[366378586],"revision":"8989775","position":1775659,"events":2},
+    {"sha":"21718b10dedfa3fb82d34f3ab1a5a774d720ce6f","date":"2026-12-17T04:03:55Z","subject":"Remove HTMLParserIgnoreHeadInNoscript feature flag, which shipped in M157.","bugs":[40775952],"revision":"8976605","position":1775675,"events":1},
+    {"sha":"83a2ad2bfbb84da5567fc2fbbfa88bf45bf57188","date":"2026-12-17T07:19:40Z","subject":"[iOS] Extend feed-background-refresh-ios expiry to M170","bugs":[427495368],"revision":"9004158","position":1775771,"events":1},
+    {"sha":"b01a54e297170ba479f38e473edb223dc396b449","date":"2026-12-17T07:25:50Z","subject":"[Glic] Add 3-arm horizontal tab toolbar whitespace experiment","bugs":[],"revision":"8985577","position":1775774,"events":2},
+    {"sha":"50f2ba9625d4be6c9a23be5a7f478ffff89702a2","date":"2026-12-17T09:44:07Z","subject":"[History] Add kBrowsingHistoryFilterSelectChip feature flag","bugs":[],"revision":"9003694","position":1775844,"events":2},
+    {"sha":"525fadede53d0afa482df2d81b3cc4b9fbcce268","date":"2026-12-17T11:27:26Z","subject":"Fix object-fit:scale-down to use density-corrected intrinsic size","bugs":[40648128],"revision":"8910922","position":1775918,"events":1}
   ],
   "events": [
     {"commit":"cacfb7f1360ba211c7f5cb22501714f677aab214","flag":"InlineContainingBlockSkipOpaque","source":"blink-runtime","action":"changed","before":[{"value":"stable","type":"status"}],"after":[{"value":"test","type":"status"}],"changes":["value"]},
@@ -295,6 +302,17 @@
     {"commit":"693c4e6456d9e8a5bccad8f272113e5cb26a1bf8","flag":"AndroidDownloadableFontsMatching","source":"blink-runtime","action":"removed","before":[{"value":"","type":"status","meta":{"base_feature":"none","public":"true"}}]},
     {"commit":"dd06f8b3e9b10232c062d3d3108e1df0cf0ae327","flag":"autofill-upstream-enforce-strike-delay","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"FEATURE_WITH_PARAMS_VALUE_TYPE","meta":{"feature":"autofill::features::kAutofillUpstreamEnforceStrikeDelay","trial":"AutofillUpstreamEnforceStrikeDelay","variations":"kAutofillUpstreamEnforceStrikeDelayVariations"}}]},
     {"commit":"dd06f8b3e9b10232c062d3d3108e1df0cf0ae327","flag":"autofill-upstream-enforce-strike-delay","source":"flag-metadata","action":"removed","before":[{"value":"170","type":"milestone"}]},
-    {"commit":"fd8e72e891ca0dc1e631a88a48d1e5a2c9fa6dea","flag":"HTMLPreloadScannerSkipInertMarkup","source":"blink-runtime","action":"added","after":[{"value":"test","type":"status"}]}
+    {"commit":"fd8e72e891ca0dc1e631a88a48d1e5a2c9fa6dea","flag":"HTMLPreloadScannerSkipInertMarkup","source":"blink-runtime","action":"added","after":[{"value":"test","type":"status"}]},
+    {"commit":"8923a3a097a7293ecd6dfdc78fa364cddbe0209c","flag":"force-gemini-actor-fre","source":"flag-metadata","action":"added","after":[{"value":"170","type":"milestone"}]},
+    {"commit":"8923a3a097a7293ecd6dfdc78fa364cddbe0209c","flag":"gemini-actor-fre","source":"flag-metadata","action":"removed","before":[{"value":"170","type":"milestone"}]},
+    {"commit":"d8eb76b3ecbc52af44325da787c5b2ee61fdccf3","flag":"tab-strip-switch-tab-on-mouse-down","source":"about-flags","action":"added","after":[{"when":"BUILDFLAG(IS_ANDROID)","value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"chrome::android::kTabStripSwitchTabOnMouseDown"}}]},
+    {"commit":"d8eb76b3ecbc52af44325da787c5b2ee61fdccf3","flag":"tab-strip-switch-tab-on-mouse-down","source":"flag-metadata","action":"added","after":[{"value":"165","type":"milestone"}]},
+    {"commit":"21718b10dedfa3fb82d34f3ab1a5a774d720ce6f","flag":"HTMLParserIgnoreHeadInNoscript","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status"}]},
+    {"commit":"83a2ad2bfbb84da5567fc2fbbfa88bf45bf57188","flag":"feed-background-refresh-ios","source":"flag-metadata","action":"changed","before":[{"value":"140","type":"milestone"}],"after":[{"value":"170","type":"milestone"}],"changes":["value"]},
+    {"commit":"b01a54e297170ba479f38e473edb223dc396b449","flag":"glic-horizontal-tab-toolbar-button-whitespace","source":"about-flags","action":"added","after":[{"value":"kOsDesktop","type":"FEATURE_WITH_PARAMS_VALUE_TYPE","meta":{"feature":"features::kGlicHorizontalTabToolbarButtonWhitespace","trial":"GlicHorizontalTabToolbarButtonWhitespace","variations":"kGlicHorizontalTabToolbarButtonWhitespaceVariations"}}]},
+    {"commit":"b01a54e297170ba479f38e473edb223dc396b449","flag":"glic-horizontal-tab-toolbar-button-whitespace","source":"flag-metadata","action":"added","after":[{"value":"170","type":"milestone"}]},
+    {"commit":"50f2ba9625d4be6c9a23be5a7f478ffff89702a2","flag":"browsing-history-filter-select-chip","source":"about-flags","action":"added","after":[{"value":"kOsDesktop","type":"FEATURE_VALUE_TYPE","meta":{"feature":"history::kBrowsingHistoryFilterSelectChip"}}]},
+    {"commit":"50f2ba9625d4be6c9a23be5a7f478ffff89702a2","flag":"browsing-history-filter-select-chip","source":"flag-metadata","action":"added","after":[{"value":"166","type":"milestone"}]},
+    {"commit":"525fadede53d0afa482df2d81b3cc4b9fbcce268","flag":"ObjectFitScaleDownUsesDensityCorrectedSize","source":"blink-runtime","action":"added","after":[{"value":"stable","type":"status"}]}
   ]
 }
