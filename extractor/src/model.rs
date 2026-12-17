@@ -47,6 +47,9 @@ pub struct ParseOutput {
     /// 1-based definition line of each variant (flag -> lines, index for index with `prefs`).
     /// Kept apart from `prefs` so that moving a pref never produces events.
     pub lines: BTreeMap<String, Vec<u32>>,
+    /// Flag -> (name symbol, description symbol), resolved at the ref through the browser's
+    /// `DocSpec`, as chrome://flags texts live in `flag_descriptions.{h,cc}`.
+    pub doc_refs: BTreeMap<String, (String, String)>,
     pub warnings: Vec<String>,
 }
 
@@ -64,16 +67,25 @@ pub enum Format {
     BlinkJson5,
     #[serde(rename = "blink-in")]
     BlinkIn,
+    #[serde(rename = "about-flags-cc")]
+    AboutFlagsCc,
+    #[serde(rename = "flag-metadata-json")]
+    FlagMetadataJson,
+    #[serde(rename = "flag-list-json")]
+    FlagListJson,
 }
 
 /// Every format, in declaration order.
-pub const FORMATS: [Format; 6] = [
+pub const FORMATS: [Format; 9] = [
     Format::PrefsJs,
     Format::StaticYaml,
     Format::StaticH,
     Format::LookAndFeelCpp,
     Format::BlinkJson5,
     Format::BlinkIn,
+    Format::AboutFlagsCc,
+    Format::FlagMetadataJson,
+    Format::FlagListJson,
 ];
 
 /// When a difference in `mirror` or `meta` counts as a `meta` change.
@@ -94,6 +106,8 @@ impl Format {
             Format::PrefsJs | Format::StaticYaml | Format::StaticH => Some("prefs"),
             Format::LookAndFeelCpp => None,
             Format::BlinkJson5 | Format::BlinkIn => Some("blink"),
+            Format::AboutFlagsCc => Some("chrome-flags"),
+            Format::FlagMetadataJson | Format::FlagListJson => None,
         }
     }
 
@@ -102,7 +116,11 @@ impl Format {
             Format::PrefsJs | Format::StaticYaml | Format::StaticH | Format::LookAndFeelCpp => {
                 MetaRule::MirrorGated
             }
-            Format::BlinkJson5 | Format::BlinkIn => MetaRule::Always,
+            Format::BlinkJson5
+            | Format::BlinkIn
+            | Format::AboutFlagsCc
+            | Format::FlagMetadataJson
+            | Format::FlagListJson => MetaRule::Always,
         }
     }
 
@@ -114,6 +132,9 @@ impl Format {
             Format::LookAndFeelCpp => "lookandfeel-cpp",
             Format::BlinkJson5 => "blink-json5",
             Format::BlinkIn => "blink-in",
+            Format::AboutFlagsCc => "about-flags-cc",
+            Format::FlagMetadataJson => "flag-metadata-json",
+            Format::FlagListJson => "flag-list-json",
         }
     }
 }
@@ -447,7 +468,7 @@ mod tests {
         }
         let err = "nope".parse::<Format>().unwrap_err();
         assert!(
-            err.ends_with("lookandfeel-cpp, blink-json5, blink-in)"),
+            err.ends_with("blink-in, about-flags-cc, flag-metadata-json, flag-list-json)"),
             "{err}"
         );
     }

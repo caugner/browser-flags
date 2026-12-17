@@ -177,6 +177,7 @@ pub fn parse_json5_with(text: &str, lines: bool) -> ParseOutput {
         prefs,
         docs,
         lines: line_map,
+        doc_refs: BTreeMap::new(),
         warnings,
     }
 }
@@ -266,6 +267,7 @@ pub fn parse_in_with(text: &str, lines: bool) -> ParseOutput {
         prefs,
         docs,
         lines: line_map,
+        doc_refs: BTreeMap::new(),
         warnings,
     }
 }

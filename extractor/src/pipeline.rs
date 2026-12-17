@@ -375,6 +375,19 @@ fn read_heads(git: &Git, spec: &BrowserSpec, rev: &str, parse_fn: ParseFn) -> Re
         })
         .collect::<Result<_>>()?;
     let mut heads = Heads::default();
+    for (source, out) in &parsed {
+        if !out.doc_refs.is_empty()
+            && let Some(doc_spec) = spec.docs.iter().find(|d| &d.source == source)
+        {
+            for (flag, doc) in resolve_docs(git, doc_spec, rev, &out.doc_refs)? {
+                heads
+                    .docs
+                    .entry(flag)
+                    .or_default()
+                    .insert(source.clone(), doc);
+            }
+        }
+    }
     for (source, out) in parsed {
         for (flag, variants) in out.prefs {
             heads
@@ -399,6 +412,48 @@ fn read_heads(git: &Git, spec: &BrowserSpec, rev: &str, parse_fn: ParseFn) -> Re
         }
     }
     Ok(heads)
+}
+
+/// Docs as "Name\n\nDescription" from the symbols in `doc_refs`, looked up in the companion files
+/// at `rev`. A flag whose name symbol does not resolve gets no doc.
+fn resolve_docs(
+    git: &Git,
+    doc_spec: &browsers::DocSpec,
+    rev: &str,
+    doc_refs: &BTreeMap<String, (String, String)>,
+) -> Result<BTreeMap<String, String>> {
+    let mut resolver = git.path_resolver()?;
+    let mut blobs = git.blob_reader()?;
+    let mut texts: HashMap<String, String> = HashMap::new();
+    for path in &doc_spec.paths {
+        if let Some(oid) = resolver.resolve(rev, path)? {
+            for (symbol, text) in parse::flag_descriptions::parse(&blobs.read(&oid)?) {
+                texts.entry(symbol).or_insert(text);
+            }
+        }
+    }
+    let mut docs = BTreeMap::new();
+    let mut unresolved = 0;
+    for (flag, (name, description)) in doc_refs {
+        let Some(name) = texts.get(name) else {
+            unresolved += 1;
+            continue;
+        };
+        let doc = match texts.get(description) {
+            Some(description) if !description.is_empty() => format!("{name}\n\n{description}"),
+            _ => name.clone(),
+        };
+        docs.insert(flag.clone(), doc);
+    }
+    if unresolved > 0 {
+        eprintln!(
+            "warning: {unresolved} of {} {} docs have no text in {}",
+            doc_refs.len(),
+            doc_spec.source,
+            doc_spec.paths.join(", ")
+        );
+    }
+    Ok(docs)
 }
 
 /// Trimmed text of the file at `path` in `rev`, or empty when it does not exist.

@@ -1,6 +1,9 @@
 use std::collections::BTreeMap;
 
+pub mod about_flags;
 pub mod blink;
+pub mod flag_descriptions;
+pub mod flag_metadata;
 pub mod json5;
 pub mod lookandfeel;
 pub mod prefs_js;
@@ -29,6 +32,9 @@ fn parse_impl(format: Format, text: &str, lines: bool) -> ParseOutput {
         Format::LookAndFeelCpp => lookandfeel::parse_with(text, lines),
         Format::BlinkJson5 => blink::parse_json5_with(text, lines),
         Format::BlinkIn => blink::parse_in_with(text, lines),
+        Format::AboutFlagsCc => about_flags::parse_with(text, lines),
+        Format::FlagMetadataJson => flag_metadata::parse_metadata_with(text, lines),
+        Format::FlagListJson => flag_metadata::parse_list_with(text, lines),
     }
 }
 

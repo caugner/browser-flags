@@ -1,4 +1,4 @@
-//! End to end on a synthetic Chromium-like repository with the Blink runtime-feature history.
+//! End to end on synthetic Chromium-like repositories: Blink runtime features and chrome://flags.
 
 use std::collections::BTreeMap;
 use std::fs;
@@ -422,4 +422,212 @@ fn milestones_label_flag_refs() {
     assert_eq!(meta.version, "12");
     let report = validate::validate(&data, Some(&h.repo.dir), parse::parse).unwrap();
     assert_eq!(report.violations, Vec::<String>::new());
+}
+
+const LABS: &str = "chrome/browser/labs.cc";
+const ABOUT_FLAGS: &str = "chrome/browser/about_flags.cc";
+const METADATA: &str = "chrome/browser/flag-metadata.json";
+const NEVER_EXPIRE: &str = "chrome/browser/flag-never-expire-list.json";
+const DESCRIPTIONS: &str = "chrome/browser/flag_descriptions.h";
+
+const LABS_2010: &str = r#"
+const Experiment kExperiments[] = {
+  {
+    "vertical-tabs",
+    IDS_LABS_LEFTTABS_NAME,
+    IDS_LABS_LEFTTABS_DESCRIPTION,
+    kOsWin,
+    switches::kEnableVerticalTabs
+  }
+};
+"#;
+
+const ABOUT_FLAGS_V1: &str = r#"
+const FeatureEntry kFeatureEntries[] = {
+    {"vertical-tabs", flag_descriptions::kVerticalTabsName,
+     flag_descriptions::kVerticalTabsDescription, kOsWin,
+     SINGLE_VALUE_TYPE(switches::kEnableVerticalTabs)},
+};
+"#;
+
+// Reflowed, with a comment and a second flag under `#if`.
+const ABOUT_FLAGS_V2: &str = r#"
+const FeatureEntry kFeatureEntries[] = {
+    // Tabs on the left.
+    {"vertical-tabs",
+     flag_descriptions::kVerticalTabsName,
+     flag_descriptions::kVerticalTabsDescription,
+     kOsWin,
+     SINGLE_VALUE_TYPE(switches::kEnableVerticalTabs)},
+#if BUILDFLAG(IS_ANDROID)
+    {"zero-copy", flag_descriptions::kZeroCopyName,
+     flag_descriptions::kZeroCopyDescription, kOsAndroid,
+     FEATURE_VALUE_TYPE(features::kZeroCopy)},
+#endif
+};
+"#;
+
+fn metadata(expiry: i32) -> String {
+    format!(
+        "// Header.\n[\n  {{\n    \"name\": \"vertical-tabs\",\n    \"owners\": [ \"someone@example.invalid\", \"//chrome/OWNERS\" ],\n    \"expiry_milestone\": {expiry}\n  }},\n]\n"
+    )
+}
+
+const DESCRIPTIONS_H: &str = r#"
+inline constexpr char kVerticalTabsName[] = "Vertical tabs";
+inline constexpr char
+    kVerticalTabsDescription[] = "Shows the tab strip "
+                                 "on the left.";
+"#;
+
+/// (commit key, date, change to the work tree).
+type Step<'a> = (&'a str, &'a str, &'a dyn Fn(&Repo));
+
+fn build_flags_repo(dir: &Path) -> History {
+    fs::create_dir_all(dir).unwrap();
+    let repo = Repo {
+        dir: dir.to_path_buf(),
+    };
+    repo.git(&["init", "-q", "-b", "main"], "2010-08-27T10:00:00Z");
+    let mut c = BTreeMap::new();
+    let pos = |n: u32| {
+        format!(
+            "\n\ngit-svn-id: svn://svn.chromium.org/chrome/trunk/src@{n} 0039d316-1c4b-4281-b951-d872f2087c98"
+        )
+    };
+    let steps: [Step; 7] = [
+        ("labs", "2010-08-27T10:00:00Z", &|r| {
+            r.write(LABS, LABS_2010)
+        }),
+        ("rename", "2010-08-30T10:00:00Z", &|r| {
+            r.remove(LABS);
+            r.write(ABOUT_FLAGS, LABS_2010);
+        }),
+        ("modern", "2017-03-29T10:00:00Z", &|r| {
+            r.write(ABOUT_FLAGS, ABOUT_FLAGS_V1);
+            r.write(DESCRIPTIONS, DESCRIPTIONS_H);
+        }),
+        ("metadata", "2018-11-14T10:00:00Z", &|r| {
+            r.write(METADATA, &metadata(80))
+        }),
+        ("never_expire", "2019-03-11T10:00:00Z", &|r| {
+            r.write(METADATA, &metadata(-1));
+            r.write(
+                NEVER_EXPIRE,
+                "// Never expire.\n[\n  \"vertical-tabs\",\n]\n",
+            );
+        }),
+        ("reflow_add", "2020-01-10T10:00:00Z", &|r| {
+            r.write(ABOUT_FLAGS, ABOUT_FLAGS_V2)
+        }),
+        ("descriptions", "2021-01-10T10:00:00Z", &|r| {
+            r.write(DESCRIPTIONS, &format!("{DESCRIPTIONS_H}// Edited.\n"));
+        }),
+    ];
+    for (i, (key, date, change)) in steps.into_iter().enumerate() {
+        change(&repo);
+        let n = 60000 + i as u32;
+        c.insert(key, repo.commit(&format!("Step {key}{}", pos(n)), date));
+    }
+    History { repo, c }
+}
+
+#[test]
+fn chrome_flags_history_and_docs() {
+    let tmp = tempfile::tempdir().unwrap();
+    let h = build_flags_repo(&tmp.path().join("repo"));
+    let data = tmp.path().join("data");
+    update(&h.repo.dir, &data, "main", true);
+
+    // The rename, the switch to the modern table, the reflow and description edits emit nothing.
+    let got: Vec<_> = all_events(&data)
+        .into_iter()
+        .map(|e| {
+            let key = h.c.iter().find(|(_, sha)| **sha == e.commit).unwrap().0;
+            (*key, e.flag, e.source, e.action, e.changes)
+        })
+        .collect();
+    let s = |x: &str| x.to_string();
+    assert_eq!(
+        got,
+        vec![
+            (
+                "labs",
+                s("vertical-tabs"),
+                s("about-flags"),
+                Action::Added,
+                None
+            ),
+            (
+                "metadata",
+                s("vertical-tabs"),
+                s("flag-metadata"),
+                Action::Added,
+                None
+            ),
+            (
+                "never_expire",
+                s("vertical-tabs"),
+                s("flag-metadata"),
+                Action::Changed,
+                Some(vec![Change::Value])
+            ),
+            (
+                "never_expire",
+                s("vertical-tabs"),
+                s("flag-never-expire"),
+                Action::Added,
+                None
+            ),
+            (
+                "reflow_add",
+                s("zero-copy"),
+                s("about-flags"),
+                Action::Added,
+                None
+            ),
+        ]
+    );
+
+    let flags = store::read_flags(&data, "chromium").unwrap().unwrap();
+    let tabs = flags
+        .flags
+        .iter()
+        .find(|f| f.name == "vertical-tabs")
+        .unwrap();
+    assert_eq!(
+        tabs.sources,
+        vec!["about-flags", "flag-metadata", "flag-never-expire"]
+    );
+    let entry = &tabs.defs["about-flags"][0];
+    assert_eq!(
+        (entry.value.as_str(), entry.ty.as_str()),
+        ("kOsWin", "SINGLE_VALUE_TYPE")
+    );
+    assert_eq!(tabs.defs["flag-metadata"][0].value, "-1");
+    assert_eq!(
+        tabs.doc.get("about-flags").map(String::as_str),
+        Some("Vertical tabs\n\nShows the tab strip on the left.")
+    );
+    let zero = flags.flags.iter().find(|f| f.name == "zero-copy").unwrap();
+    assert_eq!(
+        zero.defs["about-flags"][0].when.as_deref(),
+        Some("BUILDFLAG(IS_ANDROID)")
+    );
+    assert!(
+        !zero.doc.contains_key("about-flags"),
+        "unresolved symbols give no doc"
+    );
+
+    for (path, bytes) in snapshot(&data) {
+        assert!(
+            !String::from_utf8(bytes)
+                .unwrap()
+                .contains("example.invalid"),
+            "{path}"
+        );
+    }
+    let report = validate::validate(&data, Some(&h.repo.dir), parse::parse).unwrap();
+    assert_eq!(report.violations, Vec::<String>::new());
+    assert_eq!(report.replay_mismatches, Some(0));
 }

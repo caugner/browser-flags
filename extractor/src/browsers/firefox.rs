@@ -224,6 +224,7 @@ pub fn spec() -> BrowserSpec {
             file: format!("{REPO}/blob/{{sha}}/{{path}}"),
         },
         sources: sources(),
+        docs: Vec::new(),
     }
 }
 

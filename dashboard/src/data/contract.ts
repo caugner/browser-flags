@@ -1,7 +1,15 @@
 // Mirrors schema/*.schema.json. Keep in sync with schema/ and extractor/src/model.rs.
 
 export type Format =
-  "prefs-js" | "static-yaml" | "static-h" | "lookandfeel-cpp" | "blink-json5" | "blink-in";
+  | "prefs-js"
+  | "static-yaml"
+  | "static-h"
+  | "lookandfeel-cpp"
+  | "blink-json5"
+  | "blink-in"
+  | "about-flags-cc"
+  | "flag-metadata-json"
+  | "flag-list-json";
 export type Tier = "core" | "legacy" | "extra";
 export type Action = "added" | "removed" | "changed" | "moved";
 export type Change = "condition" | "value" | "type" | "attrs" | "meta";

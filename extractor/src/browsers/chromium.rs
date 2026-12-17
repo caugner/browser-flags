@@ -1,4 +1,4 @@
-use super::{BrowserSpec, CommitConventions, VersionRule};
+use super::{BrowserSpec, CommitConventions, DocSpec, VersionRule};
 use crate::model::{Format, SourceSpec, Tier, Urls};
 
 pub const REPO: &str = "https://github.com/chromium/chromium";
@@ -12,20 +12,43 @@ struct Def {
 }
 
 /// Registry order is significant: it is the move-pairing order.
-const REGISTRY: &[Def] = &[Def {
-    id: "blink-runtime",
-    label: "runtime_enabled_features.json5",
-    format: Format::BlinkJson5,
-    tier: Tier::Core,
-    // Newest first; `.in` paths are parsed as `blink-in`.
-    paths: &[
-        "third_party/blink/renderer/platform/runtime_enabled_features.json5",
-        "third_party/WebKit/Source/platform/runtime_enabled_features.json5",
-        "third_party/WebKit/Source/platform/RuntimeEnabledFeatures.json5",
-        "third_party/WebKit/Source/platform/RuntimeEnabledFeatures.in",
-        "third_party/WebKit/Source/core/page/RuntimeEnabledFeatures.in",
-    ],
-}];
+const REGISTRY: &[Def] = &[
+    Def {
+        id: "blink-runtime",
+        label: "runtime_enabled_features.json5",
+        format: Format::BlinkJson5,
+        tier: Tier::Core,
+        // Newest first; `.in` paths are parsed as `blink-in`.
+        paths: &[
+            "third_party/blink/renderer/platform/runtime_enabled_features.json5",
+            "third_party/WebKit/Source/platform/runtime_enabled_features.json5",
+            "third_party/WebKit/Source/platform/RuntimeEnabledFeatures.json5",
+            "third_party/WebKit/Source/platform/RuntimeEnabledFeatures.in",
+            "third_party/WebKit/Source/core/page/RuntimeEnabledFeatures.in",
+        ],
+    },
+    Def {
+        id: "about-flags",
+        label: "about_flags.cc",
+        format: Format::AboutFlagsCc,
+        tier: Tier::Core,
+        paths: &["chrome/browser/about_flags.cc", "chrome/browser/labs.cc"],
+    },
+    Def {
+        id: "flag-metadata",
+        label: "flag-metadata.json",
+        format: Format::FlagMetadataJson,
+        tier: Tier::Extra,
+        paths: &["chrome/browser/flag-metadata.json"],
+    },
+    Def {
+        id: "flag-never-expire",
+        label: "flag-never-expire-list.json",
+        format: Format::FlagListJson,
+        tier: Tier::Extra,
+        paths: &["chrome/browser/flag-never-expire-list.json"],
+    },
+];
 
 pub fn sources() -> Vec<SourceSpec> {
     REGISTRY
@@ -55,6 +78,13 @@ pub fn spec() -> BrowserSpec {
             file: format!("{REPO}/blob/{{sha}}/{{path}}"),
         },
         sources: sources(),
+        docs: vec![DocSpec {
+            source: "about-flags".into(),
+            paths: vec![
+                "chrome/browser/flag_descriptions.h".into(),
+                "chrome/browser/flag_descriptions.cc".into(),
+            ],
+        }],
     }
 }
 

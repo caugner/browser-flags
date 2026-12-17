@@ -467,6 +467,7 @@ pub fn parse_with(text: &str, want_lines: bool) -> ParseOutput {
         docs,
         lines,
         warnings,
+        ..Default::default()
     }
 }
 

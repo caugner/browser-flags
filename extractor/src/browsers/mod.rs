@@ -36,6 +36,16 @@ pub struct BrowserSpec {
     pub urls: Urls,
     /// In registry order, which is also the move-pairing order.
     pub sources: Vec<SourceSpec>,
+    pub docs: Vec<DocSpec>,
+}
+
+/// Companion files that hold the texts behind a source's `doc_refs`. Read only at the ref, so
+/// they never produce events.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct DocSpec {
+    pub source: String,
+    /// Every existing path is read; a symbol defined in several keeps the first.
+    pub paths: Vec<String>,
 }
 
 impl BrowserSpec {
