@@ -86,6 +86,94 @@ pub fn clean_subject(subject: &str) -> String {
         .to_string()
 }
 
+/// Chromium (Gerrit) commit message trailers.
+///
+/// Only numbers are captured from anchored trailer lines, so reviewer emails never reach the output.
+pub mod chromium {
+    use std::sync::LazyLock;
+
+    use regex::Regex;
+
+    static BUG_LINE: LazyLock<Regex> = LazyLock::new(|| {
+        Regex::new(r"(?m)^(?:Bug|BUG|Fixed|FIXED)[ \t]*[:=][ \t]*([^\r\n]*)$").unwrap()
+    });
+    static BUG_PUBLIC: LazyLock<Regex> = LazyLock::new(|| {
+        Regex::new(
+            r"^(?:(\d{1,10})|chromium:(\d{1,10})|(?:https?://)?crbug(?:\.com)?/(?:chromium/)?(\d{1,10})/?|https?://(?:code\.google\.com/p|bugs\.chromium\.org/p)/chromium/issues/detail\?id=(\d{1,10}))$",
+        )
+        .unwrap()
+    });
+    // Tokens that are valid in a bug list but not public Chromium bugs (`b:N`, `v8:N`, `none`, URLs).
+    static BUG_OTHER: LazyLock<Regex> = LazyLock::new(|| {
+        Regex::new(r"(?i)^(?:[a-z][\w-]*:\S+|b/\d+|none|n/a|https?://\S+)$").unwrap()
+    });
+    static REVIEWED_ON: LazyLock<Regex> = LazyLock::new(|| {
+        Regex::new(
+            r"(?m)^Reviewed-on:[ \t]*https://chromium-review\.googlesource\.com/(?:c/\S+/\+/)?(\d+)[ \t\r]*$",
+        )
+        .unwrap()
+    });
+    static COMMIT_POSITION: LazyLock<Regex> = LazyLock::new(|| {
+        Regex::new(r"(?m)^Cr-Commit-Position:[ \t]*refs/heads/(?:main|master)@\{#(\d+)\}[ \t\r]*$")
+            .unwrap()
+    });
+    static SVN_ID: LazyLock<Regex> = LazyLock::new(|| {
+        Regex::new(
+            r"(?m)^git-svn-id:[ \t]*(?:svn://svn\.chromium\.org/chrome|http://src\.chromium\.org/svn)/trunk/src@(\d+)[ \t]+\S+[ \t\r]*$",
+        )
+        .unwrap()
+    });
+
+    /// Public bug numbers from `Bug:`, `Fixed:` and `BUG=` trailers, deduplicated, in order of appearance.
+    pub fn parse_bugs(body: &str) -> Vec<u64> {
+        let mut bugs = Vec::new();
+        for line in BUG_LINE.captures_iter(body) {
+            // Stop at the first token of an unknown shape so prose such as "Fixed: crash on exit" yields nothing.
+            for token in line[1].split(|c: char| c == ',' || c.is_whitespace()) {
+                let token = token.trim_end_matches(['.', ';']);
+                if token.is_empty() {
+                    continue;
+                }
+                if let Some(c) = BUG_PUBLIC.captures(token) {
+                    let bug = c
+                        .iter()
+                        .skip(1)
+                        .flatten()
+                        .next()
+                        .and_then(|m| m.as_str().parse::<u64>().ok());
+                    if let Some(bug) = bug
+                        && !bugs.contains(&bug)
+                    {
+                        bugs.push(bug);
+                    }
+                } else if !BUG_OTHER.is_match(token) {
+                    break;
+                }
+            }
+        }
+        bugs
+    }
+
+    /// The last Gerrit change number from `Reviewed-on: https://chromium-review.googlesource.com/c/<project>/+/N`.
+    pub fn parse_revision(body: &str) -> Option<String> {
+        REVIEWED_ON
+            .captures_iter(body)
+            .last()
+            .map(|c| c[1].to_string())
+    }
+
+    /// `Cr-Commit-Position: refs/heads/(main|master)@{#N}`, else the svn revision of `git-svn-id`.
+    ///
+    /// No commit carries both, so the order only matters for malformed messages.
+    pub fn parse_position(body: &str) -> Option<u64> {
+        [&*COMMIT_POSITION, &*SVN_ID].iter().find_map(|re| {
+            re.captures_iter(body)
+                .last()
+                .and_then(|c| c[1].parse().ok())
+        })
+    }
+}
+
 /// Builds the stored record; `date` is the committer time as `YYYY-MM-DDTHH:MM:SSZ`.
 pub fn record(
     conventions: CommitConventions,
@@ -93,11 +181,18 @@ pub fn record(
     version: Option<String>,
     events: u32,
 ) -> CommitRecord {
-    let (bugs, revision, backout) = match conventions {
+    let (bugs, revision, backout, position) = match conventions {
         CommitConventions::Mozilla => (
             parse_bugs(&info.subject),
             parse_revision(&info.body),
             is_backout(&info.subject),
+            None,
+        ),
+        CommitConventions::Chromium => (
+            chromium::parse_bugs(&info.body),
+            chromium::parse_revision(&info.body),
+            is_backout(&info.subject),
+            chromium::parse_position(&info.body),
         ),
     };
     CommitRecord {
@@ -107,6 +202,7 @@ pub fn record(
         bugs,
         revision,
         version,
+        position,
         backout,
         reverts: parse_reverts(&info.body),
         events,
@@ -322,6 +418,202 @@ mod tests {
                 case.name
             );
         }
+    }
+
+    struct ChromiumCase {
+        name: &'static str,
+        body: &'static str,
+        bugs: &'static [u64],
+        revision: Option<&'static str>,
+        position: Option<u64>,
+    }
+
+    #[test]
+    fn chromium_trailers() {
+        let cases = [
+            ChromiumCase {
+                name: "modern gerrit commit",
+                body: "Enable Foo\n\nBody text.\n\nBug: 669058\nChange-Id: I48ef\nReviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/3696276\nCr-Commit-Position: refs/heads/main@{#1015831}\n",
+                bugs: &[669058],
+                revision: Some("3696276"),
+                position: Some(1015831),
+            },
+            ChromiumCase {
+                name: "chromium prefix, comma list without spaces",
+                body: "Bug: chromium:1,chromium:2,chromium:3",
+                bugs: &[1, 2, 3],
+                revision: None,
+                position: None,
+            },
+            ChromiumCase {
+                name: "internal and other trackers skipped",
+                body: "Bug: b:111, 222, v8:333, skia:444, angleproject:5, b/66, webrtc:7, 888",
+                bugs: &[222, 888],
+                revision: None,
+                position: None,
+            },
+            ChromiumCase {
+                name: "space separated and crbug urls",
+                body: "Bug: 1 2 crbug.com/3 https://crbug.com/4 https://crbug.com/chromium/5 https://example.com/6",
+                bugs: &[1, 2, 3, 4, 5],
+                revision: None,
+                position: None,
+            },
+            ChromiumCase {
+                name: "Fixed trailer and trailing period",
+                body: "Fixed: 10, 11.\nFixed: b:12",
+                bugs: &[10, 11],
+                revision: None,
+                position: None,
+            },
+            ChromiumCase {
+                name: "old BUG= style",
+                body: "BUG=123,456\n",
+                bugs: &[123, 456],
+                revision: None,
+                position: None,
+            },
+            ChromiumCase {
+                name: "old BUG= with prefix, spaces and old issue url",
+                body: "BUG=chromium:7, 8\nBUG= http://code.google.com/p/chromium/issues/detail?id=9\nBUG=chromium-os:10\nBUG=nativeclient:11",
+                bugs: &[7, 8, 9],
+                revision: None,
+                position: None,
+            },
+            ChromiumCase {
+                name: "none and n/a",
+                body: "BUG=none\nBug: None\nBug: N/A\nBUG=\nBUG= none",
+                bugs: &[],
+                revision: None,
+                position: None,
+            },
+            ChromiumCase {
+                name: "dedup keeps order across lines",
+                body: "Bug: 5, 3, 5\nFixed: 3, 1",
+                bugs: &[5, 3, 1],
+                revision: None,
+                position: None,
+            },
+            ChromiumCase {
+                name: "only at line start, prose ignored",
+                body: "See Bug: 42 for details\nFixed: crash on exit 77\n  Bug: 9\nDebug: 8",
+                bugs: &[],
+                revision: None,
+                position: None,
+            },
+            ChromiumCase {
+                name: "rietveld review url is not a revision",
+                body: "BUG=370696\n\nReview URL: https://codereview.chromium.org/309143002\n\nCr-Commit-Position: refs/heads/master@{#306144}",
+                bugs: &[370696],
+                revision: None,
+                position: Some(306144),
+            },
+            ChromiumCase {
+                name: "rietveld Review-Url ignored",
+                body: "Review-Url: https://codereview.chromium.org/2000000001",
+                bugs: &[],
+                revision: None,
+                position: None,
+            },
+            ChromiumCase {
+                name: "old gerrit url form, last wins",
+                body: "Reviewed-on: https://chromium-review.googlesource.com/1234\nReviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/5678",
+                bugs: &[],
+                revision: Some("5678"),
+                position: None,
+            },
+            ChromiumCase {
+                name: "other gerrit hosts ignored",
+                body: "Reviewed-on: https://chrome-internal-review.googlesource.com/c/foo/+/99",
+                bugs: &[],
+                revision: None,
+                position: None,
+            },
+            ChromiumCase {
+                name: "branch-heads position ignored",
+                body: "Cr-Commit-Position: refs/branch-heads/5000@{#12}\nCr-Branched-From: abc-refs/heads/main@{#1000000}",
+                bugs: &[],
+                revision: None,
+                position: None,
+            },
+            ChromiumCase {
+                name: "git-svn-id fallback",
+                body: "BUG=1\n\ngit-svn-id: svn://svn.chromium.org/chrome/trunk/src@274040 0039d316-1c4b-4281-b951-d872f2087c98",
+                bugs: &[1],
+                revision: None,
+                position: Some(274040),
+            },
+            ChromiumCase {
+                name: "git-svn-id on the old src.chromium.org host",
+                body: "git-svn-id: http://src.chromium.org/svn/trunk/src@4242 0039d316-1c4b-4281-b951-d872f2087c98",
+                bugs: &[],
+                revision: None,
+                position: Some(4242),
+            },
+            ChromiumCase {
+                name: "blink and branch svn ids ignored",
+                body: "git-svn-id: svn://svn.chromium.org/blink/trunk@1 bbb929c8-8fbe-4397-9dbb-9b2b20218538\ngit-svn-id: svn://svn.chromium.org/chrome/branches/1500/src@2 0039d316-1c4b-4281-b951-d872f2087c98",
+                bugs: &[],
+                revision: None,
+                position: None,
+            },
+            ChromiumCase {
+                name: "Cr-Commit-Position wins over git-svn-id",
+                body: "git-svn-id: svn://svn.chromium.org/chrome/trunk/src@100 0039d316-1c4b-4281-b951-d872f2087c98\nCr-Commit-Position: refs/heads/master@{#200}",
+                bugs: &[],
+                revision: None,
+                position: Some(200),
+            },
+            ChromiumCase {
+                name: "last position wins",
+                body: "Cr-Commit-Position: refs/heads/main@{#1}\nCr-Commit-Position: refs/heads/main@{#2}",
+                bugs: &[],
+                revision: None,
+                position: Some(2),
+            },
+            ChromiumCase {
+                name: "email-bearing trailers leak nothing",
+                body: "Bug: 5\nReviewed-by: Jane Doe <jane@example.com>\nCommit-Queue: Jane Doe <jane@example.com>\nOwners-Override: Jane Doe <jane@example.com>\nReviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/77\nCr-Commit-Position: refs/heads/main@{#88}",
+                bugs: &[5],
+                revision: Some("77"),
+                position: Some(88),
+            },
+        ];
+        for case in cases {
+            assert_eq!(chromium::parse_bugs(case.body), case.bugs, "{}", case.name);
+            assert_eq!(
+                chromium::parse_revision(case.body).as_deref(),
+                case.revision,
+                "{}",
+                case.name
+            );
+            assert_eq!(
+                chromium::parse_position(case.body),
+                case.position,
+                "{}",
+                case.name
+            );
+        }
+    }
+
+    #[test]
+    fn record_with_chromium_conventions() {
+        let info = CommitInfo {
+            sha: "c".repeat(40),
+            parents: vec![],
+            time: 1_695_055_514,
+            subject: "Revert \"Enable CSSPseudoHas\"".into(),
+            body: format!(
+                "This reverts commit {}.\n\nBug: 669058\nReviewed-by: Jane Doe <jane@example.com>\nReviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/3700000\nCr-Commit-Position: refs/heads/main@{{#1016000}}\n",
+                "a".repeat(40)
+            ),
+        };
+        let rec = record(CommitConventions::Chromium, &info, None, 1);
+        assert!(rec.backout);
+        assert_eq!(rec.reverts, vec!["a".repeat(40)]);
+        assert_eq!(rec.bugs, vec![669058]);
+        assert_eq!(rec.revision.as_deref(), Some("3700000"));
+        assert_eq!(rec.position, Some(1016000));
     }
 
     #[test]

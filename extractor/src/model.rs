@@ -60,7 +60,21 @@ pub enum Format {
     StaticH,
     #[serde(rename = "lookandfeel-cpp")]
     LookAndFeelCpp,
+    #[serde(rename = "blink-json5")]
+    BlinkJson5,
+    #[serde(rename = "blink-in")]
+    BlinkIn,
 }
+
+/// Every format, in declaration order.
+pub const FORMATS: [Format; 6] = [
+    Format::PrefsJs,
+    Format::StaticYaml,
+    Format::StaticH,
+    Format::LookAndFeelCpp,
+    Format::BlinkJson5,
+    Format::BlinkIn,
+];
 
 /// When a difference in `mirror` or `meta` counts as a `meta` change.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -79,6 +93,7 @@ impl Format {
         match self {
             Format::PrefsJs | Format::StaticYaml | Format::StaticH => Some("prefs"),
             Format::LookAndFeelCpp => None,
+            Format::BlinkJson5 | Format::BlinkIn => Some("blink"),
         }
     }
 
@@ -87,6 +102,7 @@ impl Format {
             Format::PrefsJs | Format::StaticYaml | Format::StaticH | Format::LookAndFeelCpp => {
                 MetaRule::MirrorGated
             }
+            Format::BlinkJson5 | Format::BlinkIn => MetaRule::Always,
         }
     }
 
@@ -96,6 +112,8 @@ impl Format {
             Format::StaticYaml => "static-yaml",
             Format::StaticH => "static-h",
             Format::LookAndFeelCpp => "lookandfeel-cpp",
+            Format::BlinkJson5 => "blink-json5",
+            Format::BlinkIn => "blink-in",
         }
     }
 }
@@ -110,15 +128,16 @@ impl FromStr for Format {
     type Err = String;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
-        match s {
-            "prefs-js" => Ok(Format::PrefsJs),
-            "static-yaml" => Ok(Format::StaticYaml),
-            "static-h" => Ok(Format::StaticH),
-            "lookandfeel-cpp" => Ok(Format::LookAndFeelCpp),
-            other => Err(format!(
-                "unknown format `{other}` (expected prefs-js, static-yaml, static-h or lookandfeel-cpp)"
-            )),
-        }
+        FORMATS
+            .into_iter()
+            .find(|f| f.as_str() == s)
+            .ok_or_else(|| {
+                let names: Vec<&str> = FORMATS.iter().map(|f| f.as_str()).collect();
+                format!(
+                    "unknown format `{s}` (expected one of {})",
+                    names.join(", ")
+                )
+            })
     }
 }
 
@@ -142,12 +161,12 @@ pub struct SourceSpec {
 }
 
 impl SourceSpec {
-    /// The `static-yaml` source also covers `.h` paths; the format follows the extension.
+    /// Sources that span a format change cover both: the format follows the extension.
     pub fn format_for_path(&self, path: &str) -> Format {
-        if self.format == Format::StaticYaml && path.ends_with(".h") {
-            Format::StaticH
-        } else {
-            self.format
+        match self.format {
+            Format::StaticYaml if path.ends_with(".h") => Format::StaticH,
+            Format::BlinkJson5 if path.ends_with(".in") => Format::BlinkIn,
+            f => f,
         }
     }
 }
@@ -214,6 +233,9 @@ pub struct CommitRecord {
     pub revision: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub version: Option<String>,
+    /// Chromium commit position (`Cr-Commit-Position` or the svn revision of `git-svn-id`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub position: Option<u64>,
     #[serde(default, skip_serializing_if = "is_false")]
     pub backout: bool,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
@@ -382,6 +404,14 @@ mod tests {
                 format: Format::LookAndFeelCpp,
                 name: "lookandfeel-cpp",
             },
+            Case {
+                format: Format::BlinkJson5,
+                name: "blink-json5",
+            },
+            Case {
+                format: Format::BlinkIn,
+                name: "blink-in",
+            },
         ];
         for c in cases {
             assert_eq!(c.format.as_str(), c.name);
@@ -391,7 +421,10 @@ mod tests {
             assert_eq!(serde_json::from_str::<Format>(&json).unwrap(), c.format);
         }
         let err = "nope".parse::<Format>().unwrap_err();
-        assert!(err.ends_with("static-h or lookandfeel-cpp)"), "{err}");
+        assert!(
+            err.ends_with("lookandfeel-cpp, blink-json5, blink-in)"),
+            "{err}"
+        );
     }
 
     #[test]

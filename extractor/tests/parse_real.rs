@@ -124,7 +124,7 @@ fn defines_at(format: Format, src: &[&str], line: usize, flag: &str) -> bool {
             quoted(at) || (at.contains("pref(") && src.get(line).is_some_and(|n| quoted(n)))
         }
         Format::LookAndFeelCpp => at.contains(&format!("\"{flag}\"")),
-        Format::StaticH => unreachable!(),
+        Format::StaticH | Format::BlinkJson5 | Format::BlinkIn => unreachable!(),
     }
 }
 

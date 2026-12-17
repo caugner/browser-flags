@@ -17,7 +17,7 @@
         "properties": {
           "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
           "label": { "type": "string", "minLength": 1 },
-          "format": { "enum": ["prefs-js", "static-yaml", "static-h", "lookandfeel-cpp"] },
+          "format": { "enum": ["prefs-js", "static-yaml", "static-h", "lookandfeel-cpp", "blink-json5", "blink-in"] },
           "tier": { "enum": ["core", "legacy", "extra"] },
           "paths": {
             "type": "array",

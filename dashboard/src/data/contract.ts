@@ -1,6 +1,7 @@
 // Mirrors schema/*.schema.json. Keep in sync with schema/ and extractor/src/model.rs.
 
-export type Format = "prefs-js" | "static-yaml" | "static-h" | "lookandfeel-cpp";
+export type Format =
+  "prefs-js" | "static-yaml" | "static-h" | "lookandfeel-cpp" | "blink-json5" | "blink-in";
 export type Tier = "core" | "legacy" | "extra";
 export type Action = "added" | "removed" | "changed" | "moved";
 export type Change = "condition" | "value" | "type" | "attrs" | "meta";
@@ -103,9 +104,11 @@ export interface Commit {
   date: IsoDateTime;
   subject: string;
   bugs: number[];
-  /** Phabricator revision such as `D188384`. */
+  /** Phabricator revision such as `D188384`, or a Gerrit change number such as `3696276`. */
   revision?: string;
   version?: string;
+  /** Chromium commit position. */
+  position?: number;
   backout?: true;
   reverts?: Sha[];
   /** Number of events of this commit in the shard. */

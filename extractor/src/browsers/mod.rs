@@ -1,3 +1,4 @@
+pub mod chromium;
 pub mod firefox;
 
 use crate::diff::SourceRules;
@@ -9,6 +10,9 @@ use crate::model::{Meta, SCHEMA_VERSION, Sources, Urls};
 pub enum VersionRule {
     /// The trimmed content of this file; an empty or missing file means no version.
     FileText(String),
+    /// Not stored per commit: derived from commit positions and the milestone table, as release
+    /// tags appear after the commits they label.
+    Milestones,
 }
 
 /// How bugs, revisions and backouts are read from commit messages.
@@ -16,6 +20,8 @@ pub enum VersionRule {
 pub enum CommitConventions {
     /// Bugzilla bugs in the subject, Phabricator revisions in the body.
     Mozilla,
+    /// Bugs in `Bug:`/`Fixed:`/`BUG=` trailers, Gerrit revisions, commit positions.
+    Chromium,
 }
 
 /// Static description of a tracked browser: where its history lives and how to link to it.
@@ -86,6 +92,7 @@ impl BrowserSpec {
 pub fn get(id: &str) -> Option<BrowserSpec> {
     match id {
         "firefox" => Some(firefox::spec()),
+        "chromium" => Some(chromium::spec()),
         _ => None,
     }
 }

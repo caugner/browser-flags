@@ -245,6 +245,7 @@ pub fn extract(
                         },
                         None => None,
                     },
+                    VersionRule::Milestones => None,
                 };
                 out.push(Prepared {
                     info,
@@ -409,6 +410,8 @@ fn version_at(git: &Git, spec: &BrowserSpec, rev: &str) -> Result<String> {
                 None => String::new(),
             })
         }
+        // Filled in from the milestone table once it exists.
+        VersionRule::Milestones => Ok(String::new()),
     }
 }
 

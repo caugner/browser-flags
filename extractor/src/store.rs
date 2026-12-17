@@ -426,6 +426,7 @@ mod tests {
             bugs: vec![],
             revision: None,
             version: None,
+            position: None,
             backout: false,
             reverts: vec![],
             events: 99,

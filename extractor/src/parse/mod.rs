@@ -1,5 +1,7 @@
 use std::collections::BTreeMap;
 
+pub mod blink;
+pub mod json5;
 pub mod lookandfeel;
 pub mod prefs_js;
 pub mod preprocessor;
@@ -25,6 +27,8 @@ fn parse_impl(format: Format, text: &str, lines: bool) -> ParseOutput {
         Format::StaticYaml => static_yaml::parse_with(text, lines),
         Format::StaticH => static_h::parse_with(text, lines),
         Format::LookAndFeelCpp => lookandfeel::parse_with(text, lines),
+        Format::BlinkJson5 => blink::parse_json5_with(text, lines),
+        Format::BlinkIn => blink::parse_in_with(text, lines),
     }
 }
 
@@ -87,12 +91,7 @@ mod tests {
             "sIntPrefs[] = {",
             "sColorPrefs[][4] = {\"ui.a",
         ];
-        for fmt in [
-            Format::PrefsJs,
-            Format::StaticYaml,
-            Format::StaticH,
-            Format::LookAndFeelCpp,
-        ] {
+        for fmt in crate::model::FORMATS {
             for input in inputs {
                 assert_lines_parallel(&parse_with_lines(fmt, input));
                 assert!(parse(fmt, input).lines.is_empty());
