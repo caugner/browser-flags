@@ -4,7 +4,14 @@ import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { Flag, FlagsFile, Shard } from "../src/data/contract.ts";
 import type { FlagsTableFile, HistoryFile, IndexFile } from "../src/data/prepared.ts";
-import { BUCKETS, bucketOf, fnv1a32, prepareData, PrepareError } from "./prepare-data.ts";
+import {
+  BUCKETS,
+  bucketOf,
+  fnv1a32,
+  orderBrowsers,
+  prepareData,
+  PrepareError,
+} from "./prepare-data.ts";
 
 const FIXTURES = path.resolve(import.meta.dirname, "../../fixtures/data");
 let out: string;
@@ -41,6 +48,21 @@ describe("fnv1a32 and bucketOf", () => {
   it("stays within 256 buckets", () => {
     for (let i = 0; i < 2000; i++)
       expect(Number.parseInt(bucketOf(`flag.${i}`), 16)).toBeLessThan(BUCKETS);
+  });
+});
+
+describe("orderBrowsers", () => {
+  it.each([
+    {
+      name: "firefox before chromium",
+      ids: ["chromium", "firefox"],
+      want: ["firefox", "chromium"],
+    },
+    { name: "unknown browsers last", ids: ["webkit", "chromium"], want: ["chromium", "webkit"] },
+    { name: "unknown browsers alphabetically", ids: ["zeta", "alpha"], want: ["alpha", "zeta"] },
+    { name: "single browser", ids: ["firefox"], want: ["firefox"] },
+  ])("$name", ({ ids, want }) => {
+    expect(orderBrowsers(ids)).toEqual(want);
   });
 });
 

@@ -66,6 +66,18 @@ async function writeJson(file: string, value: unknown): Promise<void> {
   await writeFile(file, JSON.stringify(value));
 }
 
+/** Display order of known browsers; the first present one is the start page. */
+const BROWSER_ORDER = ["firefox", "chromium"];
+
+/** Known browsers in `BROWSER_ORDER`, then unknown ones alphabetically. */
+export function orderBrowsers(ids: string[]): string[] {
+  const rank = (id: string) => {
+    const i = BROWSER_ORDER.indexOf(id);
+    return i === -1 ? BROWSER_ORDER.length : i;
+  };
+  return [...ids].sort((a, b) => rank(a) - rank(b) || (a < b ? -1 : a > b ? 1 : 0));
+}
+
 async function discoverBrowsers(dataDir: string): Promise<string[]> {
   let entries;
   try {
@@ -90,7 +102,7 @@ async function discoverBrowsers(dataDir: string): Promise<string[]> {
       `DATA_DIR ${dataDir} has no <browser>/meta.json. Is it the data directory?`,
     );
   }
-  return found.sort();
+  return orderBrowsers(found);
 }
 
 async function listShardFiles(eventsDir: string): Promise<string[]> {
