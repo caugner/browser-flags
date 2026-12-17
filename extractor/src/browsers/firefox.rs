@@ -1,4 +1,4 @@
-use super::BrowserSpec;
+use super::{BrowserSpec, CommitConventions, VersionRule};
 use crate::model::{Format, SourceSpec, Tier, Urls};
 
 pub const REPO: &str = "https://github.com/mozilla-firefox/firefox";
@@ -215,7 +215,8 @@ pub fn spec() -> BrowserSpec {
         label: "Firefox".into(),
         repo: REPO.into(),
         git_ref: "main".into(),
-        version_path: VERSION_PATH.into(),
+        version: VersionRule::FileText(VERSION_PATH.into()),
+        commits: CommitConventions::Mozilla,
         urls: Urls {
             commit: format!("{REPO}/commit/{{sha}}"),
             bug: "https://bugzilla.mozilla.org/show_bug.cgi?id={bug}".into(),

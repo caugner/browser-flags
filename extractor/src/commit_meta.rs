@@ -2,6 +2,7 @@ use std::sync::LazyLock;
 
 use regex::Regex;
 
+use crate::browsers::CommitConventions;
 use crate::git::CommitInfo;
 use crate::model::CommitRecord;
 use crate::week::iso_datetime;
@@ -86,15 +87,27 @@ pub fn clean_subject(subject: &str) -> String {
 }
 
 /// Builds the stored record; `date` is the committer time as `YYYY-MM-DDTHH:MM:SSZ`.
-pub fn record(info: &CommitInfo, version: Option<String>, events: u32) -> CommitRecord {
+pub fn record(
+    conventions: CommitConventions,
+    info: &CommitInfo,
+    version: Option<String>,
+    events: u32,
+) -> CommitRecord {
+    let (bugs, revision, backout) = match conventions {
+        CommitConventions::Mozilla => (
+            parse_bugs(&info.subject),
+            parse_revision(&info.body),
+            is_backout(&info.subject),
+        ),
+    };
     CommitRecord {
         sha: info.sha.clone(),
         date: iso_datetime(info.time),
         subject: clean_subject(&info.subject),
-        bugs: parse_bugs(&info.subject),
-        revision: parse_revision(&info.body),
+        bugs,
+        revision,
         version,
-        backout: is_backout(&info.subject),
+        backout,
         reverts: parse_reverts(&info.body),
         events,
     }
@@ -320,7 +333,7 @@ mod tests {
             subject: "Revert \"Bug 9 - x\"".into(),
             body: format!("This reverts commit {}", "a".repeat(40)),
         };
-        let rec = record(&info, Some("120.0a1".into()), 3);
+        let rec = record(CommitConventions::Mozilla, &info, Some("120.0a1".into()), 3);
         assert_eq!(rec.date, "2023-09-18T16:45:14Z");
         assert_eq!(rec.bugs, vec![9]);
         assert!(rec.backout);

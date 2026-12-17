@@ -3,6 +3,20 @@ pub mod firefox;
 pub use crate::model::{Format, SourceSpec, Tier};
 use crate::model::{Meta, SCHEMA_VERSION, Sources, Urls};
 
+/// How the browser version at a commit is determined.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum VersionRule {
+    /// The trimmed content of this file; an empty or missing file means no version.
+    FileText(String),
+}
+
+/// How bugs, revisions and backouts are read from commit messages.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum CommitConventions {
+    /// Bugzilla bugs in the subject, Phabricator revisions in the body.
+    Mozilla,
+}
+
 /// Static description of a tracked browser: where its history lives and how to link to it.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct BrowserSpec {
@@ -10,8 +24,8 @@ pub struct BrowserSpec {
     pub label: String,
     pub repo: String,
     pub git_ref: String,
-    /// File whose content is the browser version at a commit.
-    pub version_path: String,
+    pub version: VersionRule,
+    pub commits: CommitConventions,
     pub urls: Urls,
     /// In registry order, which is also the move-pairing order.
     pub sources: Vec<SourceSpec>,

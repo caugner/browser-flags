@@ -38,6 +38,10 @@ pub fn looks_like_pref_file(path: &str) -> bool {
 pub fn discover(repo: &std::path::Path, browser: &str) -> Result<(Vec<Candidate>, Vec<String>)> {
     let spec =
         browsers::get(browser).ok_or_else(|| anyhow::anyhow!("unknown browser `{browser}`"))?;
+    // The name patterns, pref-line regex and moz.build scan are Firefox conventions.
+    if spec.id != "firefox" {
+        anyhow::bail!("discover supports only firefox, not `{browser}`");
+    }
     let known: HashSet<&str> = spec.all_paths().into_iter().collect();
     let git = Git::new(repo);
 

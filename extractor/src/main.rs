@@ -64,6 +64,8 @@ enum Command {
     },
     /// List candidate pref files that are not in the registry.
     Discover {
+        #[arg(long, default_value = "firefox")]
+        browser: String,
         #[arg(long)]
         repo: PathBuf,
     },
@@ -136,8 +138,8 @@ fn run(cli: Cli) -> Result<()> {
             println!("{}", serde_json::to_string_pretty(&out)?);
             Ok(())
         }
-        Command::Discover { repo } => {
-            let (found, moz_build) = discover::discover(&repo, "firefox")?;
+        Command::Discover { browser, repo } => {
+            let (found, moz_build) = discover::discover(&repo, &browser)?;
             for c in found {
                 println!("{}\t{}\t{}", c.path, c.pref_lines, c.commit);
             }

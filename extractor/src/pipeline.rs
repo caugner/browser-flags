@@ -10,7 +10,7 @@ use anyhow::{Context, Result, bail};
 use lru::LruCache;
 use rayon::prelude::*;
 
-use crate::browsers::{self, BrowserSpec};
+use crate::browsers::{self, BrowserSpec, VersionRule};
 use crate::commit_meta;
 use crate::diff::{self, SourceDiff};
 use crate::git::{CommitInfo, Git, PathResolver};
@@ -229,17 +229,19 @@ pub fn extract(
                     };
                     per_source.push((i, before, after));
                 }
-                let version = match resolver.resolve(sha, &spec.version_path)? {
-                    Some(oid) => match versions.get(&oid) {
-                        Some(v) => v.clone(),
-                        None => {
-                            let text = blobs.read(&oid)?;
-                            let v = Some(text.trim().to_string()).filter(|v| !v.is_empty());
-                            versions.insert(oid, v.clone());
-                            v
-                        }
+                let version = match &spec.version {
+                    VersionRule::FileText(path) => match resolver.resolve(sha, path)? {
+                        Some(oid) => match versions.get(&oid) {
+                            Some(v) => v.clone(),
+                            None => {
+                                let text = blobs.read(&oid)?;
+                                let v = Some(text.trim().to_string()).filter(|v| !v.is_empty());
+                                versions.insert(oid, v.clone());
+                                v
+                            }
+                        },
+                        None => None,
                     },
-                    None => None,
                 };
                 out.push(Prepared {
                     info,
@@ -393,11 +395,15 @@ fn read_heads(git: &Git, spec: &BrowserSpec, rev: &str, parse_fn: ParseFn) -> Re
 }
 
 fn version_at(git: &Git, spec: &BrowserSpec, rev: &str) -> Result<String> {
-    let mut resolver = git.path_resolver()?;
-    Ok(match resolver.resolve(rev, &spec.version_path)? {
-        Some(oid) => git.blob_reader()?.read(&oid)?.trim().to_string(),
-        None => String::new(),
-    })
+    match &spec.version {
+        VersionRule::FileText(path) => {
+            let mut resolver = git.path_resolver()?;
+            Ok(match resolver.resolve(rev, path)? {
+                Some(oid) => git.blob_reader()?.read(&oid)?.trim().to_string(),
+                None => String::new(),
+            })
+        }
+    }
 }
 
 /// Topological positions of the commits in `shards`, warning when the clone misses some of them
@@ -483,6 +489,7 @@ fn run_update(opts: &UpdateOptions, parse_fn: ParseFn) -> Result<UpdateSummary> 
         event_count += r.events.len();
         let entry = weeks.entry(week::iso_week(r.info.time)).or_default();
         entry.0.push(commit_meta::record(
+            spec.commits,
             &r.info,
             r.version,
             r.events.len() as u32,
@@ -574,6 +581,6 @@ pub fn show_commit(
         )
     })?;
     let r = results.pop().context("no result for commit")?;
-    let record = commit_meta::record(&r.info, r.version, r.events.len() as u32);
+    let record = commit_meta::record(spec.commits, &r.info, r.version, r.events.len() as u32);
     Ok((record, r.events))
 }
