@@ -328,6 +328,31 @@ pub struct Meta {
     pub urls: Urls,
 }
 
+/// One branched milestone: commits at or before `position` on trunk first ship in it.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Milestone {
+    pub milestone: u32,
+    /// Build number of the `<milestone>.0.<build>.0` tag the branch starts from.
+    pub build: u32,
+    /// Trunk commit the branch forked from.
+    pub branch_point: String,
+    pub position: u64,
+    pub branch_date: String,
+    /// `YYYY-MM-DD` of the first stable release; absent until it ships.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub stable_date: Option<String>,
+}
+
+/// `milestones.json`, ascending by milestone and position.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct MilestonesFile {
+    pub schema: u32,
+    pub browser: String,
+    pub milestones: Vec<Milestone>,
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

@@ -4,6 +4,7 @@ pub mod diff;
 pub mod discover;
 pub mod git;
 pub mod jsonfmt;
+pub mod milestones;
 pub mod model;
 pub mod parse;
 pub mod pipeline;

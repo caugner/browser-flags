@@ -5,9 +5,10 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
+use browser_flags::git::Git;
 use browser_flags::model::{Action, Change, Event};
 use browser_flags::pipeline::{self, UpdateOptions};
-use browser_flags::{parse, store, validate};
+use browser_flags::{milestones, parse, store, validate};
 use pretty_assertions::assert_eq;
 
 const IN_PAGE: &str = "third_party/WebKit/Source/core/page/RuntimeEnabledFeatures.in";
@@ -336,4 +337,89 @@ fn no_author_data_in_output_and_validate_passes() {
     let report = validate::validate(&data, Some(&h.repo.dir), parse::parse).unwrap();
     assert_eq!(report.violations, Vec::<String>::new());
     assert_eq!(report.replay_mismatches, Some(0));
+}
+
+#[test]
+fn milestones_label_flag_refs() {
+    let tmp = tempfile::tempdir().unwrap();
+    let h = build_repo(&tmp.path().join("repo"));
+    // Branch points at positions 400000 (M10) and 900000 (M11); M12 is on trunk.
+    h.repo.git(
+        &["tag", "10.0.100.0", &h.c["ship_a"]],
+        "2026-01-01T00:00:00Z",
+    );
+    h.repo.git(
+        &["tag", "11.0.200.0", &h.c["add_c"]],
+        "2026-01-01T00:00:00Z",
+    );
+    h.repo.git(
+        &["tag", "12.0.300.0", &h.c["revert"]],
+        "2026-01-01T00:00:00Z",
+    );
+    let releases = Repo {
+        dir: tmp.path().join("releases"),
+    };
+    fs::create_dir_all(&releases.dir).unwrap();
+    releases.git(&["init", "-q", "-b", "releases"], "2018-05-01T00:00:00Z");
+    for (subject, date) in [
+        (
+            "release: Chromium 10.0.100 (10.0.100.5)",
+            "2018-05-01T12:00:00Z",
+        ),
+        ("release: Chromium 11 (11.0.200.1)", "2021-07-01T12:00:00Z"),
+    ] {
+        releases.git(&["commit", "-q", "--allow-empty", "-m", subject], date);
+    }
+
+    let data = tmp.path().join("data");
+    let table = milestones::compute(
+        &Git::new(&h.repo.dir),
+        "main",
+        &Git::new(&releases.dir),
+        "releases",
+    )
+    .unwrap();
+    let got: Vec<_> = table
+        .milestones
+        .iter()
+        .map(|m| (m.milestone, m.position, m.stable_date.as_deref()))
+        .collect();
+    assert_eq!(
+        got,
+        vec![
+            (10, 400000, Some("2018-05-01")),
+            (11, 900000, Some("2021-07-01")),
+        ]
+    );
+    store::write_milestones(&data, &table).unwrap();
+    update(&h.repo.dir, &data, "main", true);
+
+    let flags = store::read_flags(&data, "chromium").unwrap().unwrap();
+    let version =
+        |r: &Option<browser_flags::model::Ref>| r.as_ref().and_then(|r| r.version.clone());
+    let got: Vec<_> = flags
+        .flags
+        .iter()
+        .map(|f| {
+            (
+                f.name.as_str(),
+                version(&f.first),
+                version(&f.last),
+                version(&f.removed),
+            )
+        })
+        .collect();
+    let v = |s: &str| Some(s.to_string());
+    assert_eq!(
+        got,
+        vec![
+            ("FeatureA", v("10"), v("10"), None),
+            ("FeatureB", v("10"), v("12"), v("12")),
+            ("FeatureC", v("11"), v("12"), None),
+        ]
+    );
+    let meta = store::read_meta(&data, "chromium").unwrap().unwrap();
+    assert_eq!(meta.version, "12");
+    let report = validate::validate(&data, Some(&h.repo.dir), parse::parse).unwrap();
+    assert_eq!(report.violations, Vec::<String>::new());
 }

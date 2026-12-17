@@ -99,6 +99,25 @@ export interface FlagsFile {
   flags: Flag[];
 }
 
+/** `milestones.json` (Chromium), ascending. */
+export interface MilestonesFile {
+  schema: 1;
+  browser: string;
+  milestones: Milestone[];
+}
+
+export interface Milestone {
+  milestone: number;
+  /** Build of the `<milestone>.0.<build>.0` tag the branch starts from. */
+  build: number;
+  branch_point: Sha;
+  /** Commits at or before this trunk position first ship in this milestone. */
+  position: number;
+  branch_date: IsoDateTime;
+  /** `YYYY-MM-DD` of the first stable release. */
+  stable_date?: string;
+}
+
 export interface Commit {
   sha: Sha;
   date: IsoDateTime;

@@ -10,12 +10,18 @@ use serde_json::Value;
 use crate::commit_meta::EMAIL;
 use crate::diff;
 use crate::git::Git;
-use crate::model::{Action, Event, FlagsFile, Meta, MetaRule, Shard, Sources, Status, Variant};
+use crate::model::{
+    Action, Event, FlagsFile, Meta, MetaRule, MilestonesFile, Shard, Sources, Status, Variant,
+};
 use crate::pipeline::{self, ParseFn};
 use crate::{browsers, store, week};
 
-const SCHEMAS: [(&str, &str); 4] = [
+const SCHEMAS: [(&str, &str); 5] = [
     ("meta", include_str!("../../schema/meta.schema.json")),
+    (
+        "milestones",
+        include_str!("../../schema/milestones.schema.json"),
+    ),
     ("sources", include_str!("../../schema/sources.schema.json")),
     ("flags", include_str!("../../schema/flags.schema.json")),
     ("events", include_str!("../../schema/events.schema.json")),
@@ -155,6 +161,13 @@ fn validate_browser(
     if let Some(flags) = &flags {
         check_flags(&dir, flags, sources.as_ref(), &shards, report);
     }
+    let milestones_path = dir.join("milestones.json");
+    if milestones_path.is_file()
+        && let Some(table) =
+            schemas.check::<MilestonesFile>("milestones", &milestones_path, report)?
+    {
+        check_milestones(&milestones_path, &table, browser, report);
+    }
 
     if let (Some(repo), Some(meta)) = (repo, &meta) {
         let spec = browsers::get(browser)
@@ -165,6 +178,25 @@ fn validate_browser(
         replay_check(&shards, &defs, &positions, &spec.source_rules(), report);
     }
     Ok(())
+}
+
+/// Milestones and their branch-point positions must both strictly increase.
+fn check_milestones(path: &Path, table: &MilestonesFile, browser: &str, report: &mut Report) {
+    let name = path.display();
+    if table.browser != browser {
+        report
+            .violations
+            .push(format!("{name}: browser {} in {browser}/", table.browser));
+    }
+    for pair in table.milestones.windows(2) {
+        let (a, b) = (&pair[0], &pair[1]);
+        if a.milestone >= b.milestone || a.position >= b.position {
+            report.violations.push(format!(
+                "{name}: milestone {} (position {}) is not before milestone {} (position {})",
+                a.milestone, a.position, b.milestone, b.position
+            ));
+        }
+    }
 }
 
 fn check_shard(path: &Path, shard: &Shard, browser: &str, report: &mut Report) {

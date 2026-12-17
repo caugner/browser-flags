@@ -5,7 +5,7 @@ use std::fmt::Write;
 use anyhow::Result;
 use serde::Serialize;
 
-use crate::model::{FlagsFile, Meta, Shard, Sources};
+use crate::model::{FlagsFile, Meta, MilestonesFile, Shard, Sources};
 
 fn string(s: &str) -> Result<String> {
     Ok(serde_json::to_string(s)?)
@@ -62,6 +62,16 @@ pub fn sources_to_string(sources: &Sources) -> Result<String> {
 pub fn meta_to_string(meta: &Meta) -> Result<String> {
     let mut out = serde_json::to_string_pretty(meta)?;
     out.push('\n');
+    Ok(out)
+}
+
+pub fn milestones_to_string(file: &MilestonesFile) -> Result<String> {
+    let mut out = String::new();
+    writeln!(out, "{{")?;
+    writeln!(out, "  \"schema\": {},", file.schema)?;
+    writeln!(out, "  \"browser\": {},", string(&file.browser)?)?;
+    writeln!(out, "  \"milestones\": {}", records(&file.milestones)?)?;
+    writeln!(out, "}}")?;
     Ok(out)
 }
 

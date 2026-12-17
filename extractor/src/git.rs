@@ -232,6 +232,28 @@ impl Git {
         Ok(result)
     }
 
+    /// Tag names matching a `git tag -l` glob.
+    pub fn tags(&self, pattern: &str) -> Result<Vec<String>> {
+        Ok(self
+            .run_text(&["tag", "-l", pattern])?
+            .lines()
+            .map(str::to_string)
+            .collect())
+    }
+
+    pub fn merge_base(&self, a: &str, b: &str) -> Result<String> {
+        self.run_text(&["merge-base", "--end-of-options", a, b])
+    }
+
+    /// `git log --format=<format> <extra> <rev>`, one line per commit, newest first.
+    pub fn log_lines(&self, rev: &str, format: &str, extra: &[&str]) -> Result<Vec<String>> {
+        let format = format!("--format={format}");
+        let mut args = vec!["log", format.as_str()];
+        args.extend_from_slice(extra);
+        args.extend(["--end-of-options", rev]);
+        Ok(self.run_text(&args)?.lines().map(str::to_string).collect())
+    }
+
     pub fn grep(&self, rev: &str, pattern: &str, pathspec: &str) -> Result<Vec<String>> {
         let out = command(&self.repo)
             .args(["grep", "-n", "-E", pattern, rev, "--", pathspec])

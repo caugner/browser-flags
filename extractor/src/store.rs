@@ -8,8 +8,8 @@ use anyhow::{Context, Result, bail};
 
 use crate::jsonfmt;
 use crate::model::{
-    Action, CommitRecord, Event, FlagRecord, FlagsFile, Meta, Ref, SCHEMA_VERSION, Shard, Sources,
-    Status, Variant,
+    Action, CommitRecord, Event, FlagRecord, FlagsFile, Meta, MilestonesFile, Ref, SCHEMA_VERSION,
+    Shard, Sources, Status, Variant,
 };
 use crate::pipeline::Heads;
 
@@ -45,6 +45,10 @@ pub fn read_shard(path: &Path) -> Result<Option<Shard>> {
 
 pub fn read_meta(data: &Path, browser: &str) -> Result<Option<Meta>> {
     read_json(&browser_dir(data, browser).join("meta.json"))
+}
+
+pub fn read_milestones(data: &Path, browser: &str) -> Result<Option<MilestonesFile>> {
+    read_json(&browser_dir(data, browser).join("milestones.json"))
 }
 
 pub fn read_flags(data: &Path, browser: &str) -> Result<Option<FlagsFile>> {
@@ -213,6 +217,13 @@ pub fn write_meta(data: &Path, meta: &Meta) -> Result<bool> {
     write_if_changed(
         &browser_dir(data, &meta.browser).join("meta.json"),
         &jsonfmt::meta_to_string(meta)?,
+    )
+}
+
+pub fn write_milestones(data: &Path, file: &MilestonesFile) -> Result<bool> {
+    write_if_changed(
+        &browser_dir(data, &file.browser).join("milestones.json"),
+        &jsonfmt::milestones_to_string(file)?,
     )
 }
 

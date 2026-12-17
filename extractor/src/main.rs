@@ -4,9 +4,10 @@ use std::process::ExitCode;
 use anyhow::{Result, bail};
 use clap::{Parser, Subcommand};
 
+use browser_flags::git::Git;
 use browser_flags::model::Format;
 use browser_flags::pipeline::{self, UpdateError, UpdateOptions};
-use browser_flags::{discover, parse, stats, validate};
+use browser_flags::{discover, milestones, parse, stats, store, validate};
 
 #[derive(Parser)]
 #[command(name = "browser-flags", version, about)]
@@ -61,6 +62,23 @@ enum Command {
         #[arg(long)]
         repo: PathBuf,
         sha: String,
+    },
+    /// Write `milestones.json` from the release tags and the `chromium-releases` log.
+    Milestones {
+        #[arg(long, default_value = "chromium")]
+        browser: String,
+        /// Clone with the release tags and full commit graph (may be treeless).
+        #[arg(long)]
+        repo: PathBuf,
+        #[arg(long = "ref", default_value = "origin/main")]
+        git_ref: String,
+        /// Clone of `chromium-releases`.
+        #[arg(long)]
+        releases: PathBuf,
+        #[arg(long, default_value = "origin/releases")]
+        releases_ref: String,
+        #[arg(long, default_value = "data")]
+        data: PathBuf,
     },
     /// List candidate pref files that are not in the registry.
     Discover {
@@ -136,6 +154,32 @@ fn run(cli: Cli) -> Result<()> {
             let (commit, events) = pipeline::show_commit(&repo, &browser, &sha, parse::parse)?;
             let out = serde_json::json!({ "commit": commit, "events": events });
             println!("{}", serde_json::to_string_pretty(&out)?);
+            Ok(())
+        }
+        Command::Milestones {
+            browser,
+            repo,
+            git_ref,
+            releases,
+            releases_ref,
+            data,
+        } => {
+            if browser != "chromium" {
+                bail!("milestones are only defined for chromium");
+            }
+            let table = milestones::compute(
+                &Git::new(repo),
+                &git_ref,
+                &Git::new(releases),
+                &releases_ref,
+            )?;
+            let written = store::write_milestones(&data, &table)?;
+            eprintln!(
+                "{} milestones, trunk {}{}",
+                table.milestones.len(),
+                table.trunk().map_or("?".into(), |n| n.to_string()),
+                if written { "" } else { " (unchanged)" }
+            );
             Ok(())
         }
         Command::Discover { browser, repo } => {

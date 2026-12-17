@@ -401,18 +401,12 @@ fn read_heads(git: &Git, spec: &BrowserSpec, rev: &str, parse_fn: ParseFn) -> Re
     Ok(heads)
 }
 
-fn version_at(git: &Git, spec: &BrowserSpec, rev: &str) -> Result<String> {
-    match &spec.version {
-        VersionRule::FileText(path) => {
-            let mut resolver = git.path_resolver()?;
-            Ok(match resolver.resolve(rev, path)? {
-                Some(oid) => git.blob_reader()?.read(&oid)?.trim().to_string(),
-                None => String::new(),
-            })
-        }
-        // Filled in from the milestone table once it exists.
-        VersionRule::Milestones => Ok(String::new()),
-    }
+/// Trimmed text of the file at `path` in `rev`, or empty when it does not exist.
+fn file_text_at(git: &Git, rev: &str, path: &str) -> Result<String> {
+    Ok(match git.path_resolver()?.resolve(rev, path)? {
+        Some(oid) => git.blob_reader()?.read(&oid)?.trim().to_string(),
+        None => String::new(),
+    })
 }
 
 /// Topological positions of the commits in `shards`, warning when the clone misses some of them
@@ -531,7 +525,7 @@ fn run_update(opts: &UpdateOptions, parse_fn: ParseFn) -> Result<UpdateSummary> 
     let shards = store::read_shards(data, &spec.id)?;
     let graph_git = opts.graph_repo.as_deref().map(Git::new);
     let positions = replay_positions(graph_git.as_ref().unwrap_or(&git), &head, &shards)?;
-    let flags = store::build_flags(
+    let mut flags = store::build_flags(
         &spec.id,
         &head,
         &shards,
@@ -539,15 +533,24 @@ fn run_update(opts: &UpdateOptions, parse_fn: ParseFn) -> Result<UpdateSummary> 
         &positions,
         &spec.source_ids(),
     )?;
+    let version = match &spec.version {
+        VersionRule::FileText(path) => file_text_at(&git, &head, path)?,
+        VersionRule::Milestones => match store::read_milestones(data, &spec.id)? {
+            Some(table) => {
+                table.label(&mut flags, &shards);
+                table.trunk().map(|n| n.to_string()).unwrap_or_default()
+            }
+            None => {
+                eprintln!("warning: no milestones.json, so versions stay empty (run `milestones`)");
+                String::new()
+            }
+        },
+    };
     store::write_flags(data, &flags)?;
     store::write_sources(data, &spec.id, &spec.sources_file())?;
 
     let head_info = git.commit_reader()?.read(&head)?;
-    let meta = spec.meta(
-        &head,
-        &week::iso_datetime(head_info.time),
-        &version_at(&git, &spec, &head)?,
-    );
+    let meta = spec.meta(&head, &week::iso_datetime(head_info.time), &version);
     store::write_meta(data, &meta)?;
 
     eprintln!(
