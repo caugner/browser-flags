@@ -51,7 +51,7 @@ npm run build
 
 ## Scheduled updates
 
-A daily workflow (`update-data.yml`) extracts new commits, pushes the result to the `data` branch, and redeploys the dashboard to GitHub Pages (Pages source must be set to "GitHub Actions"). GitHub disables scheduled workflows after 60 days without repository activity; re-enable the workflow manually if that happens.
+A daily workflow (`update-data.yml`) extracts new commits of each browser in a parallel job (for Chromium, after refreshing `milestones.json`), pushes the result of the jobs that succeeded to the `data` branch in one commit, and redeploys the dashboard to GitHub Pages (Pages source must be set to "GitHub Actions"). GitHub disables scheduled workflows after 60 days without repository activity; re-enable the workflow manually if that happens.
 
 ## License
 

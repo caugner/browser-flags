@@ -1,13 +1,13 @@
 use std::path::PathBuf;
 use std::process::ExitCode;
 
-use anyhow::{Result, bail};
+use anyhow::{Context, Result, bail};
 use clap::{Parser, Subcommand};
 
 use browser_flags::git::Git;
 use browser_flags::model::Format;
 use browser_flags::pipeline::{self, UpdateError, UpdateOptions};
-use browser_flags::{discover, milestones, parse, stats, store, validate};
+use browser_flags::{browsers, discover, milestones, parse, stats, store, validate};
 
 #[derive(Parser)]
 #[command(name = "browser-flags", version, about)]
@@ -79,6 +79,11 @@ enum Command {
         releases_ref: String,
         #[arg(long, default_value = "data")]
         data: PathBuf,
+    },
+    /// Print every path the extractor reads for a browser, one per line (for blob prefetching).
+    Paths {
+        #[arg(long, default_value = "firefox")]
+        browser: String,
     },
     /// List candidate pref files that are not in the registry.
     Discover {
@@ -180,6 +185,22 @@ fn run(cli: Cli) -> Result<()> {
                 table.trunk().map_or("?".into(), |n| n.to_string()),
                 if written { "" } else { " (unchanged)" }
             );
+            Ok(())
+        }
+        Command::Paths { browser } => {
+            let spec =
+                browsers::get(&browser).with_context(|| format!("unknown browser `{browser}`"))?;
+            let docs = spec
+                .docs
+                .iter()
+                .flat_map(|d| d.paths.iter().map(String::as_str));
+            let version = match &spec.version {
+                browsers::VersionRule::FileText(path) => Some(path.as_str()),
+                browsers::VersionRule::Milestones => None,
+            };
+            for path in spec.all_paths().into_iter().chain(docs).chain(version) {
+                println!("{path}");
+            }
             Ok(())
         }
         Command::Discover { browser, repo } => {

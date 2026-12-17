@@ -16,11 +16,13 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     permissions:
-      contents: write
-    outputs:
-      changed: ${{ steps.commit.outputs.changed }}
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [firefox, chromium]
     env:
-      BROWSER: firefox
+      BROWSER: ${{ matrix.browser }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -29,6 +31,7 @@ jobs:
         with:
           ref: data
           path: data
+          persist-credentials: false
       - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
         with:
           toolchain: stable
@@ -43,25 +46,66 @@ jobs:
           restore-keys: ${{ env.BROWSER }}-graph-
       # After the shallow clone, so the graph contains its head.
       - run: scripts/fetch-graph.sh "$BROWSER" "$BROWSER-graph"
+      - if: matrix.browser == 'chromium'
+        run: |
+          scripts/fetch-releases.sh chromium-releases
+          target/release/browser-flags milestones --repo chromium-graph --ref main \
+            --releases chromium-releases --releases-ref releases --data data
+      - run: scripts/prefetch-blobs.sh "$BROWSER" "$BROWSER-src"
       - run: scripts/update.sh "$BROWSER" "$BROWSER-src" "$BROWSER-graph"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: data-${{ matrix.browser }}
+          path: data/${{ matrix.browser }}
+          if-no-files-found: error
+          retention-days: 3
+
+  # Runs when only some browsers updated, so one failing source does not hold back the others.
+  commit:
+    needs: update
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: data
+          path: data
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: data-*
+          path: artifacts
       - id: commit
         run: |
-          git -C data add -A
-          if git -C data diff --cached --quiet; then
+          updated=()
+          for dir in artifacts/data-*/; do
+            browser=$(basename "$dir")
+            browser=${browser#data-}
+            rsync -a --delete "$dir" "data/$browser/"
+            git -C data add -A "$browser"
+            if ! git -C data diff --cached --quiet -- "$browser"; then
+              updated+=("$browser to $(jq -r .last_commit "data/$browser/meta.json" | cut -c1-12)")
+            fi
+          done
+          if [ ${#updated[@]} -eq 0 ]; then
             echo changed=false >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          sha=$(jq -r .last_commit "data/$BROWSER/meta.json" | cut -c1-12)
+          message="chore(data): update $(printf '%s, ' "${updated[@]}")"
           git -C data -c user.name="github-actions[bot]" \
             -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-            commit -m "chore(data): update $BROWSER to $sha"
+            commit -m "${message%, }"
           git -C data push origin HEAD:data
           echo changed=true >> "$GITHUB_OUTPUT"
 
   # Pushes made with GITHUB_TOKEN do not trigger workflows, so deploy is called directly.
   deploy:
-    needs: update
-    if: needs.update.outputs.changed == 'true'
+    needs: commit
+    if: needs.commit.outputs.changed == 'true'
     permissions:
       contents: read
       pages: write
