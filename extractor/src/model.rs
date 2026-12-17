@@ -62,7 +62,34 @@ pub enum Format {
     LookAndFeelCpp,
 }
 
+/// When a difference in `mirror` or `meta` counts as a `meta` change.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum MetaRule {
+    /// Only when both sides set `mirror`, so a move from a format without these fields
+    /// (prefs-js) to one with them (static prefs) is not a change.
+    MirrorGated,
+    /// Always.
+    Always,
+}
+
 impl Format {
+    /// Removals and additions pair into moves only between sources of the same group; `None`
+    /// never pairs (LookAndFeel entries override prefs defined elsewhere).
+    pub fn move_group(self) -> Option<&'static str> {
+        match self {
+            Format::PrefsJs | Format::StaticYaml | Format::StaticH => Some("prefs"),
+            Format::LookAndFeelCpp => None,
+        }
+    }
+
+    pub fn meta_rule(self) -> MetaRule {
+        match self {
+            Format::PrefsJs | Format::StaticYaml | Format::StaticH | Format::LookAndFeelCpp => {
+                MetaRule::MirrorGated
+            }
+        }
+    }
+
     pub fn as_str(self) -> &'static str {
         match self {
             Format::PrefsJs => "prefs-js",
@@ -115,12 +142,6 @@ pub struct SourceSpec {
 }
 
 impl SourceSpec {
-    /// Sources whose entries are overrides of prefs defined elsewhere, so a removal or addition
-    /// there is never the other half of a move.
-    pub fn pairs_moves(&self) -> bool {
-        self.format != Format::LookAndFeelCpp
-    }
-
     /// The `static-yaml` source also covers `.h` paths; the format follows the extension.
     pub fn format_for_path(&self, path: &str) -> Format {
         if self.format == Format::StaticYaml && path.ends_with(".h") {

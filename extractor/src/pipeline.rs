@@ -299,7 +299,7 @@ pub fn extract(
                 }
                 let b = load(before)?;
                 let a = load(after)?;
-                let d = diff::diff_source(&source.id, &b, &a);
+                let d = diff::diff_source(&source.id, source.format.meta_rule(), &b, &a);
                 if !d.is_empty() {
                     diffs.push((ci, d));
                 }
@@ -317,13 +317,12 @@ pub fn extract(
     for (ci, d) in per_source.into_iter().flatten() {
         by_commit[ci].push(d);
     }
-    let order = spec.source_ids();
-    let unpaired = spec.unpaired_source_ids();
+    let rules = spec.source_rules();
     Ok(prepared
         .into_iter()
         .zip(by_commit)
         .map(|(p, diffs)| CommitResult {
-            events: diff::combine(&p.info.sha, diffs, &order, &unpaired),
+            events: diff::combine(&p.info.sha, diffs, &rules),
             info: p.info,
             version: p.version,
         })

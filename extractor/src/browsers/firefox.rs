@@ -258,6 +258,13 @@ mod tests {
 
     #[test]
     fn only_lookandfeel_is_unpaired() {
-        assert_eq!(spec().unpaired_source_ids(), vec!["lookandfeel"]);
+        let spec = spec();
+        let unpaired: Vec<_> = spec
+            .source_rules()
+            .iter()
+            .filter(|r| r.move_group.is_none())
+            .map(|r| r.id)
+            .collect();
+        assert_eq!(unpaired, vec!["lookandfeel"]);
     }
 }

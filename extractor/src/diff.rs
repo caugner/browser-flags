@@ -1,6 +1,14 @@
 use std::collections::BTreeSet;
 
-use crate::model::{Action, Change, Event, ParsedFile, Variant};
+use crate::model::{Action, Change, Event, MetaRule, ParsedFile, Variant};
+
+/// How the diff treats one source.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct SourceRules<'a> {
+    pub id: &'a str,
+    pub move_group: Option<&'static str>,
+    pub meta: MetaRule,
+}
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct SourceDiff {
@@ -19,7 +27,12 @@ impl SourceDiff {
 
 /// Names only in one side are added/removed; names in both with differing variants are
 /// `changed` when at least one tracked aspect differs (e.g. `bool` -> `RelaxedAtomicBool` is not).
-pub fn diff_source(source: &str, before: &ParsedFile, after: &ParsedFile) -> SourceDiff {
+pub fn diff_source(
+    source: &str,
+    meta: MetaRule,
+    before: &ParsedFile,
+    after: &ParsedFile,
+) -> SourceDiff {
     let mut diff = SourceDiff {
         source: source.to_string(),
         added: Vec::new(),
@@ -30,7 +43,7 @@ pub fn diff_source(source: &str, before: &ParsedFile, after: &ParsedFile) -> Sou
         match after.get(name) {
             None => diff.removed.push((name.clone(), b.clone())),
             Some(a) if a != b => {
-                if !classify_changes(b, a).is_empty() {
+                if !classify_changes(b, a, meta).is_empty() {
                     diff.changed.push((name.clone(), b.clone(), a.clone()));
                 }
             }
@@ -79,7 +92,7 @@ fn differs<T: Ord>(
 }
 
 /// Sorted by `Change` declaration order.
-pub fn classify_changes(before: &[Variant], after: &[Variant]) -> Vec<Change> {
+pub fn classify_changes(before: &[Variant], after: &[Variant], meta: MetaRule) -> Vec<Change> {
     let conds = |vs: &[Variant]| vs.iter().map(|v| v.when.clone()).collect::<BTreeSet<_>>();
     let conditions_equal = conds(before) == conds(after);
     let mut changes = Vec::new();
@@ -94,38 +107,40 @@ pub fn classify_changes(before: &[Variant], after: &[Variant]) -> Vec<Change> {
     }) {
         changes.push(Change::Type);
     }
-    // `kind` exists only in prefs-js, `mirror` and `meta` only in the static prefs formats, so a
-    // difference counts only when both sides record it.
+    // `kind` exists only in prefs-js, so a difference counts only when both sides record it.
     let has = |vs: &[Variant], f: fn(&Variant) -> bool| vs.iter().any(f);
     let both_kind = has(before, |v| v.kind.is_some()) && has(after, |v| v.kind.is_some());
-    let both_mirror = has(before, |v| v.mirror.is_some()) && has(after, |v| v.mirror.is_some());
+    let track_meta = match meta {
+        MetaRule::MirrorGated => {
+            has(before, |v| v.mirror.is_some()) && has(after, |v| v.mirror.is_some())
+        }
+        MetaRule::Always => true,
+    };
     if differs(before, after, conditions_equal, |v| {
         (both_kind.then(|| v.kind.clone()), v.locked, v.sticky)
     }) {
         changes.push(Change::Attrs);
     }
     if differs(before, after, conditions_equal, |v| {
-        both_mirror.then(|| (v.mirror.clone(), v.meta.clone()))
+        track_meta.then(|| (v.mirror.clone(), v.meta.clone()))
     }) {
         changes.push(Change::Meta);
     }
     changes
 }
 
-/// Pairs moves across sources of one commit; `order` is the registry order of source ids and
-/// `unpaired` the sources that never take part in a move. Output is sorted by (flag, source, action).
-pub fn combine(
-    commit: &str,
-    diffs: Vec<SourceDiff>,
-    order: &[&str],
-    unpaired: &[&str],
-) -> Vec<Event> {
+/// Pairs moves across sources of one commit; `rules` are the sources in registry order. A source
+/// not in `rules` sorts last and never pairs. Output is sorted by (flag, source, action).
+pub fn combine(commit: &str, diffs: Vec<SourceDiff>, rules: &[SourceRules]) -> Vec<Event> {
     let rank = |source: &str| {
-        order
+        rules
             .iter()
-            .position(|s| *s == source)
+            .position(|r| r.id == source)
             .unwrap_or(usize::MAX)
     };
+    let rule = |source: &str| rules.get(rank(source)).copied();
+    let group = |source: &str| rule(source).and_then(|r| r.move_group);
+    let meta = |source: &str| rule(source).map_or(MetaRule::MirrorGated, |r| r.meta);
     let mut removals: Vec<(usize, String, String, Vec<Variant>)> = Vec::new();
     let mut additions: Vec<(usize, String, String, Vec<Variant>)> = Vec::new();
     let mut events = Vec::new();
@@ -139,7 +154,7 @@ pub fn combine(
             additions.push((r, diff.source.clone(), name, v));
         }
         for (name, before, after) in diff.changed {
-            let changes = classify_changes(&before, &after);
+            let changes = classify_changes(&before, &after, meta(&diff.source));
             events.push(Event {
                 commit: commit.to_string(),
                 flag: name,
@@ -156,21 +171,19 @@ pub fn combine(
     additions.sort_by(|a, b| (a.0, &a.2, &a.1).cmp(&(b.0, &b.2, &b.1)));
 
     // Greedy pairing in registry order: removals by (source, name), each taking the first
-    // unpaired addition of the same name.
+    // unpaired addition of the same name in another source of its move group.
     let mut paired = vec![false; additions.len()];
     for (_, from, name, before) in removals {
-        let slot = if unpaired.contains(&from.as_str()) {
-            None
-        } else {
+        let slot = group(&from).and_then(|g| {
             additions.iter().enumerate().position(|(i, a)| {
-                !paired[i] && a.2 == name && a.1 != from && !unpaired.contains(&a.1.as_str())
+                !paired[i] && a.2 == name && a.1 != from && group(&a.1) == Some(g)
             })
-        };
+        });
         match slot {
             Some(i) => {
                 paired[i] = true;
                 let (_, to, _, after) = &additions[i];
-                let changes = classify_changes(&before, after);
+                let changes = classify_changes(&before, after, meta(to));
                 events.push(Event {
                     commit: commit.to_string(),
                     flag: name,
@@ -411,11 +424,29 @@ mod tests {
         ];
         for case in cases {
             assert_eq!(
-                classify_changes(&case.before, &case.after),
+                classify_changes(&case.before, &case.after, MetaRule::MirrorGated),
                 case.want,
                 "{}",
                 case.name
             );
+        }
+    }
+
+    #[test]
+    fn meta_rule_always_compares_meta_without_mirror() {
+        let plain = v(None, "stable", "status");
+        let with_meta = Variant {
+            meta: BTreeMap::from([("origin_trial_feature_name".to_string(), "X".to_string())]),
+            ..plain.clone()
+        };
+        let cases = [
+            (MetaRule::MirrorGated, vec![]),
+            (MetaRule::Always, vec![Change::Meta]),
+        ];
+        for (rule, want) in cases {
+            let before = std::slice::from_ref(&plain);
+            let after = std::slice::from_ref(&with_meta);
+            assert_eq!(classify_changes(before, after, rule), want, "{rule:?}");
         }
     }
 
@@ -430,7 +461,7 @@ mod tests {
     fn diff_source_splits_added_removed_changed() {
         let before = file(&[("a", "true"), ("b", "true"), ("c", "true")]);
         let after = file(&[("a", "true"), ("b", "false"), ("d", "true")]);
-        let diff = diff_source("all-js", &before, &after);
+        let diff = diff_source("all-js", MetaRule::MirrorGated, &before, &after);
         assert_eq!(diff.source, "all-js");
         assert_eq!(diff.removed, vec![("c".to_string(), vec![js("true")])]);
         assert_eq!(diff.added, vec![("d".to_string(), vec![js("true")])]);
@@ -445,7 +476,7 @@ mod tests {
         let before: ParsedFile = [("a".to_string(), vec![v(None, "true", "bool")])].into();
         let after: ParsedFile =
             [("a".to_string(), vec![v(None, "true", "RelaxedAtomicBool")])].into();
-        assert!(diff_source("s", &before, &after).is_empty());
+        assert!(diff_source("s", MetaRule::MirrorGated, &before, &after).is_empty());
     }
 
     // (flag, source, action, from, changes)
@@ -461,6 +492,17 @@ mod tests {
         name: &'static str,
         diffs: Vec<SourceDiff>,
         want: Vec<WantEvent>,
+    }
+
+    fn rules(sources: &[(&'static str, Option<&'static str>)]) -> Vec<SourceRules<'static>> {
+        sources
+            .iter()
+            .map(|&(id, move_group)| SourceRules {
+                id,
+                move_group,
+                meta: MetaRule::MirrorGated,
+            })
+            .collect()
     }
 
     fn sd(
@@ -488,15 +530,26 @@ mod tests {
     #[test]
     fn combine_pairs_moves() {
         use Action::*;
-        let order = [
-            "static-prefs",
-            "all-js",
-            "firefox-js",
-            "devtools-js",
-            "lookandfeel",
-        ];
-        let unpaired = ["lookandfeel"];
+        let rules = rules(&[
+            ("static-prefs", Some("prefs")),
+            ("all-js", Some("prefs")),
+            ("firefox-js", Some("prefs")),
+            ("devtools-js", Some("prefs")),
+            ("lookandfeel", None),
+            ("blink", Some("blink")),
+        ]);
         let cases = [
+            CombineCase {
+                name: "different move groups do not pair",
+                diffs: vec![
+                    sd("all-js", &[], &[("x", "true")], &[]),
+                    sd("blink", &[("x", "true")], &[], &[]),
+                ],
+                want: vec![
+                    ("x", "all-js", Removed, None, None),
+                    ("x", "blink", Added, None, None),
+                ],
+            },
             CombineCase {
                 name: "plain events pass through, sorted by flag",
                 diffs: vec![sd(
@@ -606,7 +659,7 @@ mod tests {
             },
         ];
         for case in cases {
-            let events = combine("c", case.diffs, &order, &unpaired);
+            let events = combine("c", case.diffs, &rules);
             let got: Vec<_> = events
                 .iter()
                 .map(|e| {
@@ -632,8 +685,10 @@ mod tests {
                 sd("devtools-js", &[], &[("x", "true")], &[]),
                 sd("firefox-js", &[("x", "false"), ("y", "true")], &[], &[]),
             ],
-            &["firefox-js", "devtools-js"],
-            &[],
+            &rules(&[
+                ("firefox-js", Some("prefs")),
+                ("devtools-js", Some("prefs")),
+            ]),
         );
         let moved = &events[0];
         assert_eq!(moved.before, Some(vec![js("true")]));

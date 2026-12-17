@@ -10,7 +10,7 @@ use serde_json::Value;
 use crate::commit_meta::EMAIL;
 use crate::diff;
 use crate::git::Git;
-use crate::model::{Action, Event, FlagsFile, Meta, Shard, Sources, Status, Variant};
+use crate::model::{Action, Event, FlagsFile, Meta, MetaRule, Shard, Sources, Status, Variant};
 use crate::pipeline::{self, ParseFn};
 use crate::{browsers, store, week};
 
@@ -162,7 +162,7 @@ fn validate_browser(
         let git = Git::new(repo);
         let defs = pipeline::definitions_at(&git, &spec, &meta.last_commit, parse_fn)?;
         let positions = pipeline::replay_positions(&git, &meta.last_commit, &shards)?;
-        replay_check(&shards, &defs, &positions, report);
+        replay_check(&shards, &defs, &positions, &spec.source_rules(), report);
     }
     Ok(())
 }
@@ -310,6 +310,7 @@ fn replay_check(
     shards: &[Shard],
     heads: &pipeline::Definitions,
     positions: &HashMap<String, usize>,
+    rules: &[diff::SourceRules],
     report: &mut Report,
 ) {
     let mut state: BTreeMap<(String, String), Vec<Variant>> = BTreeMap::new();
@@ -344,7 +345,13 @@ fn replay_check(
         state.keys().chain(expected.keys()).collect();
     for key in keys {
         let same = match (state.get(key), expected.get(key).copied()) {
-            (Some(a), Some(b)) => diff::classify_changes(a, b).is_empty(),
+            (Some(a), Some(b)) => {
+                let meta = rules
+                    .iter()
+                    .find(|r| r.id == key.1)
+                    .map_or(MetaRule::MirrorGated, |r| r.meta);
+                diff::classify_changes(a, b, meta).is_empty()
+            }
             (a, b) => a.is_none() && b.is_none(),
         };
         if !same {

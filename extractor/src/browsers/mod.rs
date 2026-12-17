@@ -1,5 +1,6 @@
 pub mod firefox;
 
+use crate::diff::SourceRules;
 pub use crate::model::{Format, SourceSpec, Tier};
 use crate::model::{Meta, SCHEMA_VERSION, Sources, Urls};
 
@@ -40,11 +41,15 @@ impl BrowserSpec {
         self.sources.iter().map(|s| s.id.as_str()).collect()
     }
 
-    pub fn unpaired_source_ids(&self) -> Vec<&str> {
+    /// The diff rules of each source, in registry order.
+    pub fn source_rules(&self) -> Vec<SourceRules<'_>> {
         self.sources
             .iter()
-            .filter(|s| !s.pairs_moves())
-            .map(|s| s.id.as_str())
+            .map(|s| SourceRules {
+                id: &s.id,
+                move_group: s.format.move_group(),
+                meta: s.format.meta_rule(),
+            })
             .collect()
     }
 
