@@ -15,6 +15,11 @@ import { renderValue } from "./bf-variants.ts";
 import "./bf-commit-card.ts";
 import "./bf-copy-button.ts";
 
+const defaultsNote = (browser: string) => {
+  const note = browserDisplay(browser).defaultsNote;
+  return note ? html`<p class="muted">${note}</p>` : nothing;
+};
+
 interface Group {
   commit: Commit;
   events: HistoryEvent[];
@@ -386,7 +391,7 @@ export class BfFlagView extends LitElement {
         ${row ? html`<span class="badge ${row.status === "removed" ? "removed" : "added"}">${row.status}</span>` : nothing}
         ${this.renderExpired(row, this.entry)}
       </h1>
-      ${body}`;
+      ${defaultsNote(b.id)} ${body}`;
   }
 }
 customElements.define("bf-flag-view", BfFlagView);

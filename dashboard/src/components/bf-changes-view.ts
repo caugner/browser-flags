@@ -16,6 +16,11 @@ import type { FilterPatch } from "./bf-filter-bar.ts";
 import "./bf-filter-bar.ts";
 import "./bf-week-group.ts";
 
+const defaultsNote = (browser: string) => {
+  const note = browserDisplay(browser).defaultsNote;
+  return note ? html`<p class="muted">${note}</p>` : nothing;
+};
+
 /** Recent flag changes, one section per ISO week, newest first. */
 export class BfChangesView extends LitElement {
   static override properties = {
@@ -162,6 +167,7 @@ export class BfChangesView extends LitElement {
     const flags = groups.reduce((n, g) => n + g.flags.length, 0);
     const more = b.weeks.length > p.weeks;
     return html`<h1>Recent changes</h1>
+      ${defaultsNote(b.id)}
       <bf-filter-bar
         .q=${p.q}
         .sources=${b.sources}

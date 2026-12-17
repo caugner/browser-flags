@@ -1,6 +1,8 @@
 # browser-flags
 
-A history of browser preferences (flags). The extractor walks the Firefox git history, parses the pref files of every commit, and records when each flag was added, removed, changed or moved. A static dashboard presents the changes by week, a searchable flag list, and the timeline of a single flag.
+A history of browser preferences (flags). The extractor walks the Firefox and Chromium git histories, parses the flag files of every commit, and records when each flag was added, removed, changed or moved. A static dashboard presents the changes by week, a searchable flag list, and the timeline of a single flag.
+
+Chromium values are source defaults: in Chrome, Finch field trials, command-line switches and enterprise policies can override them.
 
 ## Layout
 

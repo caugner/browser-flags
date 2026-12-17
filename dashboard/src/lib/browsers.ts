@@ -13,6 +13,8 @@ export interface BrowserDisplay {
   bug: (n: number | string) => string;
   /** Whether `flag-metadata` expiry milestones are compared with the trunk milestone. */
   expiry: boolean;
+  /** Caveat shown on the flag and changes views, if defaults in the source can differ from shipped ones. */
+  defaultsNote: string | null;
 }
 
 const firefox: BrowserDisplay = {
@@ -24,6 +26,7 @@ const firefox: BrowserDisplay = {
   bugName: "Bug",
   bug: (n) => `Bug ${n}`,
   expiry: false,
+  defaultsNote: null,
 };
 
 const chromium: BrowserDisplay = {
@@ -35,6 +38,8 @@ const chromium: BrowserDisplay = {
   bugName: "crbug",
   bug: (n) => `crbug ${n}`,
   expiry: true,
+  defaultsNote:
+    "Values are source defaults. In Chrome, Finch field trials, command-line switches and enterprise policies can override them.",
 };
 
 const DISPLAYS: Record<string, BrowserDisplay> = { firefox, chromium };

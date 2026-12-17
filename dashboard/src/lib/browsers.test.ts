@@ -13,6 +13,7 @@ describe("browserDisplay", () => {
         revision: "D188384",
         bug: "Bug 7",
         expiry: false,
+        note: false,
       },
     },
     {
@@ -25,6 +26,7 @@ describe("browserDisplay", () => {
         revision: "CL 3696276",
         bug: "crbug 7",
         expiry: true,
+        note: true,
       },
     },
     {
@@ -37,6 +39,7 @@ describe("browserDisplay", () => {
         revision: "D188384",
         bug: "Bug 7",
         expiry: false,
+        note: false,
       },
     },
     {
@@ -49,6 +52,7 @@ describe("browserDisplay", () => {
         revision: "D188384",
         bug: "Bug 7",
         expiry: false,
+        note: false,
       },
     },
   ])("$id", ({ id, want }) => {
@@ -62,6 +66,7 @@ describe("browserDisplay", () => {
       revision: d.revision(chromium ? "3696276" : "D188384"),
       bug: d.bug(7),
       expiry: d.expiry,
+      note: d.defaultsNote !== null,
     }).toEqual(want);
   });
 });
