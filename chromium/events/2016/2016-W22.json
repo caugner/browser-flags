@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2016-W22",
+  "commits": [
+    {"sha":"ea88054ae4e7cd154177bb23426271fc0d6906ab","date":"2016-05-30T10:21:28Z","subject":"[sensors]: Introduce the Generic Sensor API.","bugs":[606766],"position":396707,"events":1},
+    {"sha":"fa3a69b0feae7dfa8739e4bce0fa5db4b7656e77","date":"2016-05-31T17:31:24Z","subject":"Tab switcher uses theme colors","bugs":[606612],"position":396852,"events":1},
+    {"sha":"363fef366636b9eb130d69c188581cd8758fe4ca","date":"2016-06-01T22:09:42Z","subject":"Launch credit card upload.","bugs":[569927],"position":397267,"events":1},
+    {"sha":"e46449c9825bf0891d9b2ba9d0bcaa6ce6cc959f","date":"2016-06-02T06:29:40Z","subject":"[WeakMemoryCache] Field-Trial: Make Reference from MemoryCache to Resource weak","bugs":[603462],"position":397312,"events":3},
+    {"sha":"8f7b25a40b187d5214eafdc86190b811c247580a","date":"2016-06-02T08:18:50Z","subject":"Stopped WebVR from being partially enabled during testing.","bugs":[614752],"position":397335,"events":1},
+    {"sha":"8d4d2467316e320d44d59db7113d6474549bf617","date":"2016-06-02T11:55:37Z","subject":"Revert of Stopped WebVR from being partially enabled during testing. (patchset #1 id:1 of https://codereview.chromium.org/2029843002/ )","bugs":[616730,614752],"position":397372,"backout":true,"events":1},
+    {"sha":"afc1a78a173991463b44ea98822994f80075b1c5","date":"2016-06-02T12:00:08Z","subject":"Reland of Stopped WebVR from being partially enabled during testing. (patchset #1 id:1 of https://codereview.chromium.org/2030913002/ )","bugs":[616730],"position":397373,"events":1},
+    {"sha":"5601bd63e3623961b7afc85e8cb2e77d60d0c694","date":"2016-06-02T14:35:44Z","subject":"Creates a flag to be used for the desktop user menu revamp project.","bugs":[615893],"position":397395,"events":1},
+    {"sha":"dcb7f07f37b5838407e253e7332b0cc6d2f6d8c2","date":"2016-06-02T16:12:32Z","subject":"Revert \"Launch credit card upload.\"","bugs":[569927],"position":397434,"backout":true,"reverts":["363fef366636b9eb130d69c188581cd8758fe4ca"],"events":1},
+    {"sha":"b207f7a5c9cd60d4c68fe207b9b8b1949c46362b","date":"2016-06-03T14:51:34Z","subject":"Remove Quirks flag, limit server retries","bugs":[598841],"position":397704,"events":1}
+  ],
+  "events": [
+    {"commit":"ea88054ae4e7cd154177bb23426271fc0d6906ab","flag":"Sensor","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"fa3a69b0feae7dfa8739e4bce0fa5db4b7656e77","flag":"tab-switcher-theme-colors","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableTabSwitcherThemeColors"}}]},
+    {"commit":"363fef366636b9eb130d69c188581cd8758fe4ca","flag":"enable-autofill-credit-card-upload","source":"about-flags","action":"removed","before":[{"when":"defined(TOOLKIT_VIEWS) || defined(OS_ANDROID)","value":"kOsAll","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"autofill::switches::kDisableOfferUploadCreditCards","enable_switch":"autofill::switches::kEnableOfferUploadCreditCards"}}]},
+    {"commit":"e46449c9825bf0891d9b2ba9d0bcaa6ce6cc959f","flag":"DoNotUnlockSharedBuffer","source":"blink-runtime","action":"added","after":[{"value":"","type":"status"}]},
+    {"commit":"e46449c9825bf0891d9b2ba9d0bcaa6ce6cc959f","flag":"WeakMemoryCache","source":"blink-runtime","action":"added","after":[{"value":"","type":"status"}]},
+    {"commit":"e46449c9825bf0891d9b2ba9d0bcaa6ce6cc959f","flag":"enable-weak-memorycache","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kWeakMemoryCache"}}]},
+    {"commit":"8f7b25a40b187d5214eafdc86190b811c247580a","flag":"WebVR","source":"blink-runtime","action":"changed","before":[{"value":"test","type":"status","meta":{"depends_on":"GeometryInterfaces"}}],"after":[{"value":"experimental","type":"status"}],"changes":["value","meta"]},
+    {"commit":"8d4d2467316e320d44d59db7113d6474549bf617","flag":"WebVR","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"test","type":"status","meta":{"depends_on":"GeometryInterfaces"}}],"changes":["value","meta"]},
+    {"commit":"afc1a78a173991463b44ea98822994f80075b1c5","flag":"WebVR","source":"blink-runtime","action":"changed","before":[{"value":"test","type":"status","meta":{"depends_on":"GeometryInterfaces"}}],"after":[{"value":"experimental","type":"status"}],"changes":["value","meta"]},
+    {"commit":"5601bd63e3623961b7afc85e8cb2e77d60d0c694","flag":"show-material-design-user-menu","source":"about-flags","action":"added","after":[{"value":"kOsLinux | kOsMac | kOsWin","type":"FEATURE_VALUE_TYPE","meta":{"feature":"switches::kMaterialDesignUserMenu"}}]},
+    {"commit":"dcb7f07f37b5838407e253e7332b0cc6d2f6d8c2","flag":"enable-autofill-credit-card-upload","source":"about-flags","action":"added","after":[{"when":"defined(TOOLKIT_VIEWS) || defined(OS_ANDROID)","value":"kOsAll","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"autofill::switches::kDisableOfferUploadCreditCards","enable_switch":"autofill::switches::kEnableOfferUploadCreditCards"}}]},
+    {"commit":"b207f7a5c9cd60d4c68fe207b9b8b1949c46362b","flag":"disable-quirks-client","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"quirks::switches::kDisableQuirksClient"}}]}
+  ]
+}

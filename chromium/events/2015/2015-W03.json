@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2015-W03",
+  "commits": [
+    {"sha":"018ed16bee84e9acc6f5f6a7c3ff1c5dab076436","date":"2015-01-12T16:06:07Z","subject":"Initial scroll-blocks-on compositor integration","bugs":[347272],"events":1},
+    {"sha":"4744f6b756ea42916c0529c4607bb192562aa76f","date":"2015-01-13T01:22:44Z","subject":"Web Animations: Remove stable WebAnimationsPlaybackControl runtime flag","bugs":[],"events":1},
+    {"sha":"a0b3c5b4bd504b6c699984149bd73ecf1fdc4e44","date":"2015-01-13T01:32:57Z","subject":"Remove impl-side-painting from about:flags","bugs":[169282],"position":311170,"events":1},
+    {"sha":"5e85a7826b825b006a2d1a50c391565a036bfe06","date":"2015-01-13T07:35:30Z","subject":"Revert \"Remove impl-side-painting from about:flags\"","bugs":[169282],"position":311232,"backout":true,"reverts":["a0b3c5b4bd504b6c699984149bd73ecf1fdc4e44"],"events":1},
+    {"sha":"3a1fa641e17c3293c8df42a9abf6e858b6935014","date":"2015-01-13T09:20:05Z","subject":"Added a chrome flag to enable Delay Agnostic AEC in WebRTC","bugs":[],"position":311241,"events":1},
+    {"sha":"c9feaef91255c624d293abb68630f90b6d89674d","date":"2015-01-13T23:25:32Z","subject":"Disable new bookmark apps flow.","bugs":[443392],"position":311359,"events":2},
+    {"sha":"c0e69446b02848fce2e311662a43b8e782304ae3","date":"2015-01-15T03:18:01Z","subject":"Remove accelerated hardware decode blacklist entry for Mac OS X.","bugs":[133828],"position":311622,"events":1},
+    {"sha":"17202a5a52388cf6e0807a243364f6c995eb82a1","date":"2015-01-15T13:57:56Z","subject":"Revert of Remove accelerated hardware decode blacklist entry for Mac OS X. (patchset #2 id:20001 of https://codereview.chromium.org/849143002/)","bugs":[133828],"position":311659,"backout":true,"events":1},
+    {"sha":"d17538a9cdce01964d62ff0100b32947844948d8","date":"2015-01-15T15:53:54Z","subject":"Turing the memory pressure based memory management on by default for ChromeOS","bugs":[448841],"position":311670,"events":2},
+    {"sha":"f4e60796cf7b76ce3c313e3b507751fda3b340e3","date":"2015-01-15T20:32:02Z","subject":"Revert of Revert of Remove accelerated hardware decode blacklist entry for Mac OS X. (patchset #1 id:1 of https://codereview.chromium.org/853563003/)","bugs":[133828],"position":311727,"backout":true,"events":1},
+    {"sha":"da4e22c7a35f471ecccc42530a9146ec037e0024","date":"2015-01-16T03:27:50Z","subject":"Refactored interpolation creation","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"018ed16bee84e9acc6f5f6a7c3ff1c5dab076436","flag":"CSSScrollBlocksOn","source":"blink-runtime","action":"changed","before":[{"value":"test","type":"status"}],"after":[{"value":"experimental","type":"status"}],"changes":["value"]},
+    {"commit":"4744f6b756ea42916c0529c4607bb192562aa76f","flag":"WebAnimationsPlaybackControl","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status"}]},
+    {"commit":"a0b3c5b4bd504b6c699984149bd73ecf1fdc4e44","flag":"impl-side-painting","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableImplSidePainting","enable_switch":"switches::kEnableImplSidePainting"}}]},
+    {"commit":"5e85a7826b825b006a2d1a50c391565a036bfe06","flag":"impl-side-painting","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableImplSidePainting","enable_switch":"switches::kEnableImplSidePainting"}}]},
+    {"commit":"3a1fa641e17c3293c8df42a9abf6e858b6935014","flag":"enable-delay-agnostic-aec","source":"about-flags","action":"added","after":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableDelayAgnosticAec"}}]},
+    {"commit":"c9feaef91255c624d293abb68630f90b6d89674d","flag":"disable-new-bookmark-apps","source":"about-flags","action":"removed","before":[{"value":"kOsCrOS | kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableNewBookmarkApps"}}]},
+    {"commit":"c9feaef91255c624d293abb68630f90b6d89674d","flag":"enable-new-bookmark-apps","source":"about-flags","action":"added","after":[{"value":"kOsCrOS | kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableNewBookmarkApps"}}]},
+    {"commit":"c0e69446b02848fce2e311662a43b8e782304ae3","flag":"disable-accelerated-video-decode","source":"about-flags","action":"changed","before":[{"value":"kOsCrOS | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableAcceleratedVideoDecode"}}],"after":[{"value":"kOsCrOS | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableAcceleratedVideoDecode"}}],"changes":["value"]},
+    {"commit":"17202a5a52388cf6e0807a243364f6c995eb82a1","flag":"disable-accelerated-video-decode","source":"about-flags","action":"changed","before":[{"value":"kOsCrOS | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableAcceleratedVideoDecode"}}],"after":[{"value":"kOsCrOS | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableAcceleratedVideoDecode"}}],"changes":["value"]},
+    {"commit":"d17538a9cdce01964d62ff0100b32947844948d8","flag":"disable-memory-pressure-chromeos","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"chromeos::switches::kDisableMemoryPressureSystemChromeOS"}}]},
+    {"commit":"d17538a9cdce01964d62ff0100b32947844948d8","flag":"use-memory-pressure-chromeos","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"chromeos::switches::kUseMemoryPressureSystemChromeOS"}}]},
+    {"commit":"f4e60796cf7b76ce3c313e3b507751fda3b340e3","flag":"disable-accelerated-video-decode","source":"about-flags","action":"changed","before":[{"value":"kOsCrOS | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableAcceleratedVideoDecode"}}],"after":[{"value":"kOsCrOS | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableAcceleratedVideoDecode"}}],"changes":["value"]},
+    {"commit":"da4e22c7a35f471ecccc42530a9146ec037e0024","flag":"WebAnimationsAPITimingFunctionPartitioning","source":"blink-runtime","action":"added","after":[{"value":"","type":"status"}]}
+  ]
+}

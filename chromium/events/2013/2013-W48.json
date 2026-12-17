@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2013-W48",
+  "commits": [
+    {"sha":"f548b39dbd034c2d753f6e9bb0178adc289c6ed0","date":"2013-11-25T07:11:36Z","subject":"Web Animations API: Add runtime flag for Web Animations API","bugs":[],"events":1},
+    {"sha":"e384a9f49236dde1d889fd0fc48e67f38fdffcc0","date":"2013-11-25T11:23:37Z","subject":"First-run UI is enabled by default.","bugs":[269286],"position":237057,"events":2},
+    {"sha":"b70bb0147cbe196499f292c118393f809fe65d88","date":"2013-11-26T00:13:47Z","subject":"Remove --disable-batched-shutdown.","bugs":[265764],"position":237192,"events":1},
+    {"sha":"12271633c7a7b43d0dcd9ad210be2dd57e0cf596","date":"2013-11-26T03:06:39Z","subject":"Added enhanced bookmarks extension as an external component extension","bugs":[321393],"position":237229,"events":1},
+    {"sha":"ba7993d96365f26378411bfd023d6e168a773eee","date":"2013-11-26T23:44:56Z","subject":"[spell] Remove spelling service feedback from behind the flag.","bugs":[170514],"position":237437,"events":2},
+    {"sha":"705872bdc38e14bac98b4999acc8d6294ea06218","date":"2013-11-27T16:40:53Z","subject":"[Android] Add a low-end device mode override flag","bugs":[320747],"position":237584,"events":1},
+    {"sha":"ab631b1f7bde9806ca4b2c64c5879a775921cb5d","date":"2013-11-27T18:32:59Z","subject":"Expose Custom Elements to stable.","bugs":[180965],"events":1},
+    {"sha":"b10049955c0f05b9ef0613075b22c0f9229d4031","date":"2013-11-28T07:06:26Z","subject":"Add switch enable-linkable-ephemeral-apps","bugs":[312460],"position":237722,"events":2},
+    {"sha":"807097513e172e0f81515e7b217829a2a553ab58","date":"2013-11-28T10:51:44Z","subject":"Revert 162775 \"Expose Custom Elements to stable.\"","bugs":[],"backout":true,"events":1},
+    {"sha":"f2a394bfe8829be4411ec3a6bf8b94805cee37e2","date":"2013-11-28T20:08:04Z","subject":"Password manager: Enable reauthentication dialog by default.","bugs":[303113],"position":237827,"events":2},
+    {"sha":"d79ee2c8b92991897399e3b044932ad039382f2a","date":"2013-11-29T02:54:54Z","subject":"Reapply r162775 to expose Custom Elements to stable.","bugs":[180965],"events":1},
+    {"sha":"239cbe04854fb6d2b4d06f5184c700c5627a6a96","date":"2013-11-29T10:35:13Z","subject":"Web Animations: Remove WebAnimations runtime feature in favor of WebAnimationsCSS","bugs":[],"events":3},
+    {"sha":"71977f19c4cefb8cf0bd37646cf2522f45fd6f65","date":"2013-11-29T11:12:42Z","subject":"Enable experimental support for sub-pixel font scaling","bugs":[290411],"events":1},
+    {"sha":"9d25e87021bd63f6c866d5fe60fb11fb7ec396b4","date":"2013-11-29T20:20:08Z","subject":"Enable the --new-profile-management on about://flags for Mac and Linux","bugs":[],"position":237950,"events":1}
+  ],
+  "events": [
+    {"commit":"f548b39dbd034c2d753f6e9bb0178adc289c6ed0","flag":"WebAnimationsAPI","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status","meta":{"depends_on":"WebAnimationsCSS"}}]},
+    {"commit":"e384a9f49236dde1d889fd0fc48e67f38fdffcc0","flag":"disable-first-run-ui","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"chromeos::switches::kDisableFirstRunUI"}}]},
+    {"commit":"e384a9f49236dde1d889fd0fc48e67f38fdffcc0","flag":"enable-first-run-ui","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"chromeos::switches::kEnableFirstRunUI"}}]},
+    {"commit":"b70bb0147cbe196499f292c118393f809fe65d88","flag":"disable-batched-shutdown","source":"about-flags","action":"removed","before":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableBatchedShutdown"}}]},
+    {"commit":"12271633c7a7b43d0dcd9ad210be2dd57e0cf596","flag":"enable-enhanced-bookmarks","source":"about-flags","action":"added","after":[{"value":"kOsDesktop","type":"ENABLE_DISABLE_VALUE_TYPE_AND_VALUE","meta":{"disable_switch":"switches::kEnableEnhancedBookmarks","disable_switch_value":"0","enable_switch":"switches::kEnableEnhancedBookmarks","enable_switch_value":"1"}}]},
+    {"commit":"ba7993d96365f26378411bfd023d6e168a773eee","flag":"enable-spelling-feedback-field-trial","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSpellingFeedbackFieldTrial"}}]},
+    {"commit":"ba7993d96365f26378411bfd023d6e168a773eee","flag":"enable-spelling-service-feedback","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSpellingServiceFeedback"}}]},
+    {"commit":"705872bdc38e14bac98b4999acc8d6294ea06218","flag":"low-end-device-mode","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableLowEndDeviceMode","enable_switch":"switches::kEnableLowEndDeviceMode"}}]},
+    {"commit":"ab631b1f7bde9806ca4b2c64c5879a775921cb5d","flag":"CustomElements","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"b10049955c0f05b9ef0613075b22c0f9229d4031","flag":"enable-ephemeral-apps","source":"about-flags","action":"changed","before":[{"value":"kOsCrOS | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableEphemeralApps"}}],"after":[{"value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableEphemeralApps"}}],"changes":["value"]},
+    {"commit":"b10049955c0f05b9ef0613075b22c0f9229d4031","flag":"enable-linkable-ephemeral-apps","source":"about-flags","action":"added","after":[{"value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableLinkableEphemeralApps"}}]},
+    {"commit":"807097513e172e0f81515e7b217829a2a553ab58","flag":"CustomElements","source":"blink-runtime","action":"changed","before":[{"value":"stable","type":"status"}],"after":[{"value":"experimental","type":"status"}],"changes":["value"]},
+    {"commit":"f2a394bfe8829be4411ec3a6bf8b94805cee37e2","flag":"enable-password-manager-reauthentication","source":"about-flags","action":"removed","before":[{"value":"kOsMac","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePasswordManagerReauthentication"}}]},
+    {"commit":"f2a394bfe8829be4411ec3a6bf8b94805cee37e2","flag":"password-manager-reauthentication","source":"about-flags","action":"added","after":[{"value":"kOsMac","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisablePasswordManagerReauthentication"}}]},
+    {"commit":"d79ee2c8b92991897399e3b044932ad039382f2a","flag":"CustomElements","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"239cbe04854fb6d2b4d06f5184c700c5627a6a96","flag":"WebAnimations","source":"blink-runtime","action":"removed","before":[{"value":"experimental","type":"status"}]},
+    {"commit":"239cbe04854fb6d2b4d06f5184c700c5627a6a96","flag":"WebAnimationsCSS","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status","meta":{"depends_on":"WebAnimations"}}],"after":[{"value":"experimental","type":"status"}],"changes":["meta"]},
+    {"commit":"239cbe04854fb6d2b4d06f5184c700c5627a6a96","flag":"WebAnimationsSVG","source":"blink-runtime","action":"changed","before":[{"value":"","type":"status","meta":{"depends_on":"WebAnimations"}}],"after":[{"value":"","type":"status","meta":{"depends_on":"WebAnimationsCSS"}}],"changes":["meta"]},
+    {"commit":"71977f19c4cefb8cf0bd37646cf2522f45fd6f65","flag":"SubpixelFontScaling","source":"blink-runtime","action":"changed","before":[{"value":"","type":"status"}],"after":[{"value":"experimental","type":"status"}],"changes":["value"]},
+    {"commit":"9d25e87021bd63f6c866d5fe60fb11fb7ec396b4","flag":"enable-new-profile-management","source":"about-flags","action":"changed","before":[{"value":"kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kNewProfileManagement"}}],"after":[{"value":"kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kNewProfileManagement"}}],"changes":["value"]}
+  ]
+}

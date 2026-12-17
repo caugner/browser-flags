@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2015-W42",
+  "commits": [
+    {"sha":"9ddabfd86a0485a1935d208b51abf8e2850fc896","date":"2015-10-12T12:22:45Z","subject":"Merge the simple support string experiment to the counters experiment.","bugs":[535890],"position":353515,"events":1},
+    {"sha":"c0185face8e35b2593aabd9b8016a59df7729fe4","date":"2015-10-12T15:46:42Z","subject":"Presentation API: dummy implementation for the Presentation Receiver API.","bugs":[525660],"position":353522,"events":1},
+    {"sha":"36bd4b148293adc0b4ba169b7dfb789d65f3f516","date":"2015-10-12T16:23:58Z","subject":"Enable WebVR during layout testing.","bugs":[389343],"position":353530,"events":1},
+    {"sha":"cb4422c1ee7c1909afed5edbce2cbc3dcaaea80a","date":"2015-10-13T23:39:38Z","subject":"Remove ability for users to launch ephemeral apps.","bugs":[517735],"position":353904,"events":1},
+    {"sha":"e7f49a446ecaa651076e82158b2726582d639eeb","date":"2015-10-14T07:09:25Z","subject":"We should have one flag which rules all features of Shadow DOM v1, instead of fine-grained flags for each feature.","bugs":[531990],"position":353973,"events":2},
+    {"sha":"a10dc705002827e98270fcd6102987d11ab07088","date":"2015-10-15T22:46:36Z","subject":"Clear PaintLayer needsRepaint after painting all layers","bugs":[536999,410097],"position":354386,"events":1},
+    {"sha":"2f74cdc4d932520d4cd2988f84207d3ff1210ef8","date":"2015-10-16T11:08:17Z","subject":"Remove dependency on Finch experiment PasswordLinkInSettings","bugs":[480552],"position":354491,"events":1},
+    {"sha":"18082af2ebe3ecd3d44556990bf74e1b616874fe","date":"2015-10-16T18:38:03Z","subject":"Add Physical Web to about:flags","bugs":[529962],"position":354555,"events":1},
+    {"sha":"c86457b837800cd82086df2f5031dea3cacb8725","date":"2015-10-18T22:58:45Z","subject":"Enable complex text as experimental web platform feature","bugs":[404597],"position":354710,"events":1}
+  ],
+  "events": [
+    {"commit":"9ddabfd86a0485a1935d208b51abf8e2850fc896","flag":"simple-clear-browsing-data-support-string","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kSimpleClearBrowsingDataSupportString"}}]},
+    {"commit":"c0185face8e35b2593aabd9b8016a59df7729fe4","flag":"PresentationReceiver","source":"blink-runtime","action":"added","after":[{"value":"test","type":"status"}]},
+    {"commit":"36bd4b148293adc0b4ba169b7dfb789d65f3f516","flag":"WebVR","source":"blink-runtime","action":"changed","before":[{"value":"","type":"status","meta":{"depends_on":"GeometryInterfaces"}}],"after":[{"value":"test","type":"status","meta":{"depends_on":"GeometryInterfaces"}}],"changes":["value"]},
+    {"commit":"cb4422c1ee7c1909afed5edbce2cbc3dcaaea80a","flag":"enable-ephemeral-apps-in-webstore","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableEphemeralAppsInWebstore"}}]},
+    {"commit":"e7f49a446ecaa651076e82158b2726582d639eeb","flag":"CreateShadowRootWithParameter","source":"blink-runtime","action":"removed","before":[{"value":"experimental","type":"status"}]},
+    {"commit":"e7f49a446ecaa651076e82158b2726582d639eeb","flag":"ShadowDOMV1","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"a10dc705002827e98270fcd6102987d11ab07088","flag":"SlimmingPaintSubsequenceCaching","source":"blink-runtime","action":"removed","before":[{"value":"","type":"status","meta":{"implied_by":"SlimmingPaintV2"}}]},
+    {"commit":"2f74cdc4d932520d4cd2988f84207d3ff1210ef8","flag":"enable-password-link","source":"about-flags","action":"removed","before":[{"value":"kOsAndroid | kOsDesktop","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"password_manager::switches::kDisablePasswordLink","enable_switch":"password_manager::switches::kEnablePasswordLink"}}]},
+    {"commit":"18082af2ebe3ecd3d44556990bf74e1b616874fe","flag":"enable-physical-web","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePhysicalWeb"}}]},
+    {"commit":"c86457b837800cd82086df2f5031dea3cacb8725","flag":"AlwaysUseComplexText","source":"blink-runtime","action":"changed","before":[{"value":"","type":"status"}],"after":[{"value":"experimental","type":"status"}],"changes":["value"]}
+  ]
+}

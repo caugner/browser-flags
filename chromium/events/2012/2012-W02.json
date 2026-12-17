@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2012-W02",
+  "commits": [
+    {"sha":"8564617a9d8593c4d8c20b9d99e33e51eaeadd59","date":"2012-01-09T22:45:54Z","subject":"Attempt 2 at: Makes detached tab dragging create a real browser. It's enabled on","bugs":[98345],"position":116940,"events":1},
+    {"sha":"5cc743143f47bfbcf4e2a3b13056609a1dc78f8c","date":"2012-01-10T00:13:38Z","subject":"This is added so that we can control from the chromeos build time whether to define this flag, and can optionally not add the aura-window-mode toggle to about://flags page.","bugs":[109052],"position":116964,"events":1},
+    {"sha":"ae79f8bbf66c3de33a7f08a4117fa3ae4423af7e","date":"2012-01-11T03:49:41Z","subject":"Allow a Views client to provide a default frameview for window widgets.","bugs":[],"position":117165,"events":1},
+    {"sha":"e4612da65df7f8764f342d0a18edb58e316881aa","date":"2012-01-11T04:03:40Z","subject":"Revert 117165 - Allow a Views client to provide a default frameview for window widgets.","bugs":[],"position":117168,"backout":true,"events":1},
+    {"sha":"57b8bb357db85d85157c3a87f0b87383343867d8","date":"2012-01-11T05:11:46Z","subject":"Allow a Views client to provide a default frameview for window widgets.","bugs":[],"position":117170,"events":1},
+    {"sha":"e6b4e33f818937c4691703cb768aaf463cb01e80","date":"2012-01-13T21:44:17Z","subject":"Remove --enable-extension-alerts switch, thereby enabling this feature.","bugs":[94494],"position":117704,"events":1},
+    {"sha":"d399d4ecb3fc6e86ed6638fbc3f2cace0cc9822c","date":"2012-01-13T23:02:31Z","subject":"Revert 117704 - Remove --enable-extension-alerts switch, thereby enabling this feature.","bugs":[94494],"position":117718,"backout":true,"events":1}
+  ],
+  "events": [
+    {"commit":"8564617a9d8593c4d8c20b9d99e33e51eaeadd59","flag":"enable-tab-browser-dragging","source":"about-flags","action":"added","after":[{"value":"kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kTabBrowserDragging"}}]},
+    {"commit":"5cc743143f47bfbcf4e2a3b13056609a1dc78f8c","flag":"aura-window-mode","source":"about-flags","action":"changed","before":[{"when":"defined(USE_AURA)","value":"kOsCrOS | kOsLinux | kOsWin","type":"MULTI_VALUE_TYPE","meta":{"choices":"kAuraWindowModeChoices"}}],"after":[{"when":"defined(AURA_SHOW_ABOUT_FLAG_WINDOW_MODE)","value":"kOsCrOS | kOsLinux | kOsWin","type":"MULTI_VALUE_TYPE","meta":{"choices":"kAuraWindowModeChoices"}}],"changes":["condition"]},
+    {"commit":"ae79f8bbf66c3de33a7f08a4117fa3ae4423af7e","flag":"aura-google-dialog-frames","source":"about-flags","action":"added","after":[{"when":"defined(USE_AURA)","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAuraGoogleDialogFrames"}}]},
+    {"commit":"e4612da65df7f8764f342d0a18edb58e316881aa","flag":"aura-google-dialog-frames","source":"about-flags","action":"removed","before":[{"when":"defined(USE_AURA)","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAuraGoogleDialogFrames"}}]},
+    {"commit":"57b8bb357db85d85157c3a87f0b87383343867d8","flag":"aura-google-dialog-frames","source":"about-flags","action":"added","after":[{"when":"defined(USE_AURA)","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAuraGoogleDialogFrames"}}]},
+    {"commit":"e6b4e33f818937c4691703cb768aaf463cb01e80","flag":"extension-alerts","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableExtensionAlerts"}}]},
+    {"commit":"d399d4ecb3fc6e86ed6638fbc3f2cace0cc9822c","flag":"extension-alerts","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableExtensionAlerts"}}]}
+  ]
+}

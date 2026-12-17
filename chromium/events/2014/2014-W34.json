@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2014-W34",
+  "commits": [
+    {"sha":"ab35f104bca21708ea5225559e1e7ed6534b5084","date":"2014-08-18T07:30:35Z","subject":"Remove CSSWillChange runtime flag (status=stable)","bugs":[402536],"events":1},
+    {"sha":"b2113191fa0c374a6e61194cb786260239cd5f3a","date":"2014-08-18T07:38:24Z","subject":"Remove the acclerated overflow scroll and fixed root background flags.","bugs":[365851],"position":290218,"events":2},
+    {"sha":"c150b4c59defdd16b383b69693d29163b0a3cd82","date":"2014-08-18T10:55:23Z","subject":"Revert of Remove the acclerated overflow scroll and fixed root background flags. (patchset #1 of https://codereview.chromium.org/479673003/)","bugs":[365851],"position":290233,"backout":true,"events":2},
+    {"sha":"b324b98d23bea6a6a54d7b6257cbe9a669979518","date":"2014-08-18T19:46:43Z","subject":"Remove HighResolutionTimeInWorkers runtime flag (status=stable)","bugs":[402536],"events":1},
+    {"sha":"97dbbbcef5b60f78bf275b5f2e60b73e590223ba","date":"2014-08-18T21:23:08Z","subject":"Remove the acclerated overflow scroll and fixed root background flags.","bugs":[365851],"position":290364,"events":2},
+    {"sha":"6fa2024510901e0321442b562c3bcfffe7066a36","date":"2014-08-19T05:35:19Z","subject":"Move enable-apps-show-on-first-paint switch to extensions","bugs":[403726],"position":290501,"events":1},
+    {"sha":"2445bde3393bfe015626dcd15f725e275bef3b84","date":"2014-08-19T07:55:00Z","subject":"Remove FontLoadEvents runtime flag","bugs":[196457],"events":1},
+    {"sha":"2fc7b29d643700b6b1515f55bf9eee3da3d03da6","date":"2014-08-20T08:33:25Z","subject":"Remove HTMLImports runtime flag (status=stable)","bugs":[402536],"events":1},
+    {"sha":"9a0ff42f9f7b5b5100bb57a77ff06456f01eaa27","date":"2014-08-20T17:39:16Z","subject":"Remove Path2D runtime flag (status=stable)","bugs":[402536],"events":1},
+    {"sha":"e13b809f9cda12d74eaabbbf506aa86db59c6db7","date":"2014-08-21T12:04:37Z","subject":"[DeviceLight] Status=experimental","bugs":[336424],"events":1},
+    {"sha":"b4ef1215ff973ae56bd7b1b1a52a4b39be968753","date":"2014-08-21T18:32:36Z","subject":"Moving app_view to extensions.","bugs":[352290],"position":291138,"events":1},
+    {"sha":"af56b93f62b6a0307a02ac365da8a2b2a7724bb5","date":"2014-08-21T19:57:40Z","subject":"Remove WebAnimationsElementAnimate runtime flag (status=stable)","bugs":[402536],"events":2},
+    {"sha":"faceb51d5058e1159835a4b0cd65081bb0a9de1e","date":"2014-08-22T09:10:44Z","subject":"Remove SpeechSynthesis runtime flag (status=stable)","bugs":[402536],"events":1},
+    {"sha":"d4855d31a3c99d08c20d70b391e1d7572186ff3d","date":"2014-08-22T18:36:35Z","subject":"Add kOsMac to the enable-password-generation supported platforms.","bugs":[394303],"position":291455,"events":1}
+  ],
+  "events": [
+    {"commit":"ab35f104bca21708ea5225559e1e7ed6534b5084","flag":"CSSWillChange","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status"}]},
+    {"commit":"b2113191fa0c374a6e61194cb786260239cd5f3a","flag":"enable-accelerated-fixed-root-background","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"MULTI_VALUE_TYPE","meta":{"choices":"kEnableAcceleratedFixedRootBackgroundChoices"}}]},
+    {"commit":"b2113191fa0c374a6e61194cb786260239cd5f3a","flag":"force-accelerated-composited-scrolling","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableAcceleratedOverflowScroll","enable_switch":"switches::kEnableAcceleratedOverflowScroll"}}]},
+    {"commit":"c150b4c59defdd16b383b69693d29163b0a3cd82","flag":"enable-accelerated-fixed-root-background","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"MULTI_VALUE_TYPE","meta":{"choices":"kEnableAcceleratedFixedRootBackgroundChoices"}}]},
+    {"commit":"c150b4c59defdd16b383b69693d29163b0a3cd82","flag":"force-accelerated-composited-scrolling","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableAcceleratedOverflowScroll","enable_switch":"switches::kEnableAcceleratedOverflowScroll"}}]},
+    {"commit":"b324b98d23bea6a6a54d7b6257cbe9a669979518","flag":"HighResolutionTimeInWorkers","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status"}]},
+    {"commit":"97dbbbcef5b60f78bf275b5f2e60b73e590223ba","flag":"enable-accelerated-fixed-root-background","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"MULTI_VALUE_TYPE","meta":{"choices":"kEnableAcceleratedFixedRootBackgroundChoices"}}]},
+    {"commit":"97dbbbcef5b60f78bf275b5f2e60b73e590223ba","flag":"force-accelerated-composited-scrolling","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableAcceleratedOverflowScroll","enable_switch":"switches::kEnableAcceleratedOverflowScroll"}}]},
+    {"commit":"6fa2024510901e0321442b562c3bcfffe7066a36","flag":"enable-apps-show-on-first-paint","source":"about-flags","action":"changed","before":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableAppsShowOnFirstPaint"}}],"after":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"extensions::switches::kEnableAppsShowOnFirstPaint"}}],"changes":["meta"]},
+    {"commit":"2445bde3393bfe015626dcd15f725e275bef3b84","flag":"FontLoadEvents","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status"}]},
+    {"commit":"2fc7b29d643700b6b1515f55bf9eee3da3d03da6","flag":"HTMLImports","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status"}]},
+    {"commit":"9a0ff42f9f7b5b5100bb57a77ff06456f01eaa27","flag":"Path2D","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status"}]},
+    {"commit":"e13b809f9cda12d74eaabbbf506aa86db59c6db7","flag":"DeviceLight","source":"blink-runtime","action":"changed","before":[{"value":"test","type":"status"}],"after":[{"value":"experimental","type":"status"}],"changes":["value"]},
+    {"commit":"b4ef1215ff973ae56bd7b1b1a52a4b39be968753","flag":"enable-app-view","source":"about-flags","action":"changed","before":[{"when":"defined(ENABLE_APP_LIST)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableAppView"}}],"after":[{"when":"defined(ENABLE_APP_LIST)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"extensions::switches::kEnableAppView"}}],"changes":["meta"]},
+    {"commit":"af56b93f62b6a0307a02ac365da8a2b2a7724bb5","flag":"WebAnimationsAPI","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status","meta":{"depends_on":"WebAnimationsElementAnimate"}}],"after":[{"value":"experimental","type":"status"}],"changes":["meta"]},
+    {"commit":"af56b93f62b6a0307a02ac365da8a2b2a7724bb5","flag":"WebAnimationsElementAnimate","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status"}]},
+    {"commit":"faceb51d5058e1159835a4b0cd65081bb0a9de1e","flag":"SpeechSynthesis","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status"}]},
+    {"commit":"d4855d31a3c99d08c20d70b391e1d7572186ff3d","flag":"enable-password-generation","source":"about-flags","action":"changed","before":[{"value":"kOsCrOS | kOsLinux | kOsWin","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"autofill::switches::kDisablePasswordGeneration","enable_switch":"autofill::switches::kEnablePasswordGeneration"}}],"after":[{"value":"kOsCrOS | kOsLinux | kOsMac | kOsWin","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"autofill::switches::kDisablePasswordGeneration","enable_switch":"autofill::switches::kEnablePasswordGeneration"}}],"changes":["value"]}
+  ]
+}

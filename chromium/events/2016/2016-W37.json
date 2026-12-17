@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2016-W37",
+  "commits": [
+    {"sha":"ee3c3c6bf22c61bbf5e6be043ac20d9e8bf91ff2","date":"2016-09-12T19:22:27Z","subject":"Adding a download button to the media player controls.","bugs":[601247],"position":417996,"events":1},
+    {"sha":"ced5b8b27244655f63eb6480c4eba3eb10df8e56","date":"2016-09-12T21:50:48Z","subject":"[Contextual Search] Include caption in search term resolution response","bugs":[644932],"position":418061,"events":1},
+    {"sha":"c8d07b366c6d97e2df003fc1960e09543b05285f","date":"2016-09-13T23:25:07Z","subject":"Promote Scroll Anchoring to experimental","bugs":[597479],"position":418408,"events":1},
+    {"sha":"28000ee372791e81ed566cb8716f8cf27367e3c3","date":"2016-09-13T23:41:35Z","subject":"Enable GeometryInterfaces with CompositorWorker","bugs":[],"position":418414,"events":1},
+    {"sha":"0eae31ff1f741c5f1b913589c35993a23e7efff9","date":"2016-09-14T01:42:30Z","subject":"Fix clip, offset and filter issues of slimmingPaintInvalidation for SPv1","bugs":[646176],"position":418451,"events":1},
+    {"sha":"5018fe68a2028eace50ee5bad30cc6c688685757","date":"2016-09-14T19:16:20Z","subject":"Add a flag to require a user gesture to add an entry to the back/forward list.","bugs":[638198],"position":418635,"events":1},
+    {"sha":"73693c4b2eb516e55b700c0317b38d672a0bdb29","date":"2016-09-14T23:33:30Z","subject":"Temporarily enable scroll anchoring on trunk.","bugs":[624074],"position":418715,"events":1},
+    {"sha":"f74478ef2044bd35c3f867c7629a43df66694723","date":"2016-09-15T05:11:38Z","subject":"Remove ScrollRestoration runtime flag (status=stable)","bugs":[402536],"position":418786,"events":1},
+    {"sha":"cf75fd7cae6fc6eac96f98b89f39dffe81da4989","date":"2016-09-15T20:14:42Z","subject":"Fix ENABLE_SWIFTSHADER flag.","bugs":[646660],"position":418948,"events":1},
+    {"sha":"6c4ad33831899ad35888e65ae473a27a0c817e23","date":"2016-09-16T13:09:04Z","subject":"Removing media controls download button feature flag","bugs":[601247],"position":419153,"events":1},
+    {"sha":"60196b08a5a39666e08f0416ed53fceeadeef357","date":"2016-09-16T22:01:34Z","subject":"[Material][Mac] Flag and clean for the Security State Decoration","bugs":[642977,646047],"position":419289,"events":2},
+    {"sha":"f7d5d042289c5fbe918348830917b888ec587272","date":"2016-09-16T22:21:53Z","subject":"Add tests for trace wrappers","bugs":[468240],"position":419298,"events":1}
+  ],
+  "events": [
+    {"commit":"ee3c3c6bf22c61bbf5e6be043ac20d9e8bf91ff2","flag":"MediaControlsDownloadButton","source":"blink-runtime","action":"added","after":[{"value":"","type":"status","meta":{"settable_from_internals":"true"}}]},
+    {"commit":"ced5b8b27244655f63eb6480c4eba3eb10df8e56","flag":"cs-now-on-tap-bar-integration","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableContextualSearchNowOnTapBarIntegration"}}]},
+    {"commit":"c8d07b366c6d97e2df003fc1960e09543b05285f","flag":"ScrollAnchoring","source":"blink-runtime","action":"changed","before":[{"value":"","type":"status","meta":{"settable_from_internals":"true"}}],"after":[{"value":"experimental","type":"status","meta":{"settable_from_internals":"true"}}],"changes":["value"]},
+    {"commit":"28000ee372791e81ed566cb8716f8cf27367e3c3","flag":"GeometryInterfaces","source":"blink-runtime","action":"changed","before":[{"value":"test","type":"status"}],"after":[{"value":"experimental","type":"status","meta":{"implied_by":"CompositorWorker"}}],"changes":["value","meta"]},
+    {"commit":"0eae31ff1f741c5f1b913589c35993a23e7efff9","flag":"CSSBoxReflectFilter","source":"blink-runtime","action":"changed","before":[{"value":"stable","type":"status"}],"after":[{"value":"stable","type":"status","meta":{"implied_by":"SlimmingPaintInvalidation"}}],"changes":["meta"]},
+    {"commit":"5018fe68a2028eace50ee5bad30cc6c688685757","flag":"enable-history-entry-requires-user-gesture","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kHistoryEntryRequiresUserGesture"}}]},
+    {"commit":"73693c4b2eb516e55b700c0317b38d672a0bdb29","flag":"ScrollAnchoring","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status","meta":{"settable_from_internals":"true"}}],"after":[{"value":"stable","type":"status","meta":{"settable_from_internals":"true"}}],"changes":["value"]},
+    {"commit":"f74478ef2044bd35c3f867c7629a43df66694723","flag":"ScrollRestoration","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status"}]},
+    {"commit":"cf75fd7cae6fc6eac96f98b89f39dffe81da4989","flag":"disable-software-rasterizer","source":"about-flags","action":"changed","before":[{"when":"!defined(ENABLE_SWIFTSHADER)","value":"0","type":"SINGLE_DISABLE_VALUE_TYPE","meta":{"switch":"switches::kDisableSoftwareRasterizer"}},{"when":"defined(ENABLE_SWIFTSHADER)","value":"kOsAll","type":"SINGLE_DISABLE_VALUE_TYPE","meta":{"switch":"switches::kDisableSoftwareRasterizer"}}],"after":[{"when":"!(BUILDFLAG(ENABLE_SWIFTSHADER))","value":"0","type":"SINGLE_DISABLE_VALUE_TYPE","meta":{"switch":"switches::kDisableSoftwareRasterizer"}},{"when":"BUILDFLAG(ENABLE_SWIFTSHADER)","value":"kOsAll","type":"SINGLE_DISABLE_VALUE_TYPE","meta":{"switch":"switches::kDisableSoftwareRasterizer"}}],"changes":["condition"]},
+    {"commit":"6c4ad33831899ad35888e65ae473a27a0c817e23","flag":"MediaControlsDownloadButton","source":"blink-runtime","action":"removed","before":[{"value":"","type":"status","meta":{"settable_from_internals":"true"}}]},
+    {"commit":"60196b08a5a39666e08f0416ed53fceeadeef357","flag":"arc-use-auth-endpoint","source":"about-flags","action":"changed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE_AND_VALUE","meta":{"switch":"chromeos::switches::kArcUseAuthEndpoint","switch_value":"\"https://www-googleapis-staging.sandbox.google.com/oauth2/v4/\" \\ \"ExchangeToken\""}}],"after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE_AND_VALUE","meta":{"switch":"chromeos::switches::kArcUseAuthEndpoint","switch_value":"https://www-googleapis-staging.sandbox.google.com/oauth2/v4/ExchangeToken"}}],"changes":["meta"]},
+    {"commit":"60196b08a5a39666e08f0416ed53fceeadeef357","flag":"material-security-verbose","source":"about-flags","action":"added","after":[{"when":"defined(OS_MACOSX)","value":"kOsMac","type":"MULTI_VALUE_TYPE","meta":{"choices":"kSecurityVerboseChoices"}}]},
+    {"commit":"f7d5d042289c5fbe918348830917b888ec587272","flag":"TraceWrappables","source":"blink-runtime","action":"changed","before":[{"value":"","type":"status"}],"after":[{"value":"test","type":"status"}],"changes":["value"]}
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2011-W35",
+  "commits": [
+    {"sha":"f72d0c685a4a4a94036fb5b638979d9e3546224d","date":"2011-08-31T16:27:44Z","subject":"Lazy creation of background pages with --enable-lazy-background-pages","bugs":[81752],"position":98981,"events":1},
+    {"sha":"d9e3309aeaef919a30e7ce90eda2e9007cc64a85","date":"2011-09-01T03:34:05Z","subject":"Added DataTypeController integration and UI surfacing for syncing Search Engines. Removed some sync fields from search engine proto.","bugs":[15548],"position":99114,"events":1},
+    {"sha":"b7bb44fe6107abbca930f3db19540d4ce3dbf6dc","date":"2011-09-01T05:17:03Z","subject":"Put pre- and auto-login behind flags.","bugs":[],"position":99131,"events":1},
+    {"sha":"554b706e0965c98c56dc08442a8bfa8144e79798","date":"2011-09-03T03:09:40Z","subject":"Smooth scrolling","bugs":[61140],"position":99525,"events":1}
+  ],
+  "events": [
+    {"commit":"f72d0c685a4a4a94036fb5b638979d9e3546224d","flag":"lazy-background-pages","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableLazyBackgroundPages"}}]},
+    {"commit":"d9e3309aeaef919a30e7ce90eda2e9007cc64a85","flag":"sync-search-engines","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSyncSearchEngines"}}]},
+    {"commit":"b7bb44fe6107abbca930f3db19540d4ce3dbf6dc","flag":"enable-autologin","source":"about-flags","action":"added","after":[{"value":"kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableAutologin"}}]},
+    {"commit":"554b706e0965c98c56dc08442a8bfa8144e79798","flag":"enable-smooth-scrolling","source":"about-flags","action":"changed","before":[{"when":"!defined(ENABLE_SMOOTH_SCROLLING)","value":"0","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSmoothScrolling"}},{"when":"defined(ENABLE_SMOOTH_SCROLLING)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSmoothScrolling"}}],"after":[{"when":"!defined(ENABLE_SMOOTH_SCROLLING)","value":"0","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSmoothScrolling"}},{"when":"defined(ENABLE_SMOOTH_SCROLLING)","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSmoothScrolling"}}],"changes":["value"]}
+  ]
+}

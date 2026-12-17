@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2010-W48",
+  "commits": [
+    {"sha":"80bd24ee74735d4ec2987ea8f7aec3faf10c4a37","date":"2010-11-30T09:34:38Z","subject":"Add an about:flags entry for disabling hyperlink auditing.","bugs":[59024],"position":67701,"events":1},
+    {"sha":"fa6d2a2fef45fce6247c3ca8f33724e95a2c96b7","date":"2010-11-30T21:47:19Z","subject":"Expose Cloud Print UI inside Chrome options.","bugs":[60092],"position":67765,"events":1},
+    {"sha":"feb28fefeb7146925218d2d947a3d41f13c15c4c","date":"2010-12-01T10:52:51Z","subject":"Add experimental location features to the about:flags page","bugs":[58277],"position":67838,"events":1},
+    {"sha":"8a6ff28d37e1010ef77251f232ba5008b28ddc97","date":"2010-12-02T16:35:19Z","subject":"Adds ability for about:flags to use a select for choosing one of many","bugs":[],"position":68022,"events":1},
+    {"sha":"96ccc7ec1f107b74a697ced6d08c4150efb5c297","date":"2010-12-02T20:46:04Z","subject":"Adding a new command line flag (--enable-accelerated-layers) for turning","bugs":[64589],"position":68064,"events":1}
+  ],
+  "events": [
+    {"commit":"80bd24ee74735d4ec2987ea8f7aec3faf10c4a37","flag":"disable-hyperlink-auditing","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kNoPings"}}]},
+    {"commit":"fa6d2a2fef45fce6247c3ca8f33724e95a2c96b7","flag":"cloud-print-proxy","source":"about-flags","action":"changed","before":[{"value":"kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableCloudPrintProxy"}}],"after":[{"when":"!defined(GOOGLE_CHROME_BUILD)","value":"kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableCloudPrintProxy"}},{"when":"defined(GOOGLE_CHROME_BUILD)","value":"0","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableCloudPrintProxy"}}],"changes":["condition","value"]},
+    {"commit":"feb28fefeb7146925218d2d947a3d41f13c15c4c","flag":"experimental-location-features","source":"about-flags","action":"added","after":[{"value":"kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kExperimentalLocationFeatures"}}]},
+    {"commit":"8a6ff28d37e1010ef77251f232ba5008b28ddc97","flag":"instant-type","source":"about-flags","action":"added","after":[{"value":"kOsWin","type":"MULTI_VALUE_TYPE","meta":{"choices":"kInstantChoices"}}]},
+    {"commit":"96ccc7ec1f107b74a697ced6d08c4150efb5c297","flag":"gpu-compositing","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableAcceleratedLayers"}}]}
+  ]
+}

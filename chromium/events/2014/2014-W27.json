@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2014-W27",
+  "commits": [
+    {"sha":"cfa68a09d52318453ea101bd5b1d04ef728c9eea","date":"2014-06-30T06:40:01Z","subject":"[SyncFS] Remove the runtime flag to enable SyncFS directory operations","bugs":[161442],"position":280565,"events":1},
+    {"sha":"312b2f9f36dbc504a5596c58ab1f27820772e6c3","date":"2014-07-01T03:05:05Z","subject":"Quota is stable and always on and there is no code in blink that checks this run-time flag so it should be removed.","bugs":[],"events":1},
+    {"sha":"48e67ee77c88640b9de4a9bdad7b56502ec00487","date":"2014-07-01T06:53:43Z","subject":"Adds a flag to enable the OK Google voice search activation setting.","bugs":[390086],"position":280757,"events":1},
+    {"sha":"5bdf7a93234bdd831a5034023f3941fbc9e9a8de","date":"2014-07-02T19:00:25Z","subject":"[SVG] Promote PathOpsSVGClipping to experimental.","bugs":[263911],"events":1},
+    {"sha":"23591fbb1e25503a4210fe92096ed3915eb1e911","date":"2014-07-03T07:07:18Z","subject":"Remove unused switch 'enable-new-audio-player'.","bugs":[390374],"position":281206,"events":1},
+    {"sha":"97df3be6f44a612f54748548880e05cbf6d73da4","date":"2014-07-03T07:49:10Z","subject":"Implement <appview> skeleton.","bugs":[364141],"position":281217,"events":1},
+    {"sha":"8847487c1ce73b282e34b205b0ed816db3aafc04","date":"2014-07-04T22:51:06Z","subject":"Added text filtering to Overview Mode","bugs":[388726],"position":281450,"events":1}
+  ],
+  "events": [
+    {"commit":"cfa68a09d52318453ea101bd5b1d04ef728c9eea","flag":"enable-syncfs-directory-operation","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kSyncfsEnableDirectoryOperation"}}]},
+    {"commit":"312b2f9f36dbc504a5596c58ab1f27820772e6c3","flag":"Quota","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status"}]},
+    {"commit":"48e67ee77c88640b9de4a9bdad7b56502ec00487","flag":"enable-ok-google-voice-search","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"chromeos::switches::kEnableOkGoogleVoiceSearch"}}]},
+    {"commit":"5bdf7a93234bdd831a5034023f3941fbc9e9a8de","flag":"PathOpsSVGClipping","source":"blink-runtime","action":"changed","before":[{"value":"","type":"status"}],"after":[{"value":"experimental","type":"status"}],"changes":["value"]},
+    {"commit":"23591fbb1e25503a4210fe92096ed3915eb1e911","flag":"enable-new-audio-player","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"chromeos::switches::kFileManagerEnableNewAudioPlayer"}}]},
+    {"commit":"97df3be6f44a612f54748548880e05cbf6d73da4","flag":"enable-app-view","source":"about-flags","action":"added","after":[{"when":"defined(ENABLE_APP_LIST)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableAppView"}}]},
+    {"commit":"8847487c1ce73b282e34b205b0ed816db3aafc04","flag":"ash-disable-text-filtering-in-overview-mode","source":"about-flags","action":"added","after":[{"when":"defined(USE_ASH)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshDisableTextFilteringInOverviewMode"}}]}
+  ]
+}

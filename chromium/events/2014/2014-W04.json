@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2014-W04",
+  "commits": [
+    {"sha":"7199367d14a8a1257c78416ff5bb5fc705acedc1","date":"2014-01-20T04:06:21Z","subject":"Create App Launcher shortcuts and icons on Linux with --enable-app-list.","bugs":[299250],"position":245855,"events":2},
+    {"sha":"e7dc175e4523142aee4d4cf4bb2da5f86d95bf6d","date":"2014-01-22T02:56:06Z","subject":"Remove AppsDevTool code from Chrome","bugs":[335340],"position":246221,"events":1},
+    {"sha":"71c8bc7885aeff2bb6f343b3d119f9ce5e9d489f","date":"2014-01-22T08:57:10Z","subject":"Linux Aura: Added --use-system-title-bar flag.","bugs":[317859],"position":246244,"events":1},
+    {"sha":"85a36cdcad50ad34cde38c7682184b524fcf6a3d","date":"2014-01-22T11:41:26Z","subject":"Disable compositing entries in about:flags for mac","bugs":[336623],"position":246299,"events":2},
+    {"sha":"f4db5497e314a0c3ca0bf63f3e4ee37f9cebdb21","date":"2014-01-22T17:47:54Z","subject":"Put style recalc optimizations behind a flag (try 2).","bugs":[335923,335715],"events":1},
+    {"sha":"f5aee9b19948cafa6dcb000a4591705e72402994","date":"2014-01-22T23:35:09Z","subject":"Implement 'scroll-behavior' parsing","bugs":[243871],"events":1},
+    {"sha":"24ad587865388d7f861187fca06c81234f5bff05","date":"2014-01-23T23:43:45Z","subject":"[WebsiteSettings] Add a flag for using bubbles for permissions requests.","bugs":[332115],"position":246729,"events":1},
+    {"sha":"d2eb643bd85c2ffbba882c8147f3c25154e199bd","date":"2014-01-24T00:10:27Z","subject":"Remove CSS Variables from experimental features","bugs":[],"events":1},
+    {"sha":"808b69a768760e5b7df56ab98e3205212af5fd49","date":"2014-01-24T15:20:59Z","subject":"The Script Bubble and Script Badge were two extension experiments that didn't go anywhere -- so there's no need to carry them around anymore.","bugs":[302083],"position":246892,"events":2},
+    {"sha":"54c8d287d92857d997bf399991cb27dd6cd2e632","date":"2014-01-24T17:31:08Z","subject":"Add ability to enable / disable overscroll in about:flags","bugs":[],"position":246915,"events":2},
+    {"sha":"bcf76631bacc2c4644b64d461fc080ed50cd9cb7","date":"2014-01-24T22:08:36Z","subject":"Remove iframe@seamless","bugs":[],"events":1},
+    {"sha":"21d5a6b64618bb1c82cfef3aaccb646f1a4fad3b","date":"2014-01-24T22:47:14Z","subject":"Enable SAML support on Chrome OS by default","bugs":[336842],"position":246989,"events":2}
+  ],
+  "events": [
+    {"commit":"7199367d14a8a1257c78416ff5bb5fc705acedc1","flag":"enable-app-list","source":"about-flags","action":"added","after":[{"when":"defined(ENABLE_APP_LIST) && defined(OS_LINUX)","value":"kOsLinux","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableAppList"}}]},
+    {"commit":"7199367d14a8a1257c78416ff5bb5fc705acedc1","flag":"reset-app-list-install-state","source":"about-flags","action":"changed","before":[{"value":"kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kResetAppListInstallState"}}],"after":[{"value":"kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kResetAppListInstallState"}}],"changes":["value"]},
+    {"commit":"e7dc175e4523142aee4d4cf4bb2da5f86d95bf6d","flag":"enable-apps-devtool-app","source":"about-flags","action":"removed","before":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kAppsDevtool"}}]},
+    {"commit":"71c8bc7885aeff2bb6f343b3d119f9ce5e9d489f","flag":"use-system-title-bar","source":"about-flags","action":"added","after":[{"when":"defined(USE_AURA)","value":"kOsLinux","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kUseSystemTitleBar"}}]},
+    {"commit":"85a36cdcad50ad34cde38c7682184b524fcf6a3d","flag":"force-compositing-mode-2","source":"about-flags","action":"changed","before":[{"value":"kOsLinux | kOsMac","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableForceCompositingMode","enable_switch":"switches::kForceCompositingMode"}}],"after":[{"value":"kOsLinux","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableForceCompositingMode","enable_switch":"switches::kForceCompositingMode"}}],"changes":["value"]},
+    {"commit":"85a36cdcad50ad34cde38c7682184b524fcf6a3d","flag":"threaded-compositing-mode","source":"about-flags","action":"changed","before":[{"value":"kOsLinux | kOsMac","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableThreadedCompositing","enable_switch":"switches::kEnableThreadedCompositing"}}],"after":[{"value":"kOsLinux","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableThreadedCompositing","enable_switch":"switches::kEnableThreadedCompositing"}}],"changes":["value"]},
+    {"commit":"f4db5497e314a0c3ca0bf63f3e4ee37f9cebdb21","flag":"TargetedStyleRecalc","source":"blink-runtime","action":"added","after":[{"value":"","type":"status"}]},
+    {"commit":"f5aee9b19948cafa6dcb000a4591705e72402994","flag":"CSSOMSmoothScroll","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"24ad587865388d7f861187fca06c81234f5bff05","flag":"enable-permissions-bubbles","source":"about-flags","action":"added","after":[{"when":"defined(USE_AURA) || defined(OS_WIN)","value":"kOsCrOS | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePermissionsBubbles"}}]},
+    {"commit":"d2eb643bd85c2ffbba882c8147f3c25154e199bd","flag":"CSSVariables","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"test","type":"status"}],"changes":["value"]},
+    {"commit":"808b69a768760e5b7df56ab98e3205212af5fd49","flag":"script-badges","source":"about-flags","action":"removed","before":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"extensions::switches::kScriptBadges"}}]},
+    {"commit":"808b69a768760e5b7df56ab98e3205212af5fd49","flag":"script-bubble","source":"about-flags","action":"removed","before":[{"value":"kOsDesktop","type":"ENABLE_DISABLE_VALUE_TYPE_AND_VALUE","meta":{"disable_switch":"extensions::switches::kScriptBubble","disable_switch_value":"0","enable_switch":"extensions::switches::kScriptBubble","enable_switch_value":"1"}}]},
+    {"commit":"54c8d287d92857d997bf399991cb27dd6cd2e632","flag":"enable-overlay-scrollbars","source":"about-flags","action":"removed","before":[{"value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableOverlayScrollbars"}}]},
+    {"commit":"54c8d287d92857d997bf399991cb27dd6cd2e632","flag":"overlay-scrollbars","source":"about-flags","action":"added","after":[{"when":"defined(USE_AURA) || defined(OS_LINUX)","value":"kOsCrOS | kOsLinux | kOsWin","type":"MULTI_VALUE_TYPE","meta":{"choices":"kOverlayScrollbarChoices"}}]},
+    {"commit":"bcf76631bacc2c4644b64d461fc080ed50cd9cb7","flag":"SeamlessIFrames","source":"blink-runtime","action":"removed","before":[{"value":"experimental","type":"status"}]},
+    {"commit":"21d5a6b64618bb1c82cfef3aaccb646f1a4fad3b","flag":"disable-saml-signin","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"chromeos::switches::kDisableSamlSignin"}}]},
+    {"commit":"21d5a6b64618bb1c82cfef3aaccb646f1a4fad3b","flag":"enable-saml-signin","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"chromeos::switches::kEnableSamlSignin"}}]}
+  ]
+}

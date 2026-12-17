@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2013-W11",
+  "commits": [
+    {"sha":"6077cab539be3d277a9862dad87ae08caf22a5ba","date":"2013-03-11T19:36:14Z","subject":"Enabling testing Google Now component extension.","bugs":[164227],"position":187341,"events":1},
+    {"sha":"a78c74365c05e1e7dae30a77754a4689cd1a42bf","date":"2013-03-13T06:22:43Z","subject":"Add UI scaling support","bugs":[179997],"position":187798,"events":1},
+    {"sha":"409f7aebf34824ee032db57130e23cbc92aa9745","date":"2013-03-13T07:02:15Z","subject":"Always crash the GPU process on hangs.","bugs":[],"position":187804,"events":1},
+    {"sha":"06ca05d12df017ca59d30f17268ca7e4b4230737","date":"2013-03-13T19:12:47Z","subject":"Enable link highlight be default on ChromeOS.","bugs":[181591],"position":187912,"events":1},
+    {"sha":"86896381fe3b52d9b71080c3fe63da536b6f098e","date":"2013-03-14T16:20:15Z","subject":"Adding shortcut to create long browser list and remove experimental flag","bugs":[189122],"position":188093,"events":1},
+    {"sha":"ce585bf732e8bd85d6aa623c6445f73c5bb89ca4","date":"2013-03-14T16:25:16Z","subject":"Enable webrtc by default on Android.","bugs":[190313],"position":188095,"events":2},
+    {"sha":"fb52ada47741872b4add857717c9d79cf23b6704","date":"2013-03-15T04:57:14Z","subject":"Remove support for crx-less hosted apps.","bugs":[177038],"position":188261,"events":1},
+    {"sha":"f2fba8ee9c9ed55f858bfd9e87705aa0ee81ae03","date":"2013-03-15T10:45:11Z","subject":"Add shortcut keys to ui scaling","bugs":[179997,119268],"position":188324,"events":1},
+    {"sha":"28cf89bf26975fde4694ca0e2c4aaaf2aaed2f7a","date":"2013-03-15T11:47:43Z","subject":"Revert \"Add shortcut keys to ui scaling\"","bugs":[],"position":188344,"backout":true,"events":1},
+    {"sha":"af5ed956eb6372a4cc64d26dbbc934ebd784adeb","date":"2013-03-15T12:23:03Z","subject":"2nd try","bugs":[179997,119268],"position":188362,"events":1},
+    {"sha":"4ef95204389475ca252970bc7c67f0410dca73df","date":"2013-03-15T12:44:22Z","subject":"Revert \"2nd try\"","bugs":[],"position":188374,"backout":true,"events":1},
+    {"sha":"b0c9145edb914caaa73fd367c01e4c793d5f5089","date":"2013-03-15T13:25:25Z","subject":"3rd try","bugs":[179997,119268],"position":188386,"events":1}
+  ],
+  "events": [
+    {"commit":"6077cab539be3d277a9862dad87ae08caf22a5ba","flag":"enable-google-now","source":"about-flags","action":"added","after":[{"when":"defined(ENABLE_GOOGLE_NOW)","value":"kOsCrOS | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableGoogleNowIntegration"}}]},
+    {"commit":"a78c74365c05e1e7dae30a77754a4689cd1a42bf","flag":"ash-internal-display-ui-scale","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"MULTI_VALUE_TYPE","meta":{"choices":"kAshInternalDisplayUIScaleChoices"}}]},
+    {"commit":"409f7aebf34824ee032db57130e23cbc92aa9745","flag":"crash-on-gpu-hang","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kCrashOnGpuHang"}}]},
+    {"commit":"06ca05d12df017ca59d30f17268ca7e4b4230737","flag":"enable-gesture-tap-highlight","source":"about-flags","action":"changed","before":[{"value":"kOsCrOS | kOsLinux","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableGestureTapHighlight"}}],"after":[{"value":"kOsCrOS | kOsLinux","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableGestureTapHighlight","enable_switch":"switches::kEnableGestureTapHighlight"}}],"changes":["type","meta"]},
+    {"commit":"86896381fe3b52d9b71080c3fe63da536b6f098e","flag":"ash-enable-full-browser-list-in-launcher","source":"about-flags","action":"removed","before":[{"when":"defined(USE_ASH)","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshEnableFullBrowserListInLauncher"}}]},
+    {"commit":"ce585bf732e8bd85d6aa623c6445f73c5bb89ca4","flag":"disable-webrtc","source":"about-flags","action":"added","after":[{"when":"!defined(OS_ANDROID)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE"},{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableWebRTC"}}]},
+    {"commit":"ce585bf732e8bd85d6aa623c6445f73c5bb89ca4","flag":"enable-webrtc","source":"about-flags","action":"removed","before":[{"when":"!defined(OS_ANDROID)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE"},{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableWebRTC"}}]},
+    {"commit":"fb52ada47741872b4add857717c9d79cf23b6704","flag":"crxless-web-apps","source":"about-flags","action":"removed","before":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableCrxlessWebApps"}}]},
+    {"commit":"f2fba8ee9c9ed55f858bfd9e87705aa0ee81ae03","flag":"ash-internal-display-ui-scale","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"MULTI_VALUE_TYPE","meta":{"choices":"kAshInternalDisplayUIScaleChoices"}}]},
+    {"commit":"28cf89bf26975fde4694ca0e2c4aaaf2aaed2f7a","flag":"ash-internal-display-ui-scale","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"MULTI_VALUE_TYPE","meta":{"choices":"kAshInternalDisplayUIScaleChoices"}}]},
+    {"commit":"af5ed956eb6372a4cc64d26dbbc934ebd784adeb","flag":"ash-internal-display-ui-scale","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"MULTI_VALUE_TYPE","meta":{"choices":"kAshInternalDisplayUIScaleChoices"}}]},
+    {"commit":"4ef95204389475ca252970bc7c67f0410dca73df","flag":"ash-internal-display-ui-scale","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"MULTI_VALUE_TYPE","meta":{"choices":"kAshInternalDisplayUIScaleChoices"}}]},
+    {"commit":"b0c9145edb914caaa73fd367c01e4c793d5f5089","flag":"ash-internal-display-ui-scale","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"MULTI_VALUE_TYPE","meta":{"choices":"kAshInternalDisplayUIScaleChoices"}}]}
+  ]
+}

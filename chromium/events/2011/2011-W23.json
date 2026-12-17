@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2011-W23",
+  "commits": [
+    {"sha":"95ef1cfd6af1ea21e1856ccc6ff83049ba91095e","date":"2011-06-10T00:39:53Z","subject":"Revert 86510 - Contributed by [email]","bugs":[82017],"position":88616,"backout":true,"events":1}
+  ],
+  "events": [
+    {"commit":"95ef1cfd6af1ea21e1856ccc6ff83049ba91095e","flag":"gpu-canvas-2d","source":"about-flags","action":"added","after":[{"value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableAccelerated2dCanvas"}}]}
+  ]
+}

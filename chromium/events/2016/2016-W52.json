@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2016-W52",
+  "commits": [
+    {"sha":"0fab356029c629728da6de182da3500661778b3c","date":"2016-12-28T22:03:19Z","subject":"Print Preview: Add option to rasterize PDFs and add JPEG compression.","bugs":[675798],"position":440897,"events":1}
+  ],
+  "events": [
+    {"commit":"0fab356029c629728da6de182da3500661778b3c","flag":"print-pdf-as-image","source":"about-flags","action":"added","after":[{"when":"BUILDFLAG(ENABLE_PRINT_PREVIEW)","value":"kOsDesktop","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kPrintPdfAsImage"}}]}
+  ]
+}

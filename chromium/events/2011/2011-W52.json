@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2011-W52",
+  "commits": [
+    {"sha":"d5dc80d56d967d3709fc4f11b9e0db2005a4eab3","date":"2011-12-29T19:09:11Z","subject":"Remove views screenlocker.","bugs":[105263],"position":115975,"events":1}
+  ],
+  "events": [
+    {"commit":"d5dc80d56d967d3709fc4f11b9e0db2005a4eab3","flag":"disable-webui-lock-screen","source":"about-flags","action":"removed","before":[{"when":"!defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE"},{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableWebUILockScreen"}}]}
+  ]
+}

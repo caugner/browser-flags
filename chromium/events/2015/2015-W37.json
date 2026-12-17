@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2015-W37",
+  "commits": [
+    {"sha":"65b1df2b0d291966dc08e58436b618c3c2eae2bf","date":"2015-09-07T08:05:29Z","subject":"Support per property CSS Animation stacks","bugs":[437696],"events":1},
+    {"sha":"b519a820847babea5ef40e587f4e4c7eb9d672e8","date":"2015-09-08T02:32:02Z","subject":"Web Animations: Enable additive animations in experimental","bugs":[437696],"events":1},
+    {"sha":"0f272259925a7cada050cc403d25ff804f4b918b","date":"2015-09-09T17:40:17Z","subject":"[NetInfo] Add Blink support for connection.change, connection.downlinkMax, and wimax","bugs":[412741],"events":1},
+    {"sha":"811697e7993b1a05b09923d1b9373eda108b19e2","date":"2015-09-10T04:00:39Z","subject":"Change the status of InputDeviceCapabilities to stable","bugs":[476530],"events":1},
+    {"sha":"d9af433a36624bbb53800c933c8027a584ca5ad0","date":"2015-09-10T04:19:58Z","subject":"Add a flag to enable testing of WebUSB by bypassing the permssions UI.","bugs":[529950],"position":348091,"events":1},
+    {"sha":"e0c699525105b405f3f6bd499b32f9eb059c7770","date":"2015-09-10T05:22:08Z","subject":"CacheStorage: Enable Cache.matchAll() by default","bugs":[523916],"events":1},
+    {"sha":"e12c5ce0b65a7557e8d66400467e02168ab4732f","date":"2015-09-10T18:39:18Z","subject":"Invert the flag for prefixed EME.","bugs":[451117],"position":348198,"events":2},
+    {"sha":"4e4d57343db233758fe5145cbe669720f3aa96bb","date":"2015-09-11T02:47:50Z","subject":"Add runtime flags for style sharing and the matched properties cache","bugs":[],"events":2},
+    {"sha":"4be99b78ed497a76b14ab6c45da229dd6e4d03bf","date":"2015-09-11T16:36:16Z","subject":"First version of PerformanceObserver","bugs":[485613],"events":1}
+  ],
+  "events": [
+    {"commit":"65b1df2b0d291966dc08e58436b618c3c2eae2bf","flag":"StackedCSSPropertyAnimations","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"b519a820847babea5ef40e587f4e4c7eb9d672e8","flag":"AdditiveAnimations","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status","meta":{"depends_on":"StackedCSSPropertyAnimations"}}]},
+    {"commit":"0f272259925a7cada050cc403d25ff804f4b918b","flag":"NetInfoDownlinkMax","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"811697e7993b1a05b09923d1b9373eda108b19e2","flag":"InputDeviceCapabilities","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"d9af433a36624bbb53800c933c8027a584ca5ad0","flag":"enable-webusb-on-any-origin","source":"about-flags","action":"added","after":[{"when":"!defined(OS_ANDROID) && !defined(OS_IOS)","value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableWebUsbOnAnyOrigin"}}]},
+    {"commit":"e0c699525105b405f3f6bd499b32f9eb059c7770","flag":"CacheStorageMatchAll","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"e12c5ce0b65a7557e8d66400467e02168ab4732f","flag":"disable-prefixed-encrypted-media","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisablePrefixedEncryptedMedia"}}]},
+    {"commit":"e12c5ce0b65a7557e8d66400467e02168ab4732f","flag":"enable-prefixed-encrypted-media","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePrefixedEncryptedMedia"}}]},
+    {"commit":"4e4d57343db233758fe5145cbe669720f3aa96bb","flag":"StyleMatchedPropertiesCache","source":"blink-runtime","action":"added","after":[{"value":"stable","type":"status"}]},
+    {"commit":"4e4d57343db233758fe5145cbe669720f3aa96bb","flag":"StyleSharing","source":"blink-runtime","action":"added","after":[{"value":"stable","type":"status"}]},
+    {"commit":"4be99b78ed497a76b14ab6c45da229dd6e4d03bf","flag":"PerformanceObserver","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]}
+  ]
+}

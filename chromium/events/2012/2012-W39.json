@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2012-W39",
+  "commits": [
+    {"sha":"3bf09e842dc9f3a2dc31c1fbf05989a03c5ab987","date":"2012-09-24T17:28:47Z","subject":"Eliminate kAshNotifyDisabled and SystemNotification","bugs":[134561],"position":158305,"events":1},
+    {"sha":"f8073c83fb3ab8969e97c3d5cdba0d1535b4e7ad","date":"2012-09-26T00:35:30Z","subject":"Remove --use-leveldb-for-gdata","bugs":[149009],"position":158702,"events":1},
+    {"sha":"dd15e7d6bfb24fd6702d898244ad809e11a9cc11","date":"2012-09-26T12:04:42Z","subject":"drive: Remove --enable-drive-v2-api from about:flags","bugs":[152230,151957,149009,151963],"position":158789,"events":1},
+    {"sha":"55c566d7b3fa0133e20adb601167c2925fc9eb6a","date":"2012-09-28T18:07:21Z","subject":"Remove about flag that enables ClientOAuth.  This endpoint no longer works","bugs":[139137],"position":159294,"events":1}
+  ],
+  "events": [
+    {"commit":"3bf09e842dc9f3a2dc31c1fbf05989a03c5ab987","flag":"ash-notify-disabled","source":"about-flags","action":"removed","before":[{"when":"defined(USE_ASH)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshNotifyDisabled"}}]},
+    {"commit":"f8073c83fb3ab8969e97c3d5cdba0d1535b4e7ad","flag":"use-leveldb-for-gdata","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kUseLevelDBForGData"}}]},
+    {"commit":"dd15e7d6bfb24fd6702d898244ad809e11a9cc11","flag":"enable-drive-v2-api","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableDriveV2Api"}}]},
+    {"commit":"55c566d7b3fa0133e20adb601167c2925fc9eb6a","flag":"enable-client-oauth-signin","source":"about-flags","action":"removed","before":[{"value":"kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableClientOAuthSignin"}}]}
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2014-W33",
+  "commits": [
+    {"sha":"49b05f8091ae40630201d1ac2a72a6a65790e743","date":"2014-08-11T09:18:58Z","subject":"Rename the hotword flag to better reflect meaning, and move into Chrome.","bugs":[397019],"position":288677,"events":2},
+    {"sha":"63da8e09666a90438f120e47f843e0d12edc825c","date":"2014-08-11T23:27:07Z","subject":"Updated hover media feature to comply updated media queries spec","bugs":[136119],"events":1},
+    {"sha":"8fc482ed65ffd4320b64ab205e9e4a1a83e1270d","date":"2014-08-12T09:32:10Z","subject":"Implement the unprefixed the Fullscreen API","bugs":[383813],"events":1},
+    {"sha":"469ea5cf3da39b8bc701792db30221a611ded381","date":"2014-08-12T20:02:00Z","subject":"Mac Video Capture: expose --enable-avfoundation as tristate in chrome://flags","bugs":[356106,396764],"position":289053,"events":1},
+    {"sha":"2285f6bd009cacc79eff3e8b4966f0681fc5f9cc","date":"2014-08-13T03:44:15Z","subject":"Removed --disable-device-discovery switch.","bugs":[350219],"position":289189,"events":1},
+    {"sha":"1039d1fcad5de31716aabbe439722b8200bc9807","date":"2014-08-14T19:59:58Z","subject":"Enable Battery Status API by default in Blink.","bugs":[122593],"events":1},
+    {"sha":"2f0b7e0fa5012f3119b1638a2a949aa794988746","date":"2014-08-15T02:20:00Z","subject":"Add a flag for the Extension Toolbar Redesign","bugs":[403823],"position":289744,"events":1},
+    {"sha":"634aab1fb52455cc1a22a0d3e3c0602676293215","date":"2014-08-15T02:58:14Z","subject":"Remove CSSTouchAction runtime flag (status=stable)","bugs":[402536,352134],"events":1},
+    {"sha":"e0808f7db517578fb4781d9a594ac82642e90b25","date":"2014-08-15T22:27:23Z","subject":"[Password Manager] Setup experiment to restrict autofilling of sync credential","bugs":[386692],"position":290030,"events":1},
+    {"sha":"8030b05dea1bcc55b71fb2384c2bb2437bc40051","date":"2014-08-15T23:24:57Z","subject":"Revert 290030 \"[Password Manager] Setup experiment to restrict a...\"","bugs":[],"position":290045,"backout":true,"events":1},
+    {"sha":"524dd70ed5a850b012a70c9852e7980284360f50","date":"2014-08-16T00:02:36Z","subject":"[Password Manager] Setup experiment to restrict autofilling of sync credential","bugs":[386692],"position":290057,"events":1},
+    {"sha":"3f196eb88893ffc9c9d4eecaf990f3451d75ec0a","date":"2014-08-16T17:52:57Z","subject":"Replace enable-compositing-for-fixed-position with prefer-compositing-to-lcd-text.","bugs":[365851],"position":290155,"events":1},
+    {"sha":"9ec995a7d0e319e6f6c8d5469339b77ff4b16c12","date":"2014-08-16T20:45:01Z","subject":"Revert of Replace enable-compositing-for-fixed-position with prefer-compositing-to-lcd-text. (patchset #1 of https://codereview.chromium.org/479653003/)","bugs":[365851],"position":290156,"backout":true,"events":1},
+    {"sha":"b8ec1116cecb98304694b2bbcca3b922272033f8","date":"2014-08-17T20:10:27Z","subject":"Replace enable-compositing-for-fixed-position with prefer-compositing-to-lcd-text.","bugs":[365851],"position":290191,"events":1}
+  ],
+  "events": [
+    {"commit":"49b05f8091ae40630201d1ac2a72a6a65790e743","flag":"enable-experimental-hotwording","source":"about-flags","action":"added","after":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableExperimentalHotwording"}}]},
+    {"commit":"49b05f8091ae40630201d1ac2a72a6a65790e743","flag":"enable-ok-google-voice-search","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"chromeos::switches::kEnableOkGoogleVoiceSearch"}}]},
+    {"commit":"63da8e09666a90438f120e47f843e0d12edc825c","flag":"HoverMediaQueryKeywords","source":"blink-runtime","action":"added","after":[{"value":"stable","type":"status"}]},
+    {"commit":"8fc482ed65ffd4320b64ab205e9e4a1a83e1270d","flag":"FullscreenUnprefixed","source":"blink-runtime","action":"added","after":[{"value":"test","type":"status"}]},
+    {"commit":"469ea5cf3da39b8bc701792db30221a611ded381","flag":"enable-avfoundation","source":"about-flags","action":"changed","before":[{"when":"defined(OS_MACOSX)","value":"kOsMac","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableAVFoundation"}}],"after":[{"when":"defined(OS_MACOSX)","value":"kOsMac","type":"MULTI_VALUE_TYPE","meta":{"choices":"kEnableAVFoundationChoices"}}],"changes":["type","meta"]},
+    {"commit":"2285f6bd009cacc79eff3e8b4966f0681fc5f9cc","flag":"disable-device-discovery","source":"about-flags","action":"removed","before":[{"when":"defined(ENABLE_SERVICE_DISCOVERY)","value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableDeviceDiscovery"}}]},
+    {"commit":"1039d1fcad5de31716aabbe439722b8200bc9807","flag":"BatteryStatus","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"2f0b7e0fa5012f3119b1638a2a949aa794988746","flag":"enable-extension-action-redesign","source":"about-flags","action":"added","after":[{"value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"extensions::switches::kEnableExtensionActionRedesign"}}]},
+    {"commit":"634aab1fb52455cc1a22a0d3e3c0602676293215","flag":"CSSTouchAction","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status"}]},
+    {"commit":"e0808f7db517578fb4781d9a594ac82642e90b25","flag":"autofill-sync-credential","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"MULTI_VALUE_TYPE","meta":{"choices":"kAutofillSyncCredentialChoices"}}]},
+    {"commit":"8030b05dea1bcc55b71fb2384c2bb2437bc40051","flag":"autofill-sync-credential","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"MULTI_VALUE_TYPE","meta":{"choices":"kAutofillSyncCredentialChoices"}}]},
+    {"commit":"524dd70ed5a850b012a70c9852e7980284360f50","flag":"autofill-sync-credential","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"MULTI_VALUE_TYPE","meta":{"choices":"kAutofillSyncCredentialChoices"}}]},
+    {"commit":"3f196eb88893ffc9c9d4eecaf990f3451d75ec0a","flag":"enable-compositing-for-fixed-position","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"MULTI_VALUE_TYPE","meta":{"choices":"kEnableCompositingForFixedPositionChoices"}}]},
+    {"commit":"9ec995a7d0e319e6f6c8d5469339b77ff4b16c12","flag":"enable-compositing-for-fixed-position","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"MULTI_VALUE_TYPE","meta":{"choices":"kEnableCompositingForFixedPositionChoices"}}]},
+    {"commit":"b8ec1116cecb98304694b2bbcca3b922272033f8","flag":"enable-compositing-for-fixed-position","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"MULTI_VALUE_TYPE","meta":{"choices":"kEnableCompositingForFixedPositionChoices"}}]}
+  ]
+}

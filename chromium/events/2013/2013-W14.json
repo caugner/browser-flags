@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2013-W14",
+  "commits": [
+    {"sha":"aee412aa4e2887f06b919c6ead2d251d9dbdf9aa","date":"2013-04-02T20:01:23Z","subject":"Reactivate rich notifications by default except on Mac.","bugs":[223372],"position":191883,"events":1},
+    {"sha":"d545b4502443131d79fa0970802032294d254506","date":"2013-04-03T19:28:21Z","subject":"gesture nav: Disable gesture nav.","bugs":[223664],"position":192119,"events":1},
+    {"sha":"90b482df86c6511c9686ec441bcbc8c0aa355b87","date":"2013-04-04T10:45:58Z","subject":"[Autofill] Flip the native Autofill popup UI to be enabled by default.","bugs":[171513],"position":192280,"events":2},
+    {"sha":"a42c85f81e9125b5469eee77fda03be80f1cb2c8","date":"2013-04-04T18:15:12Z","subject":"chrome: Add impl-side painting contants to about:flags.","bugs":[178317],"position":192367,"events":2}
+  ],
+  "events": [
+    {"commit":"aee412aa4e2887f06b919c6ead2d251d9dbdf9aa","flag":"enable-rich-notifications","source":"about-flags","action":"changed","before":[{"when":"defined(ENABLE_MESSAGE_CENTER)","value":"kOsCrOS | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"message_center::switches::kEnableRichNotifications"}}],"after":[{"when":"defined(ENABLE_MESSAGE_CENTER)","value":"kOsCrOS | kOsWin","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"message_center::switches::kDisableRichNotifications","enable_switch":"message_center::switches::kEnableRichNotifications"}}],"changes":["type","meta"]},
+    {"commit":"d545b4502443131d79fa0970802032294d254506","flag":"disable-overscroll-history-navigation","source":"about-flags","action":"removed","before":[{"when":"defined(USE_AURA)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableOverscrollHistoryNavigation"}}]},
+    {"commit":"90b482df86c6511c9686ec441bcbc8c0aa355b87","flag":"disable-native-autofill-ui","source":"about-flags","action":"added","after":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableNativeAutofillUi"}}]},
+    {"commit":"90b482df86c6511c9686ec441bcbc8c0aa355b87","flag":"enable-native-autofill-ui","source":"about-flags","action":"removed","before":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableNativeAutofillUi"}}]},
+    {"commit":"a42c85f81e9125b5469eee77fda03be80f1cb2c8","flag":"max-prepaint-tile-distance","source":"about-flags","action":"added","after":[{"value":"kOsAndroid | kOsCrOS | kOsLinux","type":"MULTI_VALUE_TYPE","meta":{"choices":"kMaxPrepaintTileDistanceChoices"}}]},
+    {"commit":"a42c85f81e9125b5469eee77fda03be80f1cb2c8","flag":"max-tiles-for-interest-area","source":"about-flags","action":"added","after":[{"value":"kOsAndroid | kOsCrOS | kOsLinux","type":"MULTI_VALUE_TYPE","meta":{"choices":"kMaxTilesForInterestAreaChoices"}}]}
+  ]
+}

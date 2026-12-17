@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2010-W47",
+  "commits": [
+    {"sha":"c003320ea12585f044da47de763b637b90e70e0a","date":"2010-11-23T22:12:30Z","subject":"Finish wiring up chrome.app.install().","bugs":[49233],"position":67163,"events":1},
+    {"sha":"4a6ed0d466e886bb9cedf38aa5081342c1489679","date":"2010-11-23T23:33:18Z","subject":"Revert \"Finish wiring up chrome.app.install().\"","bugs":[],"position":67182,"backout":true,"reverts":["c0ddb28cf383462655b52aa79396ea695c0ffb3c"],"events":1},
+    {"sha":"186c8af18006730780f4dbd5c1d8921bc139e060","date":"2010-11-24T07:01:10Z","subject":"Turn background mode on by default on windows.","bugs":[59980],"position":67235,"events":1},
+    {"sha":"8e0e513103bb5dc6ff104c669432c3aba4af18d3","date":"2010-11-24T14:41:41Z","subject":"net: disable the Snap Start command line flag.","bugs":[],"position":67260,"events":1},
+    {"sha":"bb461530cb42d050c91bacc9ec1a6a48100c6be7","date":"2010-11-26T21:50:23Z","subject":"Revert \"Revert \"Finish wiring up chrome.app.install().\"\"","bugs":[],"position":67474,"backout":true,"reverts":["89f4de523e9c916950f72c264cdefed662849124"],"events":1}
+  ],
+  "events": [
+    {"commit":"c003320ea12585f044da47de763b637b90e70e0a","flag":"crxless-web-apps","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableCrxlessWebApps"}}]},
+    {"commit":"4a6ed0d466e886bb9cedf38aa5081342c1489679","flag":"crxless-web-apps","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableCrxlessWebApps"}}]},
+    {"commit":"186c8af18006730780f4dbd5c1d8921bc139e060","flag":"background-webapps","source":"about-flags","action":"changed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableBackgroundMode"}}],"after":[{"value":"kOsCrOS | kOsLinux | kOsMac","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableBackgroundMode"}}],"changes":["value"]},
+    {"commit":"8e0e513103bb5dc6ff104c669432c3aba4af18d3","flag":"snap-start","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSnapStart"}}]},
+    {"commit":"bb461530cb42d050c91bacc9ec1a6a48100c6be7","flag":"crxless-web-apps","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableCrxlessWebApps"}}]}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2011-W02",
+  "commits": [
+    {"sha":"9e78974689a785e035d107fcf793880fd338e416","date":"2011-01-10T23:27:32Z","subject":"Adds lab for making instant suggest autocomplete immediately. As part","bugs":[],"position":70960,"events":1},
+    {"sha":"4c6452d27812f765c27aefb673eee90a17edbb82","date":"2011-01-12T08:47:57Z","subject":"Clarify wording around blocking 3rd party cookies and add lab to block reading of 3rd party cookies","bugs":[69066],"position":71148,"events":1}
+  ],
+  "events": [
+    {"commit":"9e78974689a785e035d107fcf793880fd338e416","flag":"instant-autocomplete-immediately","source":"about-flags","action":"added","after":[{"value":"kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kInstantAutocompleteImmediately"}}]},
+    {"commit":"4c6452d27812f765c27aefb673eee90a17edbb82","flag":"block-reading-third-party-cookies","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kBlockReadingThirdPartyCookies"}}]}
+  ]
+}

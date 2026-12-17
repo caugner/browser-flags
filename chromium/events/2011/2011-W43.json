@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2011-W43",
+  "commits": [
+    {"sha":"e3aaa9378eb13f54a32adc098b5f99d2b84b3bd6","date":"2011-10-26T16:04:28Z","subject":"Addnig the \"Enable Photo editor\" flags into Chromium OS.","bugs":[],"position":107359,"events":1},
+    {"sha":"3f605458f1a8da5f6be7dcbf8f05b68a5869dea9","date":"2011-10-26T23:22:49Z","subject":"Remove enable-archives flag.","bugs":[],"position":107464,"events":1},
+    {"sha":"d5c14067f0153540b6f6f0f7a807b5f77b6877d6","date":"2011-10-27T00:02:13Z","subject":"Enable panels by default on Win/Mac/Linux.","bugs":[],"position":107474,"events":1},
+    {"sha":"845be52f8eca1606ca7f50be9d07252645f83d47","date":"2011-10-27T19:01:19Z","subject":"Change internal name and visible name for settings to disable panels.","bugs":[],"position":107609,"events":2},
+    {"sha":"6aa03b3242ee21ff75c6a650bace69ea31e343e3","date":"2011-10-27T21:44:44Z","subject":"Adding flag for turning on the Media Source API","bugs":[86536],"position":107632,"events":1},
+    {"sha":"ea8a11751628db0a5bc698dc6847d13486821038","date":"2011-10-28T19:52:14Z","subject":"Remove 'enable lazy background pages' from about:flags","bugs":[100351],"position":107774,"events":1}
+  ],
+  "events": [
+    {"commit":"e3aaa9378eb13f54a32adc098b5f99d2b84b3bd6","flag":"enable-photo-editor","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePhotoEditor"}}]},
+    {"commit":"3f605458f1a8da5f6be7dcbf8f05b68a5869dea9","flag":"enable-archives","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableArchives"}}]},
+    {"commit":"d5c14067f0153540b6f6f0f7a807b5f77b6877d6","flag":"panels","source":"about-flags","action":"changed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePanels"}}],"after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisablePanels"}}],"changes":["meta"]},
+    {"commit":"845be52f8eca1606ca7f50be9d07252645f83d47","flag":"disable-panels","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisablePanels"}}]},
+    {"commit":"845be52f8eca1606ca7f50be9d07252645f83d47","flag":"panels","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisablePanels"}}]},
+    {"commit":"6aa03b3242ee21ff75c6a650bace69ea31e343e3","flag":"enable-media-source","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableMediaSource"}}]},
+    {"commit":"ea8a11751628db0a5bc698dc6847d13486821038","flag":"lazy-background-pages","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableLazyBackgroundPages"}}]}
+  ]
+}

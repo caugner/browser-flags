@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2012-W37",
+  "commits": [
+    {"sha":"9b7ab8890dcdf1b8af644975af40130b56e7fd35","date":"2012-09-10T23:46:36Z","subject":"crbug.com/127841 - Request Tablet Site on CB with touch screen.","bugs":[127841],"position":155872,"events":1},
+    {"sha":"85594c149260a7dec92a355758bcc626ad8e26b6","date":"2012-09-11T18:02:46Z","subject":"[cros/net] Add DnsConfigService to NetworkChangeNotifierChromeos.","bugs":[125877],"position":156055,"events":1},
+    {"sha":"1eb9380db666d04aeb59ba061a8d2efec758b4c0","date":"2012-09-11T18:57:56Z","subject":"Rename enable-media-source flag to disable-media-source","bugs":[144669],"position":156082,"events":2},
+    {"sha":"7c4a9bc6fde97e2288cb9bedaed66e0ffa16815a","date":"2012-09-11T22:10:05Z","subject":"Wired background loader component extension.","bugs":[141677],"position":156137,"events":1},
+    {"sha":"f5b7e463b24187d756995e2cbf3dde59f8f164f9","date":"2012-09-12T00:37:49Z","subject":"Fliped ActionBox to be disabled by default as it was pushed to M24","bugs":[125307],"position":156191,"events":2},
+    {"sha":"e2e8e32ea2d109d2f654b3b72caaffabb2743bf2","date":"2012-09-12T04:37:02Z","subject":"Allow audio system to handle synchronized low-latency audio I/O","bugs":[],"position":156234,"events":1},
+    {"sha":"f5cbc04ff9d327c3feb3475c6f904241771f54fc","date":"2012-09-13T00:06:21Z","subject":"Simplifies sticky settings code.","bugs":[146476,136926,138625],"position":156432,"events":1},
+    {"sha":"e755a38521ce846021826bdaff698e4151e923c4","date":"2012-09-13T17:16:35Z","subject":"Add plumbing to add highlight flag to about:flags, disable by default","bugs":[],"position":156569,"events":1},
+    {"sha":"0f95a258f71e8e5c81a4e3eda2752f1a2517a997","date":"2012-09-13T22:30:04Z","subject":"Add an about:flags entry for CSS Shaders.","bugs":[141433],"position":156658,"events":1},
+    {"sha":"d3a8cfcbb8703ab3c8d8b58bc4fa8e7d7c011a1f","date":"2012-09-14T18:31:38Z","subject":"Speech JavaScript API: make available in about:flags","bugs":[116954],"position":156845,"events":1},
+    {"sha":"9addd1cf3dfb8a8b5ace9876fbe4c478a798f47b","date":"2012-09-15T14:28:24Z","subject":"Remove old flags from about:flags and add new ones instead.","bugs":[],"position":157006,"events":3},
+    {"sha":"ff7b6ddb9e2e1502a016fc08192022fd1ff82975","date":"2012-09-15T20:20:03Z","subject":"Use a single flag for enabling experimental WebKit features.","bugs":[148503],"position":157014,"events":5}
+  ],
+  "events": [
+    {"commit":"9b7ab8890dcdf1b8af644975af40130b56e7fd35","flag":"enable-request-tablet-site","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableRequestTabletSite"}}]},
+    {"commit":"85594c149260a7dec92a355758bcc626ad8e26b6","flag":"enable-async-dns","source":"about-flags","action":"changed","before":[{"value":"kOsLinux | kOsMac | kOsWin","type":"MULTI_VALUE_TYPE","meta":{"choices":"kAsyncDnsChoices"}}],"after":[{"value":"kOsCrOS | kOsLinux | kOsMac | kOsWin","type":"MULTI_VALUE_TYPE","meta":{"choices":"kAsyncDnsChoices"}}],"changes":["value"]},
+    {"commit":"1eb9380db666d04aeb59ba061a8d2efec758b4c0","flag":"disable-media-source","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableMediaSource"}}]},
+    {"commit":"1eb9380db666d04aeb59ba061a8d2efec758b4c0","flag":"enable-media-source","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableMediaSource"}}]},
+    {"commit":"7c4a9bc6fde97e2288cb9bedaed66e0ffa16815a","flag":"enable-background-loader","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableBackgroundLoader"}}]},
+    {"commit":"f5b7e463b24187d756995e2cbf3dde59f8f164f9","flag":"action-box","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableActionBox"}}]},
+    {"commit":"f5b7e463b24187d756995e2cbf3dde59f8f164f9","flag":"disable-action-box","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableActionBox"}}]},
+    {"commit":"e2e8e32ea2d109d2f654b3b72caaffabb2743bf2","flag":"enable-webaudio-input","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableWebAudioInput"}}]},
+    {"commit":"f5cbc04ff9d327c3feb3475c6f904241771f54fc","flag":"print-setting-reset","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kPrintSettingsReset"}}]},
+    {"commit":"e755a38521ce846021826bdaff698e4151e923c4","flag":"enable-gesture-tap-highlight","source":"about-flags","action":"added","after":[{"value":"kOsCrOS | kOsLinux","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableGestureTapHighlight"}}]},
+    {"commit":"0f95a258f71e8e5c81a4e3eda2752f1a2517a997","flag":"enable-css-shaders","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableCssShaders"}}]},
+    {"commit":"d3a8cfcbb8703ab3c8d8b58bc4fa8e7d7c011a1f","flag":"enable-scripted-speech","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableScriptedSpeech"}}]},
+    {"commit":"9addd1cf3dfb8a8b5ace9876fbe4c478a798f47b","flag":"enable-nacl-debug","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableNaClDebug"}}]},
+    {"commit":"9addd1cf3dfb8a8b5ace9876fbe4c478a798f47b","flag":"nacl-gdb","source":"about-flags","action":"removed","before":[{"value":"kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kNaClGdb"}}]},
+    {"commit":"9addd1cf3dfb8a8b5ace9876fbe4c478a798f47b","flag":"nacl-gdb-script","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kNaClGdbScript"}}]},
+    {"commit":"ff7b6ddb9e2e1502a016fc08192022fd1ff82975","flag":"enable-css-regions","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableCssRegions"}}]},
+    {"commit":"ff7b6ddb9e2e1502a016fc08192022fd1ff82975","flag":"enable-css-variables","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableCssVariables"}}]},
+    {"commit":"ff7b6ddb9e2e1502a016fc08192022fd1ff82975","flag":"enable-experimental-webkit-features","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableExperimentalWebKitFeatures"}}]},
+    {"commit":"ff7b6ddb9e2e1502a016fc08192022fd1ff82975","flag":"enable-shadow-dom","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableShadowDOM"}}]},
+    {"commit":"ff7b6ddb9e2e1502a016fc08192022fd1ff82975","flag":"enable-style-scoped","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableStyleScoped"}}]}
+  ]
+}

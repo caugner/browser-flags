@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2010-W50",
+  "commits": [
+    {"sha":"3c282685c91ccc8f94db7f3fb2f14d2b1eaf5a67","date":"2010-12-16T19:09:14Z","subject":"Change the \"Disable outdated plug-ins\" lab to block them instead.","bugs":[47731],"position":69435,"events":1}
+  ],
+  "events": [
+    {"commit":"3c282685c91ccc8f94db7f3fb2f14d2b1eaf5a67","flag":"disable-outdated-plugins","source":"about-flags","action":"changed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableOutdatedPlugins"}}],"after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kBlockOutdatedPlugins"}}],"changes":["meta"]}
+  ]
+}

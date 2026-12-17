@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2016-W02",
+  "commits": [
+    {"sha":"e7fc592f19c6ffde1296ff01482013a0dd68a977","date":"2016-01-11T10:21:33Z","subject":"Remove the WEB_AUDIO compile time flag","bugs":[417628],"position":368554,"events":1},
+    {"sha":"7318c1bfd0b0d45bc323bc4bcc45c98c4aeebfb6","date":"2016-01-11T13:46:15Z","subject":"WebRTC: Shipping RTCCertificate (removing flag RTCCertificate)","bugs":[528250],"position":368574,"events":1},
+    {"sha":"da735f7b2104037c3b85a4aa0eba31982def4fb0","date":"2016-01-11T14:31:33Z","subject":"Unflag Audio Output Devices API in Blink.","bugs":[547091],"position":368581,"events":1},
+    {"sha":"89ef8848791589f46db76d1d6ad7fa32d73895e1","date":"2016-01-12T17:37:33Z","subject":"Support registering and dispatching passive event listeners.","bugs":[489802],"position":368907,"events":1},
+    {"sha":"a312107403a0bf0cd229c6445ad3afd025a04d26","date":"2016-01-12T18:17:32Z","subject":"Remove unused Reader Mode flag","bugs":[],"position":368915,"events":1},
+    {"sha":"b8be515b7c5125f90d2b7affdfa723c238092d54","date":"2016-01-12T19:13:17Z","subject":"Omnibox - Move the Emphasize-Titles Logic Under Experiment Control","bugs":[338066],"position":368935,"events":1},
+    {"sha":"82ef4cd7095c86fe780fe95bcdb180e67db014ee","date":"2016-01-12T20:02:31Z","subject":"Added flag to enable WebGL 2.0 to about:flags","bugs":[295792],"position":368960,"events":1},
+    {"sha":"a74bf87bc713e8be320415431201e0a64f04da0d","date":"2016-01-13T09:05:01Z","subject":"Add a Field Trial for User-Agent Intervention of WebFonts","bugs":[515343,576563],"position":369122,"events":2},
+    {"sha":"230695f6b86ab3767dc18379803542dd50f41a6c","date":"2016-01-13T13:07:05Z","subject":"Move SVG presentation attributes out of CSS additive animation runtime flag","bugs":[563296],"position":369152,"events":2},
+    {"sha":"3bf899c9d98f84f3e7a297e04c012867cf0ddc11","date":"2016-01-13T20:19:44Z","subject":"Implement native web notifications for mac","bugs":[571056],"position":369255,"events":1},
+    {"sha":"bf4b7c17a53a352e10070dc165284957971aefd1","date":"2016-01-13T20:22:43Z","subject":"Enable EventListenerOptions by default.","bugs":[543685],"position":369256,"events":1},
+    {"sha":"57ffd45da3c115a65163167fa6615b38262bea61","date":"2016-01-13T20:54:45Z","subject":"History: expose --enable-grouped-history on about:flags","bugs":[425625],"position":369266,"events":1},
+    {"sha":"eb26e4f31ee245612a4a901d7bb366606cd91f1e","date":"2016-01-14T04:29:35Z","subject":"Initial implementation of bindings and basic classes for worklets.","bugs":[567358],"position":369323,"events":1},
+    {"sha":"d9d5a0805f5e7f1c35db4596e44b228fd6ca5d39","date":"2016-01-14T18:24:56Z","subject":"Removing flag for change password form support on Mac.","bugs":[359315],"position":369471,"events":1},
+    {"sha":"b27b563bf2f716a7757eb90626b029cc16047847","date":"2016-01-15T20:08:23Z","subject":"Remove TouchIconLoading RuntimeEnabledFeature.","bugs":[],"position":369824,"events":1}
+  ],
+  "events": [
+    {"commit":"e7fc592f19c6ffde1296ff01482013a0dd68a977","flag":"WebAudio","source":"blink-runtime","action":"changed","before":[{"when":"WEB_AUDIO","value":"stable","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["condition"]},
+    {"commit":"7318c1bfd0b0d45bc323bc4bcc45c98c4aeebfb6","flag":"RTCCertificate","source":"blink-runtime","action":"removed","before":[{"value":"experimental","type":"status"}]},
+    {"commit":"da735f7b2104037c3b85a4aa0eba31982def4fb0","flag":"AudioOutputDevices","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"89ef8848791589f46db76d1d6ad7fa32d73895e1","flag":"PassiveEventListeners","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"a312107403a0bf0cd229c6445ad3afd025a04d26","flag":"enable-dom-distiller-button-animation","source":"about-flags","action":"removed","before":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableDomDistillerButtonAnimation"}}]},
+    {"commit":"b8be515b7c5125f90d2b7affdfa723c238092d54","flag":"emphasize-titles-in-omnibox-dropdown","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEmphasizeTitlesInOmniboxDropdown"}}]},
+    {"commit":"82ef4cd7095c86fe780fe95bcdb180e67db014ee","flag":"enable-unsafe-es3-apis","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableUnsafeES3APIs"}}]},
+    {"commit":"a74bf87bc713e8be320415431201e0a64f04da0d","flag":"WebFontsIntervention","source":"blink-runtime","action":"added","after":[{"value":"stable","type":"status"}]},
+    {"commit":"a74bf87bc713e8be320415431201e0a64f04da0d","flag":"enable-webfonts-intervention","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kWebFontsIntervention"}}]},
+    {"commit":"230695f6b86ab3767dc18379803542dd50f41a6c","flag":"AdditiveAnimations","source":"blink-runtime","action":"removed","before":[{"value":"experimental","type":"status","meta":{"depends_on":"StackedCSSPropertyAnimations"}}]},
+    {"commit":"230695f6b86ab3767dc18379803542dd50f41a6c","flag":"CSSAdditiveAnimations","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status","meta":{"depends_on":"StackedCSSPropertyAnimations"}}]},
+    {"commit":"3bf899c9d98f84f3e7a297e04c012867cf0ddc11","flag":"enable-native-notifications","source":"about-flags","action":"added","after":[{"when":"defined(OS_MACOSX)","value":"kOsMac","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableNativeNotifications"}}]},
+    {"commit":"bf4b7c17a53a352e10070dc165284957971aefd1","flag":"EventListenerOptions","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"57ffd45da3c115a65163167fa6615b38262bea61","flag":"enable-grouped-history","source":"about-flags","action":"added","after":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kHistoryEnableGroupByDomain"}}]},
+    {"commit":"eb26e4f31ee245612a4a901d7bb366606cd91f1e","flag":"Worklet","source":"blink-runtime","action":"added","after":[{"value":"","type":"status"}]},
+    {"commit":"d9d5a0805f5e7f1c35db4596e44b228fd6ca5d39","flag":"enable-password-change-support","source":"about-flags","action":"changed","before":[{"value":"kOsMac","type":"FEATURE_VALUE_TYPE","meta":{"feature":"password_manager::features::kEnablePasswordChangeSupport"}}],"after":[{"value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"password_manager::features::kEnablePasswordChangeSupport"}}],"changes":["value"]},
+    {"commit":"b27b563bf2f716a7757eb90626b029cc16047847","flag":"TouchIconLoading","source":"blink-runtime","action":"removed","before":[{"value":"","type":"status"}]}
+  ]
+}

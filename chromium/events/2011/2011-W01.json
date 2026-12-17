@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2011-W01",
+  "commits": [
+    {"sha":"67ed83e65dee0e16daf5628748d272a8803eeefd","date":"2011-01-07T22:54:00Z","subject":"Flags: Enable Tabbed Options by default.","bugs":[59972],"position":70796,"events":1}
+  ],
+  "events": [
+    {"commit":"67ed83e65dee0e16daf5628748d272a8803eeefd","flag":"tabbed-options","source":"about-flags","action":"removed","before":[{"value":"kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableTabbedOptions"}}]}
+  ]
+}

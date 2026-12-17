@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2012-W16",
+  "commits": [
+    {"sha":"c3f3e0ef0807fba876d6adc82d3181791f2af18a","date":"2012-04-17T01:35:25Z","subject":"cros: Remove obsolete about:flags switch for memory widget","bugs":[123700],"position":132508,"events":1},
+    {"sha":"c9c73ad48a3b98a6c59181498e960790ea9cfdcc","date":"2012-04-18T03:35:59Z","subject":"Add experimental flag for touch optimization.","bugs":[123886],"position":132740,"events":1},
+    {"sha":"9f5b78241f7a5688396e507902cb92fb491772c6","date":"2012-04-18T23:39:03Z","subject":"Add flag that enable Encrypted Media Extensions on video elements.","bugs":[],"position":132896,"events":1},
+    {"sha":"0b60afab02499fe6cd7501da301c8ee319620287","date":"2012-04-19T17:36:39Z","subject":"cros: Add flag to disable low-memory tab discarding","bugs":[123358],"position":133005,"events":1},
+    {"sha":"8a6aaa7c2cf610f4b050b7558156598291120043","date":"2012-04-20T20:53:58Z","subject":"chromeos: Put touch-event support behind a flag (--enable-touch-events) until it's more baked.","bugs":[122884],"position":133273,"events":1}
+  ],
+  "events": [
+    {"commit":"c3f3e0ef0807fba876d6adc82d3181791f2af18a","flag":"memory-widget","source":"about-flags","action":"removed","before":[{"when":"!defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE"},{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kMemoryWidget"}}]},
+    {"commit":"c9c73ad48a3b98a6c59181498e960790ea9cfdcc","flag":"touch-optimized-ui","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kTouchOptimizedUI"}}]},
+    {"commit":"9f5b78241f7a5688396e507902cb92fb491772c6","flag":"enable-encrypted-media","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableEncryptedMedia"}}]},
+    {"commit":"0b60afab02499fe6cd7501da301c8ee319620287","flag":"no-discard-tabs","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kNoDiscardTabs"}}]},
+    {"commit":"8a6aaa7c2cf610f4b050b7558156598291120043","flag":"enable-touch-events","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableTouchEvents"}}]}
+  ]
+}

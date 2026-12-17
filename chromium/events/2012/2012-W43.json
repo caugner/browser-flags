@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2012-W43",
+  "commits": [
+    {"sha":"57890244aebba4344fed6003d512af6f694783a3","date":"2012-10-23T17:46:52Z","subject":"Cleaning up the command line flags for spellcheck.","bugs":[154924],"position":163590,"events":2},
+    {"sha":"1992a2f40c0cda371d11ee5889703d1af6f5daec","date":"2012-10-23T18:32:21Z","subject":"Add a new command line switch for web sign in.  Code that uses this new","bugs":[137118],"position":163612,"events":1},
+    {"sha":"839667d6754a9b4bd2a5b3dfd8b23752a643c343","date":"2012-10-23T19:38:57Z","subject":"Second SessionStateController implementation (just a copy), command-line switches, removed CancelLockWithOtherAnimation(), several constant renames in SessionStateAnimator.","bugs":[138171,139461],"position":163645,"events":1},
+    {"sha":"075543d3b220356d4c364e9a94e7ba23f467bee9","date":"2012-10-24T01:29:14Z","subject":"New features for CPM UI pt II","bugs":[130212],"position":163736,"events":1},
+    {"sha":"783d5bb06a589e0f269eda564524a02a8d504597","date":"2012-10-24T03:47:14Z","subject":"Add flags for new Autofill work.","bugs":[51644],"position":163760,"events":2},
+    {"sha":"3480dda5eb51d4760a02e4a5a5597d9994f4ecf0","date":"2012-10-24T21:10:49Z","subject":"Implement chrome extension tab capture API as specified here:","bugs":[153388],"position":163902,"events":1},
+    {"sha":"ee99443ee04157e146eea7ef5a2ff8f09567bb01","date":"2012-10-24T23:03:52Z","subject":"Revert 163902 - Implement chrome extension tab capture API as specified here:","bugs":[153388],"position":163948,"backout":true,"events":1},
+    {"sha":"2c273bde541166189f3c2afc0655710cb445bdaa","date":"2012-10-25T18:55:03Z","subject":"Add flag to enable web content to invoke web intents.","bugs":[],"position":164124,"events":1},
+    {"sha":"0b9383a481c1620a5a8582a8dfc1e94d345e9d22","date":"2012-10-26T00:58:16Z","subject":"Implement chrome extension tab capture API as specified here:","bugs":[153388],"position":164230,"events":1},
+    {"sha":"33ec5ce564b64c0c6e468e8e3444af52e7e84777","date":"2012-10-26T18:29:32Z","subject":"Re-vamped the entire window auto positioning logic","bugs":[153431,150879,153302],"position":164352,"events":1},
+    {"sha":"f3dfc8fabad76466cde4c48ff44f729a3b0c773f","date":"2012-10-26T19:29:16Z","subject":"Revert 164352 - Re-vamped the entire window auto positioning logic","bugs":[153431,150879,153302],"position":164363,"backout":true,"events":1},
+    {"sha":"76f7d488a24fc9d98d7529db83cce817fcc90f9d","date":"2012-10-26T21:09:22Z","subject":"Add a flag to about:flags to enable deferred image decoding","bugs":[137085],"position":164404,"events":1},
+    {"sha":"fbc176b6d1f2c65150b0a1ebb7cecc1c71a47c2d","date":"2012-10-27T02:19:58Z","subject":"Support for 3-finger swipe.","bugs":[157743],"position":164488,"events":1}
+  ],
+  "events": [
+    {"commit":"57890244aebba4344fed6003d512af6f694783a3","flag":"disable-asynchronous-spellchecking","source":"about-flags","action":"removed","before":[{"when":"defined(GOOGLE_CHROME_BUILD)","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableAsynchronousSpellChecking"}}]},
+    {"commit":"57890244aebba4344fed6003d512af6f694783a3","flag":"force-sync-spellcheck","source":"about-flags","action":"added","after":[{"value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kForceSyncSpellCheck"}}]},
+    {"commit":"1992a2f40c0cda371d11ee5889703d1af6f5daec","flag":"use-web-based-signin-flow","source":"about-flags","action":"added","after":[{"value":"kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kUseWebBasedSigninFlow"}}]},
+    {"commit":"839667d6754a9b4bd2a5b3dfd8b23752a643c343","flag":"new-lock-animations","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshNewLockAnimationsEnabled"}}]},
+    {"commit":"075543d3b220356d4c364e9a94e7ba23f467bee9","flag":"performance-monitor-gathering","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kPerformanceMonitorGathering"}}]},
+    {"commit":"783d5bb06a589e0f269eda564524a02a8d504597","flag":"enable-new-autofill-heuristics","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableNewAutofillHeuristics"}}]},
+    {"commit":"783d5bb06a589e0f269eda564524a02a8d504597","flag":"enable-new-autofill-ui","source":"about-flags","action":"added","after":[{"value":"kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableNewAutofillUi"}}]},
+    {"commit":"3480dda5eb51d4760a02e4a5a5597d9994f4ecf0","flag":"enable-tab-capture","source":"about-flags","action":"added","after":[{"value":"kOsLinux | kOsMac","type":"MULTI_VALUE_TYPE","meta":{"choices":"kTabCaptureChoices"}}]},
+    {"commit":"ee99443ee04157e146eea7ef5a2ff8f09567bb01","flag":"enable-tab-capture","source":"about-flags","action":"removed","before":[{"value":"kOsLinux | kOsMac","type":"MULTI_VALUE_TYPE","meta":{"choices":"kTabCaptureChoices"}}]},
+    {"commit":"2c273bde541166189f3c2afc0655710cb445bdaa","flag":"enable-web-intents-invocation","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kWebIntentsInvocationEnabled"}}]},
+    {"commit":"0b9383a481c1620a5a8582a8dfc1e94d345e9d22","flag":"enable-tab-capture","source":"about-flags","action":"added","after":[{"value":"kOsLinux | kOsMac","type":"MULTI_VALUE_TYPE","meta":{"choices":"kTabCaptureChoices"}}]},
+    {"commit":"33ec5ce564b64c0c6e468e8e3444af52e7e84777","flag":"ash-disable-auto-window-placement","source":"about-flags","action":"added","after":[{"when":"defined(USE_ASH)","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshDisableAutoWindowPlacement"}}]},
+    {"commit":"f3dfc8fabad76466cde4c48ff44f729a3b0c773f","flag":"ash-disable-auto-window-placement","source":"about-flags","action":"removed","before":[{"when":"defined(USE_ASH)","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshDisableAutoWindowPlacement"}}]},
+    {"commit":"76f7d488a24fc9d98d7529db83cce817fcc90f9d","flag":"enable-deferred-image-decoding","source":"about-flags","action":"added","after":[{"when":"!defined(USE_SKIA)","value":"0","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableDeferredImageDecoding"}},{"when":"defined(USE_SKIA)","value":"kOsCrOS | kOsLinux | kOsMac","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableDeferredImageDecoding"}}]},
+    {"commit":"fbc176b6d1f2c65150b0a1ebb7cecc1c71a47c2d","flag":"allow-touchpad-three-finger-swipe","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableTouchpadThreeFingerSwipe"}}]}
+  ]
+}

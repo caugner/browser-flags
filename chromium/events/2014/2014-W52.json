@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2014-W52",
+  "commits": [
+    {"sha":"c3ab6e7bc14266e53a68c887d927c0937e5dcae7","date":"2014-12-23T18:17:19Z","subject":"Add a flag for fill on account select without highlighting","bugs":[410963],"position":309558,"events":1}
+  ],
+  "events": [
+    {"commit":"c3ab6e7bc14266e53a68c887d927c0937e5dcae7","flag":"enable-fill-on-account-select","source":"about-flags","action":"changed","before":[{"value":"kOsAll","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"autofill::switches::kDisableFillOnAccountSelect","enable_switch":"autofill::switches::kEnableFillOnAccountSelect"}}],"after":[{"value":"kOsAll","type":"MULTI_VALUE_TYPE","meta":{"choices":"kFillOnAccountSelectChoices"}}],"changes":["type","meta"]}
+  ]
+}

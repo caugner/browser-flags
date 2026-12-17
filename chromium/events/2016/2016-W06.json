@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2016-W06",
+  "commits": [
+    {"sha":"5c496adcb1c77856494692e0ea3ca358ba2f0415","date":"2016-02-08T07:50:57Z","subject":"Rename ComposedTree to FlatTree","bugs":[531990],"position":374095,"events":2},
+    {"sha":"92136aacb49385c56df94294f9e49a33be1f20ca","date":"2016-02-08T16:35:44Z","subject":"Enable 'deviceorientationabsolute' events and make 'deviceorientation' relative by default.","bugs":[520546,397824],"position":374133,"events":1},
+    {"sha":"415215b775e107262794ed4e9c60f9474ded4d2c","date":"2016-02-09T12:07:09Z","subject":"Password generation from a context menu.","bugs":[582434],"position":374354,"events":1},
+    {"sha":"7e162f59f6c1e0ed5b199d4f098f1daaca86d0a9","date":"2016-02-10T05:06:55Z","subject":"WebFonts: Add a flag to force triggering the intervention","bugs":[583198],"position":374606,"events":2},
+    {"sha":"4a3e17c874bc4c4c90e5b0f8ec568520964695d4","date":"2016-02-10T13:05:03Z","subject":"Notification actions may have an icon url.","bugs":[581336],"position":374649,"events":1},
+    {"sha":"ba16f4359d0e2fa2ece4f5dc50eb7ac896301b01","date":"2016-02-11T02:27:25Z","subject":"Add about:flags entry for scroll anchoring.","bugs":[558575],"position":374838,"events":1},
+    {"sha":"4345c8eac93d86dcbff3ee95f66521ef94ff5d28","date":"2016-02-11T05:17:26Z","subject":"UI Compositor: Expose ui-disable-compositor-animation-timelines in about/flags","bugs":[585979,574859],"position":374860,"events":1},
+    {"sha":"6c3fd3ccf5925c7d52d886cdcb308b4862ad690b","date":"2016-02-11T20:08:16Z","subject":"bluetooth: Enable Web Bluetooth through experimental framework","bugs":[584113],"position":374954,"events":1},
+    {"sha":"cfcae41e2e3f8efb14aeb1d49d5e49bbf3afbe79","date":"2016-02-11T22:18:38Z","subject":"Disable canvas 2d COW optimization on adreno 4xx","bugs":[585250],"position":375016,"events":1},
+    {"sha":"8f8dde54cd8835f824d2f3e3f50991352eabec48","date":"2016-02-11T23:14:17Z","subject":"CC Animation: Expose disable-compositor-animation-timelines in about/flags","bugs":[585979],"position":375031,"events":1},
+    {"sha":"a68ddbf069fae1f348b8038f65dd424f8bc92e93","date":"2016-02-12T00:00:12Z","subject":"Convert --{enable,disable}-simplified-fullscreen-ui to a feature flag.","bugs":[586304],"position":375048,"events":1},
+    {"sha":"0b7def823280af7265f21dac35bab2f4ec5bddc8","date":"2016-02-12T05:27:30Z","subject":"Get rid of \"selectionForFlatTree\" runtime flag","bugs":[],"position":375126,"events":1},
+    {"sha":"2343d75cf70598b6e3215eba7d5856397b76778e","date":"2016-02-12T23:21:24Z","subject":"Add audio share flag to about:flags","bugs":[557222],"position":375277,"events":1}
+  ],
+  "events": [
+    {"commit":"5c496adcb1c77856494692e0ea3ca358ba2f0415","flag":"SelectionForComposedTree","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status"}]},
+    {"commit":"5c496adcb1c77856494692e0ea3ca358ba2f0415","flag":"SelectionForFlatTree","source":"blink-runtime","action":"added","after":[{"value":"stable","type":"status"}]},
+    {"commit":"92136aacb49385c56df94294f9e49a33be1f20ca","flag":"DeviceOrientationAbsolute","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"415215b775e107262794ed4e9c60f9474ded4d2c","flag":"enable-manual-password-generation","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"FEATURE_VALUE_TYPE","meta":{"feature":"password_manager::features::kEnableManualPasswordGeneration"}}]},
+    {"commit":"7e162f59f6c1e0ed5b199d4f098f1daaca86d0a9","flag":"WebFontsInterventionTrigger","source":"blink-runtime","action":"added","after":[{"value":"","type":"status"}]},
+    {"commit":"7e162f59f6c1e0ed5b199d4f098f1daaca86d0a9","flag":"enable-webfonts-intervention-trigger","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableWebFontsInterventionTrigger"}}]},
+    {"commit":"4a3e17c874bc4c4c90e5b0f8ec568520964695d4","flag":"NotificationActionIcons","source":"blink-runtime","action":"added","after":[{"value":"test","type":"status"}]},
+    {"commit":"ba16f4359d0e2fa2ece4f5dc50eb7ac896301b01","flag":"enable-scroll-anchoring","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kScrollAnchoring"}}]},
+    {"commit":"4345c8eac93d86dcbff3ee95f66521ef94ff5d28","flag":"ui-disable-compositor-animation-timelines","source":"about-flags","action":"added","after":[{"when":"!defined(OS_ANDROID)","value":"kOsDesktop","type":"SINGLE_DISABLE_VALUE_TYPE","meta":{"switch":"switches::kUIDisableCompositorAnimationTimelines"}}]},
+    {"commit":"6c3fd3ccf5925c7d52d886cdcb308b4862ad690b","flag":"WebBluetooth","source":"blink-runtime","action":"changed","before":[{"value":"","type":"status"}],"after":[{"value":"","type":"status","meta":{"origin_trial_feature_name":"WebBluetooth"}}],"changes":["meta"]},
+    {"commit":"cfcae41e2e3f8efb14aeb1d49d5e49bbf3afbe79","flag":"ForceDisable2dCanvasCopyOnWrite","source":"blink-runtime","action":"added","after":[{"value":"","type":"status"}]},
+    {"commit":"8f8dde54cd8835f824d2f3e3f50991352eabec48","flag":"disable-compositor-animation-timelines","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_DISABLE_VALUE_TYPE","meta":{"switch":"switches::kDisableCompositorAnimationTimelines"}}]},
+    {"commit":"a68ddbf069fae1f348b8038f65dd424f8bc92e93","flag":"simplified-fullscreen-ui","source":"about-flags","action":"changed","before":[{"value":"kOsDesktop","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableSimplifiedFullscreenUI","enable_switch":"switches::kEnableSimplifiedFullscreenUI"}}],"after":[{"when":"defined(TOOLKIT_VIEWS)","value":"kOsDesktop","type":"FEATURE_VALUE_TYPE","meta":{"feature":"ExclusiveAccessManager::kSimplifiedUIFeature"}}],"changes":["condition","type","meta"]},
+    {"commit":"0b7def823280af7265f21dac35bab2f4ec5bddc8","flag":"SelectionForFlatTree","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status"}]},
+    {"commit":"2343d75cf70598b6e3215eba7d5856397b76778e","flag":"enable-audio-support-for-desktop-share","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableAudioSupportForDesktopShare"}}]}
+  ]
+}

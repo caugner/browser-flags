@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2012-W17",
+  "commits": [
+    {"sha":"f3c06962021d87a78e9dc6662d99af06494ebd7c","date":"2012-04-24T07:10:34Z","subject":"Add command line flag to force all extensions to have a browser action.","bugs":[124605],"position":133641,"events":1},
+    {"sha":"79be6d324233dc0099348e9f2317281ae6f80d82","date":"2012-04-24T20:47:44Z","subject":"Sync UI: Add a flag to enable the new signin flow.","bugs":[111244],"position":133759,"events":1},
+    {"sha":"f92fce5fb9c4e4921bfa8556310ad2530f6ac00f","date":"2012-04-24T21:05:16Z","subject":"Sync UI: Fix a typo in the sync signin flag.","bugs":[],"position":133764,"events":2},
+    {"sha":"6d947a605e898c8a50041cdcab46e6354f01bf5e","date":"2012-04-24T23:12:11Z","subject":"Add platform apps switch to chrome://flags.","bugs":[],"position":133798,"events":1},
+    {"sha":"fdf4e2506a6dc6fc6d102e72c58511aa1bcfd9ac","date":"2012-04-27T00:26:55Z","subject":"[Sync] Add support for automatic enabling of syncing tab favicons.","bugs":[92728],"position":134184,"events":1},
+    {"sha":"cab18efcedb5617cb7fb6bd9f4875dcfe26a225a","date":"2012-04-27T07:22:03Z","subject":"Add an 'Action Box' command line switch and flag.","bugs":[125307],"position":134241,"events":1},
+    {"sha":"9a5940d256878d5753583dbf2b565cb66f599343","date":"2012-04-27T19:16:23Z","subject":"Add --allow-nacl-socket-api in about:flags.","bugs":[],"position":134320,"events":1}
+  ],
+  "events": [
+    {"commit":"f3c06962021d87a78e9dc6662d99af06494ebd7c","flag":"browser-actions-for-all","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableBrowserActionsForAll"}}]},
+    {"commit":"79be6d324233dc0099348e9f2317281ae6f80d82","flag":"enable-sync-signing","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSyncSignin"}}]},
+    {"commit":"f92fce5fb9c4e4921bfa8556310ad2530f6ac00f","flag":"enable-sync-signin","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSyncSignin"}}]},
+    {"commit":"f92fce5fb9c4e4921bfa8556310ad2530f6ac00f","flag":"enable-sync-signing","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSyncSignin"}}]},
+    {"commit":"6d947a605e898c8a50041cdcab46e6354f01bf5e","flag":"enable-platform-apps","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePlatformApps"}}]},
+    {"commit":"fdf4e2506a6dc6fc6d102e72c58511aa1bcfd9ac","flag":"sync-tab-favicons","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kSyncTabFavicons"}}]},
+    {"commit":"cab18efcedb5617cb7fb6bd9f4875dcfe26a225a","flag":"action-box","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableActionBox"}}]},
+    {"commit":"9a5940d256878d5753583dbf2b565cb66f599343","flag":"allow-nacl-socket-api","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE_AND_VALUE","meta":{"switch":"switches::kAllowNaClSocketAPI","switch_value":"*"}}]}
+  ]
+}

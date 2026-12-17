@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2013-W44",
+  "commits": [
+    {"sha":"4113a6555fab1995a9ab5b475bf96d74d00f582a","date":"2013-10-28T08:27:36Z","subject":"Enable to switch a flag via chrome://flags","bugs":[177765],"position":231293,"events":1},
+    {"sha":"e625b760434b8ed45eba1eba8424ff5f39d0ec01","date":"2013-10-28T09:24:56Z","subject":"Translate: New Bubble UX (for the view toolkit)","bugs":[276181],"position":231301,"events":1},
+    {"sha":"e5be0a45a42fc62ea476712635e97b88a60b967b","date":"2013-10-28T10:15:19Z","subject":"Enable the Vibration API in stable.","bugs":[222504],"events":1},
+    {"sha":"6a47eec2b5d6d0b5c8350754b216017c719c80cc","date":"2013-10-29T04:04:17Z","subject":"Remove the DateExtension","bugs":[299746],"events":1},
+    {"sha":"9a4e225083ae809c08ed2857bd50734473928b2b","date":"2013-10-29T04:29:10Z","subject":"Revert 160785 \"Remove the DateExtension\"","bugs":[],"backout":true,"events":1},
+    {"sha":"344e949de00bd60e49b0f03ff95a6ac1bec65ede","date":"2013-10-29T07:08:10Z","subject":"Revert 160786 \"Revert 160785 \"Remove the DateExtension\"\"","bugs":[],"backout":true,"events":1},
+    {"sha":"12fa15e94a15a8ca219b23cdda301d3914a2f99b","date":"2013-10-29T15:08:29Z","subject":"Revert \"Revert \"Removed the experimental flag for Chromecast support and the corresponding strings.\"\"","bugs":[],"position":231568,"backout":true,"reverts":["3bfcfc3474d54d6e714a1b3fd5fa61b8ddab0a68"],"events":1},
+    {"sha":"f91a0c50f993c1f7cdd90afc69ab59e3a836d5f6","date":"2013-10-29T16:44:34Z","subject":"Support the DPR header for client hints.","bugs":[303863],"events":1},
+    {"sha":"01667dec486b543424d274a20e00b25eab419cb4","date":"2013-10-29T18:55:02Z","subject":"Ship DOM/Promises","bugs":[243345],"events":1},
+    {"sha":"53ffe0dfe46fa49118420e30a4dcf39b98f0020b","date":"2013-10-30T01:20:40Z","subject":"Flag to enable privet local printing","bugs":[],"position":231702,"events":1},
+    {"sha":"6a4e44f211fab18b5b6d63ab469ee531ad47db24","date":"2013-10-30T04:59:31Z","subject":"Enable people search by default.","bugs":[309695],"position":231757,"events":1},
+    {"sha":"b564503a1f7a53988dec2ffdc6ade70b3265d67c","date":"2013-10-30T22:57:29Z","subject":"Add repaint-after-layout feature.","bugs":[310398],"events":1},
+    {"sha":"5e378ae7277e21d29be2495805ab5a2176bd526d","date":"2013-10-31T21:44:17Z","subject":"Revert 231757 \"Enable people search by default.\"","bugs":[],"position":232212,"backout":true,"events":1},
+    {"sha":"522a86705b01bee097bacef0a1038d12d59bb518","date":"2013-10-31T23:13:24Z","subject":"Implement MediaSource VideoPlaybackQuality functionality.","bugs":[313406],"events":1},
+    {"sha":"411fe056b3ab4c18381b1c9a4163898981abc20a","date":"2013-11-02T05:43:44Z","subject":"Let WebVTTRegions depends_on=VideoTrack and simplify IDL","bugs":[313604],"events":1}
+  ],
+  "events": [
+    {"commit":"4113a6555fab1995a9ab5b475bf96d74d00f582a","flag":"enable-ime-mode-indicator","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"chromeos::switches::kEnableIMEModeIndicator"}}]},
+    {"commit":"e625b760434b8ed45eba1eba8424ff5f39d0ec01","flag":"enable-translate-new-ux","source":"about-flags","action":"added","after":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableTranslateNewUX"}}]},
+    {"commit":"e5be0a45a42fc62ea476712635e97b88a60b967b","flag":"Vibration","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"6a47eec2b5d6d0b5c8350754b216017c719c80cc","flag":"DateExtension","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status"}]},
+    {"commit":"9a4e225083ae809c08ed2857bd50734473928b2b","flag":"DateExtension","source":"blink-runtime","action":"added","after":[{"value":"stable","type":"status"}]},
+    {"commit":"344e949de00bd60e49b0f03ff95a6ac1bec65ede","flag":"DateExtension","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status"}]},
+    {"commit":"12fa15e94a15a8ca219b23cdda301d3914a2f99b","flag":"enable-cast","source":"about-flags","action":"removed","before":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableCast"}}]},
+    {"commit":"f91a0c50f993c1f7cdd90afc69ab59e3a836d5f6","flag":"ClientHintsDpr","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"01667dec486b543424d274a20e00b25eab419cb4","flag":"Promise","source":"blink-runtime","action":"removed","before":[{"value":"experimental","type":"status"}]},
+    {"commit":"53ffe0dfe46fa49118420e30a4dcf39b98f0020b","flag":"enable-privet-local-printing","source":"about-flags","action":"added","after":[{"when":"defined(ENABLE_MDNS)","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePrivetLocalPrinting"}}]},
+    {"commit":"6a4e44f211fab18b5b6d63ab469ee531ad47db24","flag":"enable-people-search","source":"about-flags","action":"removed","before":[{"value":"kOsCrOS | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePeopleSearch"}}]},
+    {"commit":"b564503a1f7a53988dec2ffdc6ade70b3265d67c","flag":"RepaintAfterLayout","source":"blink-runtime","action":"added","after":[{"value":"","type":"status"}]},
+    {"commit":"5e378ae7277e21d29be2495805ab5a2176bd526d","flag":"enable-people-search","source":"about-flags","action":"added","after":[{"value":"kOsCrOS | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePeopleSearch"}}]},
+    {"commit":"522a86705b01bee097bacef0a1038d12d59bb518","flag":"MediaSourceExperimental","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status","meta":{"depends_on":"MediaSource"}}]},
+    {"commit":"411fe056b3ab4c18381b1c9a4163898981abc20a","flag":"WebVTTRegions","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"experimental","type":"status","meta":{"depends_on":"VideoTrack"}}],"changes":["meta"]}
+  ]
+}

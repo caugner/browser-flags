@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2015-W04",
+  "commits": [
+    {"sha":"532b396a35d895ca4c13ac9467e13742b056e466","date":"2015-01-19T13:10:35Z","subject":"Rename Stream runtime flag to ExperimentalStream.","bugs":[435393],"events":2},
+    {"sha":"3efbc4188cd3d2dce0c0020570938afd1d85cdd7","date":"2015-01-20T06:55:38Z","subject":"New features to be launched in M42:  - physical keyboard autocorrect  - voice input on virtual keyboard So change enable-physical-keyboard-autocorrect flag to disable-physical-keyboard-autocorrect. And add disable-voice-input flag.","bugs":[422869],"position":312165,"events":3},
+    {"sha":"bf658224ac2b7a6a6e57d77f2238a07a35ab26f9","date":"2015-01-20T16:53:51Z","subject":"Re-enables smart deploy by default.","bugs":[],"position":312213,"events":2},
+    {"sha":"6edf9d9ad43c2a48f35b2e71215db0f3f921bbf6","date":"2015-01-21T03:40:38Z","subject":"Disable display item caching","bugs":[444163],"events":1},
+    {"sha":"0539f2f5214fc17fdd5d1964be0ceedf98fdb9ce","date":"2015-01-21T14:38:17Z","subject":"Block NPAPI plugins by default","bugs":[295137],"position":312374,"events":1},
+    {"sha":"60f701a21bd61db8b4a41c2cbca833aa0d73ba0e","date":"2015-01-21T23:16:39Z","subject":"Remove spellcheck feedback.","bugs":[170514],"position":312491,"events":1},
+    {"sha":"f6f74b0eeeb0598b982f44f663405fb9ca919907","date":"2015-01-22T00:06:34Z","subject":"Adding flag to specify the used memory pressure strategy","bugs":[449374],"position":312499,"events":1},
+    {"sha":"37b682b69c1af21d39ae591a431c9ac3e357a32a","date":"2015-01-22T14:38:07Z","subject":"Add a --enable-gesture-typing flag. Currently this flag does nothing.","bugs":[],"position":312611,"events":1},
+    {"sha":"375d5933f44adba62de79a228121e2b342513964","date":"2015-01-23T06:25:07Z","subject":"Remove --disable-app-list-app-info flag","bugs":[350127],"position":312785,"events":1},
+    {"sha":"14c81afb48e6240a17f1a09907150f00a2709ea3","date":"2015-01-23T06:50:36Z","subject":"New FormData methods: get, getAll, has, set, delete and iterable","bugs":[412991],"events":1},
+    {"sha":"df2ae1d063de495e257ac3660db80a3b8a44bff4","date":"2015-01-23T18:05:50Z","subject":"Enable unprefixed EME APIs by default.","bugs":[394918],"events":1},
+    {"sha":"27f39f26c1636f9f09c79ab44f86e91b114b9a61","date":"2015-01-23T18:16:09Z","subject":"Remove impl-side-painting from about:flags","bugs":[169282],"position":312877,"events":1},
+    {"sha":"601fe3c76c5ae5a0fab68766a95b9313c1b408ec","date":"2015-01-23T20:44:01Z","subject":"Add field trial and flag to mark HTTP as non-secure.","bugs":[444242],"position":312920,"events":1},
+    {"sha":"af37d2b4bda5e0bda70ba47908fe4462c44ce250","date":"2015-01-24T10:27:43Z","subject":"Threaded data provider: Support main thread data notifications (Blink side)","bugs":[398076],"events":1},
+    {"sha":"2e6f6436018199b902c0b6bfcdd87d726800bf1d","date":"2015-01-24T18:20:43Z","subject":"Separate push event data from the rest of the W3C Push API flag.","bugs":[449184],"events":1}
+  ],
+  "events": [
+    {"commit":"532b396a35d895ca4c13ac9467e13742b056e466","flag":"ExperimentalStream","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"532b396a35d895ca4c13ac9467e13742b056e466","flag":"Stream","source":"blink-runtime","action":"removed","before":[{"value":"experimental","type":"status"}]},
+    {"commit":"3efbc4188cd3d2dce0c0020570938afd1d85cdd7","flag":"disable-physical-keyboard-autocorrect","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"chromeos::switches::kDisablePhysicalKeyboardAutocorrect"}}]},
+    {"commit":"3efbc4188cd3d2dce0c0020570938afd1d85cdd7","flag":"disable-voice-input","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"chromeos::switches::kDisableVoiceInput"}}]},
+    {"commit":"3efbc4188cd3d2dce0c0020570938afd1d85cdd7","flag":"enable-physical-keyboard-autocorrect","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"chromeos::switches::kEnablePhysicalKeyboardAutocorrect"}}]},
+    {"commit":"bf658224ac2b7a6a6e57d77f2238a07a35ab26f9","flag":"auto-virtual-keyboard","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"keyboard::switches::kEnableAutoVirtualKeyboard"}}]},
+    {"commit":"bf658224ac2b7a6a6e57d77f2238a07a35ab26f9","flag":"disable-smart-virtual-keyboard","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"keyboard::switches::kDisableSmartVirtualKeyboard"}}]},
+    {"commit":"6edf9d9ad43c2a48f35b2e71215db0f3f921bbf6","flag":"SlimmingPaintDisplayItemCache","source":"blink-runtime","action":"added","after":[{"value":"","type":"status"}]},
+    {"commit":"0539f2f5214fc17fdd5d1964be0ceedf98fdb9ce","flag":"enable-npapi","source":"about-flags","action":"added","after":[{"when":"defined(OS_WIN) || defined(OS_MACOSX)","value":"kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableNpapi"}}]},
+    {"commit":"60f701a21bd61db8b4a41c2cbca833aa0d73ba0e","flag":"enable-spelling-feedback-field-trial","source":"about-flags","action":"removed","before":[{"when":"defined(ENABLE_SPELLCHECK)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSpellingFeedbackFieldTrial"}}]},
+    {"commit":"f6f74b0eeeb0598b982f44f663405fb9ca919907","flag":"memory-pressure-thresholds","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"MULTI_VALUE_TYPE","meta":{"choices":"kMemoryPressureThresholdChoices"}}]},
+    {"commit":"37b682b69c1af21d39ae591a431c9ac3e357a32a","flag":"enable-gesture-typing","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"keyboard::switches::kEnableGestureTyping"}}]},
+    {"commit":"375d5933f44adba62de79a228121e2b342513964","flag":"disable-app-list-app-info","source":"about-flags","action":"removed","before":[{"when":"defined(ENABLE_APP_LIST)","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"app_list::switches::kDisableAppInfo"}}]},
+    {"commit":"14c81afb48e6240a17f1a09907150f00a2709ea3","flag":"FormDataNewMethods","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"df2ae1d063de495e257ac3660db80a3b8a44bff4","flag":"EncryptedMedia","source":"blink-runtime","action":"changed","before":[{"value":"test","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"27f39f26c1636f9f09c79ab44f86e91b114b9a61","flag":"impl-side-painting","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableImplSidePainting","enable_switch":"switches::kEnableImplSidePainting"}}]},
+    {"commit":"601fe3c76c5ae5a0fab68766a95b9313c1b408ec","flag":"mark-non-secure-as","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"MULTI_VALUE_TYPE","meta":{"choices":"kMarkNonSecureAsChoices"}}]},
+    {"commit":"af37d2b4bda5e0bda70ba47908fe4462c44ce250","flag":"ThreadedParserDataReceiver","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"","type":"status"}],"changes":["value"]},
+    {"commit":"2e6f6436018199b902c0b6bfcdd87d726800bf1d","flag":"PushMessagingData","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]}
+  ]
+}

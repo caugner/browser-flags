@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2015-W51",
+  "commits": [
+    {"sha":"6aa006ba0f0f8a60c20167ad009f5699e40b8ef2","date":"2015-12-14T05:43:58Z","subject":"Response construction with a ReadableStream","bugs":[564479],"position":364968,"events":1},
+    {"sha":"b4312b7fd026eb3a0d8f4fed2ad1689359dbeb5d","date":"2015-12-14T07:40:28Z","subject":"Revert of Response construction with a ReadableStream (patchset #13 id:320001 of https://codereview.chromium.org/1506023003/ )","bugs":[564479],"position":364981,"backout":true,"events":1},
+    {"sha":"c0f950e6701367e996f94d379f36c2109adab8ee","date":"2015-12-15T05:30:30Z","subject":"SVG: Promote d to a property","bugs":[535429],"position":365163,"events":1},
+    {"sha":"c7e23485fd8e9a1313b9bab9ad963a433b4bd9a9","date":"2015-12-15T07:58:39Z","subject":"PDF: Delete non-material viewer","bugs":[439114],"position":365205,"events":1},
+    {"sha":"84d781133725f4170c0c21a99da1f35c9e17ca5d","date":"2015-12-15T12:05:19Z","subject":"Response construction with a ReadableStream","bugs":[564479],"position":365229,"events":1},
+    {"sha":"95970b69597f4d8e6d947e9ace979036cfe9f532","date":"2015-12-16T03:53:25Z","subject":"Revert of Response construction with a ReadableStream (patchset #14 id:340001 of https://codereview.chromium.org/1506023003/ )","bugs":[564479],"position":365425,"backout":true,"events":1},
+    {"sha":"3e16bd83f6cddeff3be29c241af2c5641b3e59ce","date":"2015-12-16T05:17:06Z","subject":"Add use-zoom-for-dsf flag in chrome://flags page","bugs":[485650],"position":365462,"events":1},
+    {"sha":"5f5bb820bb248b8ba47a53d60aefb85ca19ffb80","date":"2015-12-17T03:26:34Z","subject":"Remove enable-iframe-based-signin flag.  This affects only desktop chrome.  Users can no longer use the deprecated iframe based sign in flow.  This flow has been deprecated since m41.","bugs":[493846],"position":365712,"events":1},
+    {"sha":"ed81e1bf7e1424c3470d164c73339936141f1f06","date":"2015-12-17T05:34:12Z","subject":"Response construction with a ReadableStream","bugs":[564479],"position":365760,"events":1},
+    {"sha":"2094957bd49cf75d7b8c8532114d815452ea515e","date":"2015-12-17T14:27:26Z","subject":"Ship CSS Custom Properties.","bugs":[568892],"position":365820,"events":1},
+    {"sha":"752b87cf237afd5967bf7b385804d37a539d1a37","date":"2015-12-17T23:10:28Z","subject":"Add credit card upload on Android and update save CC strings.","bugs":[535784],"position":365936,"events":1},
+    {"sha":"8f7b4064aced5c2b7a3a3331888e8f53e798e9ee","date":"2015-12-18T07:25:27Z","subject":"Add about:flags to enable non-validating reload on pull-to-refresh","bugs":[558829],"position":366040,"events":1},
+    {"sha":"f80232f795d48d28f317d2c26e02feb12501de8b","date":"2015-12-18T08:36:46Z","subject":"Add chrome flag for Experimental Framework","bugs":[543141],"position":366053,"events":2},
+    {"sha":"fa2d9d4704677627af5c703fc4c04717f5425e4a","date":"2015-12-18T23:32:14Z","subject":"Switch from build-time to run-time flags for Project Spitzer.","bugs":[507834,570711,570762],"position":366208,"events":1},
+    {"sha":"b6dfd7fc73f00006f5b8fb26b5714a32dd7a65ea","date":"2015-12-18T23:38:05Z","subject":"Add sample API and layout tests for experimental framework","bugs":[569622],"position":366212,"events":1},
+    {"sha":"dc5a2994948c060ab7c3a584107fa7ba21ee1486","date":"2015-12-19T04:46:36Z","subject":"Enable download resumption by default.","bugs":[7648],"position":366264,"events":1}
+  ],
+  "events": [
+    {"commit":"6aa006ba0f0f8a60c20167ad009f5699e40b8ef2","flag":"ResponseConstructedWithReadableStream","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"b4312b7fd026eb3a0d8f4fed2ad1689359dbeb5d","flag":"ResponseConstructedWithReadableStream","source":"blink-runtime","action":"removed","before":[{"value":"experimental","type":"status"}]},
+    {"commit":"c0f950e6701367e996f94d379f36c2109adab8ee","flag":"CSSPropertyD","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"c7e23485fd8e9a1313b9bab9ad963a433b4bd9a9","flag":"enable-pdf-material-ui","source":"about-flags","action":"removed","before":[{"value":"kOsDesktop","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisablePdfMaterialUI","enable_switch":"switches::kEnablePdfMaterialUI"}}]},
+    {"commit":"84d781133725f4170c0c21a99da1f35c9e17ca5d","flag":"ResponseConstructedWithReadableStream","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"95970b69597f4d8e6d947e9ace979036cfe9f532","flag":"ResponseConstructedWithReadableStream","source":"blink-runtime","action":"removed","before":[{"value":"experimental","type":"status"}]},
+    {"commit":"3e16bd83f6cddeff3be29c241af2c5641b3e59ce","flag":"enable-use-zoom-for-dsf","source":"about-flags","action":"added","after":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableUseZoomForDSF"}}]},
+    {"commit":"5f5bb820bb248b8ba47a53d60aefb85ca19ffb80","flag":"enable-iframe-based-signin","source":"about-flags","action":"removed","before":[{"value":"kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableIframeBasedSignin"}}]},
+    {"commit":"ed81e1bf7e1424c3470d164c73339936141f1f06","flag":"ResponseConstructedWithReadableStream","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"2094957bd49cf75d7b8c8532114d815452ea515e","flag":"CSSVariables","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"752b87cf237afd5967bf7b385804d37a539d1a37","flag":"enable-autofill-credit-card-upload","source":"about-flags","action":"changed","before":[{"when":"defined(TOOLKIT_VIEWS)","value":"kOsCrOS | kOsLinux | kOsWin","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"autofill::switches::kDisableOfferUploadCreditCards","enable_switch":"autofill::switches::kEnableOfferUploadCreditCards"}}],"after":[{"when":"defined(TOOLKIT_VIEWS) || defined(OS_ANDROID)","value":"kOsAndroid | kOsCrOS | kOsLinux | kOsWin","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"autofill::switches::kDisableOfferUploadCreditCards","enable_switch":"autofill::switches::kEnableOfferUploadCreditCards"}}],"changes":["condition","value"]},
+    {"commit":"8f7b4064aced5c2b7a3a3331888e8f53e798e9ee","flag":"enable-non-validating-reload-on-refresh-content","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableNonValidatingReloadOnRefreshContent"}}]},
+    {"commit":"f80232f795d48d28f317d2c26e02feb12501de8b","flag":"enable-experimental-framework","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kExperimentalFramework"}}]},
+    {"commit":"f80232f795d48d28f317d2c26e02feb12501de8b","flag":"enable-seccomp-sandbox-android","source":"about-flags","action":"changed","before":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"content::kSeccompSandboxAndroidFeature"}}],"after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kSeccompSandboxAndroid"}}],"changes":["meta"]},
+    {"commit":"fa2d9d4704677627af5c703fc4c04717f5425e4a","flag":"enable-unified-media-pipeline","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableUnifiedMediaPipeline"}}]},
+    {"commit":"b6dfd7fc73f00006f5b8fb26b5714a32dd7a65ea","flag":"ExperimentalFramework","source":"blink-runtime","action":"changed","before":[{"value":"","type":"status"}],"after":[{"value":"test","type":"status"}],"changes":["value"]},
+    {"commit":"dc5a2994948c060ab7c3a584107fa7ba21ee1486","flag":"enable-download-resumption","source":"about-flags","action":"changed","before":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableDownloadResumption"}}],"after":[{"value":"kOsDesktop","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kDownloadResumption"}}],"changes":["type","meta"]}
+  ]
+}

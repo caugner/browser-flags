@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2012-W25",
+  "commits": [
+    {"sha":"c0499b9f775930faad8474ff3160ca11bef65d31","date":"2012-06-18T15:35:14Z","subject":"Remove platform apps flag from about:flags","bugs":[131688],"position":142715,"events":1},
+    {"sha":"e154db37450561942285e2cdb00adce0171e15aa","date":"2012-06-18T16:20:46Z","subject":"Change kAshNotify to kAshNotifyDisabled (default ash notifications to enabled)","bugs":[124914],"position":142730,"events":2},
+    {"sha":"7057b3ed6785f4375f7b4b411d238f23e40e27f6","date":"2012-06-18T19:19:16Z","subject":"Add a flag to enable unsupported bluetooth devices","bugs":[133272],"position":142778,"events":1},
+    {"sha":"3a36243cac7dbb5d700b25d3d51736895b4388f0","date":"2012-06-18T20:39:51Z","subject":"Add a new --enable-script-badges flag and use that rather than --enable-action-box","bugs":[],"position":142800,"events":1},
+    {"sha":"9f0f006f83f83525d4f831ee38bc6e94b7238f01","date":"2012-06-18T20:52:09Z","subject":"Revert 135840 to disable Chrome to Mobile by default on trunk (for M21 branch).","bugs":[102709,120905],"position":142809,"backout":true,"events":2},
+    {"sha":"66dcb049b836f58f50f47aa694f624a2e8c89c34","date":"2012-06-18T22:32:15Z","subject":"Add an about:flag for enabling hardware-accelerated video decode.","bugs":[],"position":142833,"events":1},
+    {"sha":"66ae9fc86cf6afd8b19c59267fed9d733c0ea69e","date":"2012-06-19T21:33:52Z","subject":"ash: Add an about:flags entry for debug keyboard shortcuts.","bugs":[131734],"position":143054,"events":1},
+    {"sha":"c64e4d5a9bbeb52c670c937b539d6e6e9400ffe9","date":"2012-06-20T23:09:06Z","subject":"Browser Plugin: Enable by default for platform apps and remove option to disable or enable everywhere.","bugs":[],"position":143287,"events":1},
+    {"sha":"c94cebd42cdd698ea431fd54fb3eb54136adcfcd","date":"2012-06-21T00:55:28Z","subject":"Add feature flag to guard the Instant Extended work","bugs":[133505],"position":143318,"events":1},
+    {"sha":"6f41d2e9e118a5c6568c48f263575b4c6d0e5032","date":"2012-06-21T18:44:25Z","subject":"Revert 142809 to re-enable Chrome to Mobile by default on trunk (after M21 branch).","bugs":[102709,120905],"position":143421,"backout":true,"events":2},
+    {"sha":"661b4e494abfc10d0d5fd0ea165170983dad97f5","date":"2012-06-22T16:25:30Z","subject":"Removes TabFinder. We're not going to use it.","bugs":[],"position":143604,"events":1},
+    {"sha":"27c14f0d0ea44e479b7967c01dc4563c1f0ca42b","date":"2012-06-22T17:29:58Z","subject":"kill --downloads-new-ui","bugs":[],"position":143630,"events":1},
+    {"sha":"128dc6ce74fe2c677e3d302e7ff10cc7e3e3e7ae","date":"2012-06-22T20:30:35Z","subject":"Omnibox: Allow HistoryQuickProvider to Reorder Results for Inlining","bugs":[],"position":143697,"events":1}
+  ],
+  "events": [
+    {"commit":"c0499b9f775930faad8474ff3160ca11bef65d31","flag":"enable-platform-apps","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePlatformApps"}}]},
+    {"commit":"e154db37450561942285e2cdb00adce0171e15aa","flag":"ash-notify","source":"about-flags","action":"removed","before":[{"when":"defined(USE_ASH)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshNotify"}}]},
+    {"commit":"e154db37450561942285e2cdb00adce0171e15aa","flag":"ash-notify-disabled","source":"about-flags","action":"added","after":[{"when":"defined(USE_ASH)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshNotifyDisabled"}}]},
+    {"commit":"7057b3ed6785f4375f7b4b411d238f23e40e27f6","flag":"enable-unsupported-bluetooth-devices","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableUnsupportedBluetoothDevices"}}]},
+    {"commit":"3a36243cac7dbb5d700b25d3d51736895b4388f0","flag":"script-badges","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableScriptBadges"}}]},
+    {"commit":"9f0f006f83f83525d4f831ee38bc6e94b7238f01","flag":"disable-chrome-to-mobile","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableChromeToMobile"}}]},
+    {"commit":"9f0f006f83f83525d4f831ee38bc6e94b7238f01","flag":"enable-chrome-to-mobile","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableChromeToMobile"}}]},
+    {"commit":"66dcb049b836f58f50f47aa694f624a2e8c89c34","flag":"enable-accelerated-video-decode","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableAcceleratedVideoDecode"}}]},
+    {"commit":"66ae9fc86cf6afd8b19c59267fed9d733c0ea69e","flag":"ash-debug-shortcuts","source":"about-flags","action":"added","after":[{"when":"defined(USE_ASH)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshDebugShortcuts"}}]},
+    {"commit":"c64e4d5a9bbeb52c670c937b539d6e6e9400ffe9","flag":"enable-browser-plugin","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"MULTI_VALUE_TYPE","meta":{"choices":"kBrowserPluginChoices"}}]},
+    {"commit":"c94cebd42cdd698ea431fd54fb3eb54136adcfcd","flag":"enable-instant-extended-api","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableInstantExtendedAPI"}}]},
+    {"commit":"6f41d2e9e118a5c6568c48f263575b4c6d0e5032","flag":"disable-chrome-to-mobile","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableChromeToMobile"}}]},
+    {"commit":"6f41d2e9e118a5c6568c48f263575b4c6d0e5032","flag":"enable-chrome-to-mobile","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableChromeToMobile"}}]},
+    {"commit":"661b4e494abfc10d0d5fd0ea165170983dad97f5","flag":"focus-existing-tab-on-open","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kFocusExistingTabOnOpen"}}]},
+    {"commit":"27c14f0d0ea44e479b7967c01dc4563c1f0ca42b","flag":"downloads-new-ui","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDownloadsNewUI"}}]},
+    {"commit":"128dc6ce74fe2c677e3d302e7ff10cc7e3e3e7ae","flag":"omnibox-history-quick-provider-reorder-for-inlining","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"MULTI_VALUE_TYPE","meta":{"choices":"kOmniboxHistoryQuickProviderReorderForInliningChoices"}}]}
+  ]
+}

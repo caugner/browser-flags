@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2016-W17",
+  "commits": [
+    {"sha":"021c0f9fa2f089fdfe8e5f7ec48642b5a30ef53a","date":"2016-04-25T23:29:57Z","subject":"Enable rendering pipeline throttling by default","bugs":[487937],"position":389605,"events":1},
+    {"sha":"739000955e27e0581649d3c64d32fcfd33a0941d","date":"2016-04-26T15:42:08Z","subject":"Add MD Feedback switch.","bugs":[604586],"position":389792,"events":1},
+    {"sha":"15c6e50b51e8da0393a001a03c50b38f51eb1c01","date":"2016-04-27T03:56:40Z","subject":"Add CSS hyphens property behind the test flag","bugs":[605840],"position":389986,"events":1},
+    {"sha":"4eeea499401e03bcf098437d92bf35cf10ba4675","date":"2016-04-27T06:26:51Z","subject":"Added navigator.actions.share experimental web API (stub).","bugs":[595608],"position":390004,"events":1},
+    {"sha":"dd70f8bd8dec6675360f79b1cdfcc8c98e87053c","date":"2016-04-27T07:18:44Z","subject":"Revert of Added navigator.actions.share experimental web API (stub). (patchset #19 id:460001 of https://codereview.chromium.org/1806253002/ )","bugs":[607086,595608],"position":390009,"backout":true,"events":1},
+    {"sha":"1acd6b6af8c9ef59fe7227faff4585310e5c2ec8","date":"2016-04-27T20:10:49Z","subject":"Delete GDI font rendering","bugs":[579678],"position":390163,"events":1},
+    {"sha":"865f2de76200b7bf8362d4bd6ee9b7de2de3058e","date":"2016-04-27T21:42:38Z","subject":"bluetooth: Move Web Bluetooth from OriginTrialEnabled to RuntimeEnabled.","bugs":[605326,584113],"position":390198,"events":1},
+    {"sha":"861d774435b04448856e99462d4f4e3d734f72f4","date":"2016-04-27T21:47:13Z","subject":"Implementing document.setRootScroller API for main thread scrolling.","bugs":[505516],"position":390200,"events":1},
+    {"sha":"b6a59711024115cb14728ca0dfdc2a1d507fa567","date":"2016-04-28T00:54:14Z","subject":"Adds ash::MaterialDesignController and a run-time flag","bugs":[605644],"position":390260,"events":1},
+    {"sha":"5114bd75de8b0e7813df98a6a2c9b43943cd4229","date":"2016-04-28T20:37:58Z","subject":"Test fragment scrolling and history restoration interaction w/ scroll anchoring.","bugs":[594880,594879,537764],"position":390463,"events":1},
+    {"sha":"0dc4da510e5dbbf2a6197c0eb03500d64568652a","date":"2016-04-29T09:24:55Z","subject":"Create //components/ntp_tiles.","bugs":[603026],"position":390605,"events":1},
+    {"sha":"c3698d693def17f7f4c2d17f462de63ee06fe10d","date":"2016-04-29T17:09:02Z","subject":"Preload scan external css for @import","bugs":[596676],"position":390678,"events":1}
+  ],
+  "events": [
+    {"commit":"021c0f9fa2f089fdfe8e5f7ec48642b5a30ef53a","flag":"RenderingPipelineThrottling","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"739000955e27e0581649d3c64d32fcfd33a0941d","flag":"enable-md-feedback","source":"about-flags","action":"added","after":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableMaterialDesignFeedback"}}]},
+    {"commit":"15c6e50b51e8da0393a001a03c50b38f51eb1c01","flag":"CSSHyphens","source":"blink-runtime","action":"added","after":[{"value":"test","type":"status"}]},
+    {"commit":"4eeea499401e03bcf098437d92bf35cf10ba4675","flag":"Ballista","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"dd70f8bd8dec6675360f79b1cdfcc8c98e87053c","flag":"Ballista","source":"blink-runtime","action":"removed","before":[{"value":"experimental","type":"status"}]},
+    {"commit":"1acd6b6af8c9ef59fe7227faff4585310e5c2ec8","flag":"disable-direct-write","source":"about-flags","action":"removed","before":[{"when":"defined(OS_WIN)","value":"kOsWin","type":"SINGLE_DISABLE_VALUE_TYPE","meta":{"switch":"switches::kDisableDirectWrite"}}]},
+    {"commit":"865f2de76200b7bf8362d4bd6ee9b7de2de3058e","flag":"WebBluetooth","source":"blink-runtime","action":"changed","before":[{"value":"","type":"status","meta":{"origin_trial_feature_name":"WebBluetooth"}}],"after":[{"value":"","type":"status"}],"changes":["meta"]},
+    {"commit":"861d774435b04448856e99462d4f4e3d734f72f4","flag":"SetRootScroller","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"b6a59711024115cb14728ca0dfdc2a1d507fa567","flag":"ash-md","source":"about-flags","action":"added","after":[{"when":"defined(USE_ASH)","value":"kOsCrOS","type":"MULTI_VALUE_TYPE","meta":{"choices":"kAshMaterialDesignChoices"}}]},
+    {"commit":"5114bd75de8b0e7813df98a6a2c9b43943cd4229","flag":"ScrollAnchoring","source":"blink-runtime","action":"changed","before":[{"value":"","type":"status"}],"after":[{"value":"","type":"status","meta":{"settable_from_internals":"true"}}],"changes":["meta"]},
+    {"commit":"0dc4da510e5dbbf2a6197c0eb03500d64568652a","flag":"enable-ntp-popular-sites","source":"about-flags","action":"changed","before":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableNTPPopularSites","enable_switch":"switches::kEnableNTPPopularSites"}}],"after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"ntp_tiles::switches::kDisableNTPPopularSites","enable_switch":"ntp_tiles::switches::kEnableNTPPopularSites"}}],"changes":["meta"]},
+    {"commit":"c3698d693def17f7f4c2d17f462de63ee06fe10d","flag":"CSSPreloadImport","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]}
+  ]
+}

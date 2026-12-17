@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2011-W06",
+  "commits": [
+    {"sha":"536e67a76ff3b7e91b5b89b078ed5918ee6b5cfa","date":"2011-02-09T03:20:58Z","subject":"Mac: Turn on tab overview mode by default.","bugs":[50307,72362],"position":74236,"events":1},
+    {"sha":"5963b7759a369d178866bdc5868bb601dc5ee262","date":"2011-02-09T22:55:38Z","subject":"Add --show-composited-layer-borders to about:flags.","bugs":[60196],"position":74361,"events":1},
+    {"sha":"a6a271b9b743d36746b1ed2ea5fe5df4782a1814","date":"2011-02-12T02:45:55Z","subject":"Enable the XSS auditor by default","bugs":[],"position":74720,"events":1},
+    {"sha":"0e6f56d09ae4323ce7a8ac65f367524b05d22e11","date":"2011-02-12T23:45:15Z","subject":"Updated about_flags and command-line switch handling for prerender/prefetch","bugs":[70610],"position":74740,"events":1}
+  ],
+  "events": [
+    {"commit":"536e67a76ff3b7e91b5b89b078ed5918ee6b5cfa","flag":"expose-for-tabs","source":"about-flags","action":"removed","before":[{"when":"!defined(OS_MACOSX)","value":"kOsMac","type":"SINGLE_VALUE_TYPE"},{"when":"defined(OS_MACOSX)","value":"kOsMac","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableExposeForTabs"}}]},
+    {"commit":"5963b7759a369d178866bdc5868bb601dc5ee262","flag":"composited-layer-borders","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kShowCompositedLayerBorders"}}]},
+    {"commit":"a6a271b9b743d36746b1ed2ea5fe5df4782a1814","flag":"xss-auditor","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableXSSAuditor"}}]},
+    {"commit":"0e6f56d09ae4323ce7a8ac65f367524b05d22e11","flag":"page-prerender","source":"about-flags","action":"changed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePagePrerender"}}],"after":[{"value":"kOsAll","type":"MULTI_VALUE_TYPE","meta":{"choices":"kPagePrerenderChoices"}}],"changes":["type","meta"]}
+  ]
+}

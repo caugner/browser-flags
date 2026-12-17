@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2015-W36",
+  "commits": [
+    {"sha":"c4e2a1a7a442bfbe4f79e9c75810ce3e4c303ea1","date":"2015-09-01T10:02:15Z","subject":"Remove StaleWhileRevalidateCacheControl feature.","bugs":[348877],"events":1},
+    {"sha":"5abba42cdc79bcc9038338678ec49236de229608","date":"2015-09-01T15:36:14Z","subject":"Enable background mode if there is at least one Push API subscription.","bugs":[402456],"position":346660,"events":1},
+    {"sha":"aff7d0fb83628c0379d67de4521bf8f1b9d788a6","date":"2015-09-01T17:47:29Z","subject":"Removed --ash-enable-screen-rotation-animations runtime flags.","bugs":[525047],"position":346685,"events":1},
+    {"sha":"dbadef0a1ffd03e420072061082049478f681e9e","date":"2015-09-03T17:51:45Z","subject":"MediaRecorder Blink part","bugs":[262211],"events":1},
+    {"sha":"1b115256c55c867df10795991178c766e5604aa6","date":"2015-09-04T02:37:28Z","subject":"Add webusb notification UI code","bugs":[492204],"position":347310,"events":1},
+    {"sha":"8d36b4e664b0b136fdb2edcddb78b5bec2e8444f","date":"2015-09-05T05:46:30Z","subject":"bluetooth-advertising: Remove whitelist, add kiosk mode or flag requirement.","bugs":[528066],"position":347564,"events":1}
+  ],
+  "events": [
+    {"commit":"c4e2a1a7a442bfbe4f79e9c75810ce3e4c303ea1","flag":"StaleWhileRevalidateCacheControl","source":"blink-runtime","action":"removed","before":[{"value":"","type":"status"}]},
+    {"commit":"5abba42cdc79bcc9038338678ec49236de229608","flag":"enable-push-api-background-mode","source":"about-flags","action":"added","after":[{"when":"defined(ENABLE_BACKGROUND)","value":"kOsLinux | kOsMac | kOsWin","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisablePushApiBackgroundMode","enable_switch":"switches::kEnablePushApiBackgroundMode"}}]},
+    {"commit":"aff7d0fb83628c0379d67de4521bf8f1b9d788a6","flag":"ash-enable-screen-rotation-animations","source":"about-flags","action":"removed","before":[{"when":"defined(USE_ASH)","value":"kOsCrOS","type":"MULTI_VALUE_TYPE","meta":{"choices":"kAshScreenRotationAnimationChoices"}}]},
+    {"commit":"dbadef0a1ffd03e420072061082049478f681e9e","flag":"MediaRecorder","source":"blink-runtime","action":"added","after":[{"value":"test","type":"status"}]},
+    {"commit":"1b115256c55c867df10795991178c766e5604aa6","flag":"enable-webusb-notifications","source":"about-flags","action":"added","after":[{"when":"!defined(OS_ANDROID) && !defined(OS_IOS)","value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableWebUsbNotifications"}}]},
+    {"commit":"8d36b4e664b0b136fdb2edcddb78b5bec2e8444f","flag":"enable-ble-advertising-in-apps","source":"about-flags","action":"added","after":[{"when":"defined(ENABLE_EXTENSIONS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"extensions::switches::kEnableBLEAdvertising"}}]}
+  ]
+}

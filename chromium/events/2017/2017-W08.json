@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2017-W08",
+  "commits": [
+    {"sha":"e4cfac9d67e1b30d60f84def4a7c7cb5f4883c66","date":"2017-02-21T06:30:40Z","subject":"Block 'ftp:' subresource requests from non-'ftp:' pages.","bugs":[435547],"position":451709,"events":1},
+    {"sha":"c8ff75bcb4213239787068128437f9829a2f0de8","date":"2017-02-21T09:55:44Z","subject":"[Autofill] Add Chrome flag that annotates web forms with form and field signatures","bugs":[],"position":451719,"events":1},
+    {"sha":"1cb8abd9497a1b505e0f14bbb00cd310f417e817","date":"2017-02-22T08:36:37Z","subject":"Disable framebusting intervention.","bugs":[624061],"position":451933,"events":1},
+    {"sha":"9ee2d07f46bf524fcfabd62f0e26179cbf12e9bf","date":"2017-02-22T16:52:24Z","subject":"Move //c/b/ntp_snippets features to namespace","bugs":[],"position":452089,"events":1},
+    {"sha":"2ca532da23962857f4fda21095baaf227249f86c","date":"2017-02-23T01:37:44Z","subject":"Remove MiddleClickAutoscroll from chrome://flags.","bugs":[683637],"position":452332,"events":1},
+    {"sha":"8926e98b4c2426be840b2deb8401e501b971f045","date":"2017-02-23T03:12:24Z","subject":"Rename the flag of 'allow-top-navigation-with-user-activation' to 'allow-top-navigation-by-user-activation' to be consistent with the spec proposal: http://github.com/whatwg/html/pull/2292.","bugs":[662506],"position":452368,"events":2},
+    {"sha":"dc5533b307a7d1279c061357ae3dc6dfffa09a23","date":"2017-02-23T11:04:38Z","subject":"Make size of accessibility large cursor adjustable","bugs":[591493],"position":452455,"events":1},
+    {"sha":"ad3699385ecc950b3e27ac7ae3754700445887d1","date":"2017-02-23T13:29:41Z","subject":"[Autofill] Fix of crashes caused by show-autofill-signatures flag","bugs":[694715],"position":452476,"events":1},
+    {"sha":"3d2d65e909bc7c3ce7927d744f0b86128547337a","date":"2017-02-23T21:33:59Z","subject":"Add a Feature and chrome://flags entry to control the new answer types.","bugs":[591803],"position":452635,"events":1},
+    {"sha":"905c681bf73399ab9c462ccf57e9f05640a92277","date":"2017-02-24T03:44:06Z","subject":"Ship IndexedDB 2.0.","bugs":[693661,644889],"position":452742,"events":1},
+    {"sha":"430a5df82ab0f8c50d63fc1b5f8873d7bc759b90","date":"2017-02-24T03:59:50Z","subject":"Flip \"PresentationReceiver\" flag to experimental","bugs":[525660],"position":452745,"events":1},
+    {"sha":"499496f9c32df032e54361ad474497e65e405556","date":"2017-02-24T17:34:10Z","subject":"Add flag for redirecting zero suggest requests to service maintained","bugs":[682420],"position":452860,"events":1},
+    {"sha":"33189d2b610025a3f8595e3cf6cc1347ad6a9d41","date":"2017-02-25T18:54:21Z","subject":"[ash-md] Wired in the Shelf color to be derived from the Wallpaper.","bugs":[595010],"position":453101,"events":1}
+  ],
+  "events": [
+    {"commit":"e4cfac9d67e1b30d60f84def4a7c7cb5f4883c66","flag":"BlockLegacySubresources","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"c8ff75bcb4213239787068128437f9829a2f0de8","flag":"enable-show-autofill-signatures","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"autofill::switches::kShowAutofillTypePredictions"}}]},
+    {"commit":"1cb8abd9497a1b505e0f14bbb00cd310f417e817","flag":"FramebustingNeedsSameOriginOrUserGesture","source":"blink-runtime","action":"changed","before":[{"value":"stable","type":"status","meta":{"settable_from_internals":"true"}}],"after":[{"value":"experimental","type":"status","meta":{"settable_from_internals":"true"}}],"changes":["value"]},
+    {"commit":"9ee2d07f46bf524fcfabd62f0e26179cbf12e9bf","flag":"enable-ntp-suggestions-notifications","source":"about-flags","action":"changed","before":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"FEATURE_WITH_VARIATIONS_VALUE_TYPE","meta":{"arg0":"kContentSuggestionsNotificationsFeature","arg1":"kContentSuggestionsNotificationsFeatureVariations","arg2":"ntp_snippets::kStudyName"}}],"after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"FEATURE_WITH_VARIATIONS_VALUE_TYPE","meta":{"arg0":"params::ntp_snippets::kNotificationsFeature","arg1":"kContentSuggestionsNotificationsFeatureVariations","arg2":"ntp_snippets::kStudyName"}}],"changes":["meta"]},
+    {"commit":"2ca532da23962857f4fda21095baaf227249f86c","flag":"MiddleClickAutoscroll","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"test","type":"status"}],"changes":["value"]},
+    {"commit":"8926e98b4c2426be840b2deb8401e501b971f045","flag":"TopNavByUserActivationInSandbox","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"8926e98b4c2426be840b2deb8401e501b971f045","flag":"TopNavWithUserActivationInSandbox","source":"blink-runtime","action":"removed","before":[{"value":"experimental","type":"status"}]},
+    {"commit":"dc5533b307a7d1279c061357ae3dc6dfffa09a23","flag":"ash-adjustable-large-cursor","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshAdjustableLargeCursor"}}]},
+    {"commit":"ad3699385ecc950b3e27ac7ae3754700445887d1","flag":"enable-show-autofill-signatures","source":"about-flags","action":"changed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"autofill::switches::kShowAutofillTypePredictions"}}],"after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"autofill::switches::kShowAutofillSignatures"}}],"changes":["meta"]},
+    {"commit":"3d2d65e909bc7c3ce7927d744f0b86128547337a","flag":"new-omnibox-answer-types","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"FEATURE_VALUE_TYPE","meta":{"feature":"omnibox::kNewOmniboxAnswerTypes"}}]},
+    {"commit":"905c681bf73399ab9c462ccf57e9f05640a92277","flag":"IndexedDBExperimental","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"430a5df82ab0f8c50d63fc1b5f8873d7bc759b90","flag":"PresentationReceiver","source":"blink-runtime","action":"changed","before":[{"value":"test","type":"status"}],"after":[{"value":"experimental","type":"status"}],"changes":["value"]},
+    {"commit":"499496f9c32df032e54361ad474497e65e405556","flag":"enable-zero-suggest-redirect-to-chrome","source":"about-flags","action":"added","after":[{"value":"kOsDesktop","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kZeroSuggestRedirectToChrome"}}]},
+    {"commit":"33189d2b610025a3f8595e3cf6cc1347ad6a9d41","flag":"ash-shelf-color","source":"about-flags","action":"added","after":[{"when":"defined(USE_ASH)","value":"kOsCrOS","type":"MULTI_VALUE_TYPE","meta":{"choices":"kAshShelfColorChoices"}}]}
+  ]
+}

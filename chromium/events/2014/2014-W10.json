@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2014-W10",
+  "commits": [
+    {"sha":"53092f18b6f4dba58dc7587bd888d8032e88df2e","date":"2014-03-03T07:51:57Z","subject":"Removal of drag window to user tray icon functionality","bugs":[348133],"position":254435,"events":1},
+    {"sha":"69341c83866a748d831664a6bd5eaaf235306626","date":"2014-03-03T21:48:19Z","subject":"Remove the enable-d3d11 flag so that d3d11 is enabled by default.","bugs":[346394],"position":254571,"events":1},
+    {"sha":"4d7552f22c66e8db1861947f013565ad3a64d9c7","date":"2014-03-04T04:53:33Z","subject":"Allow user to opt out from enhanced bookmarks experiment","bugs":[321393],"position":254658,"events":2},
+    {"sha":"96d25e2a4a91e815b53aef650118eac001c1c41c","date":"2014-03-04T05:56:18Z","subject":"Restrict gpu-rasterization about-flags entry to Android.","bugs":[347836],"position":254686,"events":1},
+    {"sha":"514266b099e9e2177d230d3696c0f3835d5ffba7","date":"2014-03-05T06:51:13Z","subject":"Remove ash audio menu related switches.","bugs":[348784],"position":254964,"events":1},
+    {"sha":"adce960b6608dcf571781e8956705da3fe74ae60","date":"2014-03-05T10:26:51Z","subject":"Experimental hotword-always-on feature.","bugs":[329160],"position":255001,"events":1},
+    {"sha":"076f5b9fa3d647c0a433d0f44dce0ca1e7a39355","date":"2014-03-06T12:58:16Z","subject":"Add support to Battery Status API in blink.","bugs":[122593],"events":1},
+    {"sha":"634512f8b49945e10ce6ce01bdd31484bb868256","date":"2014-03-07T07:41:54Z","subject":"Remove FullScreen from RuntimeEnabledFeatures","bugs":[344002],"events":1},
+    {"sha":"c6a04ba0ea0dde33361dab1295695fefebf00521","date":"2014-03-07T11:47:04Z","subject":"Remove deprecated media switches.","bugs":[343976],"position":255589,"events":2},
+    {"sha":"12360b5a16ae60b5283bd17ff60cdb4edc3bfec0","date":"2014-03-07T19:31:52Z","subject":"Remove --disable-restore-session-state.","bugs":[],"position":255682,"events":1},
+    {"sha":"126550544acf4d1d9088619a6ff8275cfcb7eeae","date":"2014-03-07T19:38:28Z","subject":"Removes --enable-tab-groups-context-menu","bugs":[350416],"position":255684,"events":1},
+    {"sha":"ce9a50f3d757e3980ed29a2f8fef472507e08441","date":"2014-03-08T13:35:07Z","subject":"Removed backloader component extension.","bugs":[350446],"position":255770,"events":1},
+    {"sha":"f42cffbecff6b1b651d2c4f5cb9bbe2463989459","date":"2014-03-08T18:03:25Z","subject":"Don't send touchcancel on touch scroll start","bugs":[346693],"position":255787,"events":1}
+  ],
+  "events": [
+    {"commit":"53092f18b6f4dba58dc7587bd888d8032e88df2e","flag":"ash-enable-multi-user-tray","source":"about-flags","action":"removed","before":[{"when":"defined(USE_ASH) && defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshEnableMultiUserTray"}}]},
+    {"commit":"69341c83866a748d831664a6bd5eaaf235306626","flag":"enable-d3d11","source":"about-flags","action":"removed","before":[{"value":"kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableD3D11"}}]},
+    {"commit":"4d7552f22c66e8db1861947f013565ad3a64d9c7","flag":"enable-enhanced-bookmarks","source":"about-flags","action":"removed","before":[{"value":"kOsDesktop","type":"ENABLE_DISABLE_VALUE_TYPE_AND_VALUE","meta":{"disable_switch":"switches::kEnableEnhancedBookmarks","disable_switch_value":"0","enable_switch":"switches::kEnableEnhancedBookmarks","enable_switch_value":"1"}}]},
+    {"commit":"4d7552f22c66e8db1861947f013565ad3a64d9c7","flag":"enhanced-bookmarks-experiment","source":"about-flags","action":"added","after":[{"value":"kOsDesktop","type":"ENABLE_DISABLE_VALUE_TYPE_AND_VALUE","meta":{"disable_switch":"switches::kEnhancedBookmarksExperiment","disable_switch_value":"0","enable_switch":"switches::kEnhancedBookmarksExperiment","enable_switch_value":"1"}}]},
+    {"commit":"96d25e2a4a91e815b53aef650118eac001c1c41c","flag":"enable-gpu-rasterization","source":"about-flags","action":"changed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"cc::switches::kEnableGPURasterization"}}],"after":[{"value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"cc::switches::kEnableGPURasterization"}}],"changes":["value"]},
+    {"commit":"514266b099e9e2177d230d3696c0f3835d5ffba7","flag":"ash-audio-device-menu","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"ash::switches::kAshDisableAudioDeviceMenu","enable_switch":"ash::switches::kAshEnableAudioDeviceMenu"}}]},
+    {"commit":"adce960b6608dcf571781e8956705da3fe74ae60","flag":"enable-app-list-hotword-always-on","source":"about-flags","action":"added","after":[{"when":"defined(ENABLE_APP_LIST)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"app_list::switches::kEnableHotwordAlwaysOn"}}]},
+    {"commit":"076f5b9fa3d647c0a433d0f44dce0ca1e7a39355","flag":"BatteryStatus","source":"blink-runtime","action":"added","after":[{"value":"test","type":"status"}]},
+    {"commit":"634512f8b49945e10ce6ce01bdd31484bb868256","flag":"Fullscreen","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status"}]},
+    {"commit":"c6a04ba0ea0dde33361dab1295695fefebf00521","flag":"disable-opus-playback","source":"about-flags","action":"removed","before":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableOpusPlayback"}}]},
+    {"commit":"c6a04ba0ea0dde33361dab1295695fefebf00521","flag":"disable-vp8-alpha-playback","source":"about-flags","action":"removed","before":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableVp8AlphaPlayback"}}]},
+    {"commit":"12360b5a16ae60b5283bd17ff60cdb4edc3bfec0","flag":"disable-restore-session-state","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableRestoreSessionState"}}]},
+    {"commit":"126550544acf4d1d9088619a6ff8275cfcb7eeae","flag":"tab-groups-context-menu","source":"about-flags","action":"removed","before":[{"value":"kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableTabGroupsContextMenu"}}]},
+    {"commit":"ce9a50f3d757e3980ed29a2f8fef472507e08441","flag":"enable-background-loader","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"chromeos::switches::kEnableBackgroundLoader"}}]},
+    {"commit":"f42cffbecff6b1b651d2c4f5cb9bbe2463989459","flag":"touch-scrolling-mode","source":"about-flags","action":"added","after":[{"value":"kOsAndroid | kOsCrOS | kOsLinux | kOsWin","type":"MULTI_VALUE_TYPE","meta":{"choices":"kTouchScrollingModeChoices"}}]}
+  ]
+}

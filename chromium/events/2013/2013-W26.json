@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2013-W26",
+  "commits": [
+    {"sha":"4e8ab7646fe71e12232c09b24f01faf835693a3a","date":"2013-06-24T06:25:31Z","subject":"Revert 203302 \"Flag to enable experimental device discovery.\"","bugs":[],"position":208153,"backout":true,"events":1},
+    {"sha":"d21ead47443e8eaa8ee7f33b56981ddade4d15e7","date":"2013-06-24T06:35:06Z","subject":"Allow suppressed EME canPlayType() responses to be overridden with flag.","bugs":[252967],"position":208158,"events":1},
+    {"sha":"6f06950e719ccb20fde765617ae07fd3c656797f","date":"2013-06-24T07:19:34Z","subject":"Remove WebPInAcceptHeader flag from blink","bugs":[249474],"events":1},
+    {"sha":"53bc435c59da88e1d311ca1695a70153a59fb4dc","date":"2013-06-24T10:22:37Z","subject":"Files.app: Removed checkboxes in Files.app for all Chrome OS platforms.","bugs":[252978],"position":208187,"events":2},
+    {"sha":"c49ea95b45b42350d4f187d454249ec54c558b4c","date":"2013-06-24T10:40:08Z","subject":"Introduce Promises.","bugs":[243345],"events":1},
+    {"sha":"50a3f5a94f36a56847da432f474361ed09193929","date":"2013-06-24T14:36:15Z","subject":"Add flag and the menu item for the sharing feature.","bugs":[141396],"position":208210,"events":1},
+    {"sha":"690de0f3575b37bac7225121da34ff1c058e9f8f","date":"2013-06-26T00:51:16Z","subject":"Update flag id for alternate shelf layout.","bugs":[],"position":208586,"events":2},
+    {"sha":"1f4da9e5394afcf73f32d5e65411b177eb4d3469","date":"2013-06-27T05:23:44Z","subject":"<window-controls> shadow element for chrome apps.","bugs":[240719],"position":208846,"events":1},
+    {"sha":"87a538ef6c41d429cb34f602885d926dedee3340","date":"2013-06-27T09:19:49Z","subject":"Remove local-only Instant Extended.","bugs":[239859],"position":208873,"events":1},
+    {"sha":"bc1697a8c614ad9a05ac5dfb2f6a046532105fa3","date":"2013-06-27T15:48:31Z","subject":"Web MIDI: chrome://flags to enable Web MIDI API","bugs":[163795],"position":208932,"events":1},
+    {"sha":"bca09b99821e2a20c8123398646fb4e7fa052944","date":"2013-06-27T22:30:46Z","subject":"[SPDY] Add switch and about:flags entry to enable SPDY/4a2","bugs":[230124],"position":209012,"events":1},
+    {"sha":"9e94046a1bddb1ed7bb3898213471ef223838780","date":"2013-06-28T08:17:12Z","subject":"Add runtime feature inputMode with status=test","bugs":[244688],"events":1},
+    {"sha":"54c4a191af0e039d298a8ea3874781a9136fb5a0","date":"2013-06-29T14:13:53Z","subject":"Revert \"[Android] Added a flag for the draggable menu button feature.\"","bugs":[253766],"position":209313,"backout":true,"events":1},
+    {"sha":"020df7960f6073f8ca0a5750327c5ae058694b21","date":"2013-06-29T14:26:21Z","subject":"Add flags in chrome://flags for the new profile management code.","bugs":[],"position":209319,"events":2}
+  ],
+  "events": [
+    {"commit":"4e8ab7646fe71e12232c09b24f01faf835693a3a","flag":"enable-device-discovery","source":"about-flags","action":"removed","before":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableDeviceDiscovery"}}]},
+    {"commit":"d21ead47443e8eaa8ee7f33b56981ddade4d15e7","flag":"override-encrypted-media-canplaytype","source":"about-flags","action":"added","after":[{"value":"kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kOverrideEncryptedMediaCanPlayType"}}]},
+    {"commit":"6f06950e719ccb20fde765617ae07fd3c656797f","flag":"WebPInAcceptHeader","source":"blink-runtime","action":"removed","before":[{"value":"","type":"status"}]},
+    {"commit":"53bc435c59da88e1d311ca1695a70153a59fb4dc","flag":"file-manager-no-checkboxes","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"chromeos::switches::kFileManagerNoCheckboxes"}}]},
+    {"commit":"53bc435c59da88e1d311ca1695a70153a59fb4dc","flag":"file-manager-show-checkboxes","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"chromeos::switches::kFileManagerShowCheckboxes"}}]},
+    {"commit":"c49ea95b45b42350d4f187d454249ec54c558b4c","flag":"Promise","source":"blink-runtime","action":"added","after":[{"value":"test","type":"status"}]},
+    {"commit":"50a3f5a94f36a56847da432f474361ed09193929","flag":"file-manager-enable-sharing","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"chromeos::switches::kFileManagerEnableSharing"}}]},
+    {"commit":"690de0f3575b37bac7225121da34ff1c058e9f8f","flag":"ash-use-alt-shelf","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshUseAlternateShelfLayout"}}]},
+    {"commit":"690de0f3575b37bac7225121da34ff1c058e9f8f","flag":"ash-use-alternate-shelf","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshUseAlternateShelfLayout"}}]},
+    {"commit":"1f4da9e5394afcf73f32d5e65411b177eb4d3469","flag":"enable-app-window-controls","source":"about-flags","action":"added","after":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableAppWindowControls"}}]},
+    {"commit":"87a538ef6c41d429cb34f602885d926dedee3340","flag":"enable-local-only-instant-extended-api","source":"about-flags","action":"removed","before":[{"value":"kOsCrOS | kOsMac | kOsWin","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableLocalOnlyInstantExtendedAPI","enable_switch":"switches::kEnableLocalOnlyInstantExtendedAPI"}}]},
+    {"commit":"bc1697a8c614ad9a05ac5dfb2f6a046532105fa3","flag":"enable-web-midi","source":"about-flags","action":"added","after":[{"value":"kOsMac","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableWebMIDI"}}]},
+    {"commit":"bca09b99821e2a20c8123398646fb4e7fa052944","flag":"enable-spdy4a2","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSpdy4a2"}}]},
+    {"commit":"9e94046a1bddb1ed7bb3898213471ef223838780","flag":"InputModeAttribute","source":"blink-runtime","action":"added","after":[{"value":"test","type":"status"}]},
+    {"commit":"54c4a191af0e039d298a8ea3874781a9136fb5a0","flag":"enable-draggable-menu-button","source":"about-flags","action":"removed","before":[{"value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableDraggableMenuButton"}}]},
+    {"commit":"020df7960f6073f8ca0a5750327c5ae058694b21","flag":"enable-gaia-profile-info","source":"about-flags","action":"added","after":[{"value":"kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kGaiaProfileInfo"}}]},
+    {"commit":"020df7960f6073f8ca0a5750327c5ae058694b21","flag":"enable-new-profile-management","source":"about-flags","action":"added","after":[{"value":"kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kNewProfileManagement"}}]}
+  ]
+}

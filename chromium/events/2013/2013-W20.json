@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2013-W20",
+  "commits": [
+    {"sha":"fb1aac14e2833d6ba5b9d9ba61a964a6eb26f180","date":"2013-05-14T05:30:24Z","subject":"Remove ENABLE_MESSAGE_CENTER","bugs":[174164],"position":199920,"events":1},
+    {"sha":"5bf1223a554ad8bd87bf24cf8edf779bcc5edfab","date":"2013-05-14T21:42:31Z","subject":"Change media source switch to refer to the prefixed API.","bugs":[239485],"position":200081,"events":1},
+    {"sha":"6a274af1775849fd38c6815817fa5e3f91a2e61b","date":"2013-05-15T13:06:41Z","subject":"Remove ENABLE_ENCRYPTED_MEDIA #define as it's always enabled","bugs":[],"events":1},
+    {"sha":"0f58be2657ec079be0a2353178461b2f0c978537","date":"2013-05-15T13:30:44Z","subject":"Add runtime flag for PagePopup.","bugs":[],"events":1},
+    {"sha":"d5b42bdd76ee895b0b4f6895400ba23c60decc96","date":"2013-05-15T20:42:36Z","subject":"[SPDY] Incorporate latest framing changes from HTTP2 into SPDY 4 as SPDY 4a2.","bugs":[230124],"position":200342,"events":1},
+    {"sha":"00199130ec7384f591a7323da48b26f4af309a48","date":"2013-05-16T01:35:00Z","subject":"Switching CSS Variables over to RuntimeEnabledFeatures","bugs":[239748],"events":1},
+    {"sha":"000f3ad7aa28a4eb012f4c1312666c8b3df6fc26","date":"2013-05-16T02:19:17Z","subject":"Adds a specific disable switch for requestAutocomplete, changes chrome://flags to allow default, enable, disable for the rAc flag.","bugs":[170393],"position":200417,"events":1},
+    {"sha":"99897d7f5bc2449c73ab88f92f84b0fc2010aefb","date":"2013-05-16T06:28:48Z","subject":"Revert 150468 \"Switching CSS Variables over to RuntimeEnabledFea...\"","bugs":[],"backout":true,"events":1},
+    {"sha":"a52772cbc9d1633661aeb151353ad2e3d7c659ce","date":"2013-05-16T12:29:56Z","subject":"Implement CSS3TextDecorations runtime flag in favor of CSS3_TEXT","bugs":[239225],"events":1},
+    {"sha":"0c46af501ade6fbb3b4d7e7e1b17bc57a1cb19ec","date":"2013-05-16T14:25:09Z","subject":"Revert \"Implement CSS3TextDecorations runtime flag in favor of CSS3_TEXT\"","bugs":[239225],"backout":true,"reverts":["7655c0e90dc4ec8844320ba1d637dd0ef10678d3"],"events":1},
+    {"sha":"9eb51473ac82c68749a977bc7b303ffab5c4ceae","date":"2013-05-16T23:35:22Z","subject":"app_list: Migrate omnibox results to new launcher search.","bugs":[173429],"position":200654,"events":1},
+    {"sha":"1f9fa30cbcd681928e28c6e7085da643b50c6acb","date":"2013-05-17T21:11:13Z","subject":"Handle NetworkConnectionHandler errors in NetworkStateListDetailedView","bugs":[235243],"position":200881,"events":1},
+    {"sha":"fd6e9a9aee894b33ac5d792cf826398ef4023171","date":"2013-05-17T23:28:46Z","subject":"Remove enable-pinch-zoom-scrollbars flag.","bugs":[],"position":200922,"events":1},
+    {"sha":"5b6ef0a85b1c1bfe3d54f049126d69e610c58e58","date":"2013-05-18T01:43:17Z","subject":"Rename runtime enabled check for prefixed Encrypted Media API.","bugs":[224791],"events":3}
+  ],
+  "events": [
+    {"commit":"fb1aac14e2833d6ba5b9d9ba61a964a6eb26f180","flag":"enable-rich-notifications","source":"about-flags","action":"changed","before":[{"when":"defined(ENABLE_MESSAGE_CENTER)","value":"kOsCrOS | kOsMac | kOsWin","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"message_center::switches::kDisableRichNotifications","enable_switch":"message_center::switches::kEnableRichNotifications"}}],"after":[{"value":"kOsCrOS | kOsMac | kOsWin","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"message_center::switches::kDisableRichNotifications","enable_switch":"message_center::switches::kEnableRichNotifications"}}],"changes":["condition"]},
+    {"commit":"5bf1223a554ad8bd87bf24cf8edf779bcc5edfab","flag":"disable-media-source","source":"about-flags","action":"changed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableMediaSource"}}],"after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableWebKitMediaSource"}}],"changes":["meta"]},
+    {"commit":"6a274af1775849fd38c6815817fa5e3f91a2e61b","flag":"EncryptedMedia","source":"blink-runtime","action":"changed","before":[{"when":"ENCRYPTED_MEDIA","value":"stable","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["condition"]},
+    {"commit":"0f58be2657ec079be0a2353178461b2f0c978537","flag":"PagePopup","source":"blink-runtime","action":"added","after":[{"value":"stable","type":"status"}]},
+    {"commit":"d5b42bdd76ee895b0b4f6895400ba23c60decc96","flag":"enable-spdy4a1","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSpdy4a1"}}]},
+    {"commit":"00199130ec7384f591a7323da48b26f4af309a48","flag":"CSSVariables","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"000f3ad7aa28a4eb012f4c1312666c8b3df6fc26","flag":"enable-interactive-autocomplete","source":"about-flags","action":"changed","before":[{"value":"kOsAndroid | kOsCrOS | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableInteractiveAutocomplete"}}],"after":[{"value":"kOsAndroid | kOsCrOS | kOsWin","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"autofill::switches::kDisableInteractiveAutocomplete","enable_switch":"autofill::switches::kEnableInteractiveAutocomplete"}}],"changes":["type","meta"]},
+    {"commit":"99897d7f5bc2449c73ab88f92f84b0fc2010aefb","flag":"CSSVariables","source":"blink-runtime","action":"removed","before":[{"value":"experimental","type":"status"}]},
+    {"commit":"a52772cbc9d1633661aeb151353ad2e3d7c659ce","flag":"CSS3TextDecorations","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"0c46af501ade6fbb3b4d7e7e1b17bc57a1cb19ec","flag":"CSS3TextDecorations","source":"blink-runtime","action":"removed","before":[{"value":"experimental","type":"status"}]},
+    {"commit":"9eb51473ac82c68749a977bc7b303ffab5c4ceae","flag":"app-list-show-apps-only","source":"about-flags","action":"removed","before":[{"when":"defined(USE_ASH)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"app_list::switches::kAppListShowAppsOnly"}}]},
+    {"commit":"1f9fa30cbcd681928e28c6e7085da643b50c6acb","flag":"use-new-network-configuration-handlers","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"chromeos::switches::kUseNewNetworkConfigurationHandlers"}}]},
+    {"commit":"fd6e9a9aee894b33ac5d792cf826398ef4023171","flag":"pinch-zoom-scrollbars","source":"about-flags","action":"removed","before":[{"when":"defined(USE_ASH)","value":"kOsCrOS","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"cc::switches::kDisablePinchZoomScrollbars","enable_switch":"cc::switches::kEnablePinchZoomScrollbars"}}]},
+    {"commit":"5b6ef0a85b1c1bfe3d54f049126d69e610c58e58","flag":"EncryptedMedia","source":"blink-runtime","action":"changed","before":[{"value":"stable","type":"status"}],"after":[{"value":"experimental","type":"status"}],"changes":["value"]},
+    {"commit":"5b6ef0a85b1c1bfe3d54f049126d69e610c58e58","flag":"EncryptedMediaAnyVersion","source":"blink-runtime","action":"added","after":[{"value":"stable","type":"status"}]},
+    {"commit":"5b6ef0a85b1c1bfe3d54f049126d69e610c58e58","flag":"LegacyEncryptedMedia","source":"blink-runtime","action":"added","after":[{"value":"stable","type":"status"}]}
+  ]
+}

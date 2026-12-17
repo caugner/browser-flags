@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2011-W26",
+  "commits": [
+    {"sha":"104aaeac0762ec40c610e282bc34c7523210e563","date":"2011-06-27T22:03:01Z","subject":"Enable Web Audio API by default (no longer needs enable flag).","bugs":[],"position":90656,"events":1},
+    {"sha":"f18f32991e1c8896eee8163789078bef73a89e54","date":"2011-06-28T12:46:28Z","subject":"Disable \"multi-profiles\" flag for CrOS.","bugs":[],"position":90754,"events":1},
+    {"sha":"ac2a5afcc142c05869a455757f66fa0035aa52af","date":"2011-07-01T00:48:14Z","subject":"Bring out cloud print proxy from behind a flag on Linux.","bugs":[],"position":91247,"events":1},
+    {"sha":"6a18e2b144977422e73f79571750cd83f7104e27","date":"2011-07-01T01:02:53Z","subject":"Revert 91247 - Bring out cloud print proxy from behind a flag on Linux.","bugs":[],"position":91248,"backout":true,"events":1},
+    {"sha":"0110cf119e84dc5842e1512e56316264f4b22e49","date":"2011-07-02T00:39:43Z","subject":"Trigger a reset of force-compositing-mode in about:flags.","bugs":[],"position":91396,"events":2},
+    {"sha":"4091663eb1a1e9d3dd1a706081115097ecd63231","date":"2011-07-02T01:11:01Z","subject":"Add flag to enable Autofill prompt for additional user feedback.","bugs":[],"position":91399,"events":1}
+  ],
+  "events": [
+    {"commit":"104aaeac0762ec40c610e282bc34c7523210e563","flag":"webaudio","source":"about-flags","action":"removed","before":[{"when":"!defined(GOOGLE_CHROME_BUILD)","value":"kOsLinux | kOsMac","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableWebAudio"}},{"when":"defined(GOOGLE_CHROME_BUILD)","value":"kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableWebAudio"}}]},
+    {"commit":"f18f32991e1c8896eee8163789078bef73a89e54","flag":"multi-profiles","source":"about-flags","action":"changed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kMultiProfiles"}}],"after":[{"value":"kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kMultiProfiles"}}],"changes":["value"]},
+    {"commit":"ac2a5afcc142c05869a455757f66fa0035aa52af","flag":"cloud-print-proxy","source":"about-flags","action":"changed","before":[{"when":"!defined(GOOGLE_CHROME_BUILD)","value":"kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableCloudPrintProxy"}},{"when":"defined(GOOGLE_CHROME_BUILD)","value":"kOsLinux","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableCloudPrintProxy"}}],"after":[{"when":"!defined(GOOGLE_CHROME_BUILD)","value":"kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableCloudPrintProxy"}}],"changes":["condition","value"]},
+    {"commit":"6a18e2b144977422e73f79571750cd83f7104e27","flag":"cloud-print-proxy","source":"about-flags","action":"changed","before":[{"when":"!defined(GOOGLE_CHROME_BUILD)","value":"kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableCloudPrintProxy"}}],"after":[{"when":"!defined(GOOGLE_CHROME_BUILD)","value":"kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableCloudPrintProxy"}},{"when":"defined(GOOGLE_CHROME_BUILD)","value":"kOsLinux","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableCloudPrintProxy"}}],"changes":["condition","value"]},
+    {"commit":"0110cf119e84dc5842e1512e56316264f4b22e49","flag":"force-compositing-mode","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kForceCompositingMode"}}]},
+    {"commit":"0110cf119e84dc5842e1512e56316264f4b22e49","flag":"force-compositing-mode-2","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kForceCompositingMode"}}]},
+    {"commit":"4091663eb1a1e9d3dd1a706081115097ecd63231","flag":"enable-autofill-feedback","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableAutofillFeedback"}}]}
+  ]
+}

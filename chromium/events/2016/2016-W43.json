@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2016-W43",
+  "commits": [
+    {"sha":"10336a25975c113e068268d848b01f0c3563f215","date":"2016-10-24T20:31:35Z","subject":"Reenable CompositeOpaqueScrollers on tip of tree.","bugs":[644833,651305],"position":427136,"events":1},
+    {"sha":"d9595aa60bba38244a0099891f8b982575b5e390","date":"2016-10-25T15:35:46Z","subject":"[Payments] Field trial and flag to abort payment request if no card.","bugs":[657980],"position":427361,"events":1},
+    {"sha":"310aa236042e11fc39958ab02e9ff55b393fced8","date":"2016-10-25T19:22:05Z","subject":"Add parsing support for display: contents, and minimum behavior similar to display: none","bugs":[657748],"position":427437,"events":1},
+    {"sha":"769ffdf779d83399a6f219e2637c6469ab94da0e","date":"2016-10-26T00:58:14Z","subject":"Add print scaling to printing/print_preview.","bugs":[96456],"position":427556,"events":1},
+    {"sha":"8acbe326325ecfef82cd5d98b9ffd5f28e17ff76","date":"2016-10-26T10:28:26Z","subject":"Remove newMediaPlaybackUi flag from content/ and Blink.","bugs":[658520],"position":427658,"events":1},
+    {"sha":"a0b2f70553233e7e96d3060d2c8d42c0c6fc0ade","date":"2016-10-26T13:46:21Z","subject":"This CL adds an experimental runtime enabled feature to defer","bugs":[642722],"position":427677,"events":1},
+    {"sha":"5d8d5cef1e1e9e98f19cea4bcca21e9787a1f686","date":"2016-10-26T17:42:23Z","subject":"Reenable framebusting deprecation, change it to allow navigation if iframe has ever had a user gesture","bugs":[624061],"position":427735,"events":1},
+    {"sha":"43d1cea49ccf69b219373cfa9e8d105bb3c25f4e","date":"2016-10-26T18:54:34Z","subject":"[TTS] Add a Feature and about:flag for Single Actions.","bugs":[657063,632451],"position":427764,"events":1},
+    {"sha":"cde6298d2405efc21e7cb7609a86b506acccfea4","date":"2016-10-26T21:50:57Z","subject":"[NTP] Show Offline Badge when Article is available offline.","bugs":[657358],"position":427823,"events":1},
+    {"sha":"df101a5af5de8a80a325fe903f65ae546e1a7dc4","date":"2016-10-27T01:19:34Z","subject":"Remove NonValidatingReloadOnRefreshContentV2 study","bugs":[591245],"position":427904,"events":1},
+    {"sha":"05c6779e8b0f3ac947700d313967574861995e04","date":"2016-10-27T23:15:54Z","subject":"Remove AlwaysUseComplexText runtime flag (status=stable)","bugs":[402536],"position":428194,"events":1},
+    {"sha":"58dd74648c572ceaf28175b2a2802d3c50a9b316","date":"2016-10-28T02:27:13Z","subject":"Remove runtime flag 'UnsafeES3APIs' from blink webgl.","bugs":[654787,641635],"position":428253,"events":1},
+    {"sha":"3ad09e105c07e4b22423866f4d16ed5adfe6db45","date":"2016-10-28T03:10:38Z","subject":"Ship WebBluetooth out of origin trial","bugs":[651261],"position":428265,"events":2},
+    {"sha":"ac0030f5d07e66752b93695bc373bcb55ab26602","date":"2016-10-28T21:20:28Z","subject":"[Media Router] Update Media Router flags post-launch.","bugs":[646170,646171,651255],"position":428493,"events":2},
+    {"sha":"2d340033715f50c38b75b4cbaa06b7445411869c","date":"2016-10-29T07:27:45Z","subject":"Revert \"Enable MidiManagerWinrt by default on Windows 10\"","bugs":[645403,659458],"position":428608,"backout":true,"events":2}
+  ],
+  "events": [
+    {"commit":"10336a25975c113e068268d848b01f0c3563f215","flag":"CompositeOpaqueScrollers","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status","meta":{"settable_from_internals":"true"}}],"after":[{"value":"stable","type":"status","meta":{"settable_from_internals":"true"}}],"changes":["value"]},
+    {"commit":"d9595aa60bba38244a0099891f8b982575b5e390","flag":"no-credit-card-abort","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"chrome::android::kNoCreditCardAbort"}}]},
+    {"commit":"310aa236042e11fc39958ab02e9ff55b393fced8","flag":"CSSDisplayContents","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"769ffdf779d83399a6f219e2637c6469ab94da0e","flag":"print-scaling","source":"about-flags","action":"added","after":[{"when":"defined(ENABLE_PRINT_PREVIEW)","value":"kOsDesktop","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kPrintScaling"}}]},
+    {"commit":"8acbe326325ecfef82cd5d98b9ffd5f28e17ff76","flag":"NewMediaPlaybackUi","source":"blink-runtime","action":"removed","before":[{"value":"","type":"status"}]},
+    {"commit":"a0b2f70553233e7e96d3060d2c8d42c0c6fc0ade","flag":"LazyParseCSS","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"5d8d5cef1e1e9e98f19cea4bcca21e9787a1f686","flag":"FramebustingNeedsSameOriginOrUserGesture","source":"blink-runtime","action":"changed","before":[{"value":"test","type":"status","meta":{"settable_from_internals":"true"}}],"after":[{"value":"stable","type":"status","meta":{"settable_from_internals":"true"}}],"changes":["value"]},
+    {"commit":"43d1cea49ccf69b219373cfa9e8d105bb3c25f4e","flag":"cs-contextual-cards-single-actions","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"chrome::android::kContextualSearchSingleActions"}}]},
+    {"commit":"cde6298d2405efc21e7cb7609a86b506acccfea4","flag":"enable-ntp-offline-badge","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"ntp_snippets::kOfflineBadgeFeature"}}]},
+    {"commit":"df101a5af5de8a80a325fe903f65ae546e1a7dc4","flag":"enable-non-validating-reload-on-refresh-content","source":"about-flags","action":"removed","before":[{"value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kNonValidatingReloadOnRefreshContent"}}]},
+    {"commit":"05c6779e8b0f3ac947700d313967574861995e04","flag":"AlwaysUseComplexText","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status"}]},
+    {"commit":"58dd74648c572ceaf28175b2a2802d3c50a9b316","flag":"UnsafeES3APIs","source":"blink-runtime","action":"removed","before":[{"value":"","type":"status"}]},
+    {"commit":"3ad09e105c07e4b22423866f4d16ed5adfe6db45","flag":"WebBluetooth","source":"blink-runtime","action":"changed","before":[{"value":"","type":"status","meta":{"origin_trial_feature_name":"WebBluetooth"}}],"after":[{"value":"experimental","type":"status"}],"changes":["value","meta"]},
+    {"commit":"3ad09e105c07e4b22423866f4d16ed5adfe6db45","flag":"enable-web-bluetooth","source":"about-flags","action":"removed","before":[{"value":"kOsAndroid | kOsCrOS | kOsLinux | kOsMac","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableWebBluetooth"}}]},
+    {"commit":"ac0030f5d07e66752b93695bc373bcb55ab26602","flag":"load-media-router-component-extension","source":"about-flags","action":"added","after":[{"when":"defined(ENABLE_MEDIA_ROUTER) && !defined(OS_ANDROID)","value":"kOsDesktop","type":"ENABLE_DISABLE_VALUE_TYPE_AND_VALUE","meta":{"disable_switch":"switches::kLoadMediaRouterComponentExtension","disable_switch_value":"0","enable_switch":"switches::kLoadMediaRouterComponentExtension","enable_switch_value":"1"}}]},
+    {"commit":"ac0030f5d07e66752b93695bc373bcb55ab26602","flag":"media-router","source":"about-flags","action":"removed","before":[{"when":"defined(ENABLE_MEDIA_ROUTER) && !defined(OS_ANDROID)","value":"kOsDesktop","type":"ENABLE_DISABLE_VALUE_TYPE_AND_VALUE","meta":{"disable_switch":"switches::kMediaRouter","disable_switch_value":"0","enable_switch":"switches::kMediaRouter","enable_switch_value":"1"}}]},
+    {"commit":"2d340033715f50c38b75b4cbaa06b7445411869c","flag":"disable-winrt-midi-api","source":"about-flags","action":"removed","before":[{"when":"defined(OS_WIN)","value":"kOsWin","type":"SINGLE_DISABLE_VALUE_TYPE","meta":{"switch":"switches::kDisableWinrtMidiApi"}}]},
+    {"commit":"2d340033715f50c38b75b4cbaa06b7445411869c","flag":"use-winrt-midi-api","source":"about-flags","action":"added","after":[{"when":"defined(OS_WIN)","value":"kOsWin","type":"FEATURE_VALUE_TYPE","meta":{"feature":"midi::features::kMidiManagerWinrt"}}]}
+  ]
+}

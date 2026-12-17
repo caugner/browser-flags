@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2011-W34",
+  "commits": [
+    {"sha":"c2e1db98dc96af8b27343b724d4b94acd29d79bf","date":"2011-08-24T00:19:37Z","subject":"Enabled typed URL syncing by default.","bugs":[],"position":97953,"events":1},
+    {"sha":"313bbf5ef2c0a1c428e3d92847c1b4b665b71706","date":"2011-08-24T03:31:15Z","subject":"Added flags to expose GCP->print preview integration","bugs":[],"position":97982,"events":2},
+    {"sha":"9de0ec1eb4f9056dbc55ee5c1ecba8781362992b","date":"2011-08-24T21:57:50Z","subject":"Print Preview: Fix the entry in about:flags.","bugs":[94121],"position":98123,"events":1},
+    {"sha":"35d16db1744e29b28524da4b75da3fb7eb8c5ad4","date":"2011-08-26T00:13:12Z","subject":"Put archive file handling support behind a flag for M14.","bugs":[],"position":98360,"events":1}
+  ],
+  "events": [
+    {"commit":"c2e1db98dc96af8b27343b724d4b94acd29d79bf","flag":"sync-typed-urls","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSyncTypedUrls"}}]},
+    {"commit":"313bbf5ef2c0a1c428e3d92847c1b4b665b71706","flag":"cloud-print","source":"about-flags","action":"added","after":[{"value":"kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableCloudPrint"}}]},
+    {"commit":"313bbf5ef2c0a1c428e3d92847c1b4b665b71706","flag":"print-preview","source":"about-flags","action":"changed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePrintPreview"}}],"after":[{"when":"!(!defined(GOOGLE_CHROME_BUILD) || defined(OS_CHROMEOS))","value":"0","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePrintPreview"}},{"when":"!defined(GOOGLE_CHROME_BUILD) || defined(OS_CHROMEOS)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePrintPreview"}}],"changes":["condition","value"]},
+    {"commit":"9de0ec1eb4f9056dbc55ee5c1ecba8781362992b","flag":"print-preview","source":"about-flags","action":"changed","before":[{"when":"!(!defined(GOOGLE_CHROME_BUILD) || defined(OS_CHROMEOS))","value":"0","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePrintPreview"}},{"when":"!defined(GOOGLE_CHROME_BUILD) || defined(OS_CHROMEOS)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePrintPreview"}}],"after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePrintPreview"}}],"changes":["condition","value"]},
+    {"commit":"35d16db1744e29b28524da4b75da3fb7eb8c5ad4","flag":"enable-archives","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableArchives"}}]}
+  ]
+}

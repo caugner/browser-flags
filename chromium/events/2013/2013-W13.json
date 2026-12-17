@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2013-W13",
+  "commits": [
+    {"sha":"c64d773a7bba1d60719179de3971b9085c1cedf0","date":"2013-03-25T18:09:50Z","subject":"Fix app mode flags internal name.","bugs":[222433],"position":190438,"events":4},
+    {"sha":"8257d38db964cbef7c37e15ca27097d9c07382a1","date":"2013-03-26T13:08:42Z","subject":"Revert (187020) side launcher enabled by default for M27","bugs":[],"position":190665,"backout":true,"events":2}
+  ],
+  "events": [
+    {"commit":"c64d773a7bba1d60719179de3971b9085c1cedf0","flag":"disable-app-mode","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableAppMode"}}]},
+    {"commit":"c64d773a7bba1d60719179de3971b9085c1cedf0","flag":"disable-force-fullscreen-app","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableFullscreenApp"}}]},
+    {"commit":"c64d773a7bba1d60719179de3971b9085c1cedf0","flag":"enable-app-mode","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableAppMode"}}]},
+    {"commit":"c64d773a7bba1d60719179de3971b9085c1cedf0","flag":"force-fullscreen-app","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableFullscreenApp"}}]},
+    {"commit":"8257d38db964cbef7c37e15ca27097d9c07382a1","flag":"hide-launcher-alignment-menu","source":"about-flags","action":"removed","before":[{"when":"defined(USE_ASH)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kHideLauncherAlignmentMenu"}}]},
+    {"commit":"8257d38db964cbef7c37e15ca27097d9c07382a1","flag":"show-launcher-alignment-menu","source":"about-flags","action":"added","after":[{"when":"defined(USE_ASH)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kShowLauncherAlignmentMenu"}}]}
+  ]
+}

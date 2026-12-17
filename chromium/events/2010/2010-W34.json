@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2010-W34",
+  "commits": [
+    {"sha":"148b9262ade2ac3b05f457c14efd43efd19644d7","date":"2010-08-27T04:11:14Z","subject":"Implement about:labs","bugs":[53399],"position":57635,"events":2},
+    {"sha":"5272851e482e081b58055d8f8470fef014704b09","date":"2010-08-27T11:44:36Z","subject":"Revert 57635: Implement about:labs","bugs":[53399],"position":57664,"backout":true,"events":2},
+    {"sha":"ad2a3ded81c49ee89b44f6b544d21ff617c935bf","date":"2010-08-27T13:19:05Z","subject":"Implement about:labs","bugs":[53399],"position":57670,"events":2}
+  ],
+  "events": [
+    {"commit":"148b9262ade2ac3b05f457c14efd43efd19644d7","flag":"expose-for-tabs","source":"about-flags","action":"added","after":[{"when":"!defined(OS_MACOSX)","value":"kOsMac","type":"SINGLE_VALUE_TYPE"},{"when":"defined(OS_MACOSX)","value":"kOsMac","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableExposeForTabs"}}]},
+    {"commit":"148b9262ade2ac3b05f457c14efd43efd19644d7","flag":"vertical-tabs","source":"about-flags","action":"added","after":[{"value":"kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableVerticalTabs"}}]},
+    {"commit":"5272851e482e081b58055d8f8470fef014704b09","flag":"expose-for-tabs","source":"about-flags","action":"removed","before":[{"when":"!defined(OS_MACOSX)","value":"kOsMac","type":"SINGLE_VALUE_TYPE"},{"when":"defined(OS_MACOSX)","value":"kOsMac","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableExposeForTabs"}}]},
+    {"commit":"5272851e482e081b58055d8f8470fef014704b09","flag":"vertical-tabs","source":"about-flags","action":"removed","before":[{"value":"kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableVerticalTabs"}}]},
+    {"commit":"ad2a3ded81c49ee89b44f6b544d21ff617c935bf","flag":"expose-for-tabs","source":"about-flags","action":"added","after":[{"when":"!defined(OS_MACOSX)","value":"kOsMac","type":"SINGLE_VALUE_TYPE"},{"when":"defined(OS_MACOSX)","value":"kOsMac","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableExposeForTabs"}}]},
+    {"commit":"ad2a3ded81c49ee89b44f6b544d21ff617c935bf","flag":"vertical-tabs","source":"about-flags","action":"added","after":[{"value":"kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableVerticalTabs"}}]}
+  ]
+}

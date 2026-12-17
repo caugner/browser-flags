@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2016-W05",
+  "commits": [
+    {"sha":"59feb2f76141fa2cd55957ab50f971af649c4ef7","date":"2016-02-01T22:59:23Z","subject":"Force multi-lingual support for spell-checking","bugs":[579346],"position":372803,"events":1},
+    {"sha":"5b27fa016f2736e2186984e5f737e805c2836d9c","date":"2016-02-02T15:01:56Z","subject":"Rename Experimental Framework classes and concepts","bugs":[575808],"position":372943,"events":1},
+    {"sha":"6ad30672731454b53eb241afdbdb6af18d538875","date":"2016-02-02T19:25:09Z","subject":"Enable compile- and run-time flags for top chrome Material Design (Mac).","bugs":[557233],"position":373002,"events":1},
+    {"sha":"2e7c477ce837b177ed32eaa7a2fd1e7911b67a87","date":"2016-02-02T21:58:09Z","subject":"Implement the Windows desktop search redirection feature.","bugs":[539963],"position":373049,"events":1},
+    {"sha":"75945ef4d5ee116237eae2069c801fda32975b85","date":"2016-02-03T03:09:24Z","subject":"ServiceWorker: Add initial implementation of ExtendableMessageEvent behind a flag","bugs":[543198],"position":373148,"events":1},
+    {"sha":"d60de5c9c1bd04ea14d561bf3513c45fba94ca21","date":"2016-02-03T19:38:21Z","subject":"Prototype handling of Intents in Custom Tabs","bugs":[582539],"position":373303,"events":1},
+    {"sha":"ef2618645c67e096238ae7a26d6e9dde262f7da5","date":"2016-02-03T22:25:00Z","subject":"Add Token Binding to about:flags","bugs":[467312],"position":373358,"events":1},
+    {"sha":"82d23704d20d13450c128f9e6917e816dafb9e57","date":"2016-02-04T01:01:15Z","subject":"Switch use-zoom-for-dsf flag to use tri-value flags","bugs":[485650],"position":373403,"events":1},
+    {"sha":"9b6f3662447e60e17b40e0e6a5c97d11b6ab060f","date":"2016-02-04T09:47:57Z","subject":"WebFonts intervention: change runtime state to experimental","bugs":[584175],"position":373492,"events":1},
+    {"sha":"e659ee93a6090c6d8f52ef45b62da65e08e93154","date":"2016-02-04T23:18:06Z","subject":"Implement the tab-modal sign in flow on Mac.","bugs":[533004],"position":373653,"events":1},
+    {"sha":"8d38067475f24e4d12929d53b7e474eacfe7fee4","date":"2016-02-05T01:56:36Z","subject":"Convert scroll anchoring flag to runtime-enabled feature.","bugs":[558575],"position":373715,"events":1},
+    {"sha":"64502c757b000e22369280babce4ed023a50177f","date":"2016-02-06T00:43:38Z","subject":"[BackgroundSync] Remove BackgroundSyncManager::NotifyWhenFinished","bugs":[583326],"position":373972,"events":1}
+  ],
+  "events": [
+    {"commit":"59feb2f76141fa2cd55957ab50f971af649c4ef7","flag":"enable-multilingual-spellchecker","source":"about-flags","action":"removed","before":[{"when":"defined(ENABLE_SPELLCHECK) && \\","value":"kOsCrOS | kOsLinux | kOsWin","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableMultilingualSpellChecker","enable_switch":"switches::kEnableMultilingualSpellChecker"}}]},
+    {"commit":"5b27fa016f2736e2186984e5f737e805c2836d9c","flag":"ExperimentalFrameworkSampleAPI","source":"blink-runtime","action":"changed","before":[{"value":"","type":"status","meta":{"api_name":"Frobulate"}}],"after":[{"value":"","type":"status","meta":{"origin_trial_feature_name":"Frobulate"}}],"changes":["meta"]},
+    {"commit":"6ad30672731454b53eb241afdbdb6af18d538875","flag":"top-chrome-md","source":"about-flags","action":"changed","before":[{"when":"defined(ENABLE_TOPCHROME_MD)","value":"kOsCrOS | kOsLinux | kOsWin","type":"MULTI_VALUE_TYPE","meta":{"choices":"kTopChromeMaterialDesignChoices"}}],"after":[{"when":"defined(ENABLE_TOPCHROME_MD)","value":"kOsCrOS | kOsLinux | kOsMac | kOsWin","type":"MULTI_VALUE_TYPE","meta":{"choices":"kTopChromeMaterialDesignChoices"}}],"changes":["value"]},
+    {"commit":"2e7c477ce837b177ed32eaa7a2fd1e7911b67a87","flag":"enable-windows-desktop-search-redirection","source":"about-flags","action":"changed","before":[{"when":"defined(OS_WIN)","value":"kOsWin","type":"FEATURE_VALUE_TYPE","meta":{"feature":"kWindowsDesktopSearchRedirectionFeature"}}],"after":[{"when":"defined(OS_WIN)","value":"kOsWin","type":"FEATURE_VALUE_TYPE","meta":{"feature":"kDesktopSearchRedirectionFeature"}}],"changes":["meta"]},
+    {"commit":"75945ef4d5ee116237eae2069c801fda32975b85","flag":"ServiceWorkerExtendableMessageEvent","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"d60de5c9c1bd04ea14d561bf3513c45fba94ca21","flag":"tab-management-experiment-type","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"MULTI_VALUE_TYPE","meta":{"choices":"kHerbPrototypeChoices"}}]},
+    {"commit":"ef2618645c67e096238ae7a26d6e9dde262f7da5","flag":"enable-token-binding","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kTokenBinding"}}]},
+    {"commit":"82d23704d20d13450c128f9e6917e816dafb9e57","flag":"enable-use-zoom-for-dsf","source":"about-flags","action":"changed","before":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableUseZoomForDSF"}}],"after":[{"value":"kOsDesktop","type":"MULTI_VALUE_TYPE","meta":{"choices":"kEnableUseZoomForDSFChoices"}}],"changes":["type","meta"]},
+    {"commit":"9b6f3662447e60e17b40e0e6a5c97d11b6ab060f","flag":"WebFontsIntervention","source":"blink-runtime","action":"changed","before":[{"value":"stable","type":"status"}],"after":[{"value":"experimental","type":"status"}],"changes":["value"]},
+    {"commit":"e659ee93a6090c6d8f52ef45b62da65e08e93154","flag":"enable-password-separated-signin-flow","source":"about-flags","action":"changed","before":[{"value":"kOsLinux | kOsWin","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisablePasswordSeparatedSigninFlow","enable_switch":"switches::kEnablePasswordSeparatedSigninFlow"}}],"after":[{"value":"kOsLinux | kOsMac | kOsWin","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisablePasswordSeparatedSigninFlow","enable_switch":"switches::kEnablePasswordSeparatedSigninFlow"}}],"changes":["value"]},
+    {"commit":"8d38067475f24e4d12929d53b7e474eacfe7fee4","flag":"ScrollAnchoring","source":"blink-runtime","action":"added","after":[{"value":"","type":"status"}]},
+    {"commit":"64502c757b000e22369280babce4ed023a50177f","flag":"BackgroundSyncV2","source":"blink-runtime","action":"removed","before":[{"value":"experimental","type":"status"}]}
+  ]
+}

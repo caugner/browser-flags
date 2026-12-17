@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2012-W47",
+  "commits": [
+    {"sha":"c043df27ec2f662aab546db57c90a88ecc02229a","date":"2012-11-21T00:43:24Z","subject":"ash: Add experimental immersive mode to about:flags","bugs":[],"position":168935,"events":1},
+    {"sha":"d793253443c9d18556f98ad9a02f0aeaf0640d1b","date":"2012-11-21T21:10:31Z","subject":"Convert touch events to tristate flag.","bugs":[159527],"position":169131,"events":2}
+  ],
+  "events": [
+    {"commit":"c043df27ec2f662aab546db57c90a88ecc02229a","flag":"ash-enable-immersive-mode","source":"about-flags","action":"added","after":[{"when":"defined(USE_ASH)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshImmersive"}}]},
+    {"commit":"d793253443c9d18556f98ad9a02f0aeaf0640d1b","flag":"enable-touch-events","source":"about-flags","action":"removed","before":[{"value":"kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableTouchEvents"}}]},
+    {"commit":"d793253443c9d18556f98ad9a02f0aeaf0640d1b","flag":"touch-events","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"MULTI_VALUE_TYPE","meta":{"choices":"kTouchEventsChoices"}}]}
+  ]
+}

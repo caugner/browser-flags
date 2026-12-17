@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2012-W45",
+  "commits": [
+    {"sha":"316708a16be905f0f7fd663d72b6c7a8dfc895c5","date":"2012-11-05T22:57:02Z","subject":"Create ash memory monitor","bugs":[],"position":166061,"events":1},
+    {"sha":"99002fdf8854d464616a326c2f9b128d3d0195e6","date":"2012-11-06T04:35:52Z","subject":"Add a flag to control whether there is a shortcut for the app list / launcher in the Windows taskbar.","bugs":[158715],"position":166144,"events":1},
+    {"sha":"4e7d1a2baa660f75420f416674e69861197ac3ab","date":"2012-11-06T13:57:03Z","subject":"chrome: Change --enable-frameless-constrained-dialogs flag to --enable-chrome-style-dialogs.","bugs":[158772],"position":166205,"events":2},
+    {"sha":"f028095c1ecacd91905d9849b7f6725b746fc9fc","date":"2012-11-06T20:30:50Z","subject":"Added alternative lock pod animation and flag to control it.","bugs":[138171],"position":166256,"events":1},
+    {"sha":"a7259fb7e7d3ce696f0f3af91f7672c5ec551668","date":"2012-11-08T06:22:23Z","subject":"Added switch to guard all autofill new elements work.","bugs":[157636],"position":166614,"events":1},
+    {"sha":"0fb5c485bf985ea5cb092e10a978e634b54d14a1","date":"2012-11-08T20:33:23Z","subject":"Add a flag to enable Apps v2 Files app","bugs":[139604],"position":166740,"events":1},
+    {"sha":"45a9c0aa35cc234293ed396b47c72c8ca04a06dd","date":"2012-11-08T21:00:29Z","subject":"Make the Chrome IPC-based proxy the default for Native Client.","bugs":[116317],"position":166753,"events":2},
+    {"sha":"cd84d33ab58d8b2f773eb3be4032dff4b0554993","date":"2012-11-08T23:39:57Z","subject":"Remove wallpapers from grd files and the flag that disable new wallpaper picker","bugs":[141431],"position":166802,"events":1},
+    {"sha":"aa75e4edab3f660c70f546f14a170ac96071a0ad","date":"2012-11-08T23:51:51Z","subject":"Add a runtime flag for interactive autocomplete (and trigger the necessary","bugs":[157661],"position":166809,"events":1}
+  ],
+  "events": [
+    {"commit":"316708a16be905f0f7fd663d72b6c7a8dfc895c5","flag":"ash-enable-memory-monitor","source":"about-flags","action":"added","after":[{"when":"defined(USE_ASH) && defined(OS_LINUX)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshEnableMemoryMonitor"}}]},
+    {"commit":"99002fdf8854d464616a326c2f9b128d3d0195e6","flag":"show-app-list-shortcut","source":"about-flags","action":"added","after":[{"value":"kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kShowAppListShortcut"}}]},
+    {"commit":"4e7d1a2baa660f75420f416674e69861197ac3ab","flag":"enable-chrome-style-dialogs","source":"about-flags","action":"added","after":[{"value":"kOsCrOS | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableChromeStyleDialogs"}}]},
+    {"commit":"4e7d1a2baa660f75420f416674e69861197ac3ab","flag":"enable-frameless-constrained-dialogs","source":"about-flags","action":"removed","before":[{"value":"kOsCrOS | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableFramelessConstrainedDialogs"}}]},
+    {"commit":"f028095c1ecacd91905d9849b7f6725b746fc9fc","flag":"new-lock-animations-reverse","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshReverseNewLockAnimations"}}]},
+    {"commit":"a7259fb7e7d3ce696f0f3af91f7672c5ec551668","flag":"enable-experimental-form-filling","source":"about-flags","action":"added","after":[{"value":"kOsCrOS | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableExperimentalFormFilling"}}]},
+    {"commit":"0fb5c485bf985ea5cb092e10a978e634b54d14a1","flag":"file-manager-packaged","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kFileManagerPackaged"}}]},
+    {"commit":"45a9c0aa35cc234293ed396b47c72c8ca04a06dd","flag":"enable-nacl-ipc-proxy","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableNaClIPCProxy"}}]},
+    {"commit":"45a9c0aa35cc234293ed396b47c72c8ca04a06dd","flag":"enable-nacl-srpc-proxy","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableNaClSRPCProxy"}}]},
+    {"commit":"cd84d33ab58d8b2f773eb3be4032dff4b0554993","flag":"disable-new-wallpaper-picker-ui","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableNewWallpaperUI"}}]},
+    {"commit":"aa75e4edab3f660c70f546f14a170ac96071a0ad","flag":"enable-interactive-autocomplete","source":"about-flags","action":"added","after":[{"value":"kOsCrOS | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableInteractiveAutocomplete"}}]}
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2014-W21",
+  "commits": [
+    {"sha":"fb7b61865c386005887095d341aa10bcb1a41e08","date":"2014-05-20T00:14:30Z","subject":"Navigation Transitions: added \"NavigationTransitions\" runtime flag.","bugs":[370696],"events":1},
+    {"sha":"4ac579b4ce86c615ff4f3115eb06c550c38328c5","date":"2014-05-20T06:43:23Z","subject":"Cleanup: Remove more unused flag resources or mark them as platform-specific.","bugs":[],"position":271597,"events":1},
+    {"sha":"ea4aa9b5247f8e9cd1f3315a3e747a77f31cfc45","date":"2014-05-20T20:31:33Z","subject":"Enable WebGL rendering into ImageCHROMIUM, backed by a scanout buffer to enable overlay support.","bugs":[372449],"events":1},
+    {"sha":"5d58f95e529c759360713965e806624e74596afb","date":"2014-05-20T21:12:47Z","subject":"Remove origin chip v1 and \"hide on input\" v2 behavior.","bugs":[],"position":271746,"events":2},
+    {"sha":"a97a161e73a470ae62a65cc8b5bdf31011fe0081","date":"2014-05-21T15:08:23Z","subject":"Made \"enable-new-profile-management\" flag available for Chrome OS.","bugs":[],"position":271898,"events":1},
+    {"sha":"e5da1622885f2d636140d940d1ef6844ab460288","date":"2014-05-22T01:40:21Z","subject":"Removing the enable-usermedia-screen-capture flag from about:flags.","bugs":[347641],"position":272046,"events":1},
+    {"sha":"52848029bcf160a8fbeddf70d0ad99aa5e14a23b","date":"2014-05-22T19:01:07Z","subject":"More or less implement RenderTextHarfBuzz","bugs":[321868],"position":272260,"events":1},
+    {"sha":"ed4ad57d7da1d470609b7f43f31bc1e05ac8e427","date":"2014-05-22T23:09:54Z","subject":"Removed \"disable-first-run-ui\" flag and switch.","bugs":[361083],"position":272357,"events":1},
+    {"sha":"7e817962a5ce094c49a7edab5adebe90a950a02d","date":"2014-05-23T01:55:11Z","subject":"Remove the Promises old implementation.","bugs":[352552,352597],"events":1},
+    {"sha":"a7b2495ba5a5d951f529bdec81c2a6d573628f90","date":"2014-05-24T00:55:14Z","subject":"Intent to Ship: CSS Shapes Module Level 1","bugs":[249140],"events":1}
+  ],
+  "events": [
+    {"commit":"fb7b61865c386005887095d341aa10bcb1a41e08","flag":"NavigationTransitions","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"4ac579b4ce86c615ff4f3115eb06c550c38328c5","flag":"delegated-renderer","source":"about-flags","action":"changed","before":[{"when":"!defined(USE_AURA)","value":"kOsAndroid","type":"MULTI_VALUE_TYPE","meta":{"choices":"kDelegatedRendererChoices"}}],"after":[{"when":"defined(OS_ANDROID) || defined(OS_MACOSX)","value":"kOsAndroid","type":"MULTI_VALUE_TYPE","meta":{"choices":"kDelegatedRendererChoices"}}],"changes":["condition"]},
+    {"commit":"ea4aa9b5247f8e9cd1f3315a3e747a77f31cfc45","flag":"WebGLImageChromium","source":"blink-runtime","action":"added","after":[{"value":"","type":"status"}]},
+    {"commit":"5d58f95e529c759360713965e806624e74596afb","flag":"origin-chip","source":"about-flags","action":"removed","before":[{"value":"kOsCrOS | kOsLinux | kOsWin","type":"MULTI_VALUE_TYPE","meta":{"choices":"kOriginChipChoices"}}]},
+    {"commit":"5d58f95e529c759360713965e806624e74596afb","flag":"origin-chip-in-omnibox","source":"about-flags","action":"changed","before":[{"value":"kOsCrOS | kOsLinux | kOsMac | kOsWin","type":"MULTI_VALUE_TYPE","meta":{"choices":"kOriginChipV2Choices"}}],"after":[{"value":"kOsCrOS | kOsLinux | kOsMac | kOsWin","type":"MULTI_VALUE_TYPE","meta":{"choices":"kOriginChipChoices"}}],"changes":["meta"]},
+    {"commit":"a97a161e73a470ae62a65cc8b5bdf31011fe0081","flag":"enable-new-profile-management","source":"about-flags","action":"changed","before":[{"value":"kOsAndroid | kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kNewProfileManagement"}}],"after":[{"value":"kOsAndroid | kOsCrOS | kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kNewProfileManagement"}}],"changes":["value"]},
+    {"commit":"e5da1622885f2d636140d940d1ef6844ab460288","flag":"enable-usermedia-screen-capture","source":"about-flags","action":"removed","before":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableUserMediaScreenCapturing"}}]},
+    {"commit":"52848029bcf160a8fbeddf70d0ad99aa5e14a23b","flag":"enable-harfbuzz-rendertext","source":"about-flags","action":"added","after":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableHarfBuzzRenderText"}}]},
+    {"commit":"ed4ad57d7da1d470609b7f43f31bc1e05ac8e427","flag":"disable-first-run-ui","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"chromeos::switches::kDisableFirstRunUI"}}]},
+    {"commit":"7e817962a5ce094c49a7edab5adebe90a950a02d","flag":"ScriptPromiseOnV8Promise","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status"}]},
+    {"commit":"a7b2495ba5a5d951f529bdec81c2a6d573628f90","flag":"CSSShapes","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]}
+  ]
+}

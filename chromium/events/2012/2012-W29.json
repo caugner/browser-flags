@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2012-W29",
+  "commits": [
+    {"sha":"0bc6c279b4435e2920c02110aa96ca96eed05cc1","date":"2012-07-17T03:32:03Z","subject":"app_list: Create an app_list_switches.* to put all app list switches.","bugs":[],"position":146953,"events":1},
+    {"sha":"f7e50650cb67148523802090ed435eaa0f40ffc9","date":"2012-07-17T20:49:53Z","subject":"Resubmitting 10752006 - Adding field trial to enable speculative resource prefetching learning.","bugs":[],"position":147091,"events":1},
+    {"sha":"0209b44ddecd6c8884cdeb61379c906021c25ecb","date":"2012-07-18T00:38:05Z","subject":"Make StickySettings sticky across sessions.","bugs":[111957],"position":147142,"events":1},
+    {"sha":"cbff87d99f8ab2aad96b055cdd6af40cef48f452","date":"2012-07-18T19:49:25Z","subject":"This CL reverts:","bugs":[81265],"position":147297,"events":2},
+    {"sha":"5530ea50b6c6327bb2e3cbaab8542573069eb3e5","date":"2012-07-19T00:17:24Z","subject":"Remove about:flags entry for enabling Gamepad API","bugs":[],"position":147352,"events":1},
+    {"sha":"7226735bad88a543ede72db621bb1fe618fc20b6","date":"2012-07-20T20:14:47Z","subject":"Added a switch in chrome://flags to enable discovery, an upcoming feature to display suggestions made with the discovery API within the new tab page.","bugs":[],"position":147709,"events":1}
+  ],
+  "events": [
+    {"commit":"0bc6c279b4435e2920c02110aa96ca96eed05cc1","flag":"app-list-show-apps-only","source":"about-flags","action":"changed","before":[{"when":"defined(USE_ASH)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAppListShowAppsOnly"}}],"after":[{"when":"defined(USE_ASH)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"app_list::switches::kAppListShowAppsOnly"}}],"changes":["meta"]},
+    {"commit":"f7e50650cb67148523802090ed435eaa0f40ffc9","flag":"enable-speculative-resource-prefetching","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSpeculativeResourcePrefetching"}}]},
+    {"commit":"0209b44ddecd6c8884cdeb61379c906021c25ecb","flag":"print-setting-reset","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kPrintSettingsReset"}}]},
+    {"commit":"cbff87d99f8ab2aad96b055cdd6af40cef48f452","flag":"disable-client-oauth-signin","source":"about-flags","action":"removed","before":[{"value":"kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableClientOAuthSignin"}}]},
+    {"commit":"cbff87d99f8ab2aad96b055cdd6af40cef48f452","flag":"enable-client-oauth-signin","source":"about-flags","action":"added","after":[{"value":"kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableClientOAuthSignin"}}]},
+    {"commit":"5530ea50b6c6327bb2e3cbaab8542573069eb3e5","flag":"enable-gamepad","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableGamepad"}}]},
+    {"commit":"7226735bad88a543ede72db621bb1fe618fc20b6","flag":"enable-discovery-ntp","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableDiscoveryInNewTabPage"}}]}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2011-W24",
+  "commits": [
+    {"sha":"206f3f04ea135c0f945754ed232b0f73c99726f3","date":"2011-06-13T14:59:25Z","subject":"Revert 88616 - Revert 86510 - Contributed by [email]","bugs":[82017],"position":88822,"backout":true,"events":1},
+    {"sha":"354e33b2665d473f6a693d077b893f443227849b","date":"2011-06-15T00:29:10Z","subject":"Put static ip config behind a flag for R13 since it's not ready yet.","bugs":[],"position":89108,"events":1}
+  ],
+  "events": [
+    {"commit":"206f3f04ea135c0f945754ed232b0f73c99726f3","flag":"gpu-canvas-2d","source":"about-flags","action":"removed","before":[{"value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableAccelerated2dCanvas"}}]},
+    {"commit":"354e33b2665d473f6a693d077b893f443227849b","flag":"static-ip-config","source":"about-flags","action":"added","after":[{"when":"!defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE"},{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableStaticIPConfig"}}]}
+  ]
+}

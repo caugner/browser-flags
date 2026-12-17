@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2015-W38",
+  "commits": [
+    {"sha":"1c9b7d5797c3840d0ddc2e043ad1637118b069d7","date":"2015-09-14T05:02:05Z","subject":"Remove the slimming paint runtime flag","bugs":[524314],"events":4},
+    {"sha":"a6cd60f267272e2b988ca75647fbdc141376ce8a","date":"2015-09-15T02:56:30Z","subject":"MD Settings: remove --enable-md-settings until it's more important","bugs":[425627],"position":348826,"events":1},
+    {"sha":"886e6d53c89372695fe41ce9775780ca036fa43a","date":"2015-09-15T15:34:18Z","subject":"Add flag to enable alternative services.","bugs":[392575],"position":348893,"events":1},
+    {"sha":"1f01388f1b0c921bee74171e8fabddaa5fb796ac","date":"2015-09-15T20:56:30Z","subject":"Reland Make inverted viewport scroll order the default and remove flag.","bugs":[443724],"position":348988,"events":1},
+    {"sha":"b9da724be42089d4a8c2f3e772edc7b8a07acb91","date":"2015-09-15T21:40:09Z","subject":"Remove code that turns on Slimming Paint in chromium.","bugs":[524314],"position":349002,"events":2},
+    {"sha":"8e8496ec69c203243767cec3014cd7232909e805","date":"2015-09-16T12:15:36Z","subject":"Implemented prototype for new ink drop specs.","bugs":[517903,522170],"position":349100,"events":1},
+    {"sha":"ac56d273dbf9c40e12732a98ffd82e1469992e73","date":"2015-09-16T20:55:41Z","subject":"Disable the prefixed EME APIs by default in Blink.","bugs":[451117],"events":1},
+    {"sha":"556a786c8e075af958e42308e4080e58f77f61a4","date":"2015-09-16T23:29:58Z","subject":"Remove enable-accessibility-script-injection flag.","bugs":[356775],"position":349275,"events":1},
+    {"sha":"bbea627295f45d7b9cb0167d251abb687d436e68","date":"2015-09-17T07:09:41Z","subject":"[WebMIDI] Add \"use-android-midi-api\" flag for Android M+ devices.","bugs":[486584],"position":349360,"events":1},
+    {"sha":"5e669f04cbfb8655af0afe5854def2263018e1be","date":"2015-09-17T07:16:00Z","subject":"Don't compile save_password_infobar_delegate.cc everywhere but Mac and Android","bugs":[526837],"position":349370,"events":1},
+    {"sha":"4f0e1427488d5101c877f232258320c8d8e0c41f","date":"2015-09-17T22:01:10Z","subject":"Add a flag to enable theme-color in tabbed mode of Chrome.","bugs":[482207],"position":349507,"events":1}
+  ],
+  "events": [
+    {"commit":"1c9b7d5797c3840d0ddc2e043ad1637118b069d7","flag":"SlimmingPaint","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status"}]},
+    {"commit":"1c9b7d5797c3840d0ddc2e043ad1637118b069d7","flag":"SlimmingPaintStrictCullRectClipping","source":"blink-runtime","action":"changed","before":[{"value":"","type":"status","meta":{"depends_on":"SlimmingPaint"}}],"after":[{"value":"","type":"status"}],"changes":["meta"]},
+    {"commit":"1c9b7d5797c3840d0ddc2e043ad1637118b069d7","flag":"SlimmingPaintUnderInvalidationChecking","source":"blink-runtime","action":"changed","before":[{"value":"","type":"status","meta":{"depends_on":"SlimmingPaint"}}],"after":[{"value":"","type":"status"}],"changes":["meta"]},
+    {"commit":"1c9b7d5797c3840d0ddc2e043ad1637118b069d7","flag":"SlimmingPaintV2","source":"blink-runtime","action":"changed","before":[{"value":"","type":"status","meta":{"depends_on":"SlimmingPaint"}}],"after":[{"value":"","type":"status"}],"changes":["meta"]},
+    {"commit":"a6cd60f267272e2b988ca75647fbdc141376ce8a","flag":"enable-md-settings","source":"about-flags","action":"removed","before":[{"when":"!defined(OS_ANDROID) && !defined(OS_IOS)","value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableMaterialDesignSettings"}}]},
+    {"commit":"886e6d53c89372695fe41ce9775780ca036fa43a","flag":"enable-alternative-services","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableAlternativeServices"}}]},
+    {"commit":"1f01388f1b0c921bee74171e8fabddaa5fb796ac","flag":"invert-viewport-scroll-order","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kInvertViewportScrollOrder"}}]},
+    {"commit":"b9da724be42089d4a8c2f3e772edc7b8a07acb91","flag":"disable-slimming-paint","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableSlimmingPaint"}}]},
+    {"commit":"b9da724be42089d4a8c2f3e772edc7b8a07acb91","flag":"enable-slimming-paint","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSlimmingPaint"}}]},
+    {"commit":"8e8496ec69c203243767cec3014cd7232909e805","flag":"material-design-ink-drop","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"MULTI_VALUE_TYPE","meta":{"choices":"kAshMaterialDesignInkDrop"}}]},
+    {"commit":"ac56d273dbf9c40e12732a98ffd82e1469992e73","flag":"PrefixedEncryptedMedia","source":"blink-runtime","action":"changed","before":[{"value":"stable","type":"status"}],"after":[{"value":"deprecated","type":"status"}],"changes":["value"]},
+    {"commit":"556a786c8e075af958e42308e4080e58f77f61a4","flag":"enable-accessibility-script-injection","source":"about-flags","action":"removed","before":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"enable-accessibility-script-injection"}}]},
+    {"commit":"bbea627295f45d7b9cb0167d251abb687d436e68","flag":"use-android-midi-api","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kUseAndroidMidiApi"}}]},
+    {"commit":"5e669f04cbfb8655af0afe5854def2263018e1be","flag":"enable-save-password-bubble","source":"about-flags","action":"changed","before":[{"value":"kOsCrOS | kOsLinux | kOsMac | kOsWin","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableSavePasswordBubble","enable_switch":"switches::kEnableSavePasswordBubble"}}],"after":[{"when":"defined(OS_MACOSX)","value":"kOsMac","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableSavePasswordBubble","enable_switch":"switches::kEnableSavePasswordBubble"}}],"changes":["condition","value"]},
+    {"commit":"4f0e1427488d5101c877f232258320c8d8e0c41f","flag":"enable-theme-color-in-tabbed-mode","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableThemeColorInTabbedMode"}}]}
+  ]
+}

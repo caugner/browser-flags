@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2013-W35",
+  "commits": [
+    {"sha":"c58aab6597ae549b97d48c7d29c983beefba68ae","date":"2013-08-27T00:26:37Z","subject":"Change devicePixelRatio to include full-page zoom","bugs":[279430],"events":1},
+    {"sha":"be2e40a7d85969e4b8899d4d5fa6e22c419bdd82","date":"2013-08-27T02:49:20Z","subject":"cc: Replace --use-map-image with --enable/disable-map-image and add about-flag.","bugs":[261649],"position":219666,"events":1},
+    {"sha":"988cc409fb181102f80615d40c7dedcedec06603","date":"2013-08-28T13:23:30Z","subject":"Remove PNaCL flag because it contains empty switch name.","bugs":[280204],"position":220005,"events":1},
+    {"sha":"4fdc518f3cfa80d3d56d4efd3116e2765d993401","date":"2013-08-28T21:37:27Z","subject":"Modify Device Motion about:flags to be available for mac, win and linux.","bugs":[],"position":220102,"events":1},
+    {"sha":"7de24f50bd636d3caa454bb5eca3dbdeb0a41a57","date":"2013-08-29T10:02:55Z","subject":"Add --disable-pnacl to about://flags","bugs":[],"position":220255,"events":1},
+    {"sha":"032ae93a6ed2316def85ae78a9e55073078b5ffe","date":"2013-08-30T09:15:03Z","subject":"Translate: Remove --enable-translate-settings","bugs":[243235],"position":220543,"events":1},
+    {"sha":"954d4eaa1bf58a42ada21c9e5da045f525db24df","date":"2013-08-30T12:38:15Z","subject":"Enable \"Reset profile\" section in chrome://settings ultimately.","bugs":[235037],"position":220563,"events":1}
+  ],
+  "events": [
+    {"commit":"c58aab6597ae549b97d48c7d29c983beefba68ae","flag":"DevicePixelRatioIncludesZoom","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"be2e40a7d85969e4b8899d4d5fa6e22c419bdd82","flag":"map-image","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"MULTI_VALUE_TYPE","meta":{"choices":"kMapImageChoices"}}]},
+    {"commit":"988cc409fb181102f80615d40c7dedcedec06603","flag":"disable-pnacl","source":"about-flags","action":"removed","before":[{"value":"kOsDesktop","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisablePnacl"}}]},
+    {"commit":"4fdc518f3cfa80d3d56d4efd3116e2765d993401","flag":"enable-device-motion","source":"about-flags","action":"added","after":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableDeviceMotion"}}]},
+    {"commit":"7de24f50bd636d3caa454bb5eca3dbdeb0a41a57","flag":"disable-pnacl","source":"about-flags","action":"added","after":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisablePnacl"}}]},
+    {"commit":"032ae93a6ed2316def85ae78a9e55073078b5ffe","flag":"enable-translate-settings","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableTranslateSettings"}}]},
+    {"commit":"954d4eaa1bf58a42ada21c9e5da045f525db24df","flag":"enable-reset-profile-settings","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableResetProfileSettings"}}]}
+  ]
+}

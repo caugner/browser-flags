@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2016-W34",
+  "commits": [
+    {"sha":"bfd1b37e43efa00f282a93a2d8e4bb1bb210eccd","date":"2016-08-22T04:49:12Z","subject":"Remove MediaDevices runtime flag (status=stable)","bugs":[402536],"position":413405,"events":2},
+    {"sha":"4694c8366a320f4fa85f4781f8e2fad565d62ef4","date":"2016-08-22T18:50:38Z","subject":"[CacheStorage] Use QueryCache everywhere","bugs":[631978,426309,499216,482256,520784],"position":413487,"events":1},
+    {"sha":"9ed02793fbd3b203d0713945980838be99c90ea8","date":"2016-08-23T02:07:04Z","subject":"[Offline pages] Add new feature flag to enable background loader for downloads","bugs":[],"position":413630,"events":1},
+    {"sha":"98f607d3ab3fde54673dfba58c4b82dada1c1f46","date":"2016-08-23T14:30:58Z","subject":"[Android] Create variations and about flags for special locales","bugs":[638062],"position":413733,"events":1},
+    {"sha":"566d3644fd8cee5e104139b3c6a6c1a857c8d2c4","date":"2016-08-23T16:41:23Z","subject":"Remove implementation of Panels on OSes other than ChromeOS.","bugs":[571511],"position":413759,"events":1},
+    {"sha":"578c5cc816365993c926a93514c9ae4ff6baa1af","date":"2016-08-24T22:42:03Z","subject":"Add Notification images (Blink + desktop implementation)","bugs":[614456],"position":414177,"events":1},
+    {"sha":"67ecd9023c61fcf77899dbeca071f5f35aabb8f0","date":"2016-08-25T02:20:47Z","subject":"LongTaskTiming: add idl, Experiment flag, PerformanceEntry and basic implementation","bugs":[635596],"position":414257,"events":1},
+    {"sha":"ed691cd596251a924dafddd9e7402f8259fe1167","date":"2016-08-25T11:31:55Z","subject":"Ship Custom Elements v1","bugs":[594918],"position":414395,"events":1},
+    {"sha":"9a37a3342df856db8c8f8b06751ba93d4ef19ad4","date":"2016-08-25T23:00:55Z","subject":"A CL landed recently has resolved this issue.","bugs":[637381],"position":414572,"events":1},
+    {"sha":"2fe96ea775a73ad5dcc05105f57be096d302baa2","date":"2016-08-26T00:30:29Z","subject":"Enable the WebUSB Origin Trial.","bugs":[492204],"position":414591,"events":1},
+    {"sha":"7fb41d46f2ef52b0dbb0e8912ab3a6d0f7074cc2","date":"2016-08-26T06:28:33Z","subject":"Remove CSSVariables RuntimeEnabledFeatures flag (status=stable)","bugs":[402536],"position":414657,"events":2},
+    {"sha":"1d1f13a9f7961b2b891b858c769dc7f2b787e8f8","date":"2016-08-26T21:06:56Z","subject":"Convert Settings::rootLayerScrolls to RuntimeEnabledFeatures","bugs":[],"position":414804,"events":1}
+  ],
+  "events": [
+    {"commit":"bfd1b37e43efa00f282a93a2d8e4bb1bb210eccd","flag":"GetUserMedia","source":"blink-runtime","action":"changed","before":[{"value":"stable","type":"status","meta":{"depends_on":"MediaDevices"}}],"after":[{"value":"stable","type":"status"}],"changes":["meta"]},
+    {"commit":"bfd1b37e43efa00f282a93a2d8e4bb1bb210eccd","flag":"MediaDevices","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status"}]},
+    {"commit":"4694c8366a320f4fa85f4781f8e2fad565d62ef4","flag":"CacheIgnoreSearchOption","source":"blink-runtime","action":"removed","before":[{"value":"experimental","type":"status"}]},
+    {"commit":"9ed02793fbd3b203d0713945980838be99c90ea8","flag":"background-loader-for-downloads","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"offline_pages::kBackgroundLoaderForDownloadsFeature"}}]},
+    {"commit":"98f607d3ab3fde54673dfba58c4b82dada1c1f46","flag":"enable-special-locale","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"chrome::android::kSpecialLocaleFeature"}}]},
+    {"commit":"566d3644fd8cee5e104139b3c6a6c1a857c8d2c4","flag":"enable-panels","source":"about-flags","action":"removed","before":[{"value":"kOsDesktop","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisablePanels","enable_switch":"switches::kEnablePanels"}}]},
+    {"commit":"578c5cc816365993c926a93514c9ae4ff6baa1af","flag":"NotificationImage","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"67ecd9023c61fcf77899dbeca071f5f35aabb8f0","flag":"LongTaskObserver","source":"blink-runtime","action":"added","after":[{"value":"test","type":"status"}]},
+    {"commit":"ed691cd596251a924dafddd9e7402f8259fe1167","flag":"CustomElementsV1","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"9a37a3342df856db8c8f8b06751ba93d4ef19ad4","flag":"ColorCorrectRendering","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status","meta":{"settable_from_internals":"true"}}],"after":[{"value":"","type":"status","meta":{"settable_from_internals":"true"}}],"changes":["value"]},
+    {"commit":"2fe96ea775a73ad5dcc05105f57be096d302baa2","flag":"WebUSB","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"experimental","type":"status","meta":{"origin_trial_feature_name":"WebUSB"}}],"changes":["meta"]},
+    {"commit":"7fb41d46f2ef52b0dbb0e8912ab3a6d0f7074cc2","flag":"CSSApplyAtRules","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status","meta":{"depends_on":"CSSVariables"}}],"after":[{"value":"experimental","type":"status"}],"changes":["meta"]},
+    {"commit":"7fb41d46f2ef52b0dbb0e8912ab3a6d0f7074cc2","flag":"CSSVariables","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status"}]},
+    {"commit":"1d1f13a9f7961b2b891b858c769dc7f2b787e8f8","flag":"RootLayerScrolling","source":"blink-runtime","action":"added","after":[{"value":"","type":"status"}]}
+  ]
+}

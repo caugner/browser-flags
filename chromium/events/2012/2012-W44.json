@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2012-W44",
+  "commits": [
+    {"sha":"c8dd9fdf6253d25d90bdeb1462d00b736203f1f6","date":"2012-10-29T16:44:57Z","subject":"Re-vamped the entire window auto positioning logic","bugs":[153431,150879,153302],"position":164652,"events":1},
+    {"sha":"ac08e7f6cde403d12d02d50fdfe373ff3f0e9ee3","date":"2012-10-29T22:50:03Z","subject":"Added NetworkPortalDetector.","bugs":[134206],"position":164756,"events":1},
+    {"sha":"953a08f3ba221a9f2c5a9fcb6382a65828a370ba","date":"2012-10-29T23:05:59Z","subject":"Revert 164652 - speculative revert - this change may have caused print dialog test failures on XP.","bugs":[153431,150879,153302],"position":164772,"backout":true,"events":1},
+    {"sha":"3fb63aefda36c25de37d1b2cb37defc5d16b91e8","date":"2012-10-30T03:09:04Z","subject":"Revert 164756 - Added NetworkPortalDetector.","bugs":[134206],"position":164822,"backout":true,"events":1},
+    {"sha":"d96aef2e433dfbdaaa568cb9e971884569c87d3f","date":"2012-10-30T11:47:02Z","subject":"Added NetworkPortalDetector.","bugs":[134206],"position":164894,"events":1},
+    {"sha":"cda278dd146961f4ecf8bb7771d22d7eeeab467b","date":"2012-10-30T20:31:40Z","subject":"Re-vamped the entire window auto positioning logic","bugs":[153431,150879,153302],"position":164993,"events":1},
+    {"sha":"a692d1340352d1ed6a8612fe2ad125be300c278a","date":"2012-10-31T05:15:25Z","subject":"Enable TabCapture API on Windows (now that r164957 has landed) and ChromeOS.","bugs":[],"position":165101,"events":1},
+    {"sha":"dbfe3dc13a70c2b4bf8aec2c61a7c6d5868db846","date":"2012-10-31T22:16:18Z","subject":"Create ash memory monitor","bugs":[],"position":165244,"events":1},
+    {"sha":"62142f10c218d7450c47ee2ff6dbd8159154592b","date":"2012-10-31T23:10:59Z","subject":"Revert 165244 - Create ash memory monitor","bugs":[],"position":165252,"backout":true,"events":1},
+    {"sha":"a12052025b048b32af4bccac333d4da34de5b8f6","date":"2012-11-03T00:35:04Z","subject":"[Autofill] Disable the browser process popup UI for non-Android platforms on M24.","bugs":[158371],"position":165809,"events":1},
+    {"sha":"0572fb2e54c9ad64ab5300246b0e1e1fb3bae8a7","date":"2012-11-03T00:38:59Z","subject":"Revert 165809 - [Autofill] Disable the browser process popup UI for non-Android platforms on M24.","bugs":[158371],"position":165811,"backout":true,"events":1}
+  ],
+  "events": [
+    {"commit":"c8dd9fdf6253d25d90bdeb1462d00b736203f1f6","flag":"ash-disable-auto-window-placement","source":"about-flags","action":"added","after":[{"when":"defined(USE_ASH)","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshDisableAutoWindowPlacement"}}]},
+    {"commit":"ac08e7f6cde403d12d02d50fdfe373ff3f0e9ee3","flag":"captive-portal-detector","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"MULTI_VALUE_TYPE","meta":{"choices":"kChromeCaptivePortalDetectionChoices"}}]},
+    {"commit":"953a08f3ba221a9f2c5a9fcb6382a65828a370ba","flag":"ash-disable-auto-window-placement","source":"about-flags","action":"removed","before":[{"when":"defined(USE_ASH)","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshDisableAutoWindowPlacement"}}]},
+    {"commit":"3fb63aefda36c25de37d1b2cb37defc5d16b91e8","flag":"captive-portal-detector","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"MULTI_VALUE_TYPE","meta":{"choices":"kChromeCaptivePortalDetectionChoices"}}]},
+    {"commit":"d96aef2e433dfbdaaa568cb9e971884569c87d3f","flag":"captive-portal-detector","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"MULTI_VALUE_TYPE","meta":{"choices":"kChromeCaptivePortalDetectionChoices"}}]},
+    {"commit":"cda278dd146961f4ecf8bb7771d22d7eeeab467b","flag":"ash-disable-auto-window-placement","source":"about-flags","action":"added","after":[{"when":"defined(USE_ASH)","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshDisableAutoWindowPlacement"}}]},
+    {"commit":"a692d1340352d1ed6a8612fe2ad125be300c278a","flag":"enable-tab-capture","source":"about-flags","action":"changed","before":[{"value":"kOsLinux | kOsMac","type":"MULTI_VALUE_TYPE","meta":{"choices":"kTabCaptureChoices"}}],"after":[{"value":"kOsCrOS | kOsLinux | kOsMac | kOsWin","type":"MULTI_VALUE_TYPE","meta":{"choices":"kTabCaptureChoices"}}],"changes":["value"]},
+    {"commit":"dbfe3dc13a70c2b4bf8aec2c61a7c6d5868db846","flag":"ash-enable-memory-monitor","source":"about-flags","action":"added","after":[{"when":"defined(USE_ASH)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshEnableMemoryMonitor"}}]},
+    {"commit":"62142f10c218d7450c47ee2ff6dbd8159154592b","flag":"ash-enable-memory-monitor","source":"about-flags","action":"removed","before":[{"when":"defined(USE_ASH)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshEnableMemoryMonitor"}}]},
+    {"commit":"a12052025b048b32af4bccac333d4da34de5b8f6","flag":"enable-new-autofill-ui","source":"about-flags","action":"removed","before":[{"value":"kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableNewAutofillUi"}}]},
+    {"commit":"0572fb2e54c9ad64ab5300246b0e1e1fb3bae8a7","flag":"enable-new-autofill-ui","source":"about-flags","action":"added","after":[{"value":"kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableNewAutofillUi"}}]}
+  ]
+}

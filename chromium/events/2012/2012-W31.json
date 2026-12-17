@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2012-W31",
+  "commits": [
+    {"sha":"8b04a165e58cc46a6a0621619ac8a78350daac25","date":"2012-08-04T02:59:49Z","subject":"Enable wallpaper boot animation for boot into sign in too. Add flag to disable it.","bugs":[133279],"position":150005,"events":1},
+    {"sha":"c447cac5daa120c64ad19348817d9b056330fbcb","date":"2012-08-05T02:41:40Z","subject":"Revert 143421 to disable Chrome to Mobile by default on trunk (for M22 branch).","bugs":[102709,120905],"position":150041,"backout":true,"events":2}
+  ],
+  "events": [
+    {"commit":"8b04a165e58cc46a6a0621619ac8a78350daac25","flag":"disable-boot-animation","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableBootAnimation"}}]},
+    {"commit":"c447cac5daa120c64ad19348817d9b056330fbcb","flag":"disable-chrome-to-mobile","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableChromeToMobile"}}]},
+    {"commit":"c447cac5daa120c64ad19348817d9b056330fbcb","flag":"enable-chrome-to-mobile","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableChromeToMobile"}}]}
+  ]
+}

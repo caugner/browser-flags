@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2013-W34",
+  "commits": [
+    {"sha":"a45d3bc5cf060fafc73ef6e4e33aa70b05367ed2","date":"2013-08-19T20:03:47Z","subject":"Decouple the Custom Elements web platform feature and embedder feature.","bugs":[273126],"events":1},
+    {"sha":"d117c8874996be22b803ab2fe8e5fbd41f5993ee","date":"2013-08-19T21:10:08Z","subject":"Revert \"Decouple the Custom Elements web platform feature and embedder feature.\"","bugs":[273126],"backout":true,"events":1},
+    {"sha":"df607fbed84e257edf9a6dedcc9f9c441a76c66a","date":"2013-08-20T19:05:27Z","subject":"Decouple the Custom Elements web platform feature and embedder feature.","bugs":[273126],"events":1},
+    {"sha":"8e27df048833081e1f875d1acfc4465abd0f4a2f","date":"2013-08-21T08:14:16Z","subject":"Remove PerBrowser launcher","bugs":[169303],"position":218674,"events":1},
+    {"sha":"32c440643c4676ed450353c1811588bbd59415bb","date":"2013-08-21T19:57:06Z","subject":"Revert 218674 \"Remove PerBrowser launcher\"","bugs":[],"position":218808,"backout":true,"events":1},
+    {"sha":"3799367bd7d3e7cd8f1ef57a194bddc9267033ce","date":"2013-08-22T03:33:30Z","subject":"Add support for the object-fit CSS property.","bugs":[236331],"events":1},
+    {"sha":"b1b340a939cd35fd4d5be6c38e54c73f526bfe46","date":"2013-08-22T08:05:50Z","subject":"Remove PerBrowser launcher, reland step 1 of 2","bugs":[169303],"position":218945,"events":1},
+    {"sha":"3be269703398a1996d33baa3987563d09273324f","date":"2013-08-22T08:43:02Z","subject":"Expose \"Disable the app launcher on startup\" test flag on OSX.","bugs":[251415],"position":218960,"events":1},
+    {"sha":"7c48c92ef291609f8dcf11007e54070db0697d02","date":"2013-08-22T19:20:28Z","subject":"Support 'paint-order' from SVG2.","bugs":[223766],"events":1},
+    {"sha":"83c8526cb154c8dc8b60266e7395b51b8d341647","date":"2013-08-22T21:13:46Z","subject":"Enable PNaCl by default (revert disabling CL)","bugs":[],"position":219104,"events":2},
+    {"sha":"ee1c7fa64f309e5f5e14114c8f465f8184bdab91","date":"2013-08-23T04:35:20Z","subject":"Remove obsolete --ash-enable-auto-window-management","bugs":[272460],"position":219216,"events":1},
+    {"sha":"28fb77a6148d028bce84e9c8a62ba98c02e5484d","date":"2013-08-24T14:37:57Z","subject":"Adding business logic for dragging items from shelf to the desktop to unpin","bugs":[249081],"position":219436,"events":1}
+  ],
+  "events": [
+    {"commit":"a45d3bc5cf060fafc73ef6e4e33aa70b05367ed2","flag":"EmbedderCustomElements","source":"blink-runtime","action":"added","after":[{"value":"","type":"status"}]},
+    {"commit":"d117c8874996be22b803ab2fe8e5fbd41f5993ee","flag":"EmbedderCustomElements","source":"blink-runtime","action":"removed","before":[{"value":"","type":"status"}]},
+    {"commit":"df607fbed84e257edf9a6dedcc9f9c441a76c66a","flag":"EmbedderCustomElements","source":"blink-runtime","action":"added","after":[{"value":"","type":"status"}]},
+    {"commit":"8e27df048833081e1f875d1acfc4465abd0f4a2f","flag":"ash-disable-per-app-launcher","source":"about-flags","action":"removed","before":[{"when":"defined(USE_ASH)","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshDisablePerAppLauncher"}}]},
+    {"commit":"32c440643c4676ed450353c1811588bbd59415bb","flag":"ash-disable-per-app-launcher","source":"about-flags","action":"added","after":[{"when":"defined(USE_ASH)","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshDisablePerAppLauncher"}}]},
+    {"commit":"3799367bd7d3e7cd8f1ef57a194bddc9267033ce","flag":"ObjectFitPosition","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"b1b340a939cd35fd4d5be6c38e54c73f526bfe46","flag":"ash-disable-per-app-launcher","source":"about-flags","action":"removed","before":[{"when":"defined(USE_ASH)","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshDisablePerAppLauncher"}}]},
+    {"commit":"3be269703398a1996d33baa3987563d09273324f","flag":"disable-app-launcher","source":"about-flags","action":"changed","before":[{"when":"defined(OS_WIN)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableAppList"}}],"after":[{"value":"kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableAppList"}}],"changes":["condition","value"]},
+    {"commit":"7c48c92ef291609f8dcf11007e54070db0697d02","flag":"SVGPaintOrder","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"83c8526cb154c8dc8b60266e7395b51b8d341647","flag":"disable-pnacl","source":"about-flags","action":"added","after":[{"value":"kOsDesktop","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisablePnacl"}}]},
+    {"commit":"83c8526cb154c8dc8b60266e7395b51b8d341647","flag":"enable-pnacl","source":"about-flags","action":"removed","before":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePnacl"}}]},
+    {"commit":"ee1c7fa64f309e5f5e14114c8f465f8184bdab91","flag":"ash-disable-auto-window-placement","source":"about-flags","action":"removed","before":[{"when":"defined(USE_ASH)","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshDisableAutoWindowPlacement"}}]},
+    {"commit":"28fb77a6148d028bce84e9c8a62ba98c02e5484d","flag":"ash-enable-drag-off-shelf","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshEnableDragOffShelf"}}]}
+  ]
+}

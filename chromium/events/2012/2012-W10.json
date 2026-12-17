@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2012-W10",
+  "commits": [
+    {"sha":"5a10a19233b63ac48df96f40dd00925222d58c6e","date":"2012-03-06T23:43:19Z","subject":"Ash: Use translucent frames by default","bugs":[113075],"position":125251,"events":1},
+    {"sha":"f18cde9b9bda82aac3537c1959a55e463055974f","date":"2012-03-07T00:29:10Z","subject":"Revert 125251 - Ash: Use translucent frames by default","bugs":[113075],"position":125266,"backout":true,"events":1},
+    {"sha":"c71191ad33533448a1e18a70ab27eca59edf22b7","date":"2012-03-07T05:28:34Z","subject":"Ash: Use translucent frames by default","bugs":[113075],"position":125333,"events":1},
+    {"sha":"c73d1338b77657f56ef3257a06804cc25df9ea1b","date":"2012-03-08T17:11:04Z","subject":"Ash: Remove compact window mode.","bugs":[117284],"position":125625,"events":1},
+    {"sha":"137bd27e9e0ba03c3754b10fee1293b39016e59d","date":"2012-03-09T17:21:07Z","subject":"Aura: Throttle resize to ability to draw","bugs":[58782],"position":125850,"events":1},
+    {"sha":"dbf7a6f89b7d2e43112901073e30b3f377d50e8b","date":"2012-03-09T17:53:30Z","subject":"Revert 125850 - Aura: Throttle resize to ability to draw","bugs":[58782],"position":125854,"backout":true,"events":1},
+    {"sha":"31a665e72dd82aa93fc05bc402395f0ab579a26b","date":"2012-03-11T12:37:46Z","subject":"Adds new flag \"--nacl-gdb\". If this flag is set, NaCl loaders will be launched under nacl-gdb on Windows.","bugs":[117010],"position":126069,"events":1}
+  ],
+  "events": [
+    {"commit":"5a10a19233b63ac48df96f40dd00925222d58c6e","flag":"aura-translucent-frames","source":"about-flags","action":"removed","before":[{"when":"defined(USE_AURA)","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAuraTranslucentFrames"}}]},
+    {"commit":"f18cde9b9bda82aac3537c1959a55e463055974f","flag":"aura-translucent-frames","source":"about-flags","action":"added","after":[{"when":"defined(USE_AURA)","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAuraTranslucentFrames"}}]},
+    {"commit":"c71191ad33533448a1e18a70ab27eca59edf22b7","flag":"aura-translucent-frames","source":"about-flags","action":"removed","before":[{"when":"defined(USE_AURA)","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAuraTranslucentFrames"}}]},
+    {"commit":"c73d1338b77657f56ef3257a06804cc25df9ea1b","flag":"aura-window-mode","source":"about-flags","action":"removed","before":[{"when":"defined(USE_AURA)","value":"kOsCrOS | kOsLinux | kOsWin","type":"MULTI_VALUE_TYPE","meta":{"choices":"kAuraWindowModeChoices"}}]},
+    {"commit":"137bd27e9e0ba03c3754b10fee1293b39016e59d","flag":"aura-disable-hold-mouse-moves","source":"about-flags","action":"added","after":[{"when":"defined(USE_AURA)","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kAuraDisableHoldMouseMoves"}}]},
+    {"commit":"dbf7a6f89b7d2e43112901073e30b3f377d50e8b","flag":"aura-disable-hold-mouse-moves","source":"about-flags","action":"removed","before":[{"when":"defined(USE_AURA)","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kAuraDisableHoldMouseMoves"}}]},
+    {"commit":"31a665e72dd82aa93fc05bc402395f0ab579a26b","flag":"nacl-gdb","source":"about-flags","action":"added","after":[{"value":"kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kNaClGdb"}}]}
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2011-W36",
+  "commits": [
+    {"sha":"ccedde7a74af2e0bdd5dfd60b2fb5b8aeaa9cab7","date":"2011-09-05T23:58:58Z","subject":"Remove Autofill Feedback infobar in preparation for the branch.","bugs":[],"position":99679,"events":1},
+    {"sha":"9a6180d7d7d1c08666d49c31c87a0d6bd5031a55","date":"2011-09-07T01:40:33Z","subject":"[Sync] Change strings to relfect sessions -> open tabs naming convention change","bugs":[94694],"position":99890,"events":2},
+    {"sha":"6ec18e6aaa37da728f98c31721fffa77ccb45407","date":"2011-09-10T00:28:18Z","subject":"touchui: Enable 'views-desktop' by default.","bugs":[],"position":100541,"events":1}
+  ],
+  "events": [
+    {"commit":"ccedde7a74af2e0bdd5dfd60b2fb5b8aeaa9cab7","flag":"enable-autofill-feedback","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableAutofillFeedback"}}]},
+    {"commit":"9a6180d7d7d1c08666d49c31c87a0d6bd5031a55","flag":"sync-sessions","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSyncSessions"}}]},
+    {"commit":"9a6180d7d7d1c08666d49c31c87a0d6bd5031a55","flag":"sync-tabs","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSyncTabs"}}]},
+    {"commit":"6ec18e6aaa37da728f98c31721fffa77ccb45407","flag":"touchui-views-desktop","source":"about-flags","action":"added","after":[{"when":"defined(TOUCH_UI)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE_AND_VALUE","meta":{"switch":"switches::kViewsDesktop","switch_value":"disabled"}}]}
+  ]
+}

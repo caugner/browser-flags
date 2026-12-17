@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2015-W28",
+  "commits": [
+    {"sha":"a65fca2bcf6230cc4c0e21ea6ad092d13fe8e78c","date":"2015-07-06T08:20:19Z","subject":"Remove legacy ServiceWorker and ServiceWorkerOnFetch flags.","bugs":[364627],"events":2},
+    {"sha":"204df159898f9140c0c74ee43116231b3fe0ff32","date":"2015-07-06T19:28:35Z","subject":"Add DOMSharedArrayBuffer type","bugs":[497295],"events":1},
+    {"sha":"d7c49895dd01ef9777adfb443c61ea5eaf32bbd6","date":"2015-07-08T05:13:06Z","subject":"Added a Chrome flag to enable Android spellchecker.","bugs":[415302],"position":337770,"events":1},
+    {"sha":"e3478e90e747d213e01bdfb5e13f48ab876e73be","date":"2015-07-08T08:33:34Z","subject":"Remove legacy GlobalFetch runtime flag.","bugs":[436770],"events":1},
+    {"sha":"d46e3875bd69fe38427d6fe4049fc5f9bd46e2fb","date":"2015-07-08T09:49:03Z","subject":"Remove legacy ServiceWorkerCache runtime flag.","bugs":[426977],"events":1},
+    {"sha":"f84fffc37d961c5032b6aaf5649523ef4d8a4fa4","date":"2015-07-08T19:21:02Z","subject":"Enable MediaDevices by default by marking the the EnumerateDevices flag as stable.","bugs":[504280,503227],"events":1},
+    {"sha":"11d5bf747b6d9477ac7e0cedc03828436241715d","date":"2015-07-09T09:58:19Z","subject":"Enable searching for printer provider apps when a printer is plugged in","bugs":[439448],"position":338006,"events":1},
+    {"sha":"865a3c1908ff0f4fb24fd13abd09d550adcf0a97","date":"2015-07-09T17:20:20Z","subject":"Change the status of InputDevice to experimental","bugs":[476530],"events":1},
+    {"sha":"026ec49e5a468657285e8cc05deac160e2ce6926","date":"2015-07-09T20:23:14Z","subject":"Implement DOM: prepend, append, before, after & replaceWith","bugs":[255482],"events":1},
+    {"sha":"86665f61dc951e5aca388badd7b82a1691c8beb6","date":"2015-07-10T14:14:54Z","subject":"Remove the (already disabled) OverflowChangedEvent runtime flag","bugs":[460822],"events":1},
+    {"sha":"41c5b46a352171122fa3b70d6c714ae8f3234438","date":"2015-07-10T21:26:22Z","subject":"Enable Answers in Suggest always.","bugs":[456932,449593],"position":338362,"events":1}
+  ],
+  "events": [
+    {"commit":"a65fca2bcf6230cc4c0e21ea6ad092d13fe8e78c","flag":"ServiceWorker","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status"}]},
+    {"commit":"a65fca2bcf6230cc4c0e21ea6ad092d13fe8e78c","flag":"ServiceWorkerOnFetch","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status"}]},
+    {"commit":"204df159898f9140c0c74ee43116231b3fe0ff32","flag":"SharedArrayBuffer","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"d7c49895dd01ef9777adfb443c61ea5eaf32bbd6","flag":"enable-android-spellchecker","source":"about-flags","action":"added","after":[{"when":"defined(ENABLE_SPELLCHECK) && defined(OS_ANDROID)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableAndroidSpellChecker"}}]},
+    {"commit":"e3478e90e747d213e01bdfb5e13f48ab876e73be","flag":"GlobalFetch","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status"}]},
+    {"commit":"d46e3875bd69fe38427d6fe4049fc5f9bd46e2fb","flag":"ServiceWorkerCache","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status"}]},
+    {"commit":"f84fffc37d961c5032b6aaf5649523ef4d8a4fa4","flag":"EnumerateDevices","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"11d5bf747b6d9477ac7e0cedc03828436241715d","flag":"enable-printer-app-search","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"chromeos::switches::kEnablePrinterAppSearch"}}]},
+    {"commit":"865a3c1908ff0f4fb24fd13abd09d550adcf0a97","flag":"InputDevice","source":"blink-runtime","action":"changed","before":[{"value":"test","type":"status"}],"after":[{"value":"experimental","type":"status"}],"changes":["value"]},
+    {"commit":"026ec49e5a468657285e8cc05deac160e2ce6926","flag":"DOMConvenienceAPI","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"86665f61dc951e5aca388badd7b82a1691c8beb6","flag":"OverflowChangedEvent","source":"blink-runtime","action":"removed","before":[{"value":"","type":"status"}]},
+    {"commit":"41c5b46a352171122fa3b70d6c714ae8f3234438","flag":"answers-in-suggest","source":"about-flags","action":"removed","before":[{"value":"kOsAndroid | kOsDesktop","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableAnswersInSuggest","enable_switch":"switches::kEnableAnswersInSuggest"}}]}
+  ]
+}

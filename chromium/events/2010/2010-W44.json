@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2010-W44",
+  "commits": [
+    {"sha":"fdf773c534a49d14665928b957bbee60d00d0014","date":"2010-11-01T20:58:19Z","subject":"Adds the ability to show verbatim instant results rather than","bugs":[61378],"position":64662,"events":2},
+    {"sha":"177aceb6f080122a87f3141585506299183ca145","date":"2010-11-03T16:17:41Z","subject":"[Mac] Add a confirm to quit experiment to about:flags.","bugs":[27786,60591],"position":64920,"events":1},
+    {"sha":"cab0307704372c3301217fa7ee1529b93c9db52f","date":"2010-11-03T21:37:36Z","subject":"[GTK] add instant pref","bugs":[58937],"position":64965,"events":1},
+    {"sha":"83d00d920c16d00e6fc685d788517e088e50cc2b","date":"2010-11-04T19:20:21Z","subject":"Add flags for page prerendering.","bugs":[61745],"position":65093,"events":1},
+    {"sha":"4ff87d20d06cca1847831c6fae69481773d4f1f2","date":"2010-11-06T01:28:40Z","subject":"Add --enable-nacl to about:flags","bugs":[],"position":65294,"events":1}
+  ],
+  "events": [
+    {"commit":"fdf773c534a49d14665928b957bbee60d00d0014","flag":"match-preview","source":"about-flags","action":"changed","before":[{"value":"kOsLinux | kOsMac","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableMatchPreview"}}],"after":[{"value":"kOsLinux | kOsMac","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePredictiveInstant"}}],"changes":["meta"]},
+    {"commit":"fdf773c534a49d14665928b957bbee60d00d0014","flag":"verbatim-instant","source":"about-flags","action":"added","after":[{"value":"kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableVerbatimInstant"}}]},
+    {"commit":"177aceb6f080122a87f3141585506299183ca145","flag":"confirm-to-quit","source":"about-flags","action":"added","after":[{"value":"kOsMac","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableConfirmToQuit"}}]},
+    {"commit":"cab0307704372c3301217fa7ee1529b93c9db52f","flag":"match-preview","source":"about-flags","action":"changed","before":[{"value":"kOsLinux | kOsMac","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePredictiveInstant"}}],"after":[{"value":"kOsMac","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePredictiveInstant"}}],"changes":["value"]},
+    {"commit":"83d00d920c16d00e6fc685d788517e088e50cc2b","flag":"page-prerender","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePagePrerender"}}]},
+    {"commit":"4ff87d20d06cca1847831c6fae69481773d4f1f2","flag":"enable-nacl","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableNaCl"}}]}
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2019-W52",
+  "commits": [
+    {"sha":"86ff60606c7663505dec23fa4be7eb5e3cd51d70","date":"2019-12-23T05:17:09Z","subject":"[Suggested Files] Chrome flag for suggested files","bugs":[],"revision":"1976134","position":727119,"events":2},
+    {"sha":"9cd3bf9ec8a46ca1ee57f7728e35e8d895794923","date":"2019-12-23T17:54:04Z","subject":"[Native File System] Writable File Stream","bugs":[955189],"revision":"1913586","position":727179,"events":1},
+    {"sha":"ea2e8765786c1fa0a52ea2dc8ee0432ec8f00997","date":"2019-12-23T22:52:41Z","subject":"blink: Allow JPEG YUV decoding (flag protected).","bugs":[919627],"revision":"1798523","position":727271,"events":1},
+    {"sha":"ad511e56ee5292a54e5b24d0d8307a319129aca5","date":"2019-12-24T00:21:45Z","subject":"Remove kSplitSettings flag.","bugs":[1026455],"revision":"1977203","position":727291,"events":1},
+    {"sha":"9185e586d13588f3f6ab932eb4574b4d4b8dd33f","date":"2019-12-24T01:44:51Z","subject":"Remove WebXrGamepadModule feature flag","bugs":[],"revision":"1980891","position":727315,"events":1},
+    {"sha":"3eaf7dc124429de7e8955dc0287b3ded0558c8f4","date":"2019-12-26T02:51:25Z","subject":"Remove a flag: ServiceWorkerImportedScriptUpdateCheck","bugs":[1036759],"revision":"1981960","position":727436,"events":1},
+    {"sha":"a1a4d11168c742ed8e11fd71b547ca29c33deba3","date":"2019-12-27T20:52:31Z","subject":"Clean up WebXR runtime flags","bugs":[],"revision":"1977190","position":727622,"events":12}
+  ],
+  "events": [
+    {"commit":"86ff60606c7663505dec23fa4be7eb5e3cd51d70","flag":"enable-suggested-files","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"FEATURE_VALUE_TYPE","meta":{"feature":"app_list_features::kEnableSuggestedFiles"}}]},
+    {"commit":"86ff60606c7663505dec23fa4be7eb5e3cd51d70","flag":"enable-suggested-files","source":"flag-metadata","action":"added","after":[{"value":"83","type":"milestone"}]},
+    {"commit":"9cd3bf9ec8a46ca1ee57f7728e35e8d895794923","flag":"WritableFileStream","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"ea2e8765786c1fa0a52ea2dc8ee0432ec8f00997","flag":"DecodeJpeg420ImagesToYUV","source":"blink-runtime","action":"changed","before":[{"value":"","type":"status"}],"after":[{"value":"test","type":"status"}],"changes":["value"]},
+    {"commit":"ad511e56ee5292a54e5b24d0d8307a319129aca5","flag":"split-settings","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"FEATURE_VALUE_TYPE","meta":{"feature":"chromeos::features::kSplitSettings"}}]},
+    {"commit":"9185e586d13588f3f6ab932eb4574b4d4b8dd33f","flag":"WebXrGamepadModule","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status"}]},
+    {"commit":"3eaf7dc124429de7e8955dc0287b3ded0558c8f4","flag":"enable-service-worker-imported-script-update-check","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"FEATURE_VALUE_TYPE","meta":{"feature":"blink::features::kServiceWorkerImportedScriptUpdateCheck"}}]},
+    {"commit":"a1a4d11168c742ed8e11fd71b547ca29c33deba3","flag":"WebXRARDOMOverlay","source":"blink-runtime","action":"removed","before":[{"value":"experimental","type":"status"}]},
+    {"commit":"a1a4d11168c742ed8e11fd71b547ca29c33deba3","flag":"WebXRAnchors","source":"blink-runtime","action":"removed","before":[{"value":"","type":"status"}]},
+    {"commit":"a1a4d11168c742ed8e11fd71b547ca29c33deba3","flag":"WebXRIncubations","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"a1a4d11168c742ed8e11fd71b547ca29c33deba3","flag":"WebXRPlaneDetection","source":"blink-runtime","action":"removed","before":[{"value":"","type":"status"}]},
+    {"commit":"a1a4d11168c742ed8e11fd71b547ca29c33deba3","flag":"webxr-anchors","source":"about-flags","action":"removed","before":[{"when":"BUILDFLAG(ENABLE_VR)","value":"kOsAll","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kWebXrAnchors"}}]},
+    {"commit":"a1a4d11168c742ed8e11fd71b547ca29c33deba3","flag":"webxr-anchors","source":"flag-metadata","action":"removed","before":[{"value":"82","type":"milestone"}]},
+    {"commit":"a1a4d11168c742ed8e11fd71b547ca29c33deba3","flag":"webxr-ar-dom-overlay","source":"about-flags","action":"removed","before":[{"when":"BUILDFLAG(ENABLE_VR)","value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kWebXrArDOMOverlay"}}]},
+    {"commit":"a1a4d11168c742ed8e11fd71b547ca29c33deba3","flag":"webxr-ar-dom-overlay","source":"flag-metadata","action":"removed","before":[{"value":"81","type":"milestone"}]},
+    {"commit":"a1a4d11168c742ed8e11fd71b547ca29c33deba3","flag":"webxr-incubations","source":"about-flags","action":"added","after":[{"when":"BUILDFLAG(ENABLE_VR)","value":"kOsAll","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kWebXrIncubations"}}]},
+    {"commit":"a1a4d11168c742ed8e11fd71b547ca29c33deba3","flag":"webxr-incubations","source":"flag-metadata","action":"added","after":[{"value":"82","type":"milestone"}]},
+    {"commit":"a1a4d11168c742ed8e11fd71b547ca29c33deba3","flag":"webxr-plane-detection","source":"about-flags","action":"removed","before":[{"when":"BUILDFLAG(ENABLE_VR)","value":"kOsAll","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kWebXrPlaneDetection"}}]},
+    {"commit":"a1a4d11168c742ed8e11fd71b547ca29c33deba3","flag":"webxr-plane-detection","source":"flag-metadata","action":"removed","before":[{"value":"82","type":"milestone"}]}
+  ]
+}

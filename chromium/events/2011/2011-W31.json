@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2011-W31",
+  "commits": [
+    {"sha":"bd86537be27fa25c443167fedc63ed1dae013ee9","date":"2011-08-01T22:37:52Z","subject":"Remove --enable-remoting flag.","bugs":[91256],"position":94996,"events":1},
+    {"sha":"80eb4260603f58b71ed0a02bdacaa9a2e96fd67b","date":"2011-08-03T16:10:41Z","subject":"CrOS - Add free memory status widget to about:flags","bugs":[],"position":95246,"events":1},
+    {"sha":"a1fe1ca172ed45e07a1211d9fc78294d66e7208d","date":"2011-08-04T16:33:29Z","subject":"Removed the option to enable accelerated drawing from about:flags. Accelerated drawing will not be in a stable state for M14. I will revert this change in trunk as soon as it is merged with M14 branch.","bugs":[],"position":95426,"events":1},
+    {"sha":"e36cd4058f662432801f754735db55d238f66773","date":"2011-08-04T18:40:34Z","subject":"Revert 95426 - Removed the option to enable accelerated drawing from about:flags. Accelerated drawing will not be in a stable state for M14. I will revert this change in trunk as soon as it is merged with M14 branch.","bugs":[],"position":95454,"backout":true,"events":1},
+    {"sha":"da9f05fa532c99d175ea5546c2e8e7cbd0649f76","date":"2011-08-04T20:47:59Z","subject":"Removed option to enable accelerated drawing from about:flags.","bugs":[91710],"position":95483,"events":1},
+    {"sha":"cbe224d9ac80770b08f36035505358c397431e4b","date":"2011-08-04T22:12:49Z","subject":"Add a flag that lets the webstore show a different UI on app install.","bugs":[89687],"position":95514,"events":1}
+  ],
+  "events": [
+    {"commit":"bd86537be27fa25c443167fedc63ed1dae013ee9","flag":"remoting","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableRemoting"}}]},
+    {"commit":"80eb4260603f58b71ed0a02bdacaa9a2e96fd67b","flag":"memory-widget","source":"about-flags","action":"added","after":[{"when":"!defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE"},{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kMemoryWidget"}}]},
+    {"commit":"a1fe1ca172ed45e07a1211d9fc78294d66e7208d","flag":"accelerated-drawing","source":"about-flags","action":"removed","before":[{"value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableAcceleratedDrawing"}}]},
+    {"commit":"e36cd4058f662432801f754735db55d238f66773","flag":"accelerated-drawing","source":"about-flags","action":"added","after":[{"value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableAcceleratedDrawing"}}]},
+    {"commit":"da9f05fa532c99d175ea5546c2e8e7cbd0649f76","flag":"accelerated-drawing","source":"about-flags","action":"removed","before":[{"value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableAcceleratedDrawing"}}]},
+    {"commit":"cbe224d9ac80770b08f36035505358c397431e4b","flag":"apps-new-install-bubble","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kAppsNewInstallBubble"}}]}
+  ]
+}

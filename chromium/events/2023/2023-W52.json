@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2023-W52",
+  "commits": [
+    {"sha":"86f83297bce09399c708fb13b70558f66bc9f4e7","date":"2023-12-25T13:01:20Z","subject":"Generate OffsetMapping correctly for variable-length `text-transform`","bugs":[486880,750990],"revision":"5149448","position":1240883,"events":1},
+    {"sha":"eefa25afad700a27f8be91c8393e22bdbc42b9fe","date":"2023-12-27T16:16:22Z","subject":"Revert \"[MagicStack] Add flag for enabling magic stack\"","bugs":[1512962,1514456],"revision":"5149636","position":1241175,"backout":true,"reverts":["335e462ff4263d501a133fa84eff8ea3ce30d502"],"events":2},
+    {"sha":"a83b1e559792d3ced94972ecdb5bdbc32e6dd282","date":"2023-12-27T19:40:38Z","subject":"Extend cros-labs-overview-desk-navigation expiry","bugs":[],"revision":"5146954","position":1241217,"events":1},
+    {"sha":"b62a501fd36ff43605883614cb04b6a1926052e3","date":"2023-12-28T00:46:03Z","subject":"[Site search policy] Update settings UI for DSP created by policy","bugs":[],"revision":"5147149","position":1241275,"events":2},
+    {"sha":"d1baac7986a4278394caa5cad8e3b36245d7e499","date":"2023-12-28T18:49:11Z","subject":"[Tech Debt] Clean up expired lens-camera-assisted-search","bugs":[1427527,1511061],"revision":"5116377","position":1241387,"reverts":["ab18d312742c5508b365baa0ebab6e6c18c3ce95","1612e71f0b1b7c0c814ea9681d41eac8007ac368"],"events":2},
+    {"sha":"dd588d6170080b8e989a9bf0f13d26a3c9350088","date":"2023-12-28T19:00:17Z","subject":"Revert \"[Tech Debt] Clean up expired lens-camera-assisted-search\"","bugs":[1427527,1511061],"revision":"5155009","position":1241388,"backout":true,"reverts":["d1baac7986a4278394caa5cad8e3b36245d7e499","ab18d312742c5508b365baa0ebab6e6c18c3ce95","1612e71f0b1b7c0c814ea9681d41eac8007ac368"],"events":2},
+    {"sha":"a3de32beaa1826d218c7f1fb27be632894de7475","date":"2023-12-28T23:26:41Z","subject":"[Tech Debt] Clean up expired lens-camera-assisted-search","bugs":[1427527],"revision":"5155400","position":1241430,"events":2},
+    {"sha":"3f7017fb672d11167dd898d6f24b4309d79838e4","date":"2023-12-29T14:33:23Z","subject":"[iOS] Postponing Save to Photos expiry milestone","bugs":[],"revision":"5007934","position":1241507,"events":1},
+    {"sha":"db69a7622fd557e9b1ded0e2df65400ea4c6e70b","date":"2023-12-29T17:42:16Z","subject":"Respect filters for internal intersection observers","bugs":[1494181],"revision":"5154059","position":1241533,"events":1}
+  ],
+  "events": [
+    {"commit":"86f83297bce09399c708fb13b70558f66bc9f4e7","flag":"OffsetMappingUnitVariable","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"eefa25afad700a27f8be91c8393e22bdbc42b9fe","flag":"enable-magic-stack-android","source":"about-flags","action":"removed","before":[{"when":"BUILDFLAG(IS_ANDROID)","value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"chrome::android::kMagicStackAndroid"}}]},
+    {"commit":"eefa25afad700a27f8be91c8393e22bdbc42b9fe","flag":"enable-magic-stack-android","source":"flag-metadata","action":"removed","before":[{"value":"130","type":"milestone"}]},
+    {"commit":"a83b1e559792d3ced94972ecdb5bdbc32e6dd282","flag":"cros-labs-overview-desk-navigation","source":"flag-metadata","action":"changed","before":[{"value":"122","type":"milestone"}],"after":[{"value":"136","type":"milestone"}],"changes":["value"]},
+    {"commit":"b62a501fd36ff43605883614cb04b6a1926052e3","flag":"policy-indication-for-managed-default-search","source":"about-flags","action":"added","after":[{"when":"BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \\","value":"kOsAll","type":"FEATURE_VALUE_TYPE","meta":{"feature":"omnibox::kPolicyIndicationForManagedDefaultSearch"}}]},
+    {"commit":"b62a501fd36ff43605883614cb04b6a1926052e3","flag":"policy-indication-for-managed-default-search","source":"flag-metadata","action":"added","after":[{"value":"130","type":"milestone"}]},
+    {"commit":"d1baac7986a4278394caa5cad8e3b36245d7e499","flag":"lens-camera-assisted-search","source":"about-flags","action":"removed","before":[{"when":"BUILDFLAG(IS_ANDROID)","value":"kOsAndroid","type":"FEATURE_WITH_PARAMS_VALUE_TYPE","meta":{"feature":"chrome::android::kLensCameraAssistedSearch","trial":"LensCameraAssistedSearch","variations":"kLensCameraAssistedSearchVariations"}}]},
+    {"commit":"d1baac7986a4278394caa5cad8e3b36245d7e499","flag":"lens-camera-assisted-search","source":"flag-metadata","action":"removed","before":[{"value":"114","type":"milestone"}]},
+    {"commit":"dd588d6170080b8e989a9bf0f13d26a3c9350088","flag":"lens-camera-assisted-search","source":"about-flags","action":"added","after":[{"when":"BUILDFLAG(IS_ANDROID)","value":"kOsAndroid","type":"FEATURE_WITH_PARAMS_VALUE_TYPE","meta":{"feature":"chrome::android::kLensCameraAssistedSearch","trial":"LensCameraAssistedSearch","variations":"kLensCameraAssistedSearchVariations"}}]},
+    {"commit":"dd588d6170080b8e989a9bf0f13d26a3c9350088","flag":"lens-camera-assisted-search","source":"flag-metadata","action":"added","after":[{"value":"114","type":"milestone"}]},
+    {"commit":"a3de32beaa1826d218c7f1fb27be632894de7475","flag":"lens-camera-assisted-search","source":"about-flags","action":"removed","before":[{"when":"BUILDFLAG(IS_ANDROID)","value":"kOsAndroid","type":"FEATURE_WITH_PARAMS_VALUE_TYPE","meta":{"feature":"chrome::android::kLensCameraAssistedSearch","trial":"LensCameraAssistedSearch","variations":"kLensCameraAssistedSearchVariations"}}]},
+    {"commit":"a3de32beaa1826d218c7f1fb27be632894de7475","flag":"lens-camera-assisted-search","source":"flag-metadata","action":"removed","before":[{"value":"114","type":"milestone"}]},
+    {"commit":"3f7017fb672d11167dd898d6f24b4309d79838e4","flag":"enable-save-to-photos","source":"flag-metadata","action":"changed","before":[{"value":"121","type":"milestone"}],"after":[{"value":"123","type":"milestone"}],"changes":["value"]},
+    {"commit":"db69a7622fd557e9b1ded0e2df65400ea4c6e70b","flag":"IntersectionObserverIgnoreFilters","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status"}]}
+  ]
+}

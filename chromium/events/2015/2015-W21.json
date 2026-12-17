@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2015-W21",
+  "commits": [
+    {"sha":"e2ed8aaf2f40fb30ab0d4fb383ab4f945ac9fb55","date":"2015-05-18T22:11:23Z","subject":"Add a flag for the password manager force-saving experiment.","bugs":[484891],"position":330438,"events":1},
+    {"sha":"79bbe1d3653c9d8cf0ded74ee2f69273455c32d1","date":"2015-05-19T01:28:39Z","subject":"Delete Bison CSS Parser","bugs":[330389,489144],"events":1},
+    {"sha":"75883e44acc05552a69f7958684179f8cf209f1c","date":"2015-05-19T01:34:30Z","subject":"NTP Zombie Code Slayer III, The Saga Continues: Foreign Sessions","bugs":[329637],"position":330466,"events":1},
+    {"sha":"e199b5514b2d99f051a83f0efffd0505e02af7dc","date":"2015-05-19T10:34:49Z","subject":"Ship the ancestor restriction to 'first-party'.","bugs":[477578],"events":1},
+    {"sha":"dc0f1f505a210ed01a9eddb43e0ef9100191e0c7","date":"2015-05-20T01:56:50Z","subject":"Remove the #enable-fast-user-switcher flag.","bugs":[462238],"position":330673,"events":1},
+    {"sha":"84f76680c873f334c531ebddee6b9bbde43dbd0e","date":"2015-05-20T18:32:27Z","subject":"Removes the new-avatar-menu flags, enabling the feature for all users.","bugs":[451920],"position":330775,"events":1},
+    {"sha":"02f12c450c492fd6d4e30b733455b2ff74ed428c","date":"2015-05-21T01:26:50Z","subject":"Remove Navigation Transitions from Blink.","bugs":[370696],"events":1},
+    {"sha":"2d79954d43152b200326f70fa773d6abdf154a42","date":"2015-05-21T21:39:07Z","subject":"Introduce about flags for chrome hosted mode","bugs":[489402],"position":330997,"events":1},
+    {"sha":"e08ea03c58840ad736891442896d1aa811dbca61","date":"2015-05-22T05:15:06Z","subject":"bluetooth: Rename to WebBluetooth in preparation for new WebBluetooth flag.","bugs":[486456],"events":2},
+    {"sha":"15bee8d78bc8b1c65104aaceb3c1493f6a586248","date":"2015-05-22T15:32:01Z","subject":"Block modal dialogs inside sandboxes.","bugs":[483624],"events":1},
+    {"sha":"89be0ad96e7968a977db955441ddab26685b7cc8","date":"2015-05-22T21:55:19Z","subject":"bluetooth: Add a WebBluetooth command line flag.","bugs":[486456],"position":331185,"events":1},
+    {"sha":"fca876aa8f6905a75976ef0e15338b896d1a64e6","date":"2015-05-22T22:01:31Z","subject":"Compile-time and run-time flags for top chrome material design.","bugs":[458662],"position":331187,"events":1},
+    {"sha":"6995dc29de66a3b1d519665c32431afc377249ec","date":"2015-05-23T06:23:09Z","subject":"bluetooth: Remove from test flags","bugs":[486456],"events":1}
+  ],
+  "events": [
+    {"commit":"e2ed8aaf2f40fb30ab0d4fb383ab4f945ac9fb55","flag":"enable-password-force-saving","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"password_manager::switches::kEnablePasswordForceSaving"}}]},
+    {"commit":"79bbe1d3653c9d8cf0ded74ee2f69273455c32d1","flag":"NewCSSParser","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status"}]},
+    {"commit":"75883e44acc05552a69f7958684179f8cf209f1c","flag":"disable-ntp-other-sessions-menu","source":"about-flags","action":"removed","before":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableNTPOtherSessionsMenu"}}]},
+    {"commit":"e199b5514b2d99f051a83f0efffd0505e02af7dc","flag":"FirstPartyIncludesAncestors","source":"blink-runtime","action":"removed","before":[{"value":"experimental","type":"status"}]},
+    {"commit":"dc0f1f505a210ed01a9eddb43e0ef9100191e0c7","flag":"enable-fast-user-switching","source":"about-flags","action":"removed","before":[{"value":"kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kFastUserSwitching"}}]},
+    {"commit":"84f76680c873f334c531ebddee6b9bbde43dbd0e","flag":"enable-new-avatar-menu","source":"about-flags","action":"removed","before":[{"value":"kOsLinux | kOsMac | kOsWin","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableNewAvatarMenu","enable_switch":"switches::kEnableNewAvatarMenu"}}]},
+    {"commit":"02f12c450c492fd6d4e30b733455b2ff74ed428c","flag":"NavigationTransitions","source":"blink-runtime","action":"removed","before":[{"value":"experimental","type":"status"}]},
+    {"commit":"2d79954d43152b200326f70fa773d6abdf154a42","flag":"enable-hosted-mode","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableHostedMode"}}]},
+    {"commit":"e08ea03c58840ad736891442896d1aa811dbca61","flag":"Bluetooth","source":"blink-runtime","action":"removed","before":[{"value":"experimental","type":"status"}]},
+    {"commit":"e08ea03c58840ad736891442896d1aa811dbca61","flag":"WebBluetooth","source":"blink-runtime","action":"added","after":[{"value":"test","type":"status"}]},
+    {"commit":"15bee8d78bc8b1c65104aaceb3c1493f6a586248","flag":"SandboxBlocksModals","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"89be0ad96e7968a977db955441ddab26685b7cc8","flag":"enable-web-bluetooth","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableWebBluetooth"}}]},
+    {"commit":"fca876aa8f6905a75976ef0e15338b896d1a64e6","flag":"top-chrome-md","source":"about-flags","action":"added","after":[{"when":"defined(ENABLE_TOPCHROME_MD)","value":"kOsCrOS | kOsWin","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kTopChromeMDDisabled","enable_switch":"switches::kTopChromeMDEnabled"}}]},
+    {"commit":"6995dc29de66a3b1d519665c32431afc377249ec","flag":"WebBluetooth","source":"blink-runtime","action":"changed","before":[{"value":"test","type":"status"}],"after":[{"value":"","type":"status"}],"changes":["value"]}
+  ]
+}

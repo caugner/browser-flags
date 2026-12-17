@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2010-W43",
+  "commits": [
+    {"sha":"cb592c2a727cb7e9609a4b5dccf4e719ab120088","date":"2010-10-26T00:11:45Z","subject":"[linux] instant search/browsing first cut","bugs":[58937],"position":63815,"events":1},
+    {"sha":"5b5a5c976aead85a87ced0847c068012d3979cae","date":"2010-10-29T23:07:01Z","subject":"[GTK] enable spoof proof infobars by default.","bugs":[60110],"position":64516,"events":1}
+  ],
+  "events": [
+    {"commit":"cb592c2a727cb7e9609a4b5dccf4e719ab120088","flag":"match-preview","source":"about-flags","action":"changed","before":[{"value":"kOsMac","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableMatchPreview"}}],"after":[{"value":"kOsLinux | kOsMac","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableMatchPreview"}}],"changes":["value"]},
+    {"commit":"5b5a5c976aead85a87ced0847c068012d3979cae","flag":"secure-infobars","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSecureInfoBars"}}]}
+  ]
+}

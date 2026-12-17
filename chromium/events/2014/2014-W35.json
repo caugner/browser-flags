@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2014-W35",
+  "commits": [
+    {"sha":"50c47f96e2df25685da141dc8acdf4a1ef631a74","date":"2014-08-25T02:14:23Z","subject":"Gallery.app: Remove old gallery from Files.app.","bugs":[],"position":291633,"events":1},
+    {"sha":"e8e02e51f00b08f61068f0d3de61442cc68a5c57","date":"2014-08-26T08:07:30Z","subject":"Remove the experimental prominent add to app launcher flow.","bugs":[378171],"position":291866,"events":1},
+    {"sha":"7f37900b4e8a1c0906ef409e939e8b5da61a4063","date":"2014-08-26T16:38:40Z","subject":"Add an about:flag for enabling a reader mode toolbar icon.","bugs":[383630],"position":291917,"events":1},
+    {"sha":"f25373a9652e4fd10b93b4213a39740abece44f3","date":"2014-08-26T21:50:43Z","subject":"Added Blink side of any-pointer and any-hover media features.","bugs":[136119],"events":1},
+    {"sha":"bc9cd5f5dab93e2867c791b3512edc0f5f84184b","date":"2014-08-26T22:25:34Z","subject":"Using experiments to activate the DisplayList2DCanvas optimization","bugs":[401187],"position":291998,"events":1},
+    {"sha":"a7be519752f930df9510761bb578204ed79fc20c","date":"2014-08-26T23:11:20Z","subject":"Make message center always scroll up upon notification removal.","bugs":[],"position":292017,"events":1},
+    {"sha":"bb30da9b554a5b46cc72145800da0ed10b98cf6b","date":"2014-08-27T21:21:17Z","subject":"Model <webview> and <appview> script injection after <extensionoptions>","bugs":[407833],"position":292224,"events":1},
+    {"sha":"35f985b3b8388a4471d5f62a242b4ea0b4f6a9e7","date":"2014-08-29T10:42:05Z","subject":"Add kOsMac to the enable-save-password-bubble platforms.","bugs":[328847],"position":292601,"events":1},
+    {"sha":"c4e471f2be78384e37a5a9978ba66c635a7717f1","date":"2014-08-30T13:45:16Z","subject":"TextBlob: Paint simple text with text blobs.","bugs":[377845],"events":1}
+  ],
+  "events": [
+    {"commit":"50c47f96e2df25685da141dc8acdf4a1ef631a74","flag":"enable-new-gallery","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"MULTI_VALUE_TYPE","meta":{"choices":"kEnableFileManagerNewGalleryChoices"}}]},
+    {"commit":"e8e02e51f00b08f61068f0d3de61442cc68a5c57","flag":"enable-prominent-url-app-flow","source":"about-flags","action":"removed","before":[{"value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableProminentURLAppFlow"}}]},
+    {"commit":"7f37900b4e8a1c0906ef409e939e8b5da61a4063","flag":"enable-reader-mode-toolbar-icon","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableReaderModeToolbarIcon"}}]},
+    {"commit":"f25373a9652e4fd10b93b4213a39740abece44f3","flag":"AnyPointerMediaQueries","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"bc9cd5f5dab93e2867c791b3512edc0f5f84184b","flag":"enable-display-list-2d-canvas","source":"about-flags","action":"changed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableDisplayList2dCanvas"}}],"after":[{"value":"kOsAll","type":"MULTI_VALUE_TYPE","meta":{"choices":"kEnableDisplayList2DcanvasChoices"}}],"changes":["type","meta"]},
+    {"commit":"a7be519752f930df9510761bb578204ed79fc20c","flag":"enable-message-center-always-scroll-up-upon-notification-removal","source":"about-flags","action":"added","after":[{"when":"!defined(OS_ANDROID)","value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableMessageCenterAlwaysScrollUpUponNotificationRemoval"}}]},
+    {"commit":"bb30da9b554a5b46cc72145800da0ed10b98cf6b","flag":"enable-app-view","source":"about-flags","action":"changed","before":[{"when":"defined(ENABLE_APP_LIST)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"extensions::switches::kEnableAppView"}}],"after":[{"when":"defined(ENABLE_APP_LIST)","value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"extensions::switches::kEnableAppView"}}],"changes":["value"]},
+    {"commit":"35f985b3b8388a4471d5f62a242b4ea0b4f6a9e7","flag":"enable-save-password-bubble","source":"about-flags","action":"changed","before":[{"value":"kOsCrOS | kOsLinux | kOsWin","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableSavePasswordBubble","enable_switch":"switches::kEnableSavePasswordBubble"}}],"after":[{"value":"kOsCrOS | kOsLinux | kOsMac | kOsWin","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableSavePasswordBubble","enable_switch":"switches::kEnableSavePasswordBubble"}}],"changes":["value"]},
+    {"commit":"c4e471f2be78384e37a5a9978ba66c635a7717f1","flag":"TextBlob","source":"blink-runtime","action":"added","after":[{"value":"","type":"status"}]}
+  ]
+}

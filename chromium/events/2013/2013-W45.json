@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2013-W45",
+  "commits": [
+    {"sha":"c4f51d242711133a10a59cb1681dd76cb335d96f","date":"2013-11-05T03:11:26Z","subject":"Add support for rect-based event targeting in views","bugs":[129794,131208],"position":232891,"events":1},
+    {"sha":"35d4dcd5c806ab28a4a3536716803fb59c941af5","date":"2013-11-06T00:36:40Z","subject":"Never create HTMLTrackElement when VideoTrack is not enabled","bugs":[315207],"events":1},
+    {"sha":"9f26807d1f2ee9d05880213771add3fb768b5579","date":"2013-11-07T00:02:15Z","subject":"Defer app window appearance until first paint.","bugs":[225843,254152],"position":233422,"events":1},
+    {"sha":"0c1891fd6af410bdb44cbecf27fa64e8f615c1dd","date":"2013-11-07T21:38:35Z","subject":"Reland 231757 \"Enable people search by default.\"","bugs":[],"position":233695,"events":1},
+    {"sha":"f0ad54cdb589d9054b86f49872d338b682ba590d","date":"2013-11-08T01:04:24Z","subject":"Enables docked windows by default","bugs":[227223],"position":233738,"events":2},
+    {"sha":"8c76fab81130d378ff41fe89a9708518bed16fe8","date":"2013-11-08T18:29:40Z","subject":"Get rid of {Enable|Disable|ChromeCaptivePortalDetector flag.","bugs":[316597],"position":233944,"events":1},
+    {"sha":"5ef835a2c91e112ecf28b589cc5b80ae53e1927f","date":"2013-11-08T20:42:57Z","subject":"Move FeatureSwitch to top-level extensions/","bugs":[159265],"position":233977,"events":2},
+    {"sha":"92e29cd57c78f869d180865fb5d78d1f0a72cd46","date":"2013-11-09T01:29:31Z","subject":"Ship speech synthesis.","bugs":[171887],"events":1},
+    {"sha":"fe2b77f6e7f34fb3eefeac3f4bba4834f1948712","date":"2013-11-09T04:30:51Z","subject":"Implement the UI for creating folder with drag and drop operation, put the new feature behind the flag, and is turned off by default.","bugs":[303226],"position":234088,"events":1}
+  ],
+  "events": [
+    {"commit":"c4f51d242711133a10a59cb1681dd76cb335d96f","flag":"views-use-rect-based-targeting","source":"about-flags","action":"added","after":[{"when":"defined(TOOLKIT_VIEWS)","value":"kOsCrOS | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"views::switches::kViewsUseRectBasedTargeting"}}]},
+    {"commit":"35d4dcd5c806ab28a4a3536716803fb59c941af5","flag":"VideoTrack","source":"blink-runtime","action":"changed","before":[{"value":"stable","type":"status"}],"after":[{"value":"stable","type":"status","meta":{"depends_on":"Media"}}],"changes":["meta"]},
+    {"commit":"9f26807d1f2ee9d05880213771add3fb768b5579","flag":"enable-apps-show-on-first-paint","source":"about-flags","action":"added","after":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableAppsShowOnFirstPaint"}}]},
+    {"commit":"0c1891fd6af410bdb44cbecf27fa64e8f615c1dd","flag":"enable-people-search","source":"about-flags","action":"removed","before":[{"value":"kOsCrOS | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePeopleSearch"}}]},
+    {"commit":"f0ad54cdb589d9054b86f49872d338b682ba590d","flag":"ash-disable-docked-windows","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshDisableDockedWindows"}}]},
+    {"commit":"f0ad54cdb589d9054b86f49872d338b682ba590d","flag":"ash-enable-docked-windows","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshEnableDockedWindows"}}]},
+    {"commit":"8c76fab81130d378ff41fe89a9708518bed16fe8","flag":"captive-portal-detector","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOSOwnerOnly","type":"MULTI_VALUE_TYPE","meta":{"choices":"kChromeCaptivePortalDetectionChoices"}}]},
+    {"commit":"5ef835a2c91e112ecf28b589cc5b80ae53e1927f","flag":"script-badges","source":"about-flags","action":"changed","before":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kScriptBadges"}}],"after":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"extensions::switches::kScriptBadges"}}],"changes":["meta"]},
+    {"commit":"5ef835a2c91e112ecf28b589cc5b80ae53e1927f","flag":"script-bubble","source":"about-flags","action":"changed","before":[{"value":"kOsDesktop","type":"ENABLE_DISABLE_VALUE_TYPE_AND_VALUE","meta":{"disable_switch":"switches::kScriptBubble","disable_switch_value":"0","enable_switch":"switches::kScriptBubble","enable_switch_value":"1"}}],"after":[{"value":"kOsDesktop","type":"ENABLE_DISABLE_VALUE_TYPE_AND_VALUE","meta":{"disable_switch":"extensions::switches::kScriptBubble","disable_switch_value":"0","enable_switch":"extensions::switches::kScriptBubble","enable_switch_value":"1"}}],"changes":["meta"]},
+    {"commit":"92e29cd57c78f869d180865fb5d78d1f0a72cd46","flag":"SpeechSynthesis","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"fe2b77f6e7f34fb3eefeac3f4bba4834f1948712","flag":"enable-app-list-folder","source":"about-flags","action":"added","after":[{"when":"defined(ENABLE_APP_LIST)","value":"kOsCrOS | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"app_list::switches::kEnableFolderUI"}}]}
+  ]
+}

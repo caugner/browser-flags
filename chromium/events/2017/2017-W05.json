@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2017-W05",
+  "commits": [
+    {"sha":"68f8e256dc7c7369127bd345100bcf776fa8acc0","date":"2017-01-31T12:26:23Z","subject":"Unflag promise-based RTCPeerConnection.getStats.","bugs":[685655],"position":447220,"events":1},
+    {"sha":"e256b3108ccfdf178866619d2438502ffebda8d6","date":"2017-01-31T17:03:54Z","subject":"Change HeapCompaction feature status to stable.","bugs":[672030],"position":447248,"events":1},
+    {"sha":"bc979776bf3949f8111d18f3e476833de024d8e1","date":"2017-01-31T20:41:26Z","subject":"Add a flag to specify whether to show ARC Files app in launcher.","bugs":[685312],"position":447318,"events":1},
+    {"sha":"8af85f21e7a0ff7be805f3ed4e56b96fe3b272d7","date":"2017-01-31T23:55:44Z","subject":"md-settings: Added settings for fingerprint unlock.","bugs":[672269],"position":447370,"events":1},
+    {"sha":"58bc882e11a2ef3d8f446dff391b953bc08809bf","date":"2017-02-01T03:47:58Z","subject":"Add Postscript generation support to Chromium. See https://codereview.chromium.org/2612243005/ and https://codereview.chromium.org/2615703002/ for Pdfium changes. Added behind a flag for now.","bugs":[614988],"position":447440,"events":1},
+    {"sha":"3b31d71260ce817f3c7fe10638275d874d80274c","date":"2017-02-01T13:13:05Z","subject":"Remove the chrome://flags entry for \"SafeSites\" filtering.","bugs":[],"position":447497,"events":1},
+    {"sha":"6e6f4942c6ae596d1036e745b192ef446325052e","date":"2017-02-01T16:18:35Z","subject":"[Extensions] Remove ExtensionActionRedesign flag and experiment","bugs":[590321],"position":447528,"events":1},
+    {"sha":"144ab5c952cfce3ac747c4a52aafdf99d2b98089","date":"2017-02-03T09:25:09Z","subject":"Enable ParseHTMLOnMainThread on TOT","bugs":[623165],"position":447966,"events":1},
+    {"sha":"d6c9a754a1e61690287f87051318c1ccac8d063c","date":"2017-02-03T19:43:07Z","subject":"Instant Apps: Remove experiment.","bugs":[687234],"position":448054,"events":1},
+    {"sha":"92dc22973ed15b4e4683d4ac73ea329763f65c25","date":"2017-02-05T20:33:16Z","subject":"Add flag for AIA fetching and enable on waterfall","bugs":[688272],"position":448187,"events":1}
+  ],
+  "events": [
+    {"commit":"68f8e256dc7c7369127bd345100bcf776fa8acc0","flag":"RTCPeerConnectionNewGetStats","source":"blink-runtime","action":"removed","before":[{"value":"experimental","type":"status"}]},
+    {"commit":"e256b3108ccfdf178866619d2438502ffebda8d6","flag":"HeapCompaction","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"bc979776bf3949f8111d18f3e476833de024d8e1","flag":"show-arc-files-app","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"FEATURE_VALUE_TYPE","meta":{"feature":"arc::kShowArcFilesAppFeature"}}]},
+    {"commit":"8af85f21e7a0ff7be805f3ed4e56b96fe3b272d7","flag":"quick-unlock-fingerprint","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kQuickUnlockFingerprint"}}]},
+    {"commit":"58bc882e11a2ef3d8f446dff391b953bc08809bf","flag":"postscript-printing","source":"about-flags","action":"added","after":[{"when":"defined(OS_WIN)","value":"kOsWin","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kPostScriptPrinting"}}]},
+    {"commit":"3b31d71260ce817f3c7fe10638275d874d80274c","flag":"supervised-user-safesites","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"MULTI_VALUE_TYPE","meta":{"choices":"kSupervisedUserSafeSitesChoices"}}]},
+    {"commit":"6e6f4942c6ae596d1036e745b192ef446325052e","flag":"enable-extension-action-redesign","source":"about-flags","action":"removed","before":[{"when":"BUILDFLAG(ENABLE_EXTENSIONS)","value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"extensions::switches::kEnableExtensionActionRedesign"}}]},
+    {"commit":"144ab5c952cfce3ac747c4a52aafdf99d2b98089","flag":"ParseHTMLOnMainThread","source":"blink-runtime","action":"removed","before":[{"value":"test","type":"status"}]},
+    {"commit":"d6c9a754a1e61690287f87051318c1ccac8d063c","flag":"app-link","source":"about-flags","action":"removed","before":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableAppLink","enable_switch":"switches::kEnableAppLink"}}]},
+    {"commit":"92dc22973ed15b4e4683d4ac73ea329763f65c25","flag":"aia-fetching","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"net::CertVerifyProcAndroid::kAIAFetchingFeature"}}]}
+  ]
+}

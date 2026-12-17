@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2013-W25",
+  "commits": [
+    {"sha":"9bee10f17e996df13eba4a99c34b5dc1114f77b8","date":"2013-06-18T07:15:52Z","subject":"Removed legacy ui from Files.app (Javascript part).","bugs":[243650],"position":206912,"events":1},
+    {"sha":"b2965b2d30395bb9bd09201504b60c8ba32b272c","date":"2013-06-18T11:48:06Z","subject":"Vibration API: use runtime flag, change from client to platform.","bugs":[222504],"events":1},
+    {"sha":"e2713728a6f7b9c5275e1b390f17309f72e7804a","date":"2013-06-20T02:38:35Z","subject":"Add scroll prediction as a configurable gesture parameter.","bugs":[143242],"position":207279,"events":1},
+    {"sha":"5d8f07c0ce7ae6a866a437c0c10dfe9b0375924b","date":"2013-06-20T07:26:55Z","subject":"Add a runtime flag for animated webp images","bugs":[229641],"events":1},
+    {"sha":"f2a4fc2c97f1bea37033cfbb3492edf4016e9070","date":"2013-06-20T17:11:24Z","subject":"Add Stream object without close() method behind flag.","bugs":[169957],"events":1},
+    {"sha":"da7e236b2d807b5ae1ddf9d62209c954b9485980","date":"2013-06-20T21:08:29Z","subject":"Remove the runtime flags for WebP accept header","bugs":[249474],"position":207563,"events":1},
+    {"sha":"71ae281c241c796a691e276f580a408ed3b8d72b","date":"2013-06-20T22:51:58Z","subject":"Replace sync experiments with prefs backed by switches and migration code.","bugs":[251261],"position":207621,"events":1},
+    {"sha":"26ac0cf5dc3eb77d4348d12357310cedb7b5b58a","date":"2013-06-21T14:32:00Z","subject":"[Autofill] Remove the \"Disable native Autofill UI\" flag.","bugs":[51644],"position":207812,"events":1},
+    {"sha":"fae057a60a0cdf5ee7ca8fa0fc1bb252a5af95f9","date":"2013-06-21T22:46:08Z","subject":"Update strings to match the final spec.","bugs":[248859,252212],"position":207943,"events":1},
+    {"sha":"17b9c748e2c155464f3d4ca89f267c75820cd00a","date":"2013-06-22T13:48:42Z","subject":"[autofill] Add support for PSL domain matching for password autofill.","bugs":[176386],"position":208022,"events":1},
+    {"sha":"d680c4cb2d5f647ae1e2a4dff5610b5554273b1c","date":"2013-06-22T22:33:31Z","subject":"Allow suppressed EME canPlayType() responses to be overridden with a flag.","bugs":[252967],"position":208096,"events":1},
+    {"sha":"363a670b98140a1b7a65e490decc494aa8960344","date":"2013-06-23T02:11:46Z","subject":"Revert \"Allow suppressed EME canPlayType() responses to be overridden with a flag.\" (r208096).","bugs":[],"position":208103,"backout":true,"events":1}
+  ],
+  "events": [
+    {"commit":"9bee10f17e996df13eba4a99c34b5dc1114f77b8","flag":"file-manager-legacy-ui","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"chromeos::switches::kFileManagerLegacyUI"}}]},
+    {"commit":"b2965b2d30395bb9bd09201504b60c8ba32b272c","flag":"Vibration","source":"blink-runtime","action":"added","after":[{"value":"test","type":"status"}]},
+    {"commit":"e2713728a6f7b9c5275e1b390f17309f72e7804a","flag":"enable-scroll-prediction","source":"about-flags","action":"added","after":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableScrollPrediction"}}]},
+    {"commit":"5d8f07c0ce7ae6a866a437c0c10dfe9b0375924b","flag":"AnimatedWebP","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"f2a4fc2c97f1bea37033cfbb3492edf4016e9070","flag":"Stream","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"da7e236b2d807b5ae1ddf9d62209c954b9485980","flag":"enable-webp-in-accept-header","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableWebPInAcceptHeader"}}]},
+    {"commit":"71ae281c241c796a691e276f580a408ed3b8d72b","flag":"sync-keystore-encryption","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kSyncKeystoreEncryption"}}]},
+    {"commit":"26ac0cf5dc3eb77d4348d12357310cedb7b5b58a","flag":"disable-native-autofill-ui","source":"about-flags","action":"removed","before":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableNativeAutofillUi"}}]},
+    {"commit":"fae057a60a0cdf5ee7ca8fa0fc1bb252a5af95f9","flag":"enable-managed-users","source":"about-flags","action":"changed","before":[{"value":"kOsAndroid | kOsCrOSOwnerOnly | kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableManagedUsers"}}],"after":[{"value":"kOsCrOSOwnerOnly | kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableManagedUsers"}}],"changes":["value"]},
+    {"commit":"17b9c748e2c155464f3d4ca89f267c75820cd00a","flag":"enable-password-autofill-public-suffix-domain-matching","source":"about-flags","action":"added","after":[{"value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePasswordAutofillPublicSuffixDomainMatching"}}]},
+    {"commit":"d680c4cb2d5f647ae1e2a4dff5610b5554273b1c","flag":"override-encrypted-media-canplaytype","source":"about-flags","action":"added","after":[{"value":"kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kOverrideEncryptedMediaCanPlayType"}}]},
+    {"commit":"363a670b98140a1b7a65e490decc494aa8960344","flag":"override-encrypted-media-canplaytype","source":"about-flags","action":"removed","before":[{"value":"kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kOverrideEncryptedMediaCanPlayType"}}]}
+  ]
+}

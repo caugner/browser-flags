@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2022-W52",
+  "commits": [
+    {"sha":"3e910b673f878709c319bad08c1aa465d6d84ed8","date":"2022-12-26T13:08:04Z","subject":"Ship slides media session actions","bugs":[1363548],"revision":"4116981","position":1086977,"events":1},
+    {"sha":"6e6804545e3194fb8e633af1260ed6a65c64ea28","date":"2022-12-27T20:01:15Z","subject":"Extend expiry of private-aggregation-developer-mode flag to M117","bugs":[1366451],"revision":"4119806","position":1087164,"events":1},
+    {"sha":"edbd49b8f894139145fd5ceea79a39400e6eb0e6","date":"2022-12-27T21:21:34Z","subject":"[iOS] Remove default browser promo experiment and feature flag","bugs":[1371706,1282248],"revision":"4126335","position":1087180,"events":1},
+    {"sha":"7a068aa634d524e51319030de8738681363c2d16","date":"2022-12-27T23:18:18Z","subject":"Clean up finch flag","bugs":[1403177],"revision":"4122214","position":1087208,"events":2},
+    {"sha":"e349bddd0bc79edcf8b9f526810b80dbd3e806e5","date":"2022-12-28T00:39:59Z","subject":"Add feature flag for insecure download blocking","bugs":[1352598],"revision":"4126539","position":1087228,"events":2},
+    {"sha":"a0d7fcf58cc5a0290260f8e2f5c8a2dafea3e375","date":"2022-12-28T14:38:50Z","subject":"add AddEduAccountFromAccountSettingsForSupervisedUsers flag to chrome://flags","bugs":[],"revision":"4127297","position":1087324,"events":2},
+    {"sha":"a6e47d8b8ca0a71229855fb51f69fde03bb35776","date":"2022-12-28T18:37:39Z","subject":"[Code health] Privacy Guide: remove pre-phase2 codepath","bugs":[1215630,1373385],"revision":"4120509","position":1087375,"events":2},
+    {"sha":"80e9910bfb839299551322ad1b21d0be0bbbfa29","date":"2022-12-28T21:30:27Z","subject":"Remove region search flag from Chromium","bugs":[],"revision":"4122707","position":1087419,"events":1},
+    {"sha":"0d16dfcc2be56a33f118bc1e6be963c99afe3b91","date":"2022-12-29T18:14:16Z","subject":"Remove user media preferences client hint headers features","bugs":[],"revision":"4111956","position":1087615,"events":2},
+    {"sha":"801cd5455626987155a96601d0397ca066c54be1","date":"2022-12-30T12:46:35Z","subject":"Remove obsolete origin trial for MediaSession SkipAd blink feature","bugs":[],"revision":"4128416","position":1087746,"events":1}
+  ],
+  "events": [
+    {"commit":"3e910b673f878709c319bad08c1aa465d6d84ed8","flag":"MediaSessionSlides","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"6e6804545e3194fb8e633af1260ed6a65c64ea28","flag":"private-aggregation-developer-mode","source":"flag-metadata","action":"changed","before":[{"value":"111","type":"milestone"}],"after":[{"value":"117","type":"milestone"}],"changes":["value"]},
+    {"commit":"edbd49b8f894139145fd5ceea79a39400e6eb0e6","flag":"enable-fre-default-browser-screen-testing","source":"flag-metadata","action":"removed","before":[{"value":"110","type":"milestone"}]},
+    {"commit":"7a068aa634d524e51319030de8738681363c2d16","flag":"autofill-enable-get-details-for-enroll-parsing-in-upload-card-response","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"FEATURE_VALUE_TYPE","meta":{"feature":"autofill::features::kAutofillEnableGetDetailsForEnrollParsingInUploadCardResponse"}}]},
+    {"commit":"7a068aa634d524e51319030de8738681363c2d16","flag":"autofill-enable-get-details-for-enroll-parsing-in-upload-card-response","source":"flag-metadata","action":"removed","before":[{"value":"110","type":"milestone"}]},
+    {"commit":"e349bddd0bc79edcf8b9f526810b80dbd3e806e5","flag":"block-insecure-downloads","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kBlockInsecureDownloads"}}]},
+    {"commit":"e349bddd0bc79edcf8b9f526810b80dbd3e806e5","flag":"block-insecure-downloads","source":"flag-metadata","action":"added","after":[{"value":"118","type":"milestone"}]},
+    {"commit":"a0d7fcf58cc5a0290260f8e2f5c8a2dafea3e375","flag":"add-edu-account-for-supervised-users","source":"about-flags","action":"added","after":[{"when":"BUILDFLAG(IS_ANDROID)","value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"chrome::android::kAddEduAccountFromAccountSettingsForSupervisedUsers"}}]},
+    {"commit":"a0d7fcf58cc5a0290260f8e2f5c8a2dafea3e375","flag":"add-edu-account-for-supervised-users","source":"flag-metadata","action":"added","after":[{"value":"118","type":"milestone"}]},
+    {"commit":"a6e47d8b8ca0a71229855fb51f69fde03bb35776","flag":"privacy-guide-2","source":"about-flags","action":"removed","before":[{"value":"kOsDesktop","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kPrivacyGuide2"}}]},
+    {"commit":"a6e47d8b8ca0a71229855fb51f69fde03bb35776","flag":"privacy-guide-2","source":"flag-metadata","action":"removed","before":[{"value":"108","type":"milestone"}]},
+    {"commit":"80e9910bfb839299551322ad1b21d0be0bbbfa29","flag":"enable-lens-region-search-static-page","source":"about-flags","action":"changed","before":[{"value":"kOsDesktop","type":"FEATURE_VALUE_TYPE","meta":{"feature":"lens::features::kLensRegionSearchStaticPage"}}],"after":[{"when":"BUILDFLAG(ENABLE_LENS_DESKTOP_GOOGLE_BRANDED_FEATURES)","value":"kOsDesktop","type":"FEATURE_VALUE_TYPE","meta":{"feature":"lens::features::kLensRegionSearchStaticPage"}}],"changes":["condition"]},
+    {"commit":"0d16dfcc2be56a33f118bc1e6be963c99afe3b91","flag":"PrefersColorSchemeClientHintHeader","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status","meta":{"base_feature":"PrefersColorSchemeClientHintHeader"}}]},
+    {"commit":"0d16dfcc2be56a33f118bc1e6be963c99afe3b91","flag":"PrefersReducedMotionClientHintHeader","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status","meta":{"base_feature":"PrefersReducedMotionClientHintHeader"}}]},
+    {"commit":"801cd5455626987155a96601d0397ca066c54be1","flag":"SkipAd","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status","meta":{"depends_on":"MediaSession","origin_trial_feature_name":"SkipAd"}}],"after":[{"value":"experimental","type":"status","meta":{"depends_on":"MediaSession"}}],"changes":["meta"]}
+  ]
+}

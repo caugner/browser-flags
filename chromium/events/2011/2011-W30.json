@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2011-W30",
+  "commits": [
+    {"sha":"a05c4e1277023acdfab0aa821ed06eca012f08d3","date":"2011-07-25T18:49:45Z","subject":"Make changes to auto-login feature after feedback from Travis:","bugs":[87151],"position":93926,"events":1},
+    {"sha":"e3749d1da729255b375d1172dc3fe915ae80fc26","date":"2011-07-25T22:22:12Z","subject":"Add shortcuts provider enable/disable to about:flags","bugs":[],"position":93975,"events":1},
+    {"sha":"0d76f6a10d67eceb1b333825363a3425e0da6cbf","date":"2011-07-26T17:10:21Z","subject":"Add OS-Win to list of OSes allowed to see the multi-profiles switch.","bugs":[],"position":94110,"events":1},
+    {"sha":"cb768075d9177a00e89e884682585e7cbea16d9a","date":"2011-07-26T21:06:09Z","subject":"Remove the compact nav flag and ensure it is always disabled. Note that the rest of the cnav code remains for now.","bugs":[89162],"position":94162,"events":1},
+    {"sha":"b3f708800d5ac2eb54e735cbaf18e999ab1ed96d","date":"2011-07-27T23:24:53Z","subject":"Re-enable pre- and auto-login after the M14 branch is made.","bugs":[87151],"position":94384,"events":1},
+    {"sha":"03b2dba54bfbc9cc9cce3ff08f8ca8101d891956","date":"2011-07-28T16:22:07Z","subject":"AsyncHostResolver: removed from about:flags as it doesn't have support for entering IP of the DNS server, also blocks command-line flag from working when enabled.  Please use --dns-server command-line flag for enabling this feature.","bugs":[60149],"position":94475,"events":1},
+    {"sha":"f6f1d94a14e73a9987a48e915321204b459934b6","date":"2011-07-29T00:21:11Z","subject":"Re-enable the Autofill feedback infobar on the dev channel.","bugs":[],"position":94599,"events":1}
+  ],
+  "events": [
+    {"commit":"a05c4e1277023acdfab0aa821ed06eca012f08d3","flag":"enable-auto-login","source":"about-flags","action":"removed","before":[{"value":"kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableAutoLogin"}}]},
+    {"commit":"e3749d1da729255b375d1172dc3fe915ae80fc26","flag":"enable-shortcuts-provider","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableShortcutsProvider"}}]},
+    {"commit":"0d76f6a10d67eceb1b333825363a3425e0da6cbf","flag":"multi-profiles","source":"about-flags","action":"changed","before":[{"value":"kOsLinux | kOsMac","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kMultiProfiles"}}],"after":[{"value":"kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kMultiProfiles"}}],"changes":["value"]},
+    {"commit":"cb768075d9177a00e89e884682585e7cbea16d9a","flag":"compact-navigation","source":"about-flags","action":"removed","before":[{"value":"kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableCompactNavigation"}}]},
+    {"commit":"b3f708800d5ac2eb54e735cbaf18e999ab1ed96d","flag":"disable-pre-login","source":"about-flags","action":"removed","before":[{"value":"kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisablePreLogin"}}]},
+    {"commit":"03b2dba54bfbc9cc9cce3ff08f8ca8101d891956","flag":"dns-server","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDnsServer"}}]},
+    {"commit":"f6f1d94a14e73a9987a48e915321204b459934b6","flag":"enable-autofill-feedback","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableAutofillFeedback"}}]}
+  ]
+}

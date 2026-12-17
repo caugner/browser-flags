@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2016-W07",
+  "commits": [
+    {"sha":"f100d0ab823162720325417c66f943221de252c7","date":"2016-02-15T17:58:33Z","subject":"Remove CacheStorageMatchAll runtime flag","bugs":[579382],"position":375474,"events":1},
+    {"sha":"8cd93e585ae7f85b41a54b9328657ac0ab48eedb","date":"2016-02-16T03:08:12Z","subject":"CacheStorage: Add ignoreSearch option to cache.matchAll().","bugs":[520784],"position":375508,"events":1},
+    {"sha":"69904a852d707d94b4e623aeecc2ef150fb5daa8","date":"2016-02-17T02:12:27Z","subject":"Add the runtime feature flag for CSS Snap Size","bugs":[586413],"position":375757,"events":1},
+    {"sha":"683791c3ed0d450fc0c311d8b99be2c40cd6f5ff","date":"2016-02-17T11:56:37Z","subject":"Add browser test for notification action icons.","bugs":[581336],"position":375858,"events":1},
+    {"sha":"d29a173e1b0aec507a2f8db7ee599bcb98fa7e01","date":"2016-02-17T22:40:04Z","subject":"Split flags for media capture from DOM elements","bugs":[524218,569976],"position":376005,"events":3},
+    {"sha":"48bd6702b137cdcddd2df1676bafa592fb8be0cd","date":"2016-02-18T15:15:52Z","subject":"Enable CSS column-fill by default (in stable).","bugs":[492297],"position":376167,"events":1},
+    {"sha":"985f5e74fe3eedd2afea67fac5685062263c7dc9","date":"2016-02-18T20:11:15Z","subject":"Make disable-smooth-scrolling an enable-disable flag.","bugs":[584972],"position":376241,"events":2},
+    {"sha":"7e69f2820196c6663e2af02924b68e51c4072039","date":"2016-02-18T21:12:10Z","subject":"Add a flag for tab desktop capture and enable tab capture for desktop media picker.","bugs":[557222],"position":376257,"events":1},
+    {"sha":"3931071f1feca0ed359ab392b1a4a48ac135e830","date":"2016-02-18T21:42:30Z","subject":"Add a basic version of Worklet#import.","bugs":[567358],"position":376271,"events":1},
+    {"sha":"8a1c21598ca74605325581eb014da85d8550f65f","date":"2016-02-18T21:55:31Z","subject":"remove kDisableMinimizeOnSecondLauncherItemClick","bugs":[587702],"position":376283,"events":1}
+  ],
+  "events": [
+    {"commit":"f100d0ab823162720325417c66f943221de252c7","flag":"CacheStorageMatchAll","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status"}]},
+    {"commit":"8cd93e585ae7f85b41a54b9328657ac0ab48eedb","flag":"CacheIgnoreSearchOption","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"69904a852d707d94b4e623aeecc2ef150fb5daa8","flag":"CSSSnapSize","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"683791c3ed0d450fc0c311d8b99be2c40cd6f5ff","flag":"enable-notification-action-icons","source":"about-flags","action":"added","after":[{"when":"defined(ENABLE_NOTIFICATIONS)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableNotificationActionIcons"}}]},
+    {"commit":"d29a173e1b0aec507a2f8db7ee599bcb98fa7e01","flag":"MediaCaptureFromCanvas","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"d29a173e1b0aec507a2f8db7ee599bcb98fa7e01","flag":"MediaCaptureFromElement","source":"blink-runtime","action":"removed","before":[{"value":"experimental","type":"status"}]},
+    {"commit":"d29a173e1b0aec507a2f8db7ee599bcb98fa7e01","flag":"MediaCaptureFromVideo","source":"blink-runtime","action":"added","after":[{"value":"test","type":"status"}]},
+    {"commit":"48bd6702b137cdcddd2df1676bafa592fb8be0cd","flag":"ColumnFill","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"985f5e74fe3eedd2afea67fac5685062263c7dc9","flag":"disable-smooth-scrolling","source":"about-flags","action":"removed","before":[{"value":"kOsAndroid | kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_DISABLE_VALUE_TYPE","meta":{"switch":"switches::kDisableSmoothScrolling"}}]},
+    {"commit":"985f5e74fe3eedd2afea67fac5685062263c7dc9","flag":"smooth-scrolling","source":"about-flags","action":"added","after":[{"value":"kOsAndroid | kOsCrOS | kOsLinux | kOsWin","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableSmoothScrolling","enable_switch":"switches::kEnableSmoothScrolling"}}]},
+    {"commit":"7e69f2820196c6663e2af02924b68e51c4072039","flag":"enable-tab-for-desktop-share","source":"about-flags","action":"added","after":[{"when":"defined(ENABLE_EXTENSIONS)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"extensions::switches::kEnableTabForDesktopShare"}}]},
+    {"commit":"3931071f1feca0ed359ab392b1a4a48ac135e830","flag":"Worklet","source":"blink-runtime","action":"changed","before":[{"value":"","type":"status"}],"after":[{"value":"test","type":"status"}],"changes":["value"]},
+    {"commit":"8a1c21598ca74605325581eb014da85d8550f65f","flag":"disable-minimize-on-second-launcher-item-click","source":"about-flags","action":"removed","before":[{"when":"defined(USE_ASH)","value":"kOsAll","type":"SINGLE_DISABLE_VALUE_TYPE","meta":{"switch":"switches::kDisableMinimizeOnSecondLauncherItemClick"}}]}
+  ]
+}

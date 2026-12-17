@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2017-W39",
+  "commits": [
+    {"sha":"38d1a089f59c250e5598549a09077ca6336799e2","date":"2017-09-25T07:37:56Z","subject":"Web MIDI: remove MidiManagerCros","bugs":[729915],"revision":"677905","position":504001,"events":1},
+    {"sha":"d3c852d2ffe2926f0d7d5fe395348fa0710d6513","date":"2017-09-26T09:22:23Z","subject":"Deprecate `<meta http-equiv=\"set-cookie\" ...>`","bugs":[767813],"revision":"678723","position":504322,"events":1},
+    {"sha":"f4ed32d87eb6d232b9d7479006d1a400e3717cbe","date":"2017-09-26T13:15:53Z","subject":"[NTP] Use thumbnail dominant color behing a flag.","bugs":[754183],"revision":"677444","position":504349,"events":1},
+    {"sha":"f0500ed32d5bf1402af1977a25d479b2d0b8e56b","date":"2017-09-27T21:12:36Z","subject":"predictors: Add an about:flags entry for speculative preconnect.","bugs":[699080],"revision":"684896","position":504771,"events":1},
+    {"sha":"b75ee38fa6267ad54ee638e5d11c49ea4d1cb8f8","date":"2017-09-27T22:56:01Z","subject":"Remove CompositorWorker","bugs":[746212],"revision":"673484","position":504788,"events":3},
+    {"sha":"8b309ad450b0f4b62f204643f7b5b35bfc0f52ec","date":"2017-09-28T04:38:24Z","subject":"[RLS] Add test to track layout pass count","bugs":[763341],"revision":"680194","position":504900,"events":1},
+    {"sha":"f328741e77ec44b6d44ad3926147bbf719a7bc1c","date":"2017-09-28T10:35:33Z","subject":"📰 Remove support for article summaries from the UI","bugs":[720288],"revision":"647887","position":504957,"events":1},
+    {"sha":"23cfe346e13b31fe86468e9d6d7a26e5e19b318c","date":"2017-09-28T14:49:29Z","subject":"Set up AsyncDns for experiments","bugs":[768874],"revision":"685036","position":505021,"events":1},
+    {"sha":"4214d2a134c8a512e748198c8743bd54a3676d51","date":"2017-09-28T18:35:11Z","subject":"[Home] Add promo/switch dialog for Chrome Home","bugs":[767738],"revision":"683248","position":505096,"events":1},
+    {"sha":"0efe7fa3cbc49b7b15c0ba13879f9c92d84e519d","date":"2017-09-29T00:10:37Z","subject":"Media Controls: Add a feature flag for redesign","bugs":[757768],"revision":"625937","position":505222,"events":1},
+    {"sha":"72f1f3a94ca87cf01e54e902f1d4ba0ae7b125c6","date":"2017-09-29T04:51:52Z","subject":"Desktop Page Info: Turn on --show-cert-link by default and delete the switch.","bugs":[718553],"revision":"686093","position":505295,"events":1},
+    {"sha":"19e812ea87584b317f576ae91112bb4401cefb1b","date":"2017-09-29T07:16:51Z","subject":"ChromeOS: Enable ShelfModel synchronization by default.","bugs":[557406],"revision":"682340","position":505317,"events":1},
+    {"sha":"65bc98961e433c83a3d273b9ce800c98c8c73cca","date":"2017-09-29T09:28:17Z","subject":"Revert \"ChromeOS: Enable ShelfModel synchronization by default.\"","bugs":[557406,770138],"revision":"691816","position":505336,"backout":true,"reverts":["19e812ea87584b317f576ae91112bb4401cefb1b"],"events":1},
+    {"sha":"7fdaa459d5f7aa237a74135880a13b4661f9a96c","date":"2017-09-29T17:22:49Z","subject":"Add TranslateRanker Enforcement flag to chrome://flags.","bugs":[646711],"revision":"688220","position":505403,"events":1},
+    {"sha":"65c9e8b01235d8823ab27599bae2761b58a9f6ac","date":"2017-10-01T05:15:01Z","subject":"Introduce a feature flag to swap title and URL of omnibox suggestions.","bugs":[],"revision":"691063","position":505505,"events":1}
+  ],
+  "events": [
+    {"commit":"38d1a089f59c250e5598549a09077ca6336799e2","flag":"use-cros-midi-service","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"FEATURE_VALUE_TYPE","meta":{"feature":"midi::features::kMidiManagerCros"}}]},
+    {"commit":"d3c852d2ffe2926f0d7d5fe395348fa0710d6513","flag":"BlockMetaSetCookie","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"f4ed32d87eb6d232b9d7479006d1a400e3717cbe","flag":"enable-content-suggestions-thumbnail-dominant-color","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"chrome::android::kContentSuggestionsThumbnailDominantColor"}}]},
+    {"commit":"f0500ed32d5bf1402af1977a25d479b2d0b8e56b","flag":"enable-new-preconnect","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"FEATURE_WITH_PARAMS_VALUE_TYPE","meta":{"feature":"predictors::kSpeculativePreconnectFeature","trial":"SpeculativePreconnectValidation","variations":"kSpeculativePreconnectFeatureVariations"}}]},
+    {"commit":"b75ee38fa6267ad54ee638e5d11c49ea4d1cb8f8","flag":"AnimationWorklet","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"b75ee38fa6267ad54ee638e5d11c49ea4d1cb8f8","flag":"CompositorWorker","source":"blink-runtime","action":"removed","before":[{"value":"experimental","type":"status"}]},
+    {"commit":"b75ee38fa6267ad54ee638e5d11c49ea4d1cb8f8","flag":"GeometryInterfaces","source":"blink-runtime","action":"changed","before":[{"value":"stable","type":"status","meta":{"implied_by":"CompositorWorker"}}],"after":[{"value":"stable","type":"status"}],"changes":["meta"]},
+    {"commit":"8b309ad450b0f4b62f204643f7b5b35bfc0f52ec","flag":"TrackLayoutPassesPerBlock","source":"blink-runtime","action":"added","after":[{"value":"","type":"status"}]},
+    {"commit":"f328741e77ec44b6d44ad3926147bbf719a7bc1c","flag":"enable-content-suggestions-show-summary","source":"about-flags","action":"removed","before":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"chrome::android::kContentSuggestionsShowSummary"}}]},
+    {"commit":"23cfe346e13b31fe86468e9d6d7a26e5e19b318c","flag":"enable-async-dns","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kAsyncDns"}}]},
+    {"commit":"4214d2a134c8a512e748198c8743bd54a3676d51","flag":"always-show-chrome-home-promo","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"chrome::android::kChromeHomePromo"}}]},
+    {"commit":"0efe7fa3cbc49b7b15c0ba13879f9c92d84e519d","flag":"ModernMediaControls","source":"blink-runtime","action":"added","after":[{"value":"","type":"status"}]},
+    {"commit":"72f1f3a94ca87cf01e54e902f1d4ba0ae7b125c6","flag":"show-cert-link","source":"about-flags","action":"removed","before":[{"when":"defined(TOOLKIT_VIEWS) || defined(OS_MACOSX)","value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kShowCertLink"}}]},
+    {"commit":"19e812ea87584b317f576ae91112bb4401cefb1b","flag":"ash-shelf-model-synchronization","source":"about-flags","action":"changed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshEnableShelfModelSynchronization"}}],"after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshDisableShelfModelSynchronization"}}],"changes":["meta"]},
+    {"commit":"65bc98961e433c83a3d273b9ce800c98c8c73cca","flag":"ash-shelf-model-synchronization","source":"about-flags","action":"changed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshDisableShelfModelSynchronization"}}],"after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshEnableShelfModelSynchronization"}}],"changes":["meta"]},
+    {"commit":"7fdaa459d5f7aa237a74135880a13b4661f9a96c","flag":"translate-ranker-enforcement","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"FEATURE_VALUE_TYPE","meta":{"feature":"translate::kTranslateRankerEnforcement"}}]},
+    {"commit":"65c9e8b01235d8823ab27599bae2761b58a9f6ac","flag":"omnibox-ui-swap-title-and-url","source":"about-flags","action":"added","after":[{"value":"kOsDesktop","type":"FEATURE_VALUE_TYPE","meta":{"feature":"omnibox::kUIExperimentSwapTitleAndUrl"}}]}
+  ]
+}

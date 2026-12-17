@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2012-W32",
+  "commits": [
+    {"sha":"02a8cb547ad514224e7e9282ebca51f3ed467faf","date":"2012-08-06T22:21:12Z","subject":"About flag support for use-leveldb-for-gdata","bugs":[127856],"position":150157,"events":1},
+    {"sha":"8f27a1c847694efc0566d1740dc6ec482bf9fcbf","date":"2012-08-06T22:53:13Z","subject":"This is a verbatim revert of https://chromiumcodereview.appspot.com/10800095/","bugs":[140822],"position":150161,"events":2},
+    {"sha":"37fee0949bc19b1ab6d4e2902e3c405807beda92","date":"2012-08-07T21:07:45Z","subject":"Add switch for enabling the WebsiteSettingsUI to the about:flags page.","bugs":[113688],"position":150401,"events":1},
+    {"sha":"7babd1c98ed10d98df514ef71c44c69ecc48a740","date":"2012-08-08T20:35:29Z","subject":"Show --enable-pnacl in about:flags.","bugs":[],"position":150608,"events":1},
+    {"sha":"3e4351b19388cc7fcaae95f11a773537a416dc09","date":"2012-08-09T04:04:16Z","subject":"Enabling Extended Deskop by default.","bugs":[140886],"position":150721,"events":2},
+    {"sha":"d3ace93f0b073a2db13335a3c86032423a808a91","date":"2012-08-09T15:39:34Z","subject":"Revert 148201 - Re-enable OTP sign in on trunk by reverting most of 147297.","bugs":[137772,141636],"position":150797,"backout":true,"events":2},
+    {"sha":"7b6df3bc899a8729231234264456b19bf7bdacfc","date":"2012-08-09T20:36:39Z","subject":"Disabling deferred 2D canvas rendering","bugs":[136828],"position":150889,"events":1},
+    {"sha":"69cffc89a60caa97b3a9f399ded14f4a937a96bb","date":"2012-08-10T13:27:27Z","subject":"Revert 150889 - Disabling deferred 2D canvas rendering","bugs":[136828],"position":151024,"backout":true,"events":1},
+    {"sha":"f9717cecd5d02113131bf33aeac7b109f6e0a668","date":"2012-08-10T20:44:03Z","subject":"Revert 150041 to re-enable Chrome to Mobile by default on trunk (after M22 branch).","bugs":[102709,120905],"position":151120,"backout":true,"events":2}
+  ],
+  "events": [
+    {"commit":"02a8cb547ad514224e7e9282ebca51f3ed467faf","flag":"use-leveldb-for-gdata","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kUseLevelDBForGData"}}]},
+    {"commit":"8f27a1c847694efc0566d1740dc6ec482bf9fcbf","flag":"ash-extended-desktop","source":"about-flags","action":"added","after":[{"when":"defined(USE_ASH)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshExtendedDesktop"}}]},
+    {"commit":"8f27a1c847694efc0566d1740dc6ec482bf9fcbf","flag":"ash-extended-desktop-disabled","source":"about-flags","action":"removed","before":[{"when":"defined(USE_ASH)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshExtendedDesktopDisabled"}}]},
+    {"commit":"37fee0949bc19b1ab6d4e2902e3c405807beda92","flag":"enable-website-settings","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableWebsiteSettings"}}]},
+    {"commit":"7babd1c98ed10d98df514ef71c44c69ecc48a740","flag":"enable-pnacl","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePnacl"}}]},
+    {"commit":"3e4351b19388cc7fcaae95f11a773537a416dc09","flag":"ash-extended-desktop","source":"about-flags","action":"removed","before":[{"when":"defined(USE_ASH)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshExtendedDesktop"}}]},
+    {"commit":"3e4351b19388cc7fcaae95f11a773537a416dc09","flag":"ash-extended-desktop-disabled","source":"about-flags","action":"added","after":[{"when":"defined(USE_ASH)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshExtendedDesktopDisabled"}}]},
+    {"commit":"d3ace93f0b073a2db13335a3c86032423a808a91","flag":"disable-client-oauth-signin","source":"about-flags","action":"removed","before":[{"value":"kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableClientOAuthSignin"}}]},
+    {"commit":"d3ace93f0b073a2db13335a3c86032423a808a91","flag":"enable-client-oauth-signin","source":"about-flags","action":"added","after":[{"value":"kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableClientOAuthSignin"}}]},
+    {"commit":"7b6df3bc899a8729231234264456b19bf7bdacfc","flag":"disable-deferred-2d-canvas","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableDeferred2dCanvas"}}]},
+    {"commit":"69cffc89a60caa97b3a9f399ded14f4a937a96bb","flag":"disable-deferred-2d-canvas","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableDeferred2dCanvas"}}]},
+    {"commit":"f9717cecd5d02113131bf33aeac7b109f6e0a668","flag":"disable-chrome-to-mobile","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableChromeToMobile"}}]},
+    {"commit":"f9717cecd5d02113131bf33aeac7b109f6e0a668","flag":"enable-chrome-to-mobile","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableChromeToMobile"}}]}
+  ]
+}

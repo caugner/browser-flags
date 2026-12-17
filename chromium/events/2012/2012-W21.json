@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2012-W21",
+  "commits": [
+    {"sha":"8ae3ef1747ddc6833dfd7f91de503370edb14bad","date":"2012-05-22T18:05:52Z","subject":"Disables touch-optimized-ui on windows since if enabled it causes a","bugs":[128260],"position":138293,"events":1},
+    {"sha":"9f0940b6148b21ef1f7155fd56e31da98ffc2fb0","date":"2012-05-23T22:56:35Z","subject":"Add a flag in about:flags for turning on experimental scale support.","bugs":[],"position":138640,"events":1},
+    {"sha":"09096e0aa7bd96a31389825152d9547c56459273","date":"2012-05-24T11:12:04Z","subject":"Browser Plugin: Allow enabling browser plugin from about:flags","bugs":[],"position":138774,"events":1},
+    {"sha":"96bcdc103539462861ecfc6f49fe5f136df72587","date":"2012-05-24T23:42:10Z","subject":"Add flag to make all position:fixed elements create stacking contexts","bugs":[129277],"position":138930,"events":1}
+  ],
+  "events": [
+    {"commit":"8ae3ef1747ddc6833dfd7f91de503370edb14bad","flag":"touch-optimized-ui","source":"about-flags","action":"changed","before":[{"value":"kOsCrOS | kOsWin","type":"MULTI_VALUE_TYPE","meta":{"choices":"kTouchOptimizedUIChoices"}}],"after":[{"value":"kOsCrOS","type":"MULTI_VALUE_TYPE","meta":{"choices":"kTouchOptimizedUIChoices"}}],"changes":["value"]},
+    {"commit":"9f0940b6148b21ef1f7155fd56e31da98ffc2fb0","flag":"enable-pinch","source":"about-flags","action":"added","after":[{"when":"defined(USE_ASH)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePinch"}}]},
+    {"commit":"09096e0aa7bd96a31389825152d9547c56459273","flag":"enable-browser-plugin","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableBrowserPlugin"}}]},
+    {"commit":"96bcdc103539462861ecfc6f49fe5f136df72587","flag":"fixed-position-creates-stacking-context","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kFixedPositionCreatesStackingContext"}}]}
+  ]
+}

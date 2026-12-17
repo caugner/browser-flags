@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2016-W51",
+  "commits": [
+    {"sha":"ccf646e53afed85c5d06b501548f7c1520452d0d","date":"2016-12-19T08:38:49Z","subject":"FasterLocationReload: Add a field trial flag to enable the feature","bugs":[670237],"position":439434,"events":1},
+    {"sha":"2cee23ab794a3ab5121a7b6f4a00e2961848775b","date":"2016-12-19T18:57:56Z","subject":"[Android History] Add a chrome://flags for the Android native history UI","bugs":[654071],"position":439513,"events":1},
+    {"sha":"05509b8afc845339ec23ebc89b61459f93d36c91","date":"2016-12-19T23:52:14Z","subject":"[Chrome OS] Add a flag to enable Android Wallpapers App to be the default app.","bugs":[670328],"position":439620,"events":1},
+    {"sha":"8d3c47d04559bbc8e95348ab7fae3cce1947af93","date":"2016-12-20T03:02:54Z","subject":"Remove unused packaged app window controls code.","bugs":[389639],"position":439683,"events":1},
+    {"sha":"8e885367b432753eb4cc76e39faa3f32cbb529e4","date":"2016-12-20T07:52:06Z","subject":"Remove unreleased web app frame code from ChromeOS","bugs":[562280],"position":439737,"events":1},
+    {"sha":"04c3307c17d85118389afd8e3811daf4d60f823e","date":"2016-12-20T08:49:50Z","subject":"Make form-not-secure controllable as its own separate Finch feature","bugs":[674320],"position":439753,"events":1},
+    {"sha":"63b12807e09c485fa25f633cdeda9c043d3c358b","date":"2016-12-20T14:14:55Z","subject":"Remove the flag to disable Quick View, since it has been released.","bugs":[613465],"position":439793,"events":1},
+    {"sha":"39fc84f0cec650b199de0fa5d155454e2fa2d8a7","date":"2016-12-20T19:14:36Z","subject":"[wrapper-tracing] Reland: Turn on flag TraceWrappables","bugs":[468240],"position":439865,"events":1},
+    {"sha":"6e9b665dd6476e5fbb31439c6089d755dd964f54","date":"2016-12-21T02:06:56Z","subject":"Update WebVR feature status so tests can run without command line flags.","bugs":[675766],"position":439977,"events":2},
+    {"sha":"49e9c1bb2d80e313eecd890d91c5db53901e0e22","date":"2016-12-21T22:07:21Z","subject":"Expose UI for --disable-accelerated-video-decode on Andorid.","bugs":[674491],"position":440233,"events":1},
+    {"sha":"60fc664d00a1b25f327e5b382d4beb473f5eddc4","date":"2016-12-23T00:52:45Z","subject":"Enable iframe support for web payments by default.","bugs":[652148],"position":440565,"events":1}
+  ],
+  "events": [
+    {"commit":"ccf646e53afed85c5d06b501548f7c1520452d0d","flag":"enable-faster-location-reload","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kFasterLocationReload"}}]},
+    {"commit":"2cee23ab794a3ab5121a7b6f4a00e2961848775b","flag":"native-android-history-manager","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"chrome::android::kNativeAndroidHistoryManager"}}]},
+    {"commit":"05509b8afc845339ec23ebc89b61459f93d36c91","flag":"enable-android-wallpapers-app","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"chromeos::switches::kEnableAndroidWallpapersApp"}}]},
+    {"commit":"8d3c47d04559bbc8e95348ab7fae3cce1947af93","flag":"enable-app-window-controls","source":"about-flags","action":"removed","before":[{"when":"BUILDFLAG(ENABLE_EXTENSIONS)","value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"extensions::switches::kEnableAppWindowControls"}}]},
+    {"commit":"8e885367b432753eb4cc76e39faa3f32cbb529e4","flag":"enable-web-app-frame","source":"about-flags","action":"removed","before":[{"when":"defined(USE_ASH)","value":"kOsCrOS | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableWebAppFrame"}}]},
+    {"commit":"04c3307c17d85118389afd8e3811daf4d60f823e","flag":"enable-http-form-warning","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"FEATURE_VALUE_TYPE","meta":{"feature":"security_state::kHttpFormWarningFeature"}}]},
+    {"commit":"63b12807e09c485fa25f633cdeda9c043d3c358b","flag":"files-quick-view","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"chromeos::switches::kDisableFilesQuickView","enable_switch":"chromeos::switches::kEnableFilesQuickView"}}]},
+    {"commit":"39fc84f0cec650b199de0fa5d155454e2fa2d8a7","flag":"TraceWrappables","source":"blink-runtime","action":"changed","before":[{"value":"","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"6e9b665dd6476e5fbb31439c6089d755dd964f54","flag":"GamepadExtensions","source":"blink-runtime","action":"changed","before":[{"value":"","type":"status","meta":{"origin_trial_feature_name":"WebVR"}}],"after":[{"value":"test","type":"status","meta":{"origin_trial_feature_name":"WebVR"}}],"changes":["value"]},
+    {"commit":"6e9b665dd6476e5fbb31439c6089d755dd964f54","flag":"WebVR","source":"blink-runtime","action":"changed","before":[{"value":"","type":"status","meta":{"origin_trial_feature_name":"WebVR"}}],"after":[{"value":"test","type":"status","meta":{"origin_trial_feature_name":"WebVR"}}],"changes":["value"]},
+    {"commit":"49e9c1bb2d80e313eecd890d91c5db53901e0e22","flag":"disable-accelerated-video-decode","source":"about-flags","action":"changed","before":[{"value":"kOsCrOS | kOsMac | kOsWin","type":"SINGLE_DISABLE_VALUE_TYPE","meta":{"switch":"switches::kDisableAcceleratedVideoDecode"}}],"after":[{"value":"kOsAndroid | kOsCrOS | kOsMac | kOsWin","type":"SINGLE_DISABLE_VALUE_TYPE","meta":{"switch":"switches::kDisableAcceleratedVideoDecode"}}],"changes":["value"]},
+    {"commit":"60fc664d00a1b25f327e5b382d4beb473f5eddc4","flag":"PaymentRequestIFrame","source":"blink-runtime","action":"removed","before":[{"value":"experimental","type":"status"}]}
+  ]
+}

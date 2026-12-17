@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2015-W32",
+  "commits": [
+    {"sha":"fe28c9c91317e63600c121bceedb4292cb149522","date":"2015-08-04T13:54:14Z","subject":"features: switch permission request and revoke over to experimental","bugs":[510405],"events":1},
+    {"sha":"cc3aed946a5179a08b4c266f9dd1d2a0ad934d2f","date":"2015-08-04T16:37:49Z","subject":"Add RuntimeEnabled feature for periodic sync","bugs":[501844],"events":1},
+    {"sha":"0e865fa44946904d427c12cc1bb2445873795806","date":"2015-08-04T22:22:01Z","subject":"Implement referrerpolicy attribute for anchor elements","bugs":[490608],"events":1},
+    {"sha":"f3dfc39cf568d7bc84063e6121f6a2223a9672e9","date":"2015-08-04T23:43:27Z","subject":"Let the WebMediaPlayer decide whether to use overlay video.","bugs":[511376],"events":1},
+    {"sha":"b15d06fd8af2bfd7e04d4261631f40394865bcfc","date":"2015-08-05T20:46:11Z","subject":"Add about flag for offline page experiment","bugs":[491352],"position":341967,"events":1},
+    {"sha":"43544d765cc679d494d8c97745a3e42c81bb4174","date":"2015-08-06T03:39:51Z","subject":"Add low priority iframes experiment in about:flags","bugs":[516903],"position":342054,"events":1},
+    {"sha":"cffa650f655e0c47e77d6375cc073728ea08c5e2","date":"2015-08-06T09:12:54Z","subject":"Popular sites on the NTP","bugs":[516618],"position":342084,"events":1},
+    {"sha":"36c7cd2265115413fa49e8e97354c8f7e749a22c","date":"2015-08-06T12:50:00Z","subject":"Update Confirmation UI for saved password change","bugs":[359315],"position":342101,"events":1},
+    {"sha":"2960437b08237ef8d0dbb779394d44116adb3b4e","date":"2015-08-06T20:19:28Z","subject":"Optionally replace media playback UI (Off by default)","bugs":[446350,488625,487344],"events":1},
+    {"sha":"d6804aabfbe18e0994eadf33665c6be6cf62937c","date":"2015-08-07T22:31:21Z","subject":"Rename REF::SlimmingPaintCompositorLayerization to SlimmingPaintV2","bugs":[],"events":2},
+    {"sha":"b48a20807c9cb06a32de4b6dcf0164a3b6a57d31","date":"2015-08-08T00:49:10Z","subject":"Remove the 'linkable ephemeral apps' flag and associated code.","bugs":[517735],"position":342494,"events":1}
+  ],
+  "events": [
+    {"commit":"fe28c9c91317e63600c121bceedb4292cb149522","flag":"PermissionsRequestRevoke","source":"blink-runtime","action":"changed","before":[{"value":"test","type":"status"}],"after":[{"value":"experimental","type":"status"}],"changes":["value"]},
+    {"commit":"cc3aed946a5179a08b4c266f9dd1d2a0ad934d2f","flag":"BackgroundSyncPeriodic","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"0e865fa44946904d427c12cc1bb2445873795806","flag":"ReferrerPolicyAttribute","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"f3dfc39cf568d7bc84063e6121f6a2223a9672e9","flag":"ForceOverlayFullscreenVideo","source":"blink-runtime","action":"added","after":[{"value":"","type":"status"}]},
+    {"commit":"b15d06fd8af2bfd7e04d4261631f40394865bcfc","flag":"offline-pages","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableOfflinePages","enable_switch":"switches::kEnableOfflinePages"}}]},
+    {"commit":"43544d765cc679d494d8c97745a3e42c81bb4174","flag":"low-priority-iframes","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE_AND_VALUE","meta":{"switch":"switches::kBlinkSettings","switch_value":"lowPriorityIframes=true"}}]},
+    {"commit":"cffa650f655e0c47e77d6375cc073728ea08c5e2","flag":"enable-ntp-popular-sites","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableNTPPopularSites","enable_switch":"switches::kEnableNTPPopularSites"}}]},
+    {"commit":"36c7cd2265115413fa49e8e97354c8f7e749a22c","flag":"enable-password-change-support","source":"about-flags","action":"added","after":[{"value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"password_manager::switches::kEnablePasswordChangeSupport"}}]},
+    {"commit":"2960437b08237ef8d0dbb779394d44116adb3b4e","flag":"NewMediaPlaybackUi","source":"blink-runtime","action":"added","after":[{"value":"","type":"status"}]},
+    {"commit":"d6804aabfbe18e0994eadf33665c6be6cf62937c","flag":"SlimmingPaintCompositorLayerization","source":"blink-runtime","action":"removed","before":[{"value":"","type":"status","meta":{"depends_on":"SlimmingPaint"}}]},
+    {"commit":"d6804aabfbe18e0994eadf33665c6be6cf62937c","flag":"SlimmingPaintV2","source":"blink-runtime","action":"added","after":[{"value":"","type":"status","meta":{"depends_on":"SlimmingPaint"}}]},
+    {"commit":"b48a20807c9cb06a32de4b6dcf0164a3b6a57d31","flag":"enable-linkable-ephemeral-apps","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableLinkableEphemeralApps"}}]}
+  ]
+}

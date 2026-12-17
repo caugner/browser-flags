@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2013-W03",
+  "commits": [
+    {"sha":"f9634692786180fa938e50e1af29cd85c32835ca","date":"2013-01-15T06:16:10Z","subject":"OAuth2 sign-in flow for ChromeOS.","bugs":[166192,169999],"position":176800,"events":1},
+    {"sha":"4052d8359b7bb7c93c5306bf6c86adc72963d8a9","date":"2013-01-16T05:31:01Z","subject":"Re-enable about:flags on Android","bugs":[143146],"position":177088,"events":2},
+    {"sha":"8039e06c060c94a67d8478bd81e2c0609c6b7b26","date":"2013-01-17T23:34:50Z","subject":"Enable launcher on all displays by default","bugs":[166119],"position":177529,"events":2},
+    {"sha":"4a83154db17cf64e471c9333608df299f71bd733","date":"2013-01-18T00:21:09Z","subject":"Add --enable-sync-dictionary flag","bugs":[51636],"position":177545,"events":1},
+    {"sha":"1256ebe5ce8b9db2be102913c8fde33575f4cfdd","date":"2013-01-18T16:59:39Z","subject":"Fallback to 1x scale factor if the images doesn't have the target","bugs":[170415],"position":177692,"events":1},
+    {"sha":"fc4fc007af0973617fb434629a1fcf22705908fd","date":"2013-01-19T04:48:11Z","subject":"Add wrapper class to media for support of VP9 video, and add a command line flag to enable the support.","bugs":[166094],"position":177842,"events":1},
+    {"sha":"2a5e9d05018edb5443c3ff7ca324494f1c15b29d","date":"2013-01-20T01:09:25Z","subject":"ChromeOS default switches cleanup - switches::kEnableThreadedCompositing and switches::kEnableSmoothScrolling should not be an option on ChromeOS anymore.","bugs":[170948],"position":177859,"events":2}
+  ],
+  "events": [
+    {"commit":"f9634692786180fa938e50e1af29cd85c32835ca","flag":"force-oauth1","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"::switches::kForceOAuth1"}}]},
+    {"commit":"4052d8359b7bb7c93c5306bf6c86adc72963d8a9","flag":"disable-webgl","source":"about-flags","action":"changed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableExperimentalWebGL"}}],"after":[{"when":"!defined(OS_ANDROID)","value":"kOsAll ^ kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableExperimentalWebGL"}},{"when":"defined(OS_ANDROID)","value":"kOsAll ^ kOsAndroid","type":"SINGLE_VALUE_TYPE"}],"changes":["condition","value","meta"]},
+    {"commit":"4052d8359b7bb7c93c5306bf6c86adc72963d8a9","flag":"enable-webgl","source":"about-flags","action":"added","after":[{"when":"!defined(OS_ANDROID)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE"},{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableExperimentalWebGL"}}]},
+    {"commit":"8039e06c060c94a67d8478bd81e2c0609c6b7b26","flag":"disable-launcher-per-display","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshDisableLauncherPerDisplay"}}]},
+    {"commit":"8039e06c060c94a67d8478bd81e2c0609c6b7b26","flag":"enable-launcher-per-display","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshLauncherPerDisplay"}}]},
+    {"commit":"4a83154db17cf64e471c9333608df299f71bd733","flag":"enable-sync-dictionary","source":"about-flags","action":"added","after":[{"value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSyncDictionary"}}]},
+    {"commit":"1256ebe5ce8b9db2be102913c8fde33575f4cfdd","flag":"enable-scaling-in-image-skia-operations","source":"about-flags","action":"removed","before":[{"value":"kOsCrOS | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"gfx::switches::kEnableScalingInImageSkiaOperations"}}]},
+    {"commit":"fc4fc007af0973617fb434629a1fcf22705908fd","flag":"enable-vp9-playback","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableVp9Playback"}}]},
+    {"commit":"2a5e9d05018edb5443c3ff7ca324494f1c15b29d","flag":"enable-smooth-scrolling","source":"about-flags","action":"changed","before":[{"value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSmoothScrolling"}}],"after":[{"value":"kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSmoothScrolling"}}],"changes":["value"]},
+    {"commit":"2a5e9d05018edb5443c3ff7ca324494f1c15b29d","flag":"threaded-compositing-mode","source":"about-flags","action":"changed","before":[{"value":"kOsAll","type":"MULTI_VALUE_TYPE","meta":{"choices":"kThreadedCompositingModeChoices"}}],"after":[{"value":"kOsAll & ~kOsCrOS","type":"MULTI_VALUE_TYPE","meta":{"choices":"kThreadedCompositingModeChoices"}}],"changes":["value"]}
+  ]
+}

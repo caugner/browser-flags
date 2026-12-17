@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2017-W01",
+  "commits": [
+    {"sha":"1b236220b372cebf8ca953af180c1824e478de16","date":"2017-01-04T01:38:13Z","subject":"Enable SlimmingPaintInvalidation for experiments","bugs":[646176],"position":441286,"events":1},
+    {"sha":"a64fb41f45ac025608887c192ecdddf1be477846","date":"2017-01-04T07:44:52Z","subject":"[NTP::SectionOrder] Add a flag to choose category ranker.","bugs":[675946],"position":441332,"events":1},
+    {"sha":"9bc3d1863a23cbbf84d867cdc4bfa986810fdf1b","date":"2017-01-06T02:01:36Z","subject":"Always include \"enable-webvr\" in about:flags","bugs":[678283],"position":441816,"events":1},
+    {"sha":"3240715025d4a6f689a9c56ef5fdf9a48b0a20e1","date":"2017-01-06T17:16:35Z","subject":"Add --disable-slimming-paint-invalidation","bugs":[646176],"position":441959,"events":2},
+    {"sha":"03f7edd7976c0c96aff58cdb2a85b9cb775168e5","date":"2017-01-06T20:36:22Z","subject":"Detect locally installed native Android payment apps.","bugs":[620173],"position":442033,"events":1},
+    {"sha":"4ff362d26a90a400409db755aa389b1b87363da7","date":"2017-01-06T22:12:02Z","subject":"Turn off requirement that cross-origin top navigation be accompanied by a user gesture.","bugs":[678328],"position":442069,"events":1},
+    {"sha":"4b77a92aea7e6ccf635a787a18005d70e50e2dd5","date":"2017-01-06T22:17:55Z","subject":"Cache web contents in credit card scanner.","bugs":[678642],"position":442071,"events":1}
+  ],
+  "events": [
+    {"commit":"1b236220b372cebf8ca953af180c1824e478de16","flag":"SlimmingPaintInvalidation","source":"blink-runtime","action":"changed","before":[{"value":"","type":"status","meta":{"implied_by":"SlimmingPaintV2"}}],"after":[{"value":"experimental","type":"status","meta":{"implied_by":"SlimmingPaintV2"}}],"changes":["value"]},
+    {"commit":"a64fb41f45ac025608887c192ecdddf1be477846","flag":"content-suggestions-category-ranker","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"FEATURE_WITH_VARIATIONS_VALUE_TYPE","meta":{"arg0":"ntp_snippets::kCategoryRanker","arg1":"kContentSuggestionsCategoryRankerFeatureVariations","arg2":"ntp_snippets::kStudyName"}}]},
+    {"commit":"9bc3d1863a23cbbf84d867cdc4bfa986810fdf1b","flag":"enable-webvr","source":"about-flags","action":"changed","before":[{"when":"defined(ENABLE_WEBVR)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableWebVR"}}],"after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableWebVR"}}],"changes":["condition"]},
+    {"commit":"3240715025d4a6f689a9c56ef5fdf9a48b0a20e1","flag":"enable-slimming-paint-invalidation","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSlimmingPaintInvalidation"}}]},
+    {"commit":"3240715025d4a6f689a9c56ef5fdf9a48b0a20e1","flag":"slimming-paint-invalidation","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableSlimmingPaintInvalidation","enable_switch":"switches::kEnableSlimmingPaintInvalidation"}}]},
+    {"commit":"03f7edd7976c0c96aff58cdb2a85b9cb775168e5","flag":"android-payment-apps","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"chrome::android::kAndroidPaymentApps"}}]},
+    {"commit":"4ff362d26a90a400409db755aa389b1b87363da7","flag":"FramebustingNeedsSameOriginOrUserGesture","source":"blink-runtime","action":"changed","before":[{"value":"stable","type":"status","meta":{"settable_from_internals":"true"}}],"after":[{"value":"experimental","type":"status","meta":{"settable_from_internals":"true"}}],"changes":["value"]},
+    {"commit":"4b77a92aea7e6ccf635a787a18005d70e50e2dd5","flag":"autofill-scan-theme-dialog","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"chrome::android::kAutofillScanThemeDialog"}}]}
+  ]
+}

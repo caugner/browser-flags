@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2013-W33",
+  "commits": [
+    {"sha":"8b06946efbc2231e9f7df7e914c84c8353e8563f","date":"2013-08-12T13:12:41Z","subject":"Delete the Windows 7 Geolocation provider.","bugs":[134075],"position":216980,"events":1},
+    {"sha":"bafd73967db9327c58fabfa25c547700871acd08","date":"2013-08-12T22:52:49Z","subject":"disable pnacl by default","bugs":[],"position":217106,"events":2},
+    {"sha":"265fd7bdd37aa225e2e02396b5effc106a35fb7f","date":"2013-08-13T02:32:10Z","subject":"Ash Shelf:Disable alignment for guest/managed mode","bugs":[242361],"position":217169,"events":1},
+    {"sha":"d4839996076e54913112005350125d159f04898e","date":"2013-08-13T05:41:09Z","subject":"Implemented sync of user account images in ChromeOS.","bugs":[130302],"position":217210,"events":1},
+    {"sha":"1f2c495c45234ac046278c708e4814c8c6b53867","date":"2013-08-13T17:54:07Z","subject":"Add support to resolve unprefixed CSS animations properties.","bugs":[],"events":1},
+    {"sha":"375984085b921c5eed0979513dabdb0dbeac5961","date":"2013-08-13T19:31:45Z","subject":"Update window.devicePixelRatio on browser zoom","bugs":[177836],"events":1},
+    {"sha":"06582ecb59982357640ca02789f4ccfd313ba02a","date":"2013-08-14T02:37:16Z","subject":"Don't send touch move to renderer while scrolling","bugs":[],"position":217454,"events":1},
+    {"sha":"35082f012a950eb19bcf3c3a8c6648092a1e0b2d","date":"2013-08-14T14:28:48Z","subject":"Delete Mac Core Geolocation provider.","bugs":[134075],"position":217544,"events":1},
+    {"sha":"0e38c32538963a4a123188fd43df2f7879d1adc6","date":"2013-08-14T22:18:51Z","subject":"Adds a flag to enable accessibility tab switcher.","bugs":[],"position":217674,"events":1},
+    {"sha":"2a9b0c178b3499a2cc76f0ff6032f733e7252368","date":"2013-08-15T02:38:39Z","subject":"[Android] Enable the autofill dialog flag.","bugs":[273286],"position":217736,"events":1},
+    {"sha":"0206f80a9ee8e1dc60a179713e542a956efd4530","date":"2013-08-15T21:59:32Z","subject":"Add a Runtime Flag for CSS Shapes","bugs":[248304],"events":1},
+    {"sha":"2e9d79f5f464c68f5f5d957fa32ffc2c72ef3881","date":"2013-08-16T05:45:56Z","subject":"Don't close tabs at shutdown until all beforeunload handlers have run.","bugs":[265764],"position":217949,"events":1},
+    {"sha":"60be9d16b0e445fed0ca5741fa033a9909ad645a","date":"2013-08-17T02:28:28Z","subject":"Rename the Custom Elements runtime feature to \"CustomElements\".","bugs":[234509],"events":2},
+    {"sha":"733aaeda5bd8f5ee595ea1f8e7e8273b171cf569","date":"2013-08-17T20:48:45Z","subject":"Remove flag for lazy layout","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"8b06946efbc2231e9f7df7e914c84c8353e8563f","flag":"experimental-location-features","source":"about-flags","action":"changed","before":[{"value":"kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kExperimentalLocationFeatures"}}],"after":[{"value":"kOsMac","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kExperimentalLocationFeatures"}}],"changes":["value"]},
+    {"commit":"bafd73967db9327c58fabfa25c547700871acd08","flag":"disable-pnacl","source":"about-flags","action":"removed","before":[{"value":"kOsDesktop","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisablePnacl"}}]},
+    {"commit":"bafd73967db9327c58fabfa25c547700871acd08","flag":"enable-pnacl","source":"about-flags","action":"added","after":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePnacl"}}]},
+    {"commit":"265fd7bdd37aa225e2e02396b5effc106a35fb7f","flag":"show-launcher-alignment-menu","source":"about-flags","action":"changed","before":[{"when":"defined(USE_ASH)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kShowShelfAlignmentMenu"}}],"after":[{"when":"defined(USE_ASH)","value":"kOsAll","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"ash::switches::kHideShelfAlignmentMenu","enable_switch":"ash::switches::kShowShelfAlignmentMenu"}}],"changes":["type","meta"]},
+    {"commit":"d4839996076e54913112005350125d159f04898e","flag":"disable-user-image-sync","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"chromeos::switches::kDisableUserImageSync"}}]},
+    {"commit":"1f2c495c45234ac046278c708e4814c8c6b53867","flag":"CSSAnimationUnprefixed","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"375984085b921c5eed0979513dabdb0dbeac5961","flag":"DevicePixelRatioIncludesZoom","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"06582ecb59982357640ca02789f4ccfd313ba02a","flag":"enable-no-touch-to-renderer-while-scrolling","source":"about-flags","action":"added","after":[{"value":"kOsDesktop","type":"ENABLE_DISABLE_VALUE_TYPE_AND_VALUE","meta":{"disable_switch":"switches::kNoTouchToRendererWhileScrolling","disable_switch_value":"0","enable_switch":"switches::kNoTouchToRendererWhileScrolling","enable_switch_value":"1"}}]},
+    {"commit":"35082f012a950eb19bcf3c3a8c6648092a1e0b2d","flag":"experimental-location-features","source":"about-flags","action":"removed","before":[{"value":"kOsMac","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kExperimentalLocationFeatures"}}]},
+    {"commit":"0e38c32538963a4a123188fd43df2f7879d1adc6","flag":"enable-accessibility-tab-switcher","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableAccessibilityTabSwitcher"}}]},
+    {"commit":"2a9b0c178b3499a2cc76f0ff6032f733e7252368","flag":"enable-interactive-autocomplete","source":"about-flags","action":"changed","before":[{"value":"kOsCrOS | kOsMac | kOsWin","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"autofill::switches::kDisableInteractiveAutocomplete","enable_switch":"autofill::switches::kEnableInteractiveAutocomplete"}}],"after":[{"value":"kOsAndroid | kOsCrOS | kOsMac | kOsWin","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"autofill::switches::kDisableInteractiveAutocomplete","enable_switch":"autofill::switches::kEnableInteractiveAutocomplete"}}],"changes":["value"]},
+    {"commit":"0206f80a9ee8e1dc60a179713e542a956efd4530","flag":"CSSShapes","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status","meta":{"writeable":"true"}}]},
+    {"commit":"2e9d79f5f464c68f5f5d957fa32ffc2c72ef3881","flag":"enable-batched-shutdown","source":"about-flags","action":"added","after":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableBatchedShutdown"}}]},
+    {"commit":"60be9d16b0e445fed0ca5741fa033a9909ad645a","flag":"CustomDOMElements","source":"blink-runtime","action":"removed","before":[{"value":"experimental","type":"status"}]},
+    {"commit":"60be9d16b0e445fed0ca5741fa033a9909ad645a","flag":"CustomElements","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"733aaeda5bd8f5ee595ea1f8e7e8273b171cf569","flag":"LazyLayout","source":"blink-runtime","action":"removed","before":[{"value":"","type":"status"}]}
+  ]
+}

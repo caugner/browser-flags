@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2013-W40",
+  "commits": [
+    {"sha":"7a2419b3abec3681d7912c19220e712e0ea7f807","date":"2013-10-01T01:11:18Z","subject":"Add a runtime flag for fast text autosizing","bugs":[302005],"events":1},
+    {"sha":"eae49e58e1365c1d010cb49b6d2eb87823904fc4","date":"2013-10-01T01:34:14Z","subject":"Add a runtime flag for XSLT","bugs":[],"events":1},
+    {"sha":"45476987a3422a786cdb777f3f0bfc3ff4d87af8","date":"2013-10-01T03:22:29Z","subject":"Use production Wallet service URL by default.","bugs":[299902],"position":226123,"events":2},
+    {"sha":"4b09cd271863d36aea05fd81a8cc240f9573c929","date":"2013-10-01T09:47:45Z","subject":"Add a setting to control the DateExtension and add an histogram","bugs":[299746],"events":1},
+    {"sha":"e3b9d41eaf634d4a60886e50d503d0ad73fc5403","date":"2013-10-01T10:53:44Z","subject":"Removed the experimental flag for Chromecast support and the corresponding strings.","bugs":[299971],"position":226203,"events":1},
+    {"sha":"3bfcfc3474d54d6e714a1b3fd5fa61b8ddab0a68","date":"2013-10-01T14:34:37Z","subject":"Revert \"Removed the experimental flag for Chromecast support and the corresponding strings.\"","bugs":[299971],"position":226228,"backout":true,"reverts":["e3b9d41eaf634d4a60886e50d503d0ad73fc5403"],"events":1},
+    {"sha":"cafaeca9019283a832977280756fe68219327c0c","date":"2013-10-01T21:08:32Z","subject":"ash: Remove old lock animation implementation.","bugs":[294310],"position":226298,"events":1},
+    {"sha":"fbe55e4a12feec0d711c17fa4ae1fc2c85d743ad","date":"2013-10-03T00:16:15Z","subject":"Remove disable-gpu-vsync about:flags entry","bugs":[303293],"position":226626,"events":1},
+    {"sha":"c3cc0639d69601880ef683b380389ef0369d7038","date":"2013-10-03T21:54:43Z","subject":"Set up trial experiment so that password generation is enabled for 10% of the dev/beta users.","bugs":[240559,295787],"position":226860,"events":1},
+    {"sha":"924e44dd11470aba2a36bb0a9d6ccd3f59b4e28d","date":"2013-10-04T00:40:07Z","subject":"IndexedDB: Implement IDBObjectStore::openKeyCursor()","bugs":[279300],"events":1},
+    {"sha":"919b2f83216c7a9f07d2e3569ad74ab8c1a06675","date":"2013-10-04T03:11:26Z","subject":"app_list: Initial version of the start page.","bugs":[268660,268661],"position":226940,"events":1},
+    {"sha":"065cd860161f3e90f7467260b15e150393c22d81","date":"2013-10-04T03:40:25Z","subject":"This removes the --enable-static-ip-config flag, and makes it the default.","bugs":[160060,175771,140124],"position":226945,"events":1},
+    {"sha":"0985572523d37b00b79cd5e2c86e4e6f959824d7","date":"2013-10-04T21:39:56Z","subject":"Enable TouchEvent suppression on scroll for all platforms","bugs":[240735],"position":227090,"events":1},
+    {"sha":"6f3d2815283fcb1cca26b7d0e9acfda60a8095e9","date":"2013-10-05T01:44:50Z","subject":"Make position: sticky a runtime enabled CSS feature","bugs":[],"events":1},
+    {"sha":"0792d9e1327538075e65216b5dc235b4e23bc006","date":"2013-10-05T07:46:14Z","subject":"Ship object-fit and object-position.","bugs":[236331,236333],"events":1}
+  ],
+  "events": [
+    {"commit":"7a2419b3abec3681d7912c19220e712e0ea7f807","flag":"FastTextAutosizing","source":"blink-runtime","action":"added","after":[{"value":"","type":"status"}]},
+    {"commit":"eae49e58e1365c1d010cb49b6d2eb87823904fc4","flag":"XSLT","source":"blink-runtime","action":"added","after":[{"value":"stable","type":"status"}]},
+    {"commit":"45476987a3422a786cdb777f3f0bfc3ff4d87af8","flag":"wallet-service-use-prod","source":"about-flags","action":"removed","before":[{"value":"kOsCrOS | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"autofill::switches::kWalletServiceUseProd"}}]},
+    {"commit":"45476987a3422a786cdb777f3f0bfc3ff4d87af8","flag":"wallet-service-use-sandbox","source":"about-flags","action":"added","after":[{"value":"kOsCrOS | kOsMac | kOsWin","type":"ENABLE_DISABLE_VALUE_TYPE_AND_VALUE","meta":{"disable_switch":"autofill::switches::kWalletServiceUseSandbox","disable_switch_value":"0","enable_switch":"autofill::switches::kWalletServiceUseSandbox","enable_switch_value":"1"}}]},
+    {"commit":"4b09cd271863d36aea05fd81a8cc240f9573c929","flag":"DateExtension","source":"blink-runtime","action":"added","after":[{"value":"stable","type":"status"}]},
+    {"commit":"e3b9d41eaf634d4a60886e50d503d0ad73fc5403","flag":"enable-cast","source":"about-flags","action":"removed","before":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableCast"}}]},
+    {"commit":"3bfcfc3474d54d6e714a1b3fd5fa61b8ddab0a68","flag":"enable-cast","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableCast"}}]},
+    {"commit":"cafaeca9019283a832977280756fe68219327c0c","flag":"disable-new-lock-animations","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshDisableNewLockAnimations"}}]},
+    {"commit":"fbe55e4a12feec0d711c17fa4ae1fc2c85d743ad","flag":"disable-gpu-vsync","source":"about-flags","action":"removed","before":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableGpuVsync"}}]},
+    {"commit":"c3cc0639d69601880ef683b380389ef0369d7038","flag":"enable-password-generation","source":"about-flags","action":"changed","before":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePasswordGeneration"}}],"after":[{"value":"kOsDesktop","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"autofill::switches::kDisablePasswordGeneration","enable_switch":"autofill::switches::kEnablePasswordGeneration"}}],"changes":["type","meta"]},
+    {"commit":"924e44dd11470aba2a36bb0a9d6ccd3f59b4e28d","flag":"IndexedDBExperimental","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"919b2f83216c7a9f07d2e3569ad74ab8c1a06675","flag":"enable-app-launcher-start-page","source":"about-flags","action":"added","after":[{"when":"defined(ENABLE_APP_LIST)","value":"kOsCrOS | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kShowAppListStartPage"}}]},
+    {"commit":"065cd860161f3e90f7467260b15e150393c22d81","flag":"static-ip-config","source":"about-flags","action":"removed","before":[{"when":"!defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE"},{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"chromeos::switches::kEnableStaticIPConfig"}}]},
+    {"commit":"0985572523d37b00b79cd5e2c86e4e6f959824d7","flag":"enable-no-touch-to-renderer-while-scrolling","source":"about-flags","action":"removed","before":[{"value":"kOsDesktop","type":"ENABLE_DISABLE_VALUE_TYPE_AND_VALUE","meta":{"disable_switch":"switches::kNoTouchToRendererWhileScrolling","disable_switch_value":"0","enable_switch":"switches::kNoTouchToRendererWhileScrolling","enable_switch_value":"1"}}]},
+    {"commit":"6f3d2815283fcb1cca26b7d0e9acfda60a8095e9","flag":"CSSStickyPosition","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"0792d9e1327538075e65216b5dc235b4e23bc006","flag":"ObjectFitPosition","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]}
+  ]
+}

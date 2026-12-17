@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2011-W45",
+  "commits": [
+    {"sha":"b6dea9104680f24d63d5db26d65c191eb0869002","date":"2011-11-07T09:37:47Z","subject":"Make third-party cookie blocking strict by default","bugs":[98241],"position":108846,"events":1}
+  ],
+  "events": [
+    {"commit":"b6dea9104680f24d63d5db26d65c191eb0869002","flag":"block-reading-third-party-cookies","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kBlockReadingThirdPartyCookies"}}]}
+  ]
+}

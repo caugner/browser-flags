@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2013-W41",
+  "commits": [
+    {"sha":"a206a2ee943e36dce5746660a9e1cce5717059aa","date":"2013-10-07T13:26:14Z","subject":"DevTools: move raw usb debugging out of experimental.","bugs":[304188],"position":227275,"events":1},
+    {"sha":"3b339a7cdd32d03a9b0deff7fb53c46ab1ffbfa5","date":"2013-10-08T01:32:02Z","subject":"Add runtime flag for using DirectWrite on windows","bugs":[25541],"events":1},
+    {"sha":"fb7aea60e15a728c3156797455ba75f00d75423c","date":"2013-10-08T06:40:19Z","subject":"Enable batched browser shutdown by default.","bugs":[265764],"position":227473,"events":2},
+    {"sha":"ed1aab1d1c3d2321f845279d756a94dbf2e8c780","date":"2013-10-08T14:27:07Z","subject":"Add --disable-compositor-touch-hit-testing flag","bugs":[303945],"position":227511,"events":1},
+    {"sha":"b0d48005ce4f43d621765f0ef2131ee86317553e","date":"2013-10-08T17:40:13Z","subject":"Remove forced maximized mode","bugs":[272460],"position":227538,"events":1},
+    {"sha":"a5c01bea0d4666bd67464619555dffea28b6e694","date":"2013-10-08T18:40:46Z","subject":"Adding flag for the \"full multi profile mode\" aka the Googler mode","bugs":[302518],"position":227554,"events":1},
+    {"sha":"722b4d484f10f393b43d80d312e2cdf1bc57057f","date":"2013-10-08T20:33:59Z","subject":"Add a content switch to turn off unprefixed MediaSource API","bugs":[304112],"position":227577,"events":1},
+    {"sha":"436704febac519b48e22e41a84290d7dfd3b841f","date":"2013-10-09T12:08:32Z","subject":"Add support for the column-fill property.","bugs":[302897],"events":1},
+    {"sha":"6dd2053b0e326cb7f221d6f7820bd444d7257df1","date":"2013-10-09T16:29:54Z","subject":"Enable composited iframes on hi-DPI.","bugs":[272406],"position":227748,"events":2},
+    {"sha":"03790e8ca1990d7616b73356a4996001f9db5147","date":"2013-10-09T16:48:11Z","subject":"CSS Custom Filter should be a runtime enabled feature","bugs":[],"events":1},
+    {"sha":"40bdc138b3d7a2fa529b59130a735f35eb8adbc2","date":"2013-10-10T05:17:17Z","subject":"Disable use of MediaDrm by default on Android.","bugs":[305422],"position":227878,"events":1},
+    {"sha":"f95e6df2677cde66492105f8b37cb1c4606c612c","date":"2013-10-11T13:05:17Z","subject":"Add 'enable-streamlined-hosted-apps' to about:flags.","bugs":[],"position":228173,"events":1},
+    {"sha":"429530bcff087403123cecafedbd93022fb74746","date":"2013-10-11T15:22:17Z","subject":"Add a flag for enabling/disabling the new accelerated scrolling path","bugs":[],"position":228187,"events":1}
+  ],
+  "events": [
+    {"commit":"a206a2ee943e36dce5746660a9e1cce5717059aa","flag":"remote-debugging-raw-usb","source":"about-flags","action":"removed","before":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kRemoteDebuggingRawUSB"}}]},
+    {"commit":"3b339a7cdd32d03a9b0deff7fb53c46ab1ffbfa5","flag":"DirectWrite","source":"blink-runtime","action":"added","after":[{"value":"","type":"status"}]},
+    {"commit":"fb7aea60e15a728c3156797455ba75f00d75423c","flag":"disable-batched-shutdown","source":"about-flags","action":"added","after":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableBatchedShutdown"}}]},
+    {"commit":"fb7aea60e15a728c3156797455ba75f00d75423c","flag":"enable-batched-shutdown","source":"about-flags","action":"removed","before":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableBatchedShutdown"}}]},
+    {"commit":"ed1aab1d1c3d2321f845279d756a94dbf2e8c780","flag":"disable-compositor-touch-hit-testing","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"cc::switches::kDisableCompositorTouchHitTesting"}}]},
+    {"commit":"b0d48005ce4f43d621765f0ef2131ee86317553e","flag":"forced-maximize-mode","source":"about-flags","action":"removed","before":[{"when":"defined(USE_ASH)","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kForcedMaximizeMode"}}]},
+    {"commit":"a5c01bea0d4666bd67464619555dffea28b6e694","flag":"ash-enable-full-multi-profile-mode","source":"about-flags","action":"added","after":[{"when":"defined(USE_ASH) && defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshEnableFullMultiProfileMode"}}]},
+    {"commit":"722b4d484f10f393b43d80d312e2cdf1bc57057f","flag":"disable-unprefixed-media-source","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableUnprefixedMediaSource"}}]},
+    {"commit":"436704febac519b48e22e41a84290d7dfd3b841f","flag":"RegionBasedColumns","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"6dd2053b0e326cb7f221d6f7820bd444d7257df1","flag":"enable-accelerated-scrollable-frames","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableAcceleratedScrollableFrames","enable_switch":"switches::kEnableAcceleratedScrollableFrames"}}]},
+    {"commit":"6dd2053b0e326cb7f221d6f7820bd444d7257df1","flag":"enable-composited-scrolling-for-frames","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableCompositedScrollingForFrames","enable_switch":"switches::kEnableCompositedScrollingForFrames"}}]},
+    {"commit":"03790e8ca1990d7616b73356a4996001f9db5147","flag":"CSSCustomFilter","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"40bdc138b3d7a2fa529b59130a735f35eb8adbc2","flag":"enable-mediadrm","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableMediaDrm"}}]},
+    {"commit":"f95e6df2677cde66492105f8b37cb1c4606c612c","flag":"enable-streamlined-hosted-apps","source":"about-flags","action":"added","after":[{"value":"kOsCrOS | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableStreamlinedHostedApps"}}]},
+    {"commit":"429530bcff087403123cecafedbd93022fb74746","flag":"force-universal-accelerated-composited-scrolling","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableUniversalAcceleratedOverflowScroll","enable_switch":"switches::kEnableUniversalAcceleratedOverflowScroll"}}]}
+  ]
+}

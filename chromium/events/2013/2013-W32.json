@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2013-W32",
+  "commits": [
+    {"sha":"81dd43d307a0ba9fe56803ad6ede89996b75d9a0","date":"2013-08-06T05:58:27Z","subject":"ash: Rename \"Autohide launcher\" item.","bugs":[263531],"position":215808,"events":1},
+    {"sha":"56796b93900a832c7ed79c639ad74a1d899288b2","date":"2013-08-06T06:09:21Z","subject":"Remove tabCapture about:flags switch.","bugs":[],"position":215813,"events":1},
+    {"sha":"fa39ebdae953a67645cabc2ca987f4ea8d76bc17","date":"2013-08-06T08:42:58Z","subject":"Made --apps-use-native-frame flag available on Mac.","bugs":[268789],"position":215857,"events":1},
+    {"sha":"0a5dd63d38e128232f818b6884c7bea56eaf54d1","date":"2013-08-06T23:10:45Z","subject":"Enable Quickoffice Editor by default.","bugs":[264578],"position":216017,"events":2},
+    {"sha":"2ac32aef6b27c12bfb0f8191e45667706f17bd00","date":"2013-08-07T16:02:11Z","subject":"Remove enable device motion from about:flags.","bugs":[],"position":216198,"events":1},
+    {"sha":"b70403fc1eb901266182d2f40b57849b60fe6716","date":"2013-08-07T20:57:48Z","subject":"Revert \"A flag to enable Cast support lab for Android\" Not launching in this release.","bugs":[178307],"position":216270,"backout":true,"reverts":["7ea5f2e765cc2d968e6879635e4b4e6f2f8e1359"],"events":1},
+    {"sha":"962dd6d9e3f10c445249a27c70610496e9807b18","date":"2013-08-08T22:20:49Z","subject":"Add --enable-html-imports commandline switch and about-flags entry.","bugs":[240592],"position":216462,"events":1},
+    {"sha":"7d88a7a014fea6613450207e960a4f148933f51f","date":"2013-08-09T02:10:25Z","subject":"Add a runtime feature to enable overlay scrollbars on Win and Linux.","bugs":[],"events":1},
+    {"sha":"b4003ac004bd391e574ca360fa9567cebc3dee08","date":"2013-08-09T04:10:05Z","subject":"Convert all connect code to use NetworkHandler instead of NetworkLibrary","bugs":[263978],"position":216568,"events":1},
+    {"sha":"8012b759c81290f6ad093d85c79ff9c1385720c7","date":"2013-08-10T01:34:14Z","subject":"Convert USERSELECT_ALL to a runtime enabled feature.","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"81dd43d307a0ba9fe56803ad6ede89996b75d9a0","flag":"show-launcher-alignment-menu","source":"about-flags","action":"changed","before":[{"when":"defined(USE_ASH)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kShowLauncherAlignmentMenu"}}],"after":[{"when":"defined(USE_ASH)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kShowShelfAlignmentMenu"}}],"changes":["meta"]},
+    {"commit":"56796b93900a832c7ed79c639ad74a1d899288b2","flag":"enable-tab-capture","source":"about-flags","action":"removed","before":[{"value":"kOsCrOS | kOsLinux | kOsMac | kOsWin","type":"ENABLE_DISABLE_VALUE_TYPE_AND_VALUE","meta":{"disable_switch":"switches::kTabCapture","disable_switch_value":"0","enable_switch":"switches::kTabCapture","enable_switch_value":"1"}}]},
+    {"commit":"fa39ebdae953a67645cabc2ca987f4ea8d76bc17","flag":"apps-use-native-frame","source":"about-flags","action":"changed","before":[{"value":"kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kAppsUseNativeFrame"}}],"after":[{"value":"kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kAppsUseNativeFrame"}}],"changes":["value"]},
+    {"commit":"0a5dd63d38e128232f818b6884c7bea56eaf54d1","flag":"enable-quickoffice-editing","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableQuickofficeEdit"}}]},
+    {"commit":"0a5dd63d38e128232f818b6884c7bea56eaf54d1","flag":"enable-quickoffice-viewing","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableQuickofficeViewing"}}]},
+    {"commit":"2ac32aef6b27c12bfb0f8191e45667706f17bd00","flag":"enable-device-motion","source":"about-flags","action":"removed","before":[{"value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableDeviceMotion"}}]},
+    {"commit":"b70403fc1eb901266182d2f40b57849b60fe6716","flag":"enable-cast","source":"about-flags","action":"removed","before":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableCast"}}]},
+    {"commit":"962dd6d9e3f10c445249a27c70610496e9807b18","flag":"enable-html-imports","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableHTMLImports"}}]},
+    {"commit":"7d88a7a014fea6613450207e960a4f148933f51f","flag":"OverlayScrollbars","source":"blink-runtime","action":"added","after":[{"value":"","type":"status"}]},
+    {"commit":"b4003ac004bd391e574ca360fa9567cebc3dee08","flag":"use-new-network-connection-handler","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"chromeos::switches::kUseNewNetworkConnectionHandler"}}]},
+    {"commit":"8012b759c81290f6ad093d85c79ff9c1385720c7","flag":"UserSelectAll","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]}
+  ]
+}

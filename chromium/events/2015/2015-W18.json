@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2015-W18",
+  "commits": [
+    {"sha":"914c24e98f9030f82f3c10c972d65eb6034469aa","date":"2015-04-27T15:49:04Z","subject":"Remove LocalStorage runtime flag (status=stable) for blink","bugs":[402536],"events":1},
+    {"sha":"8a3b9708c66fc335926e6a70f65ec9760b1b3fa1","date":"2015-04-27T21:44:31Z","subject":"[Background Sync] Converting Blink code to the MVP API","bugs":[477705],"events":1},
+    {"sha":"b5efbab6f71b0e2660e3d5231d99df698c0e5b38","date":"2015-04-28T18:08:35Z","subject":"Android - Introduce \"keyboard accessory\" for Autofill suggestions.","bugs":[428087],"position":327324,"events":1},
+    {"sha":"ed74017b78d564c3bf573cc8ea8d830ccbf51013","date":"2015-04-29T04:55:53Z","subject":"Correct fixed-position recording for Slimming Paint","bugs":[482170],"events":1},
+    {"sha":"0053efe04cbde7caef5809abc838ec66e570e9f4","date":"2015-04-29T16:37:02Z","subject":"Revert \"Correct fixed-position recording for Slimming Paint\"","bugs":[482170],"backout":true,"reverts":["3dcda01acfbd9732987c491e8642491a2b1f7857"],"events":1},
+    {"sha":"b67430ec11e6525f04d18471250543b06538c502","date":"2015-04-30T14:02:57Z","subject":"Add floating virtual keyboard flag","bugs":[466696],"position":327706,"events":1},
+    {"sha":"04ed7e022dd0900471804457a9a6d5c037c18243","date":"2015-05-01T03:56:46Z","subject":"[Reland] Correct fixed-position recording for Slimming Paint","bugs":[482170],"events":1},
+    {"sha":"f28f0e50dd756f424541a734cfa8fc5f8542c57a","date":"2015-05-01T07:09:00Z","subject":"Connect the new video rendering path to the compositor.","bugs":[386551,396803,438680,438766,439548,460190],"position":327889,"events":1},
+    {"sha":"67014fd1d2a4baa2d8c2cbd0ac9889c87b2fe5d7","date":"2015-05-01T13:03:23Z","subject":"Add experimental Support for DOM3 KeyboardEvent key value","bugs":[227231],"events":1},
+    {"sha":"94c246743cf2ae62633ffd75ed845f3e05d5f79a","date":"2015-05-01T16:06:48Z","subject":"Add about:flag to enable unified desktop mode","bugs":[365662],"position":327913,"events":1}
+  ],
+  "events": [
+    {"commit":"914c24e98f9030f82f3c10c972d65eb6034469aa","flag":"LocalStorage","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status"}]},
+    {"commit":"8a3b9708c66fc335926e6a70f65ec9760b1b3fa1","flag":"BackgroundSyncV2","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"b5efbab6f71b0e2660e3d5231d99df698c0e5b38","flag":"enable-autofill-keyboard-accessory-view","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"autofill::switches::kEnableAccessorySuggestionView"}}]},
+    {"commit":"ed74017b78d564c3bf573cc8ea8d830ccbf51013","flag":"SlimmingPaintCompositorLayerization","source":"blink-runtime","action":"changed","before":[{"value":"","type":"status"}],"after":[{"value":"","type":"status","meta":{"depends_on":"SlimmingPaint"}}],"changes":["meta"]},
+    {"commit":"0053efe04cbde7caef5809abc838ec66e570e9f4","flag":"SlimmingPaintCompositorLayerization","source":"blink-runtime","action":"changed","before":[{"value":"","type":"status","meta":{"depends_on":"SlimmingPaint"}}],"after":[{"value":"","type":"status"}],"changes":["meta"]},
+    {"commit":"b67430ec11e6525f04d18471250543b06538c502","flag":"floating-virtual-keyboard","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"MULTI_VALUE_TYPE","meta":{"choices":"kFloatingVirtualKeyboardChoices"}}]},
+    {"commit":"04ed7e022dd0900471804457a9a6d5c037c18243","flag":"SlimmingPaintCompositorLayerization","source":"blink-runtime","action":"changed","before":[{"value":"","type":"status"}],"after":[{"value":"","type":"status","meta":{"depends_on":"SlimmingPaint"}}],"changes":["meta"]},
+    {"commit":"f28f0e50dd756f424541a734cfa8fc5f8542c57a","flag":"enable-new-video-renderer","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableNewVideoRenderer"}}]},
+    {"commit":"67014fd1d2a4baa2d8c2cbd0ac9889c87b2fe5d7","flag":"KeyboardEventKey","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"94c246743cf2ae62633ffd75ed845f3e05d5f79a","flag":"ash-enable-unified-desktop","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshEnableUnifiedDesktop"}}]}
+  ]
+}

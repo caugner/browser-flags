@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2013-W07",
+  "commits": [
+    {"sha":"9fb64a142d528e8f86343168a036c325429354b5","date":"2013-02-11T21:16:01Z","subject":"overscroll: Disable overscroll by default.","bugs":[175466],"position":181761,"events":2},
+    {"sha":"0350f90bfb9e7c7a43ac60563ec727a92d5dd76f","date":"2013-02-12T00:29:03Z","subject":"Remove the HTTP pipelining flag.","bugs":[174549],"position":181797,"events":1},
+    {"sha":"cfa24e624aabefef186b8582f18bbee02b8d5ffe","date":"2013-02-13T21:19:11Z","subject":"Enable tab scrubbing by default","bugs":[124830],"position":182305,"events":2},
+    {"sha":"16f55a204244e5125cd53a34531caee8a499f78e","date":"2013-02-13T23:47:34Z","subject":"Turning the new launcher back on by default","bugs":[171453],"position":182337,"events":2}
+  ],
+  "events": [
+    {"commit":"9fb64a142d528e8f86343168a036c325429354b5","flag":"disable-overscroll-history-navigation","source":"about-flags","action":"removed","before":[{"when":"defined(USE_AURA)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableOverscrollHistoryNavigation"}}]},
+    {"commit":"9fb64a142d528e8f86343168a036c325429354b5","flag":"enable-overscroll-history-navigation","source":"about-flags","action":"added","after":[{"when":"defined(USE_AURA)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableOverscrollHistoryNavigation"}}]},
+    {"commit":"0350f90bfb9e7c7a43ac60563ec727a92d5dd76f","flag":"enable-http-pipelining","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableHttpPipelining"}}]},
+    {"commit":"cfa24e624aabefef186b8582f18bbee02b8d5ffe","flag":"ash-disable-tab-scrubbing","source":"about-flags","action":"added","after":[{"when":"defined(USE_ASH)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kAshDisableTabScrubbing"}}]},
+    {"commit":"cfa24e624aabefef186b8582f18bbee02b8d5ffe","flag":"ash-enable-tab-scrubbing","source":"about-flags","action":"removed","before":[{"when":"defined(USE_ASH)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kAshEnableTabScrubbing"}}]},
+    {"commit":"16f55a204244e5125cd53a34531caee8a499f78e","flag":"ash-disable-per-app-launcher","source":"about-flags","action":"added","after":[{"when":"defined(USE_ASH)","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshDisablePerAppLauncher"}}]},
+    {"commit":"16f55a204244e5125cd53a34531caee8a499f78e","flag":"ash-enable-per-app-launcher","source":"about-flags","action":"removed","before":[{"when":"defined(USE_ASH)","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshEnablePerAppLauncher"}}]}
+  ]
+}

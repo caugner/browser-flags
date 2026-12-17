@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2011-W09",
+  "commits": [
+    {"sha":"f6103553cf480bf15177ba4ba5627fa74d621cc4","date":"2011-02-28T17:32:44Z","subject":"Turn on cloud print in about:flags on the Mac.","bugs":[],"position":76227,"events":1},
+    {"sha":"bc8f50d25a0dc1b3f31b05f410459bde83a5f2c5","date":"2011-02-28T19:52:14Z","subject":"[Mac] Enable the Confirm to Quit experiment by default.","bugs":[60591],"position":76246,"events":1},
+    {"sha":"6c54e7e41109a4c5bc638d94d868d5f7c92bc68e","date":"2011-03-02T20:52:34Z","subject":"P2P Sockets host implementation.","bugs":[],"position":76604,"events":1},
+    {"sha":"9f8872b340391b04a59c93392d79c70778938c37","date":"2011-03-04T19:44:45Z","subject":"Turn on flag for Linux, too.","bugs":[],"position":76951,"events":1},
+    {"sha":"be51dd2522544e7906e1cec6ac29ebf765fb2a4b","date":"2011-03-05T00:23:44Z","subject":"Mac print proxy out from flag.","bugs":[74223],"position":77005,"events":1}
+  ],
+  "events": [
+    {"commit":"f6103553cf480bf15177ba4ba5627fa74d621cc4","flag":"cloud-print-proxy","source":"about-flags","action":"changed","before":[{"when":"!defined(GOOGLE_CHROME_BUILD)","value":"kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableCloudPrintProxy"}},{"when":"defined(GOOGLE_CHROME_BUILD)","value":"0","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableCloudPrintProxy"}}],"after":[{"when":"!defined(GOOGLE_CHROME_BUILD)","value":"kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableCloudPrintProxy"}},{"when":"defined(GOOGLE_CHROME_BUILD)","value":"kOsMac","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableCloudPrintProxy"}}],"changes":["value"]},
+    {"commit":"bc8f50d25a0dc1b3f31b05f410459bde83a5f2c5","flag":"confirm-to-quit","source":"about-flags","action":"removed","before":[{"value":"kOsMac","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableConfirmToQuit"}}]},
+    {"commit":"6c54e7e41109a4c5bc638d94d868d5f7c92bc68e","flag":"p2papi","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableP2PApi"}}]},
+    {"commit":"9f8872b340391b04a59c93392d79c70778938c37","flag":"cloud-print-proxy","source":"about-flags","action":"changed","before":[{"when":"!defined(GOOGLE_CHROME_BUILD)","value":"kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableCloudPrintProxy"}},{"when":"defined(GOOGLE_CHROME_BUILD)","value":"kOsMac","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableCloudPrintProxy"}}],"after":[{"when":"!defined(GOOGLE_CHROME_BUILD)","value":"kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableCloudPrintProxy"}},{"when":"defined(GOOGLE_CHROME_BUILD)","value":"kOsLinux | kOsMac","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableCloudPrintProxy"}}],"changes":["value"]},
+    {"commit":"be51dd2522544e7906e1cec6ac29ebf765fb2a4b","flag":"cloud-print-proxy","source":"about-flags","action":"changed","before":[{"when":"!defined(GOOGLE_CHROME_BUILD)","value":"kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableCloudPrintProxy"}},{"when":"defined(GOOGLE_CHROME_BUILD)","value":"kOsLinux | kOsMac","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableCloudPrintProxy"}}],"after":[{"when":"!defined(GOOGLE_CHROME_BUILD)","value":"kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableCloudPrintProxy"}},{"when":"defined(GOOGLE_CHROME_BUILD)","value":"kOsLinux","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableCloudPrintProxy"}}],"changes":["value"]}
+  ]
+}

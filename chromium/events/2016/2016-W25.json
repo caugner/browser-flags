@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2016-W25",
+  "commits": [
+    {"sha":"6bf3a25d4e161cd1e19ced863e7c202398697b9b","date":"2016-06-20T14:27:57Z","subject":"Change fill-on-account-select to use Features API, not a custom flag","bugs":[568713],"position":400677,"events":2},
+    {"sha":"dd97a20cea3444559290d55e8fae06bd580cd5ba","date":"2016-06-20T21:50:45Z","subject":"IndexedDB Observers with webidl files, initial constructor for creating observer and observe function.","bugs":[609934],"position":400796,"events":1},
+    {"sha":"b050f1526d5016e5e70d72682f4bb64b5ec2d50f","date":"2016-06-21T17:14:57Z","subject":"Preset variation parameters for NTPSnippets feature.","bugs":[606320],"position":401020,"events":1},
+    {"sha":"3475c955bd2f2de70d84c166f1282010b690bfe7","date":"2016-06-22T12:58:11Z","subject":"Move CSSPaintAPI and Worklet to experimental","bugs":[578252],"position":401263,"events":2},
+    {"sha":"887e8fba784c801afbda06799a99284421408ff1","date":"2016-06-22T23:43:14Z","subject":"Enable do not allow default action for untrusted events.","bugs":[565760,423975,520519],"position":401463,"events":1},
+    {"sha":"f79246fa18da77ae1739b26c91f500a06127004a","date":"2016-06-23T19:55:37Z","subject":"Use ENABLE_DISABLE_VALUE_TYPE for storage-manager switch and enable it by default on dev.","bugs":[591958],"position":401693,"events":1},
+    {"sha":"b89eeea12cc26b0164a89398b6c3e519b3d9fa4f","date":"2016-06-23T20:45:22Z","subject":"Add basic Referrer-Policy support for Documents","bugs":[619228],"position":401709,"events":1},
+    {"sha":"33732aec33c88cb18c212544da7d0a4ba53cd9ce","date":"2016-06-23T23:22:04Z","subject":"Make 2D canvas disable gpu acceleration when getImageData is called","bugs":[606688],"position":401751,"events":1},
+    {"sha":"66ab9f9074c3d1082a7ab1062914fece3810c104","date":"2016-06-24T09:23:09Z","subject":"Move the suborigin experiment to test-only mode.","bugs":[617588],"position":401840,"events":1}
+  ],
+  "events": [
+    {"commit":"6bf3a25d4e161cd1e19ced863e7c202398697b9b","flag":"enable-fill-on-account-select","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"MULTI_VALUE_TYPE","meta":{"choices":"kFillOnAccountSelectChoices"}}]},
+    {"commit":"6bf3a25d4e161cd1e19ced863e7c202398697b9b","flag":"fill-on-account-select","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"FEATURE_VALUE_TYPE","meta":{"feature":"password_manager::features::kFillOnAccountSelect"}}]},
+    {"commit":"dd97a20cea3444559290d55e8fae06bd580cd5ba","flag":"IDBObserver","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"b050f1526d5016e5e70d72682f4bb64b5ec2d50f","flag":"enable-ntp-snippets","source":"about-flags","action":"changed","before":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"chrome::android::kNTPSnippetsFeature"}}],"after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"FEATURE_WITH_VARIATIONS_VALUE_TYPE","meta":{"arg0":"chrome::android::kNTPSnippetsFeature","arg1":"kNTPSnippetsFeatureVariations","arg2":"ntp_snippets::kStudyName"}}],"changes":["type","meta"]},
+    {"commit":"3475c955bd2f2de70d84c166f1282010b690bfe7","flag":"CSSPaintAPI","source":"blink-runtime","action":"changed","before":[{"value":"test","type":"status","meta":{"depends_on":"Worklet"}}],"after":[{"value":"experimental","type":"status","meta":{"depends_on":"Worklet"}}],"changes":["value"]},
+    {"commit":"3475c955bd2f2de70d84c166f1282010b690bfe7","flag":"Worklet","source":"blink-runtime","action":"changed","before":[{"value":"test","type":"status"}],"after":[{"value":"experimental","type":"status"}],"changes":["value"]},
+    {"commit":"887e8fba784c801afbda06799a99284421408ff1","flag":"TrustedEventsDefaultAction","source":"blink-runtime","action":"changed","before":[{"value":"","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"f79246fa18da77ae1739b26c91f500a06127004a","flag":"enable-storage-manager","source":"about-flags","action":"changed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"chromeos::switches::kEnableStorageManager"}}],"after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"chromeos::switches::kDisableStorageManager","enable_switch":"chromeos::switches::kEnableStorageManager"}}],"changes":["type","meta"]},
+    {"commit":"b89eeea12cc26b0164a89398b6c3e519b3d9fa4f","flag":"ReferrerPolicyHeader","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"33732aec33c88cb18c212544da7d0a4ba53cd9ce","flag":"Canvas2dFixedRenderingMode","source":"blink-runtime","action":"added","after":[{"value":"test","type":"status"}]},
+    {"commit":"66ab9f9074c3d1082a7ab1062914fece3810c104","flag":"Suborigins","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"test","type":"status"}],"changes":["value"]}
+  ]
+}

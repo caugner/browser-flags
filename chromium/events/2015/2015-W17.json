@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2015-W17",
+  "commits": [
+    {"sha":"12d997aa1c0e469df8e5fc4be247ef6c1b65f451","date":"2015-04-20T09:25:57Z","subject":"Removing --enable-carrier-switching command-line flag","bugs":[],"position":325816,"events":1},
+    {"sha":"c03c815f179e89a75cc32daed34e2888a494ea66","date":"2015-04-20T12:00:18Z","subject":"Remove CSSAnimationUnprefixed runtime flag","bugs":[154771],"events":1},
+    {"sha":"155ac97a453b6faf109949ed5319a90e759af9d2","date":"2015-04-20T15:35:25Z","subject":"Make DETECT_IMPORTANT_CONTENT the default Plugins content setting based","bugs":[476742],"position":325846,"events":1},
+    {"sha":"0a1624a619d1884a895b3d29bb2378588ca0a55a","date":"2015-04-20T20:07:00Z","subject":"Switch to using the new app install flow","bugs":[475683],"position":325895,"events":1},
+    {"sha":"f3e652aeed5bf8b47366a8b0ee8e542bc6ff57b5","date":"2015-04-21T12:53:13Z","subject":"Ship the ancestor restriction to 'first-party'.","bugs":[477578],"events":1},
+    {"sha":"55557b8896d74a802970eaaa99619318f989905f","date":"2015-04-21T22:00:42Z","subject":"Adds PointerEvent type behind a flag.","bugs":[476563],"events":1},
+    {"sha":"951bb61637ce7a201c27264063a4766fa2e3b858","date":"2015-04-22T01:43:46Z","subject":"Add configuration of reader mode triggering heuristics to about:flags","bugs":[],"position":326213,"events":1},
+    {"sha":"2af1d7b97e391628317c37b2f53e3ff9264c36c4","date":"2015-04-22T07:23:58Z","subject":"Remove PeerConnection runtime flag for blink","bugs":[402536],"events":1},
+    {"sha":"4c408ff57fbf4073e7e51c90882964e61e0ddb89","date":"2015-04-22T14:28:02Z","subject":"Add experimental flag to start the Smart Lock over BLE support.","bugs":[479654],"position":326292,"events":1},
+    {"sha":"edf5e08744111e2b97f3bff0258b04cdcdd9d98f","date":"2015-04-23T02:45:20Z","subject":"Implement a basic Site Engagement Score service.","bugs":[464234],"position":326431,"events":1},
+    {"sha":"5ad034ec6cf4c0aef10e31b6b106ae45ff5a034d","date":"2015-04-24T21:58:21Z","subject":"Switching Clank to use direction-based selection granularity strategy and adding a chrome flag.","bugs":[451255],"position":326896,"events":1}
+  ],
+  "events": [
+    {"commit":"12d997aa1c0e469df8e5fc4be247ef6c1b65f451","flag":"enable-carrier-switching","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"chromeos::switches::kEnableCarrierSwitching"}}]},
+    {"commit":"c03c815f179e89a75cc32daed34e2888a494ea66","flag":"CSSAnimationUnprefixed","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status"}]},
+    {"commit":"155ac97a453b6faf109949ed5319a90e759af9d2","flag":"enable-plugin-power-saver","source":"about-flags","action":"changed","before":[{"when":"defined(ENABLE_PLUGINS)","value":"kOsDesktop","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisablePluginPowerSaver","enable_switch":"switches::kEnablePluginPowerSaver"}}],"after":[{"when":"defined(ENABLE_PLUGINS)","value":"kOsDesktop","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"plugins::switches::kDisablePluginPowerSaver","enable_switch":"plugins::switches::kEnablePluginPowerSaver"}}],"changes":["meta"]},
+    {"commit":"0a1624a619d1884a895b3d29bb2378588ca0a55a","flag":"enable-app-install-alerts","source":"about-flags","action":"removed","before":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableAppInstallAlerts"}}]},
+    {"commit":"f3e652aeed5bf8b47366a8b0ee8e542bc6ff57b5","flag":"FirstPartyIncludesAncestors","source":"blink-runtime","action":"removed","before":[{"value":"experimental","type":"status"}]},
+    {"commit":"55557b8896d74a802970eaaa99619318f989905f","flag":"PointerEvent","source":"blink-runtime","action":"added","after":[{"value":"","type":"status"}]},
+    {"commit":"951bb61637ce7a201c27264063a4766fa2e3b858","flag":"reader-mode-heuristics","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"MULTI_VALUE_TYPE","meta":{"choices":"kReaderModeHeuristicsChoices"}}]},
+    {"commit":"2af1d7b97e391628317c37b2f53e3ff9264c36c4","flag":"PeerConnection","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status"}]},
+    {"commit":"4c408ff57fbf4073e7e51c90882964e61e0ddb89","flag":"enable-easy-unlock-bluetooth-low-energy-detection","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"proximity_auth::switches::kEnableBluetoothLowEnergyDiscovery"}}]},
+    {"commit":"edf5e08744111e2b97f3bff0258b04cdcdd9d98f","flag":"enable-site-engagement-service","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableSiteEngagementService","enable_switch":"switches::kEnableSiteEngagementService"}}]},
+    {"commit":"5ad034ec6cf4c0aef10e31b6b106ae45ff5a034d","flag":"touch-selection-strategy","source":"about-flags","action":"added","after":[{"value":"kOsAndroid","type":"MULTI_VALUE_TYPE","meta":{"choices":"kTouchTextSelectionStrategyChoices"}}]}
+  ]
+}

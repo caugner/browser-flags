@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2014-W26",
+  "commits": [
+    {"sha":"843db1ccfff4517c0ab4f71ce1b12f74841bbd90","date":"2014-06-24T01:12:44Z","subject":"Remove flag and field trial support for enabling HTTPS over QUIC independently","bugs":[],"position":279256,"events":1},
+    {"sha":"ea7dc17f8b3b46dc216d3f15b7a5245c48848b18","date":"2014-06-24T05:19:18Z","subject":"Move ENABLE_MEDIA_CAPTURE to a runtime flag","bugs":[388093],"events":1},
+    {"sha":"c2bd930bfbd7222c12e1ebfd0217caabc6dea280","date":"2014-06-24T14:05:23Z","subject":"Add image-rendering: pixelated.","bugs":[260739,106662],"events":1},
+    {"sha":"54b7383c76ce89a188c6273a3691c5ba7b65ae86","date":"2014-06-25T04:55:30Z","subject":"Removed all references to disable-device-enumeration flag and retained functionality of MediaStreamCenter::getMediaStreamTrackSources.","bugs":[350564],"position":279592,"events":1},
+    {"sha":"791bbd8871832e00df84efa1507259cb7c7114b4","date":"2014-06-25T18:02:28Z","subject":"Remove RuntimeEnableFeature flag for RepaintAfterLayout.","bugs":[385281],"events":1},
+    {"sha":"34633be4f9d764577232b6190c027aecb861d306","date":"2014-06-26T09:05:59Z","subject":"Add about flag to switch various scale factors.","bugs":[372212],"position":279970,"events":1},
+    {"sha":"05f5e3dc456ddec7fd1c521061061a238188a17a","date":"2014-06-26T15:40:03Z","subject":"Enable the sizes attribute and srcset 'w' descriptor by default","bugs":[357586],"events":1},
+    {"sha":"4e6d54a3ca64a1d0372eb0672b253bb63d925828","date":"2014-06-27T14:32:12Z","subject":"[Flags] Remove android from permissions bubbles flag list.","bugs":[388774],"position":280327,"events":1},
+    {"sha":"8ed4d040bceaaff8adf77eee6c3c33b388fca773","date":"2014-06-27T15:39:19Z","subject":"Add \"lax mixed content checking\" runtime flag.","bugs":[389089],"events":1},
+    {"sha":"f5be6be0826fb329344f2c30054174343c4e06db","date":"2014-06-27T20:33:30Z","subject":"Remove position: sticky","bugs":[389638,231752],"events":1},
+    {"sha":"3cf101c1b67d77ad3f222b723994617f2e003379","date":"2014-06-28T22:44:08Z","subject":"Remove CSS Exclusions leftovers","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"843db1ccfff4517c0ab4f71ce1b12f74841bbd90","flag":"enable-quic-https","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableQuicHttps","enable_switch":"switches::kEnableQuicHttps"}}]},
+    {"commit":"ea7dc17f8b3b46dc216d3f15b7a5245c48848b18","flag":"MediaCapture","source":"blink-runtime","action":"added","after":[{"value":"","type":"status"}]},
+    {"commit":"c2bd930bfbd7222c12e1ebfd0217caabc6dea280","flag":"ImageRenderingPixelated","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"54b7383c76ce89a188c6273a3691c5ba7b65ae86","flag":"disable-device-enumeration","source":"about-flags","action":"removed","before":[{"when":"defined(ENABLE_WEBRTC)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableDeviceEnumeration"}}]},
+    {"commit":"791bbd8871832e00df84efa1507259cb7c7114b4","flag":"RepaintAfterLayout","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status"}]},
+    {"commit":"34633be4f9d764577232b6190c027aecb861d306","flag":"force-device-scale-factor","source":"about-flags","action":"changed","before":[{"value":"kOsCrOS","type":"SINGLE_VALUE_TYPE_AND_VALUE","meta":{"switch":"switches::kForceDeviceScaleFactor","switch_value":"2"}}],"after":[{"when":"defined(OS_CHROMEOS) || defined(OS_WIN) || defined(OS_LINUX)","value":"kOsCrOS | kOsLinux | kOsWin","type":"MULTI_VALUE_TYPE","meta":{"choices":"kDeviceScaleFactorChoices"}}],"changes":["condition","value","type","meta"]},
+    {"commit":"05f5e3dc456ddec7fd1c521061061a238188a17a","flag":"PictureSizes","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"4e6d54a3ca64a1d0372eb0672b253bb63d925828","flag":"enable-permissions-bubbles","source":"about-flags","action":"changed","before":[{"value":"kOsAll","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisablePermissionsBubbles","enable_switch":"switches::kEnablePermissionsBubbles"}}],"after":[{"value":"kOsCrOS | kOsLinux | kOsMac | kOsWin","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisablePermissionsBubbles","enable_switch":"switches::kEnablePermissionsBubbles"}}],"changes":["value"]},
+    {"commit":"8ed4d040bceaaff8adf77eee6c3c33b388fca773","flag":"LaxMixedContentChecking","source":"blink-runtime","action":"added","after":[{"value":"deprecated","type":"status"}]},
+    {"commit":"f5be6be0826fb329344f2c30054174343c4e06db","flag":"CSSStickyPosition","source":"blink-runtime","action":"removed","before":[{"value":"test","type":"status"}]},
+    {"commit":"3cf101c1b67d77ad3f222b723994617f2e003379","flag":"CSSExclusions","source":"blink-runtime","action":"removed","before":[{"value":"experimental","type":"status"}]}
+  ]
+}

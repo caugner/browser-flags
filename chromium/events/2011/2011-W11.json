@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2011-W11",
+  "commits": [
+    {"sha":"aac169d29b5e92211ba31192659260f63036dcf8","date":"2011-03-18T19:53:03Z","subject":"Revert 74236 - Mac: Turn on tab overview mode by default.","bugs":[50307,72362,76702],"position":78737,"backout":true,"events":1},
+    {"sha":"d5dcfb3c3346d6f65b6265ff3c0a11e968c84e16","date":"2011-03-19T00:49:24Z","subject":"Add ntp4 flag.","bugs":[76706],"position":78783,"events":1}
+  ],
+  "events": [
+    {"commit":"aac169d29b5e92211ba31192659260f63036dcf8","flag":"expose-for-tabs","source":"about-flags","action":"added","after":[{"when":"!defined(OS_MACOSX)","value":"kOsMac","type":"SINGLE_VALUE_TYPE"},{"when":"defined(OS_MACOSX)","value":"kOsMac","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableExposeForTabs"}}]},
+    {"commit":"d5dcfb3c3346d6f65b6265ff3c0a11e968c84e16","flag":"new-tab-page-4","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kNewTabPage4"}}]}
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2014-W42",
+  "commits": [
+    {"sha":"bda3b72debec106af035a72a65223d774ed8510b","date":"2014-10-14T04:42:03Z","subject":"Delete the old WebSocket implementation.","bugs":[423201],"events":1},
+    {"sha":"37407a705b39f79bf8a4d5c058982f8ef0b58a5c","date":"2014-10-15T00:07:38Z","subject":"app_list: Respect user uninstall of unremovable Drive app.","bugs":[420034],"position":299589,"events":1},
+    {"sha":"d38c0de59d5cb703d0a7c1a075b051d3110a5975","date":"2014-10-15T04:39:50Z","subject":"Add a runtime enabled feature for Service Workers' Cache API.","bugs":[423601],"events":1},
+    {"sha":"5fa4f76fe3a4c73129a7304338d5d4717006de88","date":"2014-10-15T19:12:10Z","subject":"Add WebRuntimeFeatures::enableImageColorProfiles","bugs":[423670,369787],"events":1},
+    {"sha":"c672cb4fbe5771d1bf181d23605b39c7a0a1411c","date":"2014-10-17T10:35:39Z","subject":"Turn off Blink Scheduler by default.","bugs":[422841],"events":1},
+    {"sha":"7d170e9c73961ce95d603ad7895a84f6aba5d0cb","date":"2014-10-17T13:33:43Z","subject":"Enable V8 idle tasks.","bugs":[421880],"events":1},
+    {"sha":"420021ccc65340ad6c49aa2e542d2be664b94c94","date":"2014-10-17T15:33:40Z","subject":"Revert of [SVG] Promote PathOpsSVGClipping to stable. (patchset #1 id:1 of https://codereview.chromium.org/446583002/)","bugs":[263911],"backout":true,"events":1},
+    {"sha":"8639cc829cb276a10100005a81cdf8b9176df95f","date":"2014-10-17T16:05:07Z","subject":"Experimental SVG 1.1 DOM runtime flag.","bugs":[415074],"events":1},
+    {"sha":"88e1faf9a2c52982a63c47a0cbd7de3b4fcbd388","date":"2014-10-17T22:31:13Z","subject":"Blink side of exposing the service worker registration associated with geofencing API calls.","bugs":[383125],"events":1}
+  ],
+  "events": [
+    {"commit":"bda3b72debec106af035a72a65223d774ed8510b","flag":"ExperimentalWebSocket","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status"}]},
+    {"commit":"37407a705b39f79bf8a4d5c058982f8ef0b58a5c","flag":"disable-drive-apps-in-app-list","source":"about-flags","action":"added","after":[{"when":"defined(ENABLE_APP_LIST)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"app_list::switches::kDisableDriveAppsInAppList"}}]},
+    {"commit":"d38c0de59d5cb703d0a7c1a075b051d3110a5975","flag":"ServiceWorkerCache","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"5fa4f76fe3a4c73129a7304338d5d4717006de88","flag":"ImageColorProfiles","source":"blink-runtime","action":"added","after":[{"value":"","type":"status"}]},
+    {"commit":"c672cb4fbe5771d1bf181d23605b39c7a0a1411c","flag":"BlinkScheduler","source":"blink-runtime","action":"changed","before":[{"value":"stable","type":"status"}],"after":[{"value":"","type":"status"}],"changes":["value"]},
+    {"commit":"7d170e9c73961ce95d603ad7895a84f6aba5d0cb","flag":"V8IdleTasks","source":"blink-runtime","action":"added","after":[{"value":"","type":"status"}]},
+    {"commit":"420021ccc65340ad6c49aa2e542d2be664b94c94","flag":"PathOpsSVGClipping","source":"blink-runtime","action":"changed","before":[{"value":"stable","type":"status"}],"after":[{"value":"experimental","type":"status"}],"changes":["value"]},
+    {"commit":"8639cc829cb276a10100005a81cdf8b9176df95f","flag":"SVG1DOM","source":"blink-runtime","action":"added","after":[{"value":"stable","type":"status"}]},
+    {"commit":"88e1faf9a2c52982a63c47a0cbd7de3b4fcbd388","flag":"Geofencing","source":"blink-runtime","action":"changed","before":[{"value":"test","type":"status"}],"after":[{"value":"experimental","type":"status"}],"changes":["value"]}
+  ]
+}

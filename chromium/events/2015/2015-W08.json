@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2015-W08",
+  "commits": [
+    {"sha":"2367f43065532f4b79dd43fa9d3422be13e6bbe2","date":"2015-02-16T03:47:27Z","subject":"Add a flag to bypass user engagement checks for app banners.","bugs":[457407],"position":316423,"events":1},
+    {"sha":"cf03c381f4a2c7dc13b6ff9668cd53f102d423a6","date":"2015-02-17T00:58:21Z","subject":"Add about-flags entry for threaded GPU rasterization.","bugs":[454500],"position":316517,"events":1},
+    {"sha":"a7dc2b4e44a79d4cdb5cb81fa14b44b63a5ac3ea","date":"2015-02-17T17:37:54Z","subject":"Remove --enable-wallet-card-import commandline flag.","bugs":[],"position":316599,"events":1},
+    {"sha":"60dc33d276e8e953a284c4baebf0a6432b53d4e4","date":"2015-02-17T23:49:14Z","subject":"Remove disable-extension-info-dialog flag","bugs":[395495],"position":316704,"events":1},
+    {"sha":"bf201644b9a46832a8790ccefae6c5e2aaae2891","date":"2015-02-19T08:46:11Z","subject":"Disable bookmark apps on non-ChromeOS platforms.","bugs":[459504],"position":317013,"events":1},
+    {"sha":"245313a49e2cb1d1c1b748e1a7d918f6e04f1776","date":"2015-02-19T14:02:20Z","subject":"Add PushMessagingHasPermission runtime flag to expose PushManager.hasPermission()","bugs":[449178],"events":1},
+    {"sha":"e7acd2dbffc9bf26ae63aa8808acdd2b355c5f51","date":"2015-02-19T17:58:11Z","subject":"Add about:flags control for toggling sync server sandbox","bugs":[],"position":317073,"events":1},
+    {"sha":"636ede0d5534e176622c6afb317c9d1181a1bba9","date":"2015-02-20T01:19:58Z","subject":"Changed default value for swipe-to-close feature flag.","bugs":[393668],"position":317205,"events":2},
+    {"sha":"e03e35cc1d61d97cd301083e2440190088e9dde6","date":"2015-02-21T20:03:56Z","subject":"Mark PushMessagingHasPermission as test only.","bugs":[449178],"events":1}
+  ],
+  "events": [
+    {"commit":"2367f43065532f4b79dd43fa9d3422be13e6bbe2","flag":"bypass-app-banner-engagement-checks","source":"about-flags","action":"added","after":[{"value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kBypassAppBannerEngagementChecks"}}]},
+    {"commit":"cf03c381f4a2c7dc13b6ff9668cd53f102d423a6","flag":"enable-threaded-gpu-rasterization","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableThreadedGpuRasterization","enable_switch":"switches::kEnableThreadedGpuRasterization"}}]},
+    {"commit":"a7dc2b4e44a79d4cdb5cb81fa14b44b63a5ac3ea","flag":"enable-wallet-card-import","source":"about-flags","action":"removed","before":[{"value":"kOsAndroid | kOsCrOS | kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"autofill::switches::kEnableWalletCardImport"}}]},
+    {"commit":"60dc33d276e8e953a284c4baebf0a6432b53d4e4","flag":"disable-extension-info-dialog","source":"about-flags","action":"removed","before":[{"when":"defined(ENABLE_EXTENSIONS)","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"extensions::switches::kDisableExtensionInfoDialog"}}]},
+    {"commit":"bf201644b9a46832a8790ccefae6c5e2aaae2891","flag":"disable-new-bookmark-apps","source":"about-flags","action":"changed","before":[{"value":"kOsCrOS | kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableNewBookmarkApps"}}],"after":[{"value":"kOsCrOS | kOsLinux | kOsMac | kOsWin","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableNewBookmarkApps","enable_switch":"switches::kEnableNewBookmarkApps"}}],"changes":["type","meta"]},
+    {"commit":"245313a49e2cb1d1c1b748e1a7d918f6e04f1776","flag":"PushMessagingHasPermission","source":"blink-runtime","action":"added","after":[{"value":"stable","type":"status"}]},
+    {"commit":"e7acd2dbffc9bf26ae63aa8808acdd2b355c5f51","flag":"use-sync-sandbox","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE_AND_VALUE","meta":{"switch":"switches::kSyncServiceURL","switch_value":"https://chrome-sync.sandbox.google.com/chrome-sync/alpha"}}]},
+    {"commit":"636ede0d5534e176622c6afb317c9d1181a1bba9","flag":"ash-disable-swipe-to-close-in-overview-mode","source":"about-flags","action":"removed","before":[{"when":"defined(USE_ASH)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshDisableSwipeToCloseInOverviewMode"}}]},
+    {"commit":"636ede0d5534e176622c6afb317c9d1181a1bba9","flag":"ash-enable-swipe-to-close-in-overview-mode","source":"about-flags","action":"added","after":[{"when":"defined(USE_ASH)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshEnableSwipeToCloseInOverviewMode"}}]},
+    {"commit":"e03e35cc1d61d97cd301083e2440190088e9dde6","flag":"PushMessagingHasPermission","source":"blink-runtime","action":"changed","before":[{"value":"stable","type":"status"}],"after":[{"value":"test","type":"status"}],"changes":["value"]}
+  ]
+}

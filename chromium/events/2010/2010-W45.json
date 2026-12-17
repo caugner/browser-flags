@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2010-W45",
+  "commits": [
+    {"sha":"c1bbaa8facd0471060ff4c21b5628e38cfcb3a9c","date":"2010-11-08T11:17:05Z","subject":"First cut of the about:conflicts page, listing all DLLs loaded in the Chrome process.","bugs":[51105,57239],"position":65366,"events":1},
+    {"sha":"9a40ebef1a4b169ef5627795d4ad564f612951e5","date":"2010-11-10T17:49:13Z","subject":"Add Snap Start to about:flags","bugs":[],"position":65680,"events":1},
+    {"sha":"11dd68cd5c43ea76082eed94d7ffc2e887241005","date":"2010-11-12T01:15:32Z","subject":"Added \"Experimental Extension APIs\" to about:flags.","bugs":[62796],"position":65887,"events":1},
+    {"sha":"3627b06dd62f0e4748ab57208eac7988c92932a2","date":"2010-11-12T16:36:16Z","subject":"Move click-to-play to about:flags.","bugs":[62091],"position":65953,"events":1}
+  ],
+  "events": [
+    {"commit":"c1bbaa8facd0471060ff4c21b5628e38cfcb3a9c","flag":"conflicting-modules-check","source":"about-flags","action":"added","after":[{"value":"kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kConflictingModulesCheck"}}]},
+    {"commit":"9a40ebef1a4b169ef5627795d4ad564f612951e5","flag":"snap-start","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSnapStart"}}]},
+    {"commit":"11dd68cd5c43ea76082eed94d7ffc2e887241005","flag":"extension-apis","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableExperimentalExtensionApis"}}]},
+    {"commit":"3627b06dd62f0e4748ab57208eac7988c92932a2","flag":"click-to-play","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableClickToPlay"}}]}
+  ]
+}

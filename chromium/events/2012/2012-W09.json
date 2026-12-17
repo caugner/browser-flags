@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2012-W09",
+  "commits": [
+    {"sha":"068b7b5673afb52a7184aaa1998ca597dcd13296","date":"2012-02-27T12:41:44Z","subject":"Switch the better session restore on by default.","bugs":[104289],"position":123732,"events":2},
+    {"sha":"fc3df9349b1af8cdebfdd79f281cb743c66ee593","date":"2012-02-27T21:31:22Z","subject":"Removed option to enable accelerated painting from about:flags.","bugs":[115923],"position":123802,"events":1},
+    {"sha":"156f966338cf0c08867a9a6b055ca6a562ab371d","date":"2012-02-29T00:03:16Z","subject":"Add menu showing session on other devices to NTP footer.","bugs":[68758],"position":124062,"events":1},
+    {"sha":"31cf1c56a481859698a2723d01bf094039658f6c","date":"2012-02-29T20:55:01Z","subject":"ash: Expose the uber-tray setting in chrome:flags.","bugs":[110130],"position":124245,"events":1},
+    {"sha":"184ec596c2961296978060fa57a595da146665e8","date":"2012-03-01T11:54:28Z","subject":"Add --enable-devtools-experiments to about:flags","bugs":[],"position":124404,"events":1},
+    {"sha":"ca7a3d79d4c097a0995f8ccbb39947875cf3d913","date":"2012-03-02T15:55:49Z","subject":"Add an about:flags entry for CSS Regions.","bugs":[115937],"position":124647,"events":1},
+    {"sha":"dbca8f17210647350127201d6c2288cac82031ef","date":"2012-03-02T23:34:18Z","subject":"Make NTP other sessions menu off disabled by default.","bugs":[],"position":124769,"events":2},
+    {"sha":"76d1854edc5e9a000661a75c275d1477f0219c62","date":"2012-03-02T23:57:44Z","subject":"Add about:flags flag for the Suggestions NTP.","bugs":[],"position":124780,"events":1}
+  ],
+  "events": [
+    {"commit":"068b7b5673afb52a7184aaa1998ca597dcd13296","flag":"disable-restore-session-state","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableRestoreSessionState"}}]},
+    {"commit":"068b7b5673afb52a7184aaa1998ca597dcd13296","flag":"enable-restore-session-state","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableRestoreSessionState"}}]},
+    {"commit":"fc3df9349b1af8cdebfdd79f281cb743c66ee593","flag":"accelerated-painting","source":"about-flags","action":"removed","before":[{"when":"!defined(USE_SKIA)","value":"0","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableAcceleratedPainting"}},{"when":"defined(USE_SKIA)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableAcceleratedPainting"}}]},
+    {"commit":"156f966338cf0c08867a9a6b055ca6a562ab371d","flag":"disable-ntp-other-sessions-menu","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableNTPOtherSessionsMenu"}}]},
+    {"commit":"31cf1c56a481859698a2723d01bf094039658f6c","flag":"enable-ash-uber-tray","source":"about-flags","action":"added","after":[{"when":"defined(USE_AURA)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshUberTray"}}]},
+    {"commit":"184ec596c2961296978060fa57a595da146665e8","flag":"enable-devtools-experiments","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableDevToolsExperiments"}}]},
+    {"commit":"ca7a3d79d4c097a0995f8ccbb39947875cf3d913","flag":"enable-css-regions","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableCssRegions"}}]},
+    {"commit":"dbca8f17210647350127201d6c2288cac82031ef","flag":"disable-ntp-other-sessions-menu","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableNTPOtherSessionsMenu"}}]},
+    {"commit":"dbca8f17210647350127201d6c2288cac82031ef","flag":"enable-ntp-other-sessions-menu","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableNTPOtherSessionsMenu"}}]},
+    {"commit":"76d1854edc5e9a000661a75c275d1477f0219c62","flag":"enable-suggestions-ntp","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSuggestionsTabPage"}}]}
+  ]
+}

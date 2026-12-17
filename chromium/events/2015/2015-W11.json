@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2015-W11",
+  "commits": [
+    {"sha":"6f7de79d9475cef10a465d68f121866ec83e5773","date":"2015-03-09T02:39:57Z","subject":"Revert 191098 \"Enable HTMLPopupMenu in stable\"","bugs":[],"backout":true,"events":1},
+    {"sha":"5f379e0e00068336aec9b4b78a49826b424152da","date":"2015-03-09T20:45:50Z","subject":"Revert \"Async DNS: Remove toggle from about:flags\"","bugs":[117655],"position":319725,"backout":true,"reverts":["eabf1f5baba38d46921acd6edda594f942f7d6a1"],"events":1},
+    {"sha":"5b73268f800bf9901db7746ee855f4612f8b41b2","date":"2015-03-10T14:20:23Z","subject":"Re-enable child account detection, now behind a flag.","bugs":[464271,465662],"position":319877,"events":1},
+    {"sha":"24a14a32b1db77ad2c454a459d0582fe59524c4f","date":"2015-03-10T21:06:43Z","subject":"[ozone] Add an about flag to enable ozone overlay testing.","bugs":[],"position":319967,"events":1},
+    {"sha":"78a42549731e69435c188b4eb38425af6ec7a9d5","date":"2015-03-11T18:24:02Z","subject":"Three way experiment for \"Show saved copy\" button.","bugs":[368049],"position":320113,"events":2},
+    {"sha":"0a9d93566acaef2190ff43575fc30c19c6ca3d6f","date":"2015-03-12T16:31:46Z","subject":"Adds flags to enable the experimental gesture selection and deletion features.","bugs":[466233],"position":320299,"events":2},
+    {"sha":"9687e96365b450552b101213185f32fd382d05f0","date":"2015-03-12T17:33:56Z","subject":"Revert \"Revert \"Async DNS: Remove toggle from about:flags\"\"","bugs":[117655],"position":320310,"backout":true,"events":1},
+    {"sha":"5c0b95bd16c16a474ae3e5fd91c090f2e4851452","date":"2015-03-12T19:41:45Z","subject":"Hide close buttons of inactive stacked tabs by default","bugs":[455312],"position":320346,"events":2},
+    {"sha":"37f9cad0a5a945bda2d4ebfe2217db7711572718","date":"2015-03-12T22:29:23Z","subject":"Implemented screen rotation animation experiment.","bugs":[337596],"position":320391,"events":1},
+    {"sha":"b3b993aed0ff67c9690482a95dc2b70aec7cbfb3","date":"2015-03-13T01:04:41Z","subject":"Enables passing Origin value with WebRTC MediaConstraints (flag controlled).","bugs":[],"position":320416,"events":1},
+    {"sha":"3f8e83b6f69aacb57e18dcdcaed93397268e4cc6","date":"2015-03-13T07:32:14Z","subject":"Expose out-of-process v8 pac in about:flags.","bugs":[11746],"position":320464,"events":1},
+    {"sha":"716cae5ba1ddb798d54ff097f23ad92dcdd7bab4","date":"2015-03-13T09:26:50Z","subject":"Add flag to disable the new GAIA flow.","bugs":[464644],"position":320471,"events":1},
+    {"sha":"bed8fdc7a0995427e0af24e63693ad790920b612","date":"2015-03-13T19:43:02Z","subject":"Open a firewall hole when a TCP server or UDP socket is bound.","bugs":[435404],"position":320552,"events":1},
+    {"sha":"44cfe3a881cfc2e32b26111cbf11df17ec8aff67","date":"2015-03-14T16:45:01Z","subject":"Add the data attribute to the Notification object","bugs":[442129],"events":1}
+  ],
+  "events": [
+    {"commit":"6f7de79d9475cef10a465d68f121866ec83e5773","flag":"HTMLPopupMenu","source":"blink-runtime","action":"changed","before":[{"value":"stable","type":"status"}],"after":[{"value":"experimental","type":"status"}],"changes":["value"]},
+    {"commit":"5f379e0e00068336aec9b4b78a49826b424152da","flag":"enable-async-dns","source":"about-flags","action":"added","after":[{"value":"kOsCrOS | kOsLinux | kOsMac | kOsWin","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableAsyncDns","enable_switch":"switches::kEnableAsyncDns"}}]},
+    {"commit":"5b73268f800bf9901db7746ee855f4612f8b41b2","flag":"enable-child-account-detection","source":"about-flags","action":"added","after":[{"value":"kOsAndroid | kOsCrOS | kOsLinux | kOsMac | kOsWin","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableChildAccountDetection","enable_switch":"switches::kEnableChildAccountDetection"}}]},
+    {"commit":"24a14a32b1db77ad2c454a459d0582fe59524c4f","flag":"ozone-test-single-overlay-support","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS) && defined(USE_OZONE)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kOzoneTestSingleOverlaySupport"}}]},
+    {"commit":"78a42549731e69435c188b4eb38425af6ec7a9d5","flag":"enable-offline-load-stale-cache","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableOfflineLoadStaleCache","enable_switch":"switches::kEnableOfflineLoadStaleCache"}}]},
+    {"commit":"78a42549731e69435c188b4eb38425af6ec7a9d5","flag":"show-saved-copy","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"MULTI_VALUE_TYPE","meta":{"choices":"kShowSavedCopyChoices"}}]},
+    {"commit":"0a9d93566acaef2190ff43575fc30c19c6ca3d6f","flag":"enable-gesture-deletion","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"keyboard::switches::kEnableGestureDeletion"}}]},
+    {"commit":"0a9d93566acaef2190ff43575fc30c19c6ca3d6f","flag":"enable-gesture-selection","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"keyboard::switches::kEnableGestureSelection"}}]},
+    {"commit":"9687e96365b450552b101213185f32fd382d05f0","flag":"enable-async-dns","source":"about-flags","action":"removed","before":[{"value":"kOsCrOS | kOsLinux | kOsMac | kOsWin","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableAsyncDns","enable_switch":"switches::kEnableAsyncDns"}}]},
+    {"commit":"5c0b95bd16c16a474ae3e5fd91c090f2e4851452","flag":"disable-hide-inactive-stacked-tab-close-buttons","source":"about-flags","action":"added","after":[{"when":"defined(TOOLKIT_VIEWS)","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableHideInactiveStackedTabCloseButtons"}}]},
+    {"commit":"5c0b95bd16c16a474ae3e5fd91c090f2e4851452","flag":"tab-close-buttons-hidden-with-touch","source":"about-flags","action":"removed","before":[{"when":"defined(TOOLKIT_VIEWS)","value":"kOsCrOS | kOsLinux | kOsWin","type":"MULTI_VALUE_TYPE","meta":{"choices":"kTabCloseButtonsHiddenWithTouchChoices"}}]},
+    {"commit":"37f9cad0a5a945bda2d4ebfe2217db7711572718","flag":"ash-enable-screen-rotation-animations","source":"about-flags","action":"added","after":[{"when":"defined(USE_ASH)","value":"kOsCrOS","type":"MULTI_VALUE_TYPE","meta":{"choices":"kAshScreenRotationAnimationChoices"}}]},
+    {"commit":"b3b993aed0ff67c9690482a95dc2b70aec7cbfb3","flag":"enable-webrtc-stun-origin","source":"about-flags","action":"added","after":[{"when":"defined(ENABLE_WEBRTC)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableWebRtcStunOrigin"}}]},
+    {"commit":"3f8e83b6f69aacb57e18dcdcaed93397268e4cc6","flag":"v8-pac-mojo-out-of-process","source":"about-flags","action":"added","after":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kV8PacMojoOutOfProcess"}}]},
+    {"commit":"716cae5ba1ddb798d54ff097f23ad92dcdd7bab4","flag":"disable-webview-signin-flow","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"chromeos::switches::kDisableWebviewSigninFlow"}}]},
+    {"commit":"bed8fdc7a0995427e0af24e63693ad790920b612","flag":"enable-firewall-hole-punching","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"chromeos::switches::kEnableFirewallHolePunching"}}]},
+    {"commit":"44cfe3a881cfc2e32b26111cbf11df17ec8aff67","flag":"NotificationExperimental","source":"blink-runtime","action":"added","after":[{"value":"test","type":"status"}]}
+  ]
+}

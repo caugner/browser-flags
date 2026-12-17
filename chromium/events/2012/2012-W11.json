@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2012-W11",
+  "commits": [
+    {"sha":"308aaa31d91a166e8223a89cb84559bc80d2d1bb","date":"2012-03-12T13:14:50Z","subject":"Reland 125850 - Aura: Throttle resize to ability to draw","bugs":[58782],"position":126132,"events":1},
+    {"sha":"3cd198a2911ac90e70e50b4c5e34ee3982ea9769","date":"2012-03-12T20:38:01Z","subject":"Basic skeleton of a window/layer/view inspector.","bugs":[],"position":126207,"events":1},
+    {"sha":"3e8befc351193a99f453ad5adcb1e6b65a71c14b","date":"2012-03-13T01:17:03Z","subject":"Re-enable Other Devices menu by default for users with synced tabs.","bugs":[],"position":126291,"events":2},
+    {"sha":"16253afe616bdd43fce5fd90bda0a9df6cc0376e","date":"2012-03-15T00:55:00Z","subject":"bluetooth: remove command-line flag, enabling by default","bugs":[106446],"position":126809,"events":1},
+    {"sha":"e11d7e195bafe65e12685aecc80932a26f994685","date":"2012-03-15T02:48:07Z","subject":"Revert 126809 - bluetooth: remove command-line flag, enabling by default","bugs":[106446],"position":126831,"backout":true,"events":1},
+    {"sha":"7e1b1849f6c566a9868148a2ce6ec126029088be","date":"2012-03-15T18:37:47Z","subject":"bluetooth: remove command-line flag, enabling by default","bugs":[106446],"position":126947,"events":1},
+    {"sha":"dc04be7c8fa4f83a72aab879b312a3707016e371","date":"2012-03-15T23:57:49Z","subject":"Aura/ash split: Split the extra parts into ash and aura parts.","bugs":[116458],"position":127034,"events":3},
+    {"sha":"644a10733be94786e8169d035d7f527b105ee529","date":"2012-03-16T09:29:59Z","subject":"about:flags options for accelerated compositing and accelerated animation.","bugs":[],"position":127137,"events":2},
+    {"sha":"dfc68f6af4e1ba33eadc8f4884d3dc4098892eb8","date":"2012-03-17T02:09:21Z","subject":"ash: Turn on the uber-tray by default.","bugs":[110130],"position":127321,"events":2}
+  ],
+  "events": [
+    {"commit":"308aaa31d91a166e8223a89cb84559bc80d2d1bb","flag":"aura-disable-hold-mouse-moves","source":"about-flags","action":"added","after":[{"when":"defined(USE_AURA)","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kAuraDisableHoldMouseMoves"}}]},
+    {"commit":"3cd198a2911ac90e70e50b4c5e34ee3982ea9769","flag":"enable-ash-oak","source":"about-flags","action":"added","after":[{"when":"defined(USE_AURA)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshEnableOak"}}]},
+    {"commit":"3e8befc351193a99f453ad5adcb1e6b65a71c14b","flag":"disable-ntp-other-sessions-menu","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableNTPOtherSessionsMenu"}}]},
+    {"commit":"3e8befc351193a99f453ad5adcb1e6b65a71c14b","flag":"enable-ntp-other-sessions-menu","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableNTPOtherSessionsMenu"}}]},
+    {"commit":"16253afe616bdd43fce5fd90bda0a9df6cc0376e","flag":"enable-bluetooth","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableBluetooth"}}]},
+    {"commit":"e11d7e195bafe65e12685aecc80932a26f994685","flag":"enable-bluetooth","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableBluetooth"}}]},
+    {"commit":"7e1b1849f6c566a9868148a2ce6ec126029088be","flag":"enable-bluetooth","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableBluetooth"}}]},
+    {"commit":"dc04be7c8fa4f83a72aab879b312a3707016e371","flag":"aura-google-dialog-frames","source":"about-flags","action":"changed","before":[{"when":"defined(USE_AURA)","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAuraGoogleDialogFrames"}}],"after":[{"when":"defined(USE_ASH)","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAuraGoogleDialogFrames"}}],"changes":["condition"]},
+    {"commit":"dc04be7c8fa4f83a72aab879b312a3707016e371","flag":"enable-ash-oak","source":"about-flags","action":"changed","before":[{"when":"defined(USE_AURA)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshEnableOak"}}],"after":[{"when":"defined(USE_ASH)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshEnableOak"}}],"changes":["condition"]},
+    {"commit":"dc04be7c8fa4f83a72aab879b312a3707016e371","flag":"enable-ash-uber-tray","source":"about-flags","action":"changed","before":[{"when":"defined(USE_AURA)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshUberTray"}}],"after":[{"when":"defined(USE_ASH)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshUberTray"}}],"changes":["condition"]},
+    {"commit":"644a10733be94786e8169d035d7f527b105ee529","flag":"enable-threaded-animation","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableThreadedAnimation"}}]},
+    {"commit":"644a10733be94786e8169d035d7f527b105ee529","flag":"enable-threaded-compositing","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableThreadedCompositing"}}]},
+    {"commit":"dfc68f6af4e1ba33eadc8f4884d3dc4098892eb8","flag":"disable-ash-uber-tray","source":"about-flags","action":"added","after":[{"when":"defined(USE_ASH)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kDisableAshUberTray"}}]},
+    {"commit":"dfc68f6af4e1ba33eadc8f4884d3dc4098892eb8","flag":"enable-ash-uber-tray","source":"about-flags","action":"removed","before":[{"when":"defined(USE_ASH)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshUberTray"}}]}
+  ]
+}

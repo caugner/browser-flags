@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2011-W13",
+  "commits": [
+    {"sha":"503c1cfda23cf077b525ad9c21feb0d5032315f8","date":"2011-03-31T12:36:34Z","subject":"Use the \"DNS prefetch\" button to control whether prerender is enabled/disabled.","bugs":[77783],"position":79986,"events":1},
+    {"sha":"e9bf9d939fad4c53e494b25903aed952414a2693","date":"2011-03-31T20:57:15Z","subject":"Default Pepper Flash to running out-of-process, with a command-line option to","bugs":[],"position":80071,"events":1},
+    {"sha":"f2d3ce0dc513f6eb62bf9ba530e75aadde27791c","date":"2011-04-01T18:19:30Z","subject":"Fix out-of-process pepper plugins when sandbox is on.","bugs":[],"position":80187,"events":1}
+  ],
+  "events": [
+    {"commit":"503c1cfda23cf077b525ad9c21feb0d5032315f8","flag":"page-prerender","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"MULTI_VALUE_TYPE","meta":{"choices":"kPagePrerenderChoices"}}]},
+    {"commit":"e9bf9d939fad4c53e494b25903aed952414a2693","flag":"ppapi-flash-in-process","source":"about-flags","action":"added","after":[{"value":"kOsLinux","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kPpapiFlashInProcess"}}]},
+    {"commit":"f2d3ce0dc513f6eb62bf9ba530e75aadde27791c","flag":"ppapi-flash-in-process","source":"about-flags","action":"changed","before":[{"value":"kOsLinux","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kPpapiFlashInProcess"}}],"after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kPpapiFlashInProcess"}}],"changes":["value"]}
+  ]
+}

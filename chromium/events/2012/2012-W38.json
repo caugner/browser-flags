@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2012-W38",
+  "commits": [
+    {"sha":"f59324d4776ee690ec36d0655da87db807984275","date":"2012-09-17T19:41:47Z","subject":"Factory reset screen is added","bugs":[122768],"position":157169,"events":1},
+    {"sha":"0ef60d08bfdf9c9f961336cf67a710808606d0ec","date":"2012-09-18T18:03:51Z","subject":"Remove mouse lock / pointer lock flags.","bugs":[137172],"position":157381,"events":2},
+    {"sha":"b455719ef8dfb62a6edbbb8eb290683f4569069b","date":"2012-09-19T11:29:58Z","subject":"Boot transition v2.","bugs":[141988],"position":157535,"events":1},
+    {"sha":"895e3666fd92de6abd82da4325181b883cf759cf","date":"2012-09-20T21:36:21Z","subject":"Changed Action box flag to be enabled by default","bugs":[125307],"position":157847,"events":2},
+    {"sha":"ea2f334013cc065471afc0875b334219cfc0b426","date":"2012-09-21T21:13:36Z","subject":"[cros] Go back to EASE_OUT for boot transition","bugs":[141988],"position":158079,"events":1}
+  ],
+  "events": [
+    {"commit":"f59324d4776ee690ec36d0655da87db807984275","flag":"disable-factory-reset","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableFactoryReset"}}]},
+    {"commit":"0ef60d08bfdf9c9f961336cf67a710808606d0ec","flag":"disable-non-fullscreen-mouse-lock","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableNonFullscreenMouseLock"}}]},
+    {"commit":"0ef60d08bfdf9c9f961336cf67a710808606d0ec","flag":"enable-pointer-lock","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"MULTI_VALUE_TYPE","meta":{"choices":"kPointerLockUIChoices"}}]},
+    {"commit":"b455719ef8dfb62a6edbbb8eb290683f4569069b","flag":"disable-boot-animation2","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshDisableBootAnimation2"}}]},
+    {"commit":"895e3666fd92de6abd82da4325181b883cf759cf","flag":"action-box","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableActionBox"}}]},
+    {"commit":"895e3666fd92de6abd82da4325181b883cf759cf","flag":"disable-action-box","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableActionBox"}}]},
+    {"commit":"ea2f334013cc065471afc0875b334219cfc0b426","flag":"boot-animation-fucntion","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"MULTI_VALUE_TYPE","meta":{"choices":"kAshBootAnimationFunction"}}]}
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2016-W03",
+  "commits": [
+    {"sha":"3d5f82109ffff4e87b32a8d1b6ef21852f67ced9","date":"2016-01-19T17:53:01Z","subject":"bluetooth: Added Linux platform to Web Bluetooth flag","bugs":[570344],"position":370139,"events":1},
+    {"sha":"b225970e1fc1b5464f593c3763db297b644d4400","date":"2016-01-19T21:41:49Z","subject":"Make download resumption a user flag on android","bugs":[7648],"position":370194,"events":1},
+    {"sha":"33ced7a1ea60824e88c132d727dd864b37b0e6e2","date":"2016-01-20T04:12:26Z","subject":"Show alternate UI strings for offline pages per experiment settings","bugs":[565566],"position":370299,"events":2},
+    {"sha":"59b7e5d5d49df4562637fd943006ef0cbdbf6b7e","date":"2016-01-23T23:22:46Z","subject":"Promote captureStream from DOM elements to an experimental feature","bugs":[524218,569976],"position":371146,"events":1}
+  ],
+  "events": [
+    {"commit":"3d5f82109ffff4e87b32a8d1b6ef21852f67ced9","flag":"enable-web-bluetooth","source":"about-flags","action":"changed","before":[{"value":"kOsAndroid | kOsCrOS | kOsMac","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableWebBluetooth"}}],"after":[{"value":"kOsAndroid | kOsCrOS | kOsLinux | kOsMac","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableWebBluetooth"}}],"changes":["value"]},
+    {"commit":"b225970e1fc1b5464f593c3763db297b644d4400","flag":"enable-download-resumption","source":"about-flags","action":"changed","before":[{"value":"kOsDesktop","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kDownloadResumption"}}],"after":[{"value":"kOsAll","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kDownloadResumption"}}],"changes":["value"]},
+    {"commit":"33ced7a1ea60824e88c132d727dd864b37b0e6e2","flag":"offline-pages","source":"about-flags","action":"removed","before":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableOfflinePages","enable_switch":"switches::kEnableOfflinePages"}}]},
+    {"commit":"33ced7a1ea60824e88c132d727dd864b37b0e6e2","flag":"offline-pages-mode","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"MULTI_VALUE_TYPE","meta":{"choices":"kEnableOfflinePagesChoices"}}]},
+    {"commit":"59b7e5d5d49df4562637fd943006ef0cbdbf6b7e","flag":"MediaCaptureFromElement","source":"blink-runtime","action":"changed","before":[{"value":"test","type":"status"}],"after":[{"value":"experimental","type":"status"}],"changes":["value"]}
+  ]
+}

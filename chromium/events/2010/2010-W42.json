@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2010-W42",
+  "commits": [
+    {"sha":"1af1dfeff5d142a28b69906ac544be6675e6bf7a","date":"2010-10-19T23:49:14Z","subject":"Enable about:flags in ChromeOS, part 1","bugs":[57634],"position":63137,"events":3},
+    {"sha":"2fe15fcba896e2316db1b0949f729bd21d4bd926","date":"2010-10-21T20:39:53Z","subject":"Add built-in DNS resolver support to about:labs","bugs":[60149],"position":63404,"events":1},
+    {"sha":"0fca4e32d34ead37f810dad88a8d3b3085b99faf","date":"2010-10-21T20:47:27Z","subject":"Add --enable-secure-infobars to about:flags.","bugs":[60110],"position":63416,"events":1},
+    {"sha":"e2af39d65c57d0aece51c06cb8761b698a8d0453","date":"2010-10-22T18:15:19Z","subject":"Disable GPU features AcceleratingCompositing and WebGL by default.","bugs":[56053,59092],"position":63535,"events":2},
+    {"sha":"11c4c816a056ad651aefc241446b77f4e57cebd8","date":"2010-10-22T19:50:12Z","subject":"Revert 63535 - Disable GPU features AcceleratingCompositing and WebGL by default.","bugs":[56053,59092],"position":63547,"backout":true,"events":2}
+  ],
+  "events": [
+    {"commit":"1af1dfeff5d142a28b69906ac544be6675e6bf7a","flag":"gpu-canvas-2d","source":"about-flags","action":"changed","before":[{"value":"kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableAccelerated2dCanvas"}}],"after":[{"value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableAccelerated2dCanvas"}}],"changes":["value"]},
+    {"commit":"1af1dfeff5d142a28b69906ac544be6675e6bf7a","flag":"remoting","source":"about-flags","action":"changed","before":[{"when":"!defined(OS_WIN) && !defined(OS_LINUX)","value":"kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableRemoting"}},{"when":"!defined(OS_WIN) && defined(OS_LINUX)","value":"kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableRemoting"}},{"when":"defined(OS_WIN)","value":"kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableRemoting"}}],"after":[{"when":"!defined(OS_WIN) && !defined(OS_LINUX)","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableRemoting"}},{"when":"!defined(OS_WIN) && defined(OS_LINUX)","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableRemoting"}},{"when":"defined(OS_WIN)","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableRemoting"}}],"changes":["value"]},
+    {"commit":"1af1dfeff5d142a28b69906ac544be6675e6bf7a","flag":"tabbed-options","source":"about-flags","action":"changed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableTabbedOptions"}}],"after":[{"value":"kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableTabbedOptions"}}],"changes":["value"]},
+    {"commit":"2fe15fcba896e2316db1b0949f729bd21d4bd926","flag":"dns-server","source":"about-flags","action":"added","after":[{"value":"kOsLinux","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDnsServer"}}]},
+    {"commit":"0fca4e32d34ead37f810dad88a8d3b3085b99faf","flag":"secure-infobars","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSecureInfoBars"}}]},
+    {"commit":"e2af39d65c57d0aece51c06cb8761b698a8d0453","flag":"gpu-compositing","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableAcceleratedCompositing"}}]},
+    {"commit":"e2af39d65c57d0aece51c06cb8761b698a8d0453","flag":"webgl","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableExperimentalWebGL"}}]},
+    {"commit":"11c4c816a056ad651aefc241446b77f4e57cebd8","flag":"gpu-compositing","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableAcceleratedCompositing"}}]},
+    {"commit":"11c4c816a056ad651aefc241446b77f4e57cebd8","flag":"webgl","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableExperimentalWebGL"}}]}
+  ]
+}

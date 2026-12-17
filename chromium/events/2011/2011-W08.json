@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2011-W08",
+  "commits": [
+    {"sha":"61623711e224217f24269ec1ba5554e3e908b92c","date":"2011-02-24T14:08:55Z","subject":"Add caching of the InMemoryURLIndex (part of the HistoryQuickProvider) part 1. (Transactions will be introduced in the next submission.) Fixed a problem in the caching of search results as the user types each character in a search term. Updated the unit test associated with that code.","bugs":[19736,60107],"position":75882,"events":1},
+    {"sha":"6c6e2e851954d14c5d183a624f842f55c1241296","date":"2011-02-24T14:18:26Z","subject":"Revert 75882 - Add caching of the InMemoryURLIndex (part of the HistoryQuickProvider) part 1. (Transactions will be introduced in the next submission.) Fixed a problem in the caching of search results as the user types each character in a search term. Updated the unit test associated with that code.","bugs":[19736,60107],"position":75883,"backout":true,"events":1},
+    {"sha":"3828d6f949346e071e06b10dc47d644510b53392","date":"2011-02-24T18:32:21Z","subject":"Add caching of the InMemoryURLIndex (part of the HistoryQuickProvider) part 1. (Transactions will be introduced in the next submission.) Fixed a problem in the caching of search results as the user types each character in a search term. Updated the unit test associated with that code.","bugs":[19736,60107],"position":75912,"events":1}
+  ],
+  "events": [
+    {"commit":"61623711e224217f24269ec1ba5554e3e908b92c","flag":"enable-history-quick-provider","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableHistoryQuickProvider"}}]},
+    {"commit":"6c6e2e851954d14c5d183a624f842f55c1241296","flag":"enable-history-quick-provider","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableHistoryQuickProvider"}}]},
+    {"commit":"3828d6f949346e071e06b10dc47d644510b53392","flag":"enable-history-quick-provider","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableHistoryQuickProvider"}}]}
+  ]
+}

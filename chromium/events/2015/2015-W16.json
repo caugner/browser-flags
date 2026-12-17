@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2015-W16",
+  "commits": [
+    {"sha":"caad96239b443ba1ba113414bafd89aa2f264149","date":"2015-04-13T22:23:14Z","subject":"[AiS] Starting to add AiS for MacOS.","bugs":[473885],"position":324921,"events":1},
+    {"sha":"8df26a52e71e5b239c3749ec6f4180441ee4fc7e","date":"2015-04-14T01:27:17Z","subject":"Implement Document.scrollingElement API behind experimental feature flag","bugs":[475531,469835],"events":1},
+    {"sha":"7b282b7f8716544f7b1a426bb77a7d6fd27c6e7e","date":"2015-04-14T18:38:09Z","subject":"Ship new CSS parser to stable","bugs":[330389,472427],"events":1},
+    {"sha":"abf7083b45c57bbe34e742271b734b5bf1a73035","date":"2015-04-14T20:39:19Z","subject":"Renamed WebVR runtime feature from \"VRDevice\" to \"WebVR\"","bugs":[389343],"events":2},
+    {"sha":"f0135d9c53f403f3940cc359a90fd8bd686e0d7d","date":"2015-04-16T03:42:15Z","subject":"Web Animations: Support default animation of SVG attributes","bugs":[416735],"events":1},
+    {"sha":"6ce88df903eb7b76723f51c77f9b1e79e7715b5a","date":"2015-04-16T16:22:31Z","subject":"Ancestors count towards first-partyness.","bugs":[459154],"events":1},
+    {"sha":"3f4547645f087bdf4f59cdee72ee681431f04170","date":"2015-04-16T19:59:30Z","subject":"Removed the flag for any-pointer & any-hover media queries.","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"caad96239b443ba1ba113414bafd89aa2f264149","flag":"answers-in-suggest","source":"about-flags","action":"changed","before":[{"value":"kOsAndroid | kOsCrOS | kOsLinux | kOsWin","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableAnswersInSuggest","enable_switch":"switches::kEnableAnswersInSuggest"}}],"after":[{"value":"kOsAndroid | kOsDesktop","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableAnswersInSuggest","enable_switch":"switches::kEnableAnswersInSuggest"}}],"changes":["value"]},
+    {"commit":"8df26a52e71e5b239c3749ec6f4180441ee4fc7e","flag":"DocumentScrollingElement","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"7b282b7f8716544f7b1a426bb77a7d6fd27c6e7e","flag":"NewCSSParser","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"abf7083b45c57bbe34e742271b734b5bf1a73035","flag":"VRDevice","source":"blink-runtime","action":"removed","before":[{"value":"","type":"status","meta":{"depends_on":"GeometryInterfaces"}}]},
+    {"commit":"abf7083b45c57bbe34e742271b734b5bf1a73035","flag":"WebVR","source":"blink-runtime","action":"added","after":[{"value":"","type":"status","meta":{"depends_on":"GeometryInterfaces"}}]},
+    {"commit":"f0135d9c53f403f3940cc359a90fd8bd686e0d7d","flag":"WebAnimationsSVG","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"6ce88df903eb7b76723f51c77f9b1e79e7715b5a","flag":"FirstPartyIncludesAncestors","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"3f4547645f087bdf4f59cdee72ee681431f04170","flag":"AnyPointerMediaQueries","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status"}]}
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2012-W20",
+  "commits": [
+    {"sha":"347a0c74816b8cea5e595e39dca62dd037b2d686","date":"2012-05-14T20:28:06Z","subject":"Make touch-optimized-ui a tri-state flag","bugs":[124199],"position":136968,"events":1},
+    {"sha":"14ff962089bb034115cbd95e2f3f4b4da883d915","date":"2012-05-15T20:04:04Z","subject":"enable media stream by default.","bugs":[124790],"position":137219,"events":1},
+    {"sha":"08381564c293920ccbefd8e08a5c3f47ebdcd8f0","date":"2012-05-15T20:55:40Z","subject":"Revert 137219 - enable media stream by default.","bugs":[124790],"position":137238,"backout":true,"events":1},
+    {"sha":"817ecd183fc100cc16931725ee7bfab0aeb792f3","date":"2012-05-16T18:36:53Z","subject":"Rename aura-notify ash-notify and add to about_flags.","bugs":[124269],"position":137465,"events":1},
+    {"sha":"30b33994dbd7d1e7b28725eab3cb098dcf8ceca9","date":"2012-05-16T22:58:46Z","subject":"ash: Add a heads-up display to track touch-point states and positions.","bugs":[],"position":137549,"events":1},
+    {"sha":"78bffa2e0c91305e1b9b89a8d9ba8f2e53cf245e","date":"2012-05-16T23:16:32Z","subject":"Revert 137549 because it broke win_aura and linux_chromeos_clang compile.","bugs":[],"position":137551,"backout":true,"events":1},
+    {"sha":"7082fb94c43096c1967291e672d3ddb690fecac3","date":"2012-05-16T23:44:59Z","subject":"reland http://codereview.chromium.org/10379003/","bugs":[124790],"position":137557,"events":1},
+    {"sha":"7307474f771ee48241f2769edd19e3aea62c4031","date":"2012-05-17T01:44:41Z","subject":"ash: Add a heads-up display to track touch-point states and positions.","bugs":[],"position":137605,"events":1},
+    {"sha":"4b5331a1fe7f72c82490ed4a3d88cb57bb5ae084","date":"2012-05-17T08:01:07Z","subject":"Remove browser-actions-for-all flag and replace funcionality with action-box.","bugs":[127988],"position":137639,"events":1}
+  ],
+  "events": [
+    {"commit":"347a0c74816b8cea5e595e39dca62dd037b2d686","flag":"touch-optimized-ui","source":"about-flags","action":"changed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kTouchOptimizedUI"}}],"after":[{"value":"kOsCrOS | kOsWin","type":"MULTI_VALUE_TYPE","meta":{"choices":"kTouchOptimizedUIChoices"}}],"changes":["value","type","meta"]},
+    {"commit":"14ff962089bb034115cbd95e2f3f4b4da883d915","flag":"enable-media-stream","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableMediaStream"}}]},
+    {"commit":"08381564c293920ccbefd8e08a5c3f47ebdcd8f0","flag":"enable-media-stream","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableMediaStream"}}]},
+    {"commit":"817ecd183fc100cc16931725ee7bfab0aeb792f3","flag":"ash-notify","source":"about-flags","action":"added","after":[{"when":"defined(USE_ASH)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshNotify"}}]},
+    {"commit":"30b33994dbd7d1e7b28725eab3cb098dcf8ceca9","flag":"show-touch-hud","source":"about-flags","action":"added","after":[{"when":"defined(USE_ASH)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshTouchHud"}}]},
+    {"commit":"78bffa2e0c91305e1b9b89a8d9ba8f2e53cf245e","flag":"show-touch-hud","source":"about-flags","action":"removed","before":[{"when":"defined(USE_ASH)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshTouchHud"}}]},
+    {"commit":"7082fb94c43096c1967291e672d3ddb690fecac3","flag":"enable-media-stream","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableMediaStream"}}]},
+    {"commit":"7307474f771ee48241f2769edd19e3aea62c4031","flag":"show-touch-hud","source":"about-flags","action":"added","after":[{"when":"defined(USE_ASH)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshTouchHud"}}]},
+    {"commit":"4b5331a1fe7f72c82490ed4a3d88cb57bb5ae084","flag":"browser-actions-for-all","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableBrowserActionsForAll"}}]}
+  ]
+}

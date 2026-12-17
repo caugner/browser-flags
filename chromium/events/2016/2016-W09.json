@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2016-W09",
+  "commits": [
+    {"sha":"6243a195103b88df977b05cf7024952d6bb4c5f6","date":"2016-03-01T01:19:36Z","subject":"Remove the DataReductionProxyDebugResourceThrottle and related files","bugs":[524062],"position":378354,"events":1},
+    {"sha":"b5b0ec361f1cc8603d0d772e5cbb7490a0badad8","date":"2016-03-01T23:10:42Z","subject":"Ship `referrerpolicy` attribute","bugs":[490608],"position":378594,"events":1},
+    {"sha":"510a9b6ff13b7d569c98c847b2e83155501a4769","date":"2016-03-02T00:44:20Z","subject":"Blink Compositor Animation: Erase old animation system.","bugs":[575041],"position":378629,"events":2},
+    {"sha":"9200103f3f0c21d9bd88c669159a43097ba185ed","date":"2016-03-02T03:40:10Z","subject":"Remove old paint offset caching code","bugs":[591199],"position":378674,"events":2},
+    {"sha":"0d2d3a059242663ac56cb036c2fb0bba0d7322d6","date":"2016-03-02T03:50:26Z","subject":"Service Worker: Enable Clients.get(id)","bugs":[552310],"position":378678,"events":1},
+    {"sha":"b90a631cdd8bf933a4e935db73605796e4c5461c","date":"2016-03-02T04:23:36Z","subject":"Remove the always-enabled Media from RuntimeEnabledFeatures","bugs":[],"position":378686,"events":3},
+    {"sha":"dc5e487ba33a18f6e0362e072af8c5a39552dffa","date":"2016-03-02T12:09:03Z","subject":"CORS-RFC1918: Teach ResourceRequest about \"external\" requests","bugs":[591052],"position":378730,"events":1},
+    {"sha":"5311049ef3f3948c515f317057a259518e41410e","date":"2016-03-03T00:13:49Z","subject":"CC Animation: Erase old animation system in UI Compositor.","bugs":[575041],"position":378886,"events":1},
+    {"sha":"c757fcfb1cd39e90b7e520572ec8dcb276ebb748","date":"2016-03-03T01:48:04Z","subject":"PaymentRequest API.","bugs":[587995],"position":378911,"events":1},
+    {"sha":"05933f09a8f47d84d210996cfe2b7b3420a90554","date":"2016-03-03T09:19:33Z","subject":"Remove authorShadowDOMForAnyElementEnabled flag","bugs":[],"position":378987,"events":1},
+    {"sha":"9b8c84bd5b1100ac1de2d3f532ef35a1bb7b144d","date":"2016-03-03T10:11:55Z","subject":"Remove ThreadedDataProvider and Receiver","bugs":[277124],"position":378990,"events":1},
+    {"sha":"71f5a08bb30153b56e8a3f9b447264a54b6d9c12","date":"2016-03-03T18:47:18Z","subject":"Partial implementation of subscription restrictions.","bugs":[583753],"position":379045,"events":1},
+    {"sha":"782f0ca4f908d2889e3be204e392e45227f252c5","date":"2016-03-04T09:51:06Z","subject":"StaleWhileRevalidate: Convert the field trial flag to use FeatureList","bugs":[564517],"position":379258,"events":1},
+    {"sha":"8018fbdf7bd32858d8926772e54c9ee20227d403","date":"2016-03-04T14:40:11Z","subject":"about_flags.cc entry for WebRTC-H264WithOpenH264FFmpeg","bugs":[500605,468365],"position":379284,"events":1},
+    {"sha":"42c375980c81f9613eb5db60f135d845061c9b74","date":"2016-03-06T11:45:55Z","subject":"Revert \"about_flags.cc entry for WebRTC-H264WithOpenH264FFmpeg\"","bugs":[500605,468365],"position":379488,"backout":true,"reverts":["8018fbdf7bd32858d8926772e54c9ee20227d403"],"events":1}
+  ],
+  "events": [
+    {"commit":"6243a195103b88df977b05cf7024952d6bb4c5f6","flag":"enable-data-reduction-proxy-bypass-warnings","source":"about-flags","action":"removed","before":[{"when":"defined(ENABLE_DATA_REDUCTION_PROXY_DEBUGGING)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"data_reduction_proxy::switches::kEnableDataReductionProxyBypassWarning"}}]},
+    {"commit":"b5b0ec361f1cc8603d0d772e5cbb7490a0badad8","flag":"ReferrerPolicyAttribute","source":"blink-runtime","action":"removed","before":[{"value":"experimental","type":"status"}]},
+    {"commit":"510a9b6ff13b7d569c98c847b2e83155501a4769","flag":"CompositorAnimationTimelines","source":"blink-runtime","action":"removed","before":[{"value":"","type":"status"}]},
+    {"commit":"510a9b6ff13b7d569c98c847b2e83155501a4769","flag":"disable-compositor-animation-timelines","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_DISABLE_VALUE_TYPE","meta":{"switch":"switches::kDisableCompositorAnimationTimelines"}}]},
+    {"commit":"9200103f3f0c21d9bd88c669159a43097ba185ed","flag":"SlimmingPaintInvalidation","source":"blink-runtime","action":"added","after":[{"value":"","type":"status"}]},
+    {"commit":"9200103f3f0c21d9bd88c669159a43097ba185ed","flag":"SlimmingPaintOffsetCaching","source":"blink-runtime","action":"removed","before":[{"value":"","type":"status","meta":{"implied_by":"SlimmingPaintV2"}}]},
+    {"commit":"0d2d3a059242663ac56cb036c2fb0bba0d7322d6","flag":"ServiceWorkerClientsGetID","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"b90a631cdd8bf933a4e935db73605796e4c5461c","flag":"AudioVideoTracks","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status","meta":{"depends_on":"Media"}}],"after":[{"value":"experimental","type":"status"}],"changes":["meta"]},
+    {"commit":"b90a631cdd8bf933a4e935db73605796e4c5461c","flag":"Media","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status"}]},
+    {"commit":"b90a631cdd8bf933a4e935db73605796e4c5461c","flag":"WebVTTRegions","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status","meta":{"depends_on":"Media"}}],"after":[{"value":"experimental","type":"status"}],"changes":["meta"]},
+    {"commit":"dc5e487ba33a18f6e0362e072af8c5a39552dffa","flag":"CorsRFC1918","source":"blink-runtime","action":"added","after":[{"value":"test","type":"status"}]},
+    {"commit":"5311049ef3f3948c515f317057a259518e41410e","flag":"ui-disable-compositor-animation-timelines","source":"about-flags","action":"removed","before":[{"when":"!defined(OS_ANDROID)","value":"kOsDesktop","type":"SINGLE_DISABLE_VALUE_TYPE","meta":{"switch":"switches::kUIDisableCompositorAnimationTimelines"}}]},
+    {"commit":"c757fcfb1cd39e90b7e520572ec8dcb276ebb748","flag":"PaymentRequest","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"05933f09a8f47d84d210996cfe2b7b3420a90554","flag":"AuthorShadowDOMForAnyElement","source":"blink-runtime","action":"removed","before":[{"value":"","type":"status"}]},
+    {"commit":"9b8c84bd5b1100ac1de2d3f532ef35a1bb7b144d","flag":"ThreadedParserDataReceiver","source":"blink-runtime","action":"removed","before":[{"value":"","type":"status"}]},
+    {"commit":"71f5a08bb30153b56e8a3f9b447264a54b6d9c12","flag":"PushSubscriptionRestrictions","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"782f0ca4f908d2889e3be204e392e45227f252c5","flag":"enable-stale-while-revalidate","source":"about-flags","action":"changed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableStaleWhileRevalidate"}}],"after":[{"value":"kOsAll","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kStaleWhileRevalidate"}}],"changes":["type","meta"]},
+    {"commit":"8018fbdf7bd32858d8926772e54c9ee20227d403","flag":"enable-webrtc-h264-with-openh264-ffmpeg","source":"about-flags","action":"added","after":[{"when":"defined(ENABLE_WEBRTC) && BUILDFLAG(RTC_USE_H264)","value":"kOsDesktop","type":"FEATURE_VALUE_TYPE","meta":{"feature":"content::kWebRtcH264WithOpenH264FFmpeg"}}]},
+    {"commit":"42c375980c81f9613eb5db60f135d845061c9b74","flag":"enable-webrtc-h264-with-openh264-ffmpeg","source":"about-flags","action":"removed","before":[{"when":"defined(ENABLE_WEBRTC) && BUILDFLAG(RTC_USE_H264)","value":"kOsDesktop","type":"FEATURE_VALUE_TYPE","meta":{"feature":"content::kWebRtcH264WithOpenH264FFmpeg"}}]}
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2012-W14",
+  "commits": [
+    {"sha":"0b777be2855f9901bf410636186eef193f42694d","date":"2012-04-03T04:42:24Z","subject":"Enable Chrome To Mobile by default; disable via chrome://flags.","bugs":[102709,120905],"position":130312,"events":2},
+    {"sha":"a3d5425b1707a2d64bbb3cd6dcee3cf843fabc7f","date":"2012-04-05T20:04:13Z","subject":"Adds an '--enable-asynchronous-spellchecking' flag to about:flags.","bugs":[107371],"position":130994,"events":1}
+  ],
+  "events": [
+    {"commit":"0b777be2855f9901bf410636186eef193f42694d","flag":"disable-chrome-to-mobile","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableChromeToMobile"}}]},
+    {"commit":"0b777be2855f9901bf410636186eef193f42694d","flag":"enable-chrome-to-mobile","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableChromeToMobile"}}]},
+    {"commit":"a3d5425b1707a2d64bbb3cd6dcee3cf843fabc7f","flag":"enable-asynchronous-spellchecking","source":"about-flags","action":"added","after":[{"when":"defined(GOOGLE_CHROME_BUILD)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableAsynchronousSpellChecking"}}]}
+  ]
+}

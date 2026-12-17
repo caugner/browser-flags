@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2019-W01",
+  "commits": [
+    {"sha":"707a4a23355e65fdb42300854785abfd0386211f","date":"2019-01-02T15:24:35Z","subject":"[Android] Clean up default-enabled Password Search flag","bugs":[],"position":619403,"events":2},
+    {"sha":"0c31c506e55e4d86528cc76d72a93b290efd51b8","date":"2019-01-02T18:12:35Z","subject":"Adds a new flag for accessibility image label features.","bugs":[905419],"position":619430,"events":2},
+    {"sha":"012aa1208be75c97318e772ab0a3802e9af03428","date":"2019-01-02T20:14:49Z","subject":"Add more input dev chrome://flag owners","bugs":[],"position":619477,"events":2},
+    {"sha":"66bf5b52c2ad3611ce284c675f2a51181d81c19a","date":"2019-01-02T22:08:30Z","subject":"Disallowing sync XHR in pagedimissal.","bugs":[827324],"position":619511,"events":1},
+    {"sha":"7c7bf9e2c50b3d4f8e222b28d1da910f946467fd","date":"2019-01-03T21:32:37Z","subject":"Removed EnableEmojiContextMenu base::Feature.","bugs":[827404],"position":619762,"events":1},
+    {"sha":"fcdeff208a039d148ae12170a4acd37fb38e9498","date":"2019-01-04T12:54:10Z","subject":"[BackgroundFetch] Remove flag for active fetches.","bugs":[875201],"position":619927,"events":1},
+    {"sha":"28ebe55fe18e57664430de1c1b5aa19f595f5225","date":"2019-01-04T16:17:06Z","subject":"[PE]: Remove LayoutViewIsolationNodes flag which has been on for a while.","bugs":[],"position":619963,"events":1},
+    {"sha":"036f927b641d4c3b83c1a6e0a50d248fb1461dcc","date":"2019-01-04T16:41:26Z","subject":"ksv: Remove flag to control launching KSV as an app","bugs":[841020],"position":619970,"events":2},
+    {"sha":"9db36b00e6c46533878bc79be78db2d7fafa8965","date":"2019-01-04T17:17:28Z","subject":"Cleanup special locale handling for Chrome.","bugs":[918895],"position":619983,"events":1},
+    {"sha":"9498866749c4616db35b086c2e69f0dae09ec2ad","date":"2019-01-04T21:49:39Z","subject":"Revert \"Add about flag for enabling the PipeWire support in WebRTC\"","bugs":[682122],"position":620075,"backout":true,"reverts":["8788015d2b2efa354c641f4e0ed38fba726f3ae7"],"events":1}
+  ],
+  "events": [
+    {"commit":"707a4a23355e65fdb42300854785abfd0386211f","flag":"password-search","source":"about-flags","action":"removed","before":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"password_manager::features::kPasswordSearchMobile"}}]},
+    {"commit":"707a4a23355e65fdb42300854785abfd0386211f","flag":"password-search","source":"flag-metadata","action":"removed","before":[{"value":"73","type":"milestone"}]},
+    {"commit":"0c31c506e55e4d86528cc76d72a93b290efd51b8","flag":"enable-experimental-accessibility-labels","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"::switches::kEnableExperimentalAccessibilityLabels"}}]},
+    {"commit":"0c31c506e55e4d86528cc76d72a93b290efd51b8","flag":"enable-experimental-accessibility-labels","source":"flag-metadata","action":"added","after":[{"value":"78","type":"milestone"}]},
+    {"commit":"012aa1208be75c97318e772ab0a3802e9af03428","flag":"enable-touch-drag-drop","source":"flag-metadata","action":"changed","before":[{"value":"-1","type":"milestone"}],"after":[{"value":"78","type":"milestone"}],"changes":["value"]},
+    {"commit":"012aa1208be75c97318e772ab0a3802e9af03428","flag":"passive-listener-default","source":"flag-metadata","action":"changed","before":[{"value":"76","type":"milestone"}],"after":[{"value":"78","type":"milestone"}],"changes":["value"]},
+    {"commit":"66bf5b52c2ad3611ce284c675f2a51181d81c19a","flag":"ForbidSyncXHRInPageDismissal","source":"blink-runtime","action":"added","after":[{"value":"test","type":"status"}]},
+    {"commit":"7c7bf9e2c50b3d4f8e222b28d1da910f946467fd","flag":"enable-emoji-context-menu","source":"about-flags","action":"removed","before":[{"when":"defined(OS_MACOSX) || defined(OS_WIN) || defined(OS_CHROMEOS)","value":"kOsCrOS | kOsMac | kOsWin","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kEnableEmojiContextMenu"}}]},
+    {"commit":"fcdeff208a039d148ae12170a4acd37fb38e9498","flag":"BackgroundFetchAccessActiveFetches","source":"blink-runtime","action":"removed","before":[{"value":"experimental","type":"status"}]},
+    {"commit":"28ebe55fe18e57664430de1c1b5aa19f595f5225","flag":"LayoutViewIsolationNodes","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status"}]},
+    {"commit":"036f927b641d4c3b83c1a6e0a50d248fb1461dcc","flag":"ash-keyboard-shortcut-viewer-app","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"FEATURE_VALUE_TYPE","meta":{"feature":"ash::features::kKeyboardShortcutViewerApp"}}]},
+    {"commit":"036f927b641d4c3b83c1a6e0a50d248fb1461dcc","flag":"ash-keyboard-shortcut-viewer-app","source":"flag-metadata","action":"removed","before":[{"value":"73","type":"milestone"}]},
+    {"commit":"9db36b00e6c46533878bc79be78db2d7fafa8965","flag":"enable-special-locale","source":"about-flags","action":"removed","before":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"chrome::android::kSpecialLocaleFeature"}}]},
+    {"commit":"9498866749c4616db35b086c2e69f0dae09ec2ad","flag":"enable-webrtc-pipewire-capturer","source":"about-flags","action":"removed","before":[{"when":"defined(WEBRTC_USE_PIPEWIRE)","value":"kOsLinux","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kWebRtcPipeWireCapturer"}}]}
+  ]
+}

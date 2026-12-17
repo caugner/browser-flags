@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2012-W35",
+  "commits": [
+    {"sha":"1d9bb9cd24a4c89ffb0df9ba2e79f811e7d97620","date":"2012-08-28T22:02:50Z","subject":"ash: Put advanced wm gestures behind a flag.","bugs":[145048],"position":153752,"events":1},
+    {"sha":"ad3f6d208b813704e4a6c50f421f7de5db9fa81e","date":"2012-08-29T02:34:19Z","subject":"contacts: Add --enable-contacts switch.","bugs":[128805],"position":153830,"events":1},
+    {"sha":"cf1c70ec3602b3392b335b5c6dc5d57bc722ce33","date":"2012-08-30T01:13:02Z","subject":"Remove non ExtededDesktop mode","bugs":[135245],"position":154035,"events":1},
+    {"sha":"cdb609e7e4933c66fbc1dec12c1f94c5e65acee9","date":"2012-08-30T10:49:58Z","subject":"Removed the --enable-peerconnection flag","bugs":[145213],"position":154114,"events":1},
+    {"sha":"e9bfbddc52bd27ef33716bf888a98d8dd9378eb8","date":"2012-08-30T13:03:20Z","subject":"Integrate Chrome To Mobile with Action Box UI.","bugs":[102709,120905,125307],"position":154120,"events":1},
+    {"sha":"bf2c61b702f3a8e7e56064cd718e670de016cfc8","date":"2012-08-30T16:37:04Z","subject":"NaCl: Mark \"--enable-nacl-exception-handling\" as working on all OSes","bugs":[],"position":154167,"events":1},
+    {"sha":"c5667b283234e05eb9c561fbb993a38e771a1b50","date":"2012-08-31T00:32:50Z","subject":"Turning off the bezel device control functionality","bugs":[144708],"position":154329,"events":2}
+  ],
+  "events": [
+    {"commit":"1d9bb9cd24a4c89ffb0df9ba2e79f811e7d97620","flag":"ash-enable-advanced-gestures","source":"about-flags","action":"added","after":[{"when":"defined(USE_ASH)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshEnableAdvancedGestures"}}]},
+    {"commit":"ad3f6d208b813704e4a6c50f421f7de5db9fa81e","flag":"enable-contacts","source":"about-flags","action":"added","after":[{"value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableContacts"}}]},
+    {"commit":"cf1c70ec3602b3392b335b5c6dc5d57bc722ce33","flag":"ash-extended-desktop-disabled","source":"about-flags","action":"removed","before":[{"when":"defined(USE_ASH)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshExtendedDesktopDisabled"}}]},
+    {"commit":"cdb609e7e4933c66fbc1dec12c1f94c5e65acee9","flag":"enable-peer-connection","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePeerConnection"}}]},
+    {"commit":"e9bfbddc52bd27ef33716bf888a98d8dd9378eb8","flag":"disable-chrome-to-mobile","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableChromeToMobile"}}]},
+    {"commit":"bf2c61b702f3a8e7e56064cd718e670de016cfc8","flag":"enable-nacl-exception-handling","source":"about-flags","action":"changed","before":[{"value":"kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableNaClExceptionHandling"}}],"after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableNaClExceptionHandling"}}],"changes":["value"]},
+    {"commit":"c5667b283234e05eb9c561fbb993a38e771a1b50","flag":"disable-bezel-touch","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableBezelTouch"}}]},
+    {"commit":"c5667b283234e05eb9c561fbb993a38e771a1b50","flag":"enable-bezel-touch","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableBezelTouch"}}]}
+  ]
+}

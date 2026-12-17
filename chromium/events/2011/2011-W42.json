@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2011-W42",
+  "commits": [
+    {"sha":"d411c01d6b59e90f82ab2f20aad81f240bba0bff","date":"2011-10-18T16:00:27Z","subject":"First iteration of a WebUI lock screen.","bugs":[97980],"position":106064,"events":1},
+    {"sha":"08b833673b2f91f65c17683c2ae5b97729144e01","date":"2011-10-19T05:23:17Z","subject":"Enable extension alert but protect with --enable-extension-alerts.","bugs":[94494],"position":106215,"events":1},
+    {"sha":"5a60c8bb002e4573dd0809f4a78d56b4c9720add","date":"2011-10-19T20:14:29Z","subject":"Basic HTTP pipelining support.","bugs":[8991],"position":106364,"events":1},
+    {"sha":"aae9eeb10159ca2e345408f74d8425a41bb81ab4","date":"2011-10-21T21:59:26Z","subject":"Implement sync data type controller and UI for syncing notifications:","bugs":[],"position":106786,"events":1}
+  ],
+  "events": [
+    {"commit":"d411c01d6b59e90f82ab2f20aad81f240bba0bff","flag":"webui-lock-screen","source":"about-flags","action":"added","after":[{"when":"!defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE"},{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kWebUILockScreen"}}]},
+    {"commit":"08b833673b2f91f65c17683c2ae5b97729144e01","flag":"extension-alerts","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableExtensionAlerts"}}]},
+    {"commit":"5a60c8bb002e4573dd0809f4a78d56b4c9720add","flag":"enable-http-pipelining","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableHttpPipelining"}}]},
+    {"commit":"aae9eeb10159ca2e345408f74d8425a41bb81ab4","flag":"sync-app-notifications","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSyncAppNotifications"}}]}
+  ]
+}

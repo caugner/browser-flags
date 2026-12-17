@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2011-W46",
+  "commits": [
+    {"sha":"defd5908a5cd5feaacc1f1c839bd2023438565cd","date":"2011-11-14T15:05:32Z","subject":"Merge search engines sync data type with Preferences. Sync the default search provider. Add some defensive measures to prevent deletion of the default search engine or unnecessarily uniquifying keywords.","bugs":[15548],"position":109882,"events":1},
+    {"sha":"0b6fba80bd0159af9b1f0fa38e87c6c1cff768fd","date":"2011-11-18T01:31:11Z","subject":"Turn app notifications sync to be on by default","bugs":[96713],"position":110623,"events":1},
+    {"sha":"e4e68dbb4bcb437f62b37fcc055ae6d40d5d49bb","date":"2011-11-18T01:50:22Z","subject":"Pointer lock added to about:flags and passed to WebKit runtime flags","bugs":[72754],"position":110632,"events":1},
+    {"sha":"23d06a979651270f2515bf7ed32b6eff9b6bf8db","date":"2011-11-18T21:59:20Z","subject":"Remove PPAPI Flash in-process from about:flags.","bugs":[],"position":110763,"events":1},
+    {"sha":"11c36bed534c21bb2c6203c3ad6ca5ea54ebf91d","date":"2011-11-19T04:50:16Z","subject":"Now that we are doing a hard-cut-over to Aura, remove a bunch of *Views based classes that are obsoleted by Aura. Also remove a bunch of Wayland stuff, since any future Wayland integration is likely done as an implementation detail of Aura, not Views.","bugs":[],"position":110832,"events":1}
+  ],
+  "events": [
+    {"commit":"defd5908a5cd5feaacc1f1c839bd2023438565cd","flag":"sync-search-engines","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSyncSearchEngines"}}]},
+    {"commit":"0b6fba80bd0159af9b1f0fa38e87c6c1cff768fd","flag":"sync-app-notifications","source":"about-flags","action":"changed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSyncAppNotifications"}}],"after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableSyncAppNotifications"}}],"changes":["meta"]},
+    {"commit":"e4e68dbb4bcb437f62b37fcc055ae6d40d5d49bb","flag":"enable-pointer-lock","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePointerLock"}}]},
+    {"commit":"23d06a979651270f2515bf7ed32b6eff9b6bf8db","flag":"ppapi-flash-in-process","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kPpapiFlashInProcess"}}]},
+    {"commit":"11c36bed534c21bb2c6203c3ad6ca5ea54ebf91d","flag":"touchui-views-desktop","source":"about-flags","action":"removed","before":[{"when":"defined(TOUCH_UI)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE_AND_VALUE","meta":{"switch":"switches::kViewsDesktop","switch_value":"disabled"}}]}
+  ]
+}

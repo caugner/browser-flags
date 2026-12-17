@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2016-W47",
+  "commits": [
+    {"sha":"da8225b9b7de29db904e7a130a8591c2e0c2ffce","date":"2016-11-21T14:42:28Z","subject":"Enable CSS3 text decorations","bugs":[665898],"position":433539,"events":1},
+    {"sha":"fbec30ffe38c608db610239c168df667cab6a454","date":"2016-11-22T03:14:19Z","subject":"Implement Navigation Timing Level 2.","bugs":[504237],"position":433765,"events":1},
+    {"sha":"f336ae65b6486a7162946053b073ff454c246f8f","date":"2016-11-22T06:06:03Z","subject":"Remove ShadowDOMV1 runtime flag (status=stable)","bugs":[402536],"position":433799,"events":1},
+    {"sha":"e23de6962be8b4967127ae95040f32bbb533b4d1","date":"2016-11-22T09:28:34Z","subject":"Reland \"[wrapper-tracing] Enable flag per default\"","bugs":[468240],"position":433823,"events":1},
+    {"sha":"79bd413143afe5ad68104a3c99b9c04f64fc25ac","date":"2016-11-22T14:13:20Z","subject":"[css-grid] Ship CSS Grid Layout","bugs":[79180],"position":433853,"events":1},
+    {"sha":"0748bf41870093364ae96165f6fa1062c9f19ae0","date":"2016-11-22T18:07:13Z","subject":"Move enable_webrtc to a buildflag header.","bugs":[],"position":433912,"events":4},
+    {"sha":"db738db41ec50d536c7c4a70c994f6cabcffeb23","date":"2016-11-22T18:19:18Z","subject":"Instant cleanup: Remove unused Android-only cmdline switches","bugs":[627747],"position":433915,"events":2},
+    {"sha":"39c1024093bdd21abd2c2ea3de5c05f7b9fee8ce","date":"2016-11-23T21:45:34Z","subject":"Disable background video track behind a feature flag","bugs":[663999],"position":434255,"events":2},
+    {"sha":"d2c4379ec3783f7f70b14f6fda92f13cd496bf66","date":"2016-11-23T21:48:21Z","subject":"Mark IFrame support in PaymentRequest experimental","bugs":[652148],"position":434257,"events":1},
+    {"sha":"7a880dd75bf766d22cbe4ba79bb168f7ea38c524","date":"2016-11-24T22:07:37Z","subject":"Touch event flag should control only DOM event firing.","bugs":[644318],"position":434399,"events":2},
+    {"sha":"b04730774c3b7df2b2771c94858d10a76b775b2b","date":"2016-11-25T02:26:12Z","subject":"Remove the switches to enable and disable the site engagement service.","bugs":[464234],"position":434424,"events":1},
+    {"sha":"48f133740b2b18a790e54c843db8fbfc6b57ddfe","date":"2016-11-25T06:21:03Z","subject":"Enable MD storage manager by default.","bugs":[629438],"position":434441,"events":1}
+  ],
+  "events": [
+    {"commit":"da8225b9b7de29db904e7a130a8591c2e0c2ffce","flag":"CSS3TextDecorations","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"fbec30ffe38c608db610239c168df667cab6a454","flag":"PerformanceNavigationTiming2","source":"blink-runtime","action":"added","after":[{"value":"test","type":"status"}]},
+    {"commit":"f336ae65b6486a7162946053b073ff454c246f8f","flag":"ShadowDOMV1","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status"}]},
+    {"commit":"e23de6962be8b4967127ae95040f32bbb533b4d1","flag":"TraceWrappables","source":"blink-runtime","action":"changed","before":[{"value":"","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"79bd413143afe5ad68104a3c99b9c04f64fc25ac","flag":"CSSGridLayout","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status","meta":{"settable_from_internals":"true"}}],"after":[{"value":"stable","type":"status","meta":{"settable_from_internals":"true"}}],"changes":["value"]},
+    {"commit":"0748bf41870093364ae96165f6fa1062c9f19ae0","flag":"disable-webrtc-hw-decoding","source":"about-flags","action":"changed","before":[{"when":"defined(ENABLE_WEBRTC)","value":"kOsAndroid | kOsCrOS","type":"SINGLE_DISABLE_VALUE_TYPE","meta":{"switch":"switches::kDisableWebRtcHWDecoding"}}],"after":[{"when":"BUILDFLAG(ENABLE_WEBRTC)","value":"kOsAndroid | kOsCrOS","type":"SINGLE_DISABLE_VALUE_TYPE","meta":{"switch":"switches::kDisableWebRtcHWDecoding"}}],"changes":["condition"]},
+    {"commit":"0748bf41870093364ae96165f6fa1062c9f19ae0","flag":"disable-webrtc-hw-encoding","source":"about-flags","action":"changed","before":[{"when":"defined(ENABLE_WEBRTC)","value":"kOsAndroid | kOsCrOS","type":"MULTI_VALUE_TYPE","meta":{"choices":"kDisableWebRtcHWEncodingChoices"}}],"after":[{"when":"BUILDFLAG(ENABLE_WEBRTC)","value":"kOsAndroid | kOsCrOS","type":"MULTI_VALUE_TYPE","meta":{"choices":"kDisableWebRtcHWEncodingChoices"}}],"changes":["condition"]},
+    {"commit":"0748bf41870093364ae96165f6fa1062c9f19ae0","flag":"enable-webrtc-h264-with-openh264-ffmpeg","source":"about-flags","action":"changed","before":[{"when":"defined(ENABLE_WEBRTC) && BUILDFLAG(RTC_USE_H264) && \\","value":"kOsDesktop","type":"FEATURE_VALUE_TYPE","meta":{"feature":"content::kWebRtcH264WithOpenH264FFmpeg"}}],"after":[{"when":"BUILDFLAG(ENABLE_WEBRTC) && BUILDFLAG(RTC_USE_H264) && \\","value":"kOsDesktop","type":"FEATURE_VALUE_TYPE","meta":{"feature":"content::kWebRtcH264WithOpenH264FFmpeg"}}],"changes":["condition"]},
+    {"commit":"0748bf41870093364ae96165f6fa1062c9f19ae0","flag":"enable-webrtc-stun-origin","source":"about-flags","action":"changed","before":[{"when":"defined(ENABLE_WEBRTC)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableWebRtcStunOrigin"}}],"after":[{"when":"BUILDFLAG(ENABLE_WEBRTC)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableWebRtcStunOrigin"}}],"changes":["condition"]},
+    {"commit":"db738db41ec50d536c7c4a70c994f6cabcffeb23","flag":"enable-embeddedsearch-api","source":"about-flags","action":"removed","before":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableEmbeddedSearchAPI"}}]},
+    {"commit":"db738db41ec50d536c7c4a70c994f6cabcffeb23","flag":"prefetch-search-results","source":"about-flags","action":"removed","before":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kPrefetchSearchResults"}}]},
+    {"commit":"39c1024093bdd21abd2c2ea3de5c05f7b9fee8ce","flag":"BackgroundVideoTrackOptimization","source":"blink-runtime","action":"added","after":[{"value":"stable","type":"status"}]},
+    {"commit":"39c1024093bdd21abd2c2ea3de5c05f7b9fee8ce","flag":"disable-background-video-track","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"FEATURE_VALUE_TYPE","meta":{"feature":"media::kBackgroundVideoTrackOptimization"}}]},
+    {"commit":"d2c4379ec3783f7f70b14f6fda92f13cd496bf66","flag":"PaymentRequestIFrame","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"7a880dd75bf766d22cbe4ba79bb168f7ea38c524","flag":"Touch","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status"}]},
+    {"commit":"7a880dd75bf766d22cbe4ba79bb168f7ea38c524","flag":"TouchEventAPI","source":"blink-runtime","action":"added","after":[{"value":"stable","type":"status"}]},
+    {"commit":"b04730774c3b7df2b2771c94858d10a76b775b2b","flag":"enable-site-engagement-service","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableSiteEngagementService","enable_switch":"switches::kEnableSiteEngagementService"}}]},
+    {"commit":"48f133740b2b18a790e54c843db8fbfc6b57ddfe","flag":"enable-md-storage-manager","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"chromeos::switches::kEnableMdStorageManager"}}]}
+  ]
+}

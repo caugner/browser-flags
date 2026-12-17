@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2012-W12",
+  "commits": [
+    {"sha":"a78ef9efcdf53c5ffc548853598d53897f385fd4","date":"2012-03-21T02:49:55Z","subject":"Add Chrome To Mobile switches and about:flags entry.","bugs":[102709],"position":127888,"events":1},
+    {"sha":"27b3fe9a7f1f559e1fb66c9a9b7dc7f20015eb2d","date":"2012-03-21T05:35:06Z","subject":"[net/dns] Adds --enable-async-dns to about:flags.","bugs":[],"position":127905,"events":2},
+    {"sha":"ec9d053fecc3257f767357a3169ca49abeee01d1","date":"2012-03-21T05:55:32Z","subject":"Fix platform restrictions for enable-async-dns and enable-media-source flags","bugs":[],"position":127912,"events":2},
+    {"sha":"a048ad27ff27463bb5b883e7158a1bcb59684cf2","date":"2012-03-23T04:26:56Z","subject":"get rid of old options pages","bugs":[],"position":128406,"events":1},
+    {"sha":"72787e39b9326a740d74226eb6dea26d20691c14","date":"2012-03-23T05:55:43Z","subject":"Add disable for threaded compositing to about:flags in preparation for turning it on on CrOS","bugs":[],"position":128415,"events":2},
+    {"sha":"3231b619a191e753e8b64c2061a1d5e2c99aa8b7","date":"2012-03-23T05:57:54Z","subject":"SPDY - Added enabling of SPDY/3  and SPDY flow control to","bugs":[118440,119205],"position":128420,"events":2},
+    {"sha":"7d2e053d6e4eb8aa577088656e57a79b4a2f0aaa","date":"2012-03-23T22:03:31Z","subject":"Enable threaded animation by default.","bugs":[111084],"position":128582,"events":2}
+  ],
+  "events": [
+    {"commit":"a78ef9efcdf53c5ffc548853598d53897f385fd4","flag":"disable-chrome-to-mobile","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableChromeToMobile"}}]},
+    {"commit":"27b3fe9a7f1f559e1fb66c9a9b7dc7f20015eb2d","flag":"enable-async-dns","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableAsyncDns"}}]},
+    {"commit":"27b3fe9a7f1f559e1fb66c9a9b7dc7f20015eb2d","flag":"enable-media-source","source":"about-flags","action":"changed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableMediaSource"}}],"after":[{"value":"kOsCrOS | kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableMediaSource"}}],"changes":["value"]},
+    {"commit":"ec9d053fecc3257f767357a3169ca49abeee01d1","flag":"enable-async-dns","source":"about-flags","action":"changed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableAsyncDns"}}],"after":[{"value":"kOsCrOS | kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableAsyncDns"}}],"changes":["value"]},
+    {"commit":"ec9d053fecc3257f767357a3169ca49abeee01d1","flag":"enable-media-source","source":"about-flags","action":"changed","before":[{"value":"kOsCrOS | kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableMediaSource"}}],"after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableMediaSource"}}],"changes":["value"]},
+    {"commit":"a048ad27ff27463bb5b883e7158a1bcb59684cf2","flag":"disable-uber-page","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableUberPage"}}]},
+    {"commit":"72787e39b9326a740d74226eb6dea26d20691c14","flag":"enable-threaded-compositing","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableThreadedCompositing"}}]},
+    {"commit":"72787e39b9326a740d74226eb6dea26d20691c14","flag":"threaded-compositing-mode","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"MULTI_VALUE_TYPE","meta":{"choices":"kThreadedCompositingModeChoices"}}]},
+    {"commit":"3231b619a191e753e8b64c2061a1d5e2c99aa8b7","flag":"enable-spdy-flow-control","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSpdyFlowControl"}}]},
+    {"commit":"3231b619a191e753e8b64c2061a1d5e2c99aa8b7","flag":"enable-spdy3","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSpdy3"}}]},
+    {"commit":"7d2e053d6e4eb8aa577088656e57a79b4a2f0aaa","flag":"disable-threaded-animation","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableThreadedAnimation"}}]},
+    {"commit":"7d2e053d6e4eb8aa577088656e57a79b4a2f0aaa","flag":"enable-threaded-animation","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableThreadedAnimation"}}]}
+  ]
+}

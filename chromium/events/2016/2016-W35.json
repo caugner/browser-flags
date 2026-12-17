@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2016-W35",
+  "commits": [
+    {"sha":"70a016b21fad595b4b0fc94c6073f8901e51118d","date":"2016-08-30T03:47:52Z","subject":"Revert of Add PaintOptimizations feature to control subsequence caching and empty phase skipping (patchset #4 id:2 of https://codereview.chromium.org/1988423002/ )","bugs":[612911],"position":415053,"backout":true,"events":1},
+    {"sha":"cbac917bbb4eaaf08438358505f00f66999cd355","date":"2016-08-30T04:13:46Z","subject":"Tab switcher theme colors no longer behind flag","bugs":[624944],"position":415078,"events":1},
+    {"sha":"e28e1e567c840430f2262b0df778cc07285a8c64","date":"2016-08-30T06:05:59Z","subject":"Support structured clone atop v8::ValueSerializer behind a RuntimeEnabledFeature.","bugs":[148757],"position":415195,"events":1},
+    {"sha":"7fec349e59e40dd9beee5f7eafa9e0db5c4ac1bd","date":"2016-08-30T12:47:29Z","subject":"scheduler: Throttle timers in out-of-view frames","bugs":[616519],"position":415278,"events":1},
+    {"sha":"b2f9c8c6a851008a3576949f5d4f7e92a6a18b39","date":"2016-08-30T23:32:09Z","subject":"[css-align] New alignment grammar used only when Grid Layout is enabled.","bugs":[507690],"position":415492,"events":1},
+    {"sha":"19c120710a71408ddd41e19e13d778c63f5a70b7","date":"2016-08-31T15:16:11Z","subject":"Remove SandboxBlocksModals runtime flag (status=stable)","bugs":[402536],"position":415635,"events":1},
+    {"sha":"34b1ffd11bd0976a3772c4697f7936e8b01b5601","date":"2016-09-01T12:47:59Z","subject":"[Android] Add AndroidSpellChecker feature to allow for gradual rollout using finch.","bugs":[583616,629609],"position":415936,"events":1},
+    {"sha":"8d8e3857dc1ad98b96493297bf3a95fa838eeb17","date":"2016-09-01T14:31:16Z","subject":"Adding chrome flag to disable implicit capture","bugs":[640700],"position":415950,"events":2},
+    {"sha":"1e01747a312617a0088b94f2e7cc55092d50975e","date":"2016-09-01T21:29:21Z","subject":"Compile under-invalidation checking in all builds","bugs":[619103],"position":416060,"events":2},
+    {"sha":"c5a2b6ef93e0720952cc95e7e3c6e7f4de13fb82","date":"2016-09-01T23:10:51Z","subject":"Revert of Compile under-invalidation checking in all builds (patchset #4 id:60001 of https://codereview.chromium.org/2299223002/ )","bugs":[619103],"position":416109,"backout":true,"events":2},
+    {"sha":"0f782e18ab076cd108a9a63a12a97c4703f125f0","date":"2016-09-02T03:33:18Z","subject":"Added an origin trial for WebShare.","bugs":[635805],"position":416179,"events":1},
+    {"sha":"682aa57d696476168651f22017105faa676d8d79","date":"2016-09-02T03:49:46Z","subject":"Add \"use-winrt-midi-api\" flag to enable WinRT WebMIDI backend","bugs":[512433],"position":416183,"events":1},
+    {"sha":"e95d2b174be13defde83603e4651e703ebe91dd2","date":"2016-09-02T15:36:10Z","subject":"[wasm] Support wasm module structured cloning.","bugs":[],"position":416269,"events":1},
+    {"sha":"730c50d75791af41558efece2aa560a0c2fc97e9","date":"2016-09-02T16:03:39Z","subject":"Reland Compile under-invalidation checking in all builds","bugs":[619103],"position":416276,"events":2}
+  ],
+  "events": [
+    {"commit":"70a016b21fad595b4b0fc94c6073f8901e51118d","flag":"PaintOptimizations","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status"}]},
+    {"commit":"cbac917bbb4eaaf08438358505f00f66999cd355","flag":"tab-switcher-theme-colors","source":"about-flags","action":"removed","before":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableTabSwitcherThemeColors"}}]},
+    {"commit":"e28e1e567c840430f2262b0df778cc07285a8c64","flag":"V8BasedStructuredClone","source":"blink-runtime","action":"added","after":[{"value":"","type":"status"}]},
+    {"commit":"7fec349e59e40dd9beee5f7eafa9e0db5c4ac1bd","flag":"TimerThrottlingForHiddenFrames","source":"blink-runtime","action":"added","after":[{"value":"stable","type":"status"}]},
+    {"commit":"b2f9c8c6a851008a3576949f5d4f7e92a6a18b39","flag":"CSSGridLayout","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"experimental","type":"status","meta":{"settable_from_internals":"true"}}],"changes":["meta"]},
+    {"commit":"19c120710a71408ddd41e19e13d778c63f5a70b7","flag":"SandboxBlocksModals","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status"}]},
+    {"commit":"34b1ffd11bd0976a3772c4697f7936e8b01b5601","flag":"enable-android-spellchecker","source":"about-flags","action":"changed","before":[{"when":"defined(ENABLE_SPELLCHECK) && defined(OS_ANDROID)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"spellcheck::switches::kEnableAndroidSpellChecker"}}],"after":[{"when":"defined(ENABLE_SPELLCHECK) && defined(OS_ANDROID)","value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"spellcheck::kAndroidSpellChecker"}}],"changes":["type","meta"]},
+    {"commit":"8d8e3857dc1ad98b96493297bf3a95fa838eeb17","flag":"PointerEventV1SpecCapturing","source":"blink-runtime","action":"added","after":[{"value":"","type":"status"}]},
+    {"commit":"8d8e3857dc1ad98b96493297bf3a95fa838eeb17","flag":"enable-pointer-event-v1-spec-capturing-behavior","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kPointerEventV1SpecCapturing"}}]},
+    {"commit":"1e01747a312617a0088b94f2e7cc55092d50975e","flag":"PaintUnderInvalidationChecking","source":"blink-runtime","action":"added","after":[{"value":"","type":"status","meta":{"settable_from_internals":"true"}}]},
+    {"commit":"1e01747a312617a0088b94f2e7cc55092d50975e","flag":"SlimmingPaintUnderInvalidationChecking","source":"blink-runtime","action":"removed","before":[{"value":"","type":"status","meta":{"settable_from_internals":"true"}}]},
+    {"commit":"c5a2b6ef93e0720952cc95e7e3c6e7f4de13fb82","flag":"PaintUnderInvalidationChecking","source":"blink-runtime","action":"removed","before":[{"value":"","type":"status","meta":{"settable_from_internals":"true"}}]},
+    {"commit":"c5a2b6ef93e0720952cc95e7e3c6e7f4de13fb82","flag":"SlimmingPaintUnderInvalidationChecking","source":"blink-runtime","action":"added","after":[{"value":"","type":"status","meta":{"settable_from_internals":"true"}}]},
+    {"commit":"0f782e18ab076cd108a9a63a12a97c4703f125f0","flag":"WebShare","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"experimental","type":"status","meta":{"origin_trial_feature_name":"WebShare"}}],"changes":["meta"]},
+    {"commit":"682aa57d696476168651f22017105faa676d8d79","flag":"use-winrt-midi-api","source":"about-flags","action":"added","after":[{"when":"defined(OS_WIN)","value":"kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kUseWinrtMidiApi"}}]},
+    {"commit":"e95d2b174be13defde83603e4651e703ebe91dd2","flag":"WebAssemblySerialization","source":"blink-runtime","action":"added","after":[{"value":"test","type":"status"}]},
+    {"commit":"730c50d75791af41558efece2aa560a0c2fc97e9","flag":"PaintUnderInvalidationChecking","source":"blink-runtime","action":"added","after":[{"value":"","type":"status","meta":{"settable_from_internals":"true"}}]},
+    {"commit":"730c50d75791af41558efece2aa560a0c2fc97e9","flag":"SlimmingPaintUnderInvalidationChecking","source":"blink-runtime","action":"removed","before":[{"value":"","type":"status","meta":{"settable_from_internals":"true"}}]}
+  ]
+}

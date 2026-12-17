@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2014-W51",
+  "commits": [
+    {"sha":"47e23d2c8d8611f87b6de3b8f5f3b3c4a3307577","date":"2014-12-15T18:12:10Z","subject":"Turns on smart deployment of the virtual keyboard by default, and changes the","bugs":[441814],"position":308373,"events":2},
+    {"sha":"89df419201b789ed97812c4680bac17e53565f2e","date":"2014-12-16T08:31:49Z","subject":"Put web app style frame behind a new flag.","bugs":[442198],"position":308544,"events":1},
+    {"sha":"e62dda566244c0576e5763fe4b6fd0b7e6e2e1af","date":"2014-12-17T19:28:42Z","subject":"browser: Expose the GPU rasterization setting everywhere","bugs":[440518],"position":308836,"events":1},
+    {"sha":"58e359154acb1850666a15e42baa02c34d87b8ae","date":"2014-12-19T01:10:58Z","subject":"Added flag --enable-hosted-app-shim-creation.","bugs":[442171],"position":309123,"events":1},
+    {"sha":"89d8ecf9dd5c922f7fd78751a9bcdfd24fb0137f","date":"2014-12-19T02:13:02Z","subject":"Renamed WorkerFrame to SurfaceWorker","bugs":[434226],"position":309129,"events":2},
+    {"sha":"1d45da948601ae728d1dca1c44af6961834ad12b","date":"2014-12-19T04:45:53Z","subject":"Ship image-rendering: pixelated to stable.","bugs":[134040,317991],"events":1},
+    {"sha":"3bc6ced32ae6e4ae294cb23fd179cb1084e9a0bb","date":"2014-12-19T05:02:28Z","subject":"Added flag --enable-hosted-app-quit-notification.","bugs":[442176],"position":309150,"events":1},
+    {"sha":"c659df27843e0631319982e18b8ec195cd81100d","date":"2014-12-19T23:46:52Z","subject":"Implement computedRole and computedName, behind a flag in RuntimeEnabledFeatures.","bugs":[440454],"events":1}
+  ],
+  "events": [
+    {"commit":"47e23d2c8d8611f87b6de3b8f5f3b3c4a3307577","flag":"auto-virtual-keyboard","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"keyboard::switches::kAutoVirtualKeyboard"}}]},
+    {"commit":"47e23d2c8d8611f87b6de3b8f5f3b3c4a3307577","flag":"disable-smart-virtual-keyboard","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"keyboard::switches::kDisableSmartVirtualKeyboard"}}]},
+    {"commit":"89df419201b789ed97812c4680bac17e53565f2e","flag":"enable-web-app-frame","source":"about-flags","action":"added","after":[{"when":"defined(USE_ASH)","value":"kOsCrOS | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableWebAppFrame"}}]},
+    {"commit":"e62dda566244c0576e5763fe4b6fd0b7e6e2e1af","flag":"enable-gpu-rasterization","source":"about-flags","action":"changed","before":[{"value":"kOsAndroid","type":"MULTI_VALUE_TYPE","meta":{"choices":"kEnableGpuRasterizationChoices"}}],"after":[{"value":"kOsAll","type":"MULTI_VALUE_TYPE","meta":{"choices":"kEnableGpuRasterizationChoices"}}],"changes":["value"]},
+    {"commit":"58e359154acb1850666a15e42baa02c34d87b8ae","flag":"enable-hosted-app-shim-creation","source":"about-flags","action":"added","after":[{"when":"defined(OS_MACOSX)","value":"kOsMac","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableHostedAppShimCreation"}}]},
+    {"commit":"89d8ecf9dd5c922f7fd78751a9bcdfd24fb0137f","flag":"enable-surface-worker","source":"about-flags","action":"added","after":[{"when":"defined(ENABLE_APP_LIST) && defined(ENABLE_EXTENSIONS)","value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"extensions::switches::kEnableSurfaceWorker"}}]},
+    {"commit":"89d8ecf9dd5c922f7fd78751a9bcdfd24fb0137f","flag":"enable-worker-frame","source":"about-flags","action":"removed","before":[{"when":"defined(ENABLE_APP_LIST) && defined(ENABLE_EXTENSIONS)","value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"extensions::switches::kEnableWorkerFrame"}}]},
+    {"commit":"1d45da948601ae728d1dca1c44af6961834ad12b","flag":"ImageRenderingPixelated","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"3bc6ced32ae6e4ae294cb23fd179cb1084e9a0bb","flag":"enable-hosted-app-quit-notification","source":"about-flags","action":"added","after":[{"when":"defined(OS_MACOSX)","value":"kOsMac","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kHostedAppQuitNotification"}}]},
+    {"commit":"c659df27843e0631319982e18b8ec195cd81100d","flag":"ComputedAccessibilityInfo","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2011-W10",
+  "commits": [
+    {"sha":"07d490bc5087148b010733d94561b54ccf65f70a","date":"2011-03-07T17:05:26Z","subject":"Adds a lab that prefers switching to an existing tab rather than","bugs":[46623],"position":77146,"events":1},
+    {"sha":"a8f1eaaad1ac27710e2797663d129b7cd7841c78","date":"2011-03-07T19:00:58Z","subject":"Add command line switches and about:flag to enable FPS indicator and compositor layer tree.","bugs":[],"position":77163,"events":1}
+  ],
+  "events": [
+    {"commit":"07d490bc5087148b010733d94561b54ccf65f70a","flag":"focus-existing-tab-on-open","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kFocusExistingTabOnOpen"}}]},
+    {"commit":"a8f1eaaad1ac27710e2797663d129b7cd7841c78","flag":"show-fps-counter","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kShowFPSCounter"}}]}
+  ]
+}

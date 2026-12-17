@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2016-W29",
+  "commits": [
+    {"sha":"5044dec1802c333acca98268df660ccee3ddbd8d","date":"2016-07-18T17:42:01Z","subject":"Implement first version of OfflinePageSuggestionsProvider","bugs":[628198],"position":406028,"events":1},
+    {"sha":"298f5448ef20f0bec798607c9731be0024e79454","date":"2016-07-18T23:43:03Z","subject":"Adding SSL Max Version flag to chrome://flags.","bugs":[],"position":406141,"events":1},
+    {"sha":"d8748a3907d55ade9282b8cf4d0993ac9ee5ab66","date":"2016-07-19T16:05:10Z","subject":"[ash-md] Improves smoothness with many windows in overview","bugs":[626851,624608],"position":406286,"events":2},
+    {"sha":"8e654fca9bc164b7ffbc5546285de901d73f9670","date":"2016-07-19T18:11:57Z","subject":"Enable BroadcastChannel and add some use counters.","bugs":[161070],"position":406318,"events":1},
+    {"sha":"7d1f9d52e374d32549ace497895d3d2c7b5667b4","date":"2016-07-19T18:48:28Z","subject":"ResizeObserver pt1: IDLs with stubs","bugs":[612962],"position":406333,"events":1},
+    {"sha":"da1d7cb80efd9d046601aeaa5fe9e455d53c47e1","date":"2016-07-19T20:10:13Z","subject":"Android multi-instance tab model merging","bugs":[602498],"position":406361,"events":1},
+    {"sha":"98739b054a5b28cc607d688b2e9e582456bbb20e","date":"2016-07-20T16:50:04Z","subject":"Improving canvas 2D performance by switching graphics rendering pipeline.","bugs":[606687,606686,606685],"position":406585,"events":2},
+    {"sha":"59899871c544eb16d31c31b6eb761f83de00fd7d","date":"2016-07-20T19:02:05Z","subject":"Enable PaymentRequest on Android by default.","bugs":[627648],"position":406631,"events":1},
+    {"sha":"13ac61ab1cbaf45830b5617b822f67399e502a65","date":"2016-07-21T18:09:23Z","subject":"Window cycle ui improvements","bugs":[626111],"position":406902,"events":1},
+    {"sha":"4357adacf634f51c2a885316e38288beb2fda99a","date":"2016-07-21T22:54:56Z","subject":"Flag for Offline Page Sharing","bugs":[622139],"position":406980,"events":1},
+    {"sha":"910be4975b6ef55b18a23377d53c9eb5c8cae0f7","date":"2016-07-21T23:45:46Z","subject":"Remove FormDataNewMethods runtime flag (status=stable)","bugs":[402536],"position":406993,"events":1},
+    {"sha":"f9eeec1132cd9cf699523c79c36150b9b699eefb","date":"2016-07-22T23:29:31Z","subject":"Enable PIN configuration settings.","bugs":[603217],"position":407296,"events":1}
+  ],
+  "events": [
+    {"commit":"5044dec1802c333acca98268df660ccee3ddbd8d","flag":"enable-ntp-offline-page-suggestions","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"chrome::android::kNTPOfflinePageSuggestionsFeature"}}]},
+    {"commit":"298f5448ef20f0bec798607c9731be0024e79454","flag":"ssl-version-max","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"MULTI_VALUE_TYPE","meta":{"choices":"kSSLVersionMaxChoices"}}]},
+    {"commit":"d8748a3907d55ade9282b8cf4d0993ac9ee5ab66","flag":"ash-max-previews-to-use-mask","source":"about-flags","action":"added","after":[{"when":"defined(USE_ASH)","value":"kOsCrOS","type":"MULTI_VALUE_TYPE","meta":{"choices":"kAshMaxWindowsToUseMaskInOverviewChoices"}}]},
+    {"commit":"d8748a3907d55ade9282b8cf4d0993ac9ee5ab66","flag":"ash-max-previews-to-use-shape","source":"about-flags","action":"added","after":[{"when":"defined(USE_ASH)","value":"kOsCrOS","type":"MULTI_VALUE_TYPE","meta":{"choices":"kAshMaxWindowsToUseShapeInOverviewChoices"}}]},
+    {"commit":"8e654fca9bc164b7ffbc5546285de901d73f9670","flag":"BroadcastChannel","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"7d1f9d52e374d32549ace497895d3d2c7b5667b4","flag":"ResizeObserver","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"da1d7cb80efd9d046601aeaa5fe9e455d53c47e1","flag":"multi-instance-merge-tabs","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kMultiInstanceMergeTabs"}}]},
+    {"commit":"98739b054a5b28cc607d688b2e9e582456bbb20e","flag":"EnableCanvas2dDynamicRenderingModeSwitching","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"98739b054a5b28cc607d688b2e9e582456bbb20e","flag":"enable-canvas-2d-dynamic-rendering-mode-switching","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableCanvas2dDynamicRenderingModeSwitching"}}]},
+    {"commit":"59899871c544eb16d31c31b6eb761f83de00fd7d","flag":"enable-web-payments","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kWebPayments"}}]},
+    {"commit":"13ac61ab1cbaf45830b5617b822f67399e502a65","flag":"ash-enable-window-cycle-ui","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshEnableWindowCycleUi"}}]},
+    {"commit":"4357adacf634f51c2a885316e38288beb2fda99a","flag":"offline-pages-sharing","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"offline_pages::kOfflinePagesSharingFeature"}}]},
+    {"commit":"910be4975b6ef55b18a23377d53c9eb5c8cae0f7","flag":"FormDataNewMethods","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status"}]},
+    {"commit":"f9eeec1132cd9cf699523c79c36150b9b699eefb","flag":"quick-unlock-pin","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kQuickUnlockPin"}}]}
+  ]
+}

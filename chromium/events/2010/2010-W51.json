@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2010-W51",
+  "commits": [
+    {"sha":"6e74a3bcc45e25f4a249649953b5120324facf16","date":"2010-12-21T22:27:54Z","subject":"Block outdated plugins by default.","bugs":[47731],"position":69884,"events":1},
+    {"sha":"49b60d92ba595231799186f8fd006aa418189ad5","date":"2010-12-23T23:28:40Z","subject":"Enable background mode on Mac by default.","bugs":[59980],"position":70114,"events":1}
+  ],
+  "events": [
+    {"commit":"6e74a3bcc45e25f4a249649953b5120324facf16","flag":"disable-outdated-plugins","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kBlockOutdatedPlugins"}}]},
+    {"commit":"49b60d92ba595231799186f8fd006aa418189ad5","flag":"background-webapps","source":"about-flags","action":"changed","before":[{"value":"kOsCrOS | kOsLinux | kOsMac","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableBackgroundMode"}}],"after":[{"value":"kOsLinux","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableBackgroundMode"}}],"changes":["value"]}
+  ]
+}

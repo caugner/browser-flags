@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2014-W31",
+  "commits": [
+    {"sha":"4ba58a8d9c463d1e04e02c1b70bdb8ba1f90a14e","date":"2014-07-29T21:48:33Z","subject":"[Android] Remove \"Enable new NTP\" toggle in about:flags.","bugs":[396351],"position":286308,"events":1},
+    {"sha":"33e319edbb3151e04359a071d949e5337ce360ff","date":"2014-07-31T06:46:02Z","subject":"Moved the threaded parser data receiver functionality behind a flag","bugs":[398076],"events":1},
+    {"sha":"eb061c43895c8950b2905321384dfd00e16c8454","date":"2014-07-31T08:59:30Z","subject":"Remove the Fast Text Autosizer command line switch","bugs":[385380],"position":286726,"events":1},
+    {"sha":"84dc07c581cd8baf6670fc66b24ad877c8b97f29","date":"2014-07-31T13:49:29Z","subject":"Mark Network Information as Stable.","bugs":[368358],"events":1},
+    {"sha":"d9cfd7dec06e4568d70e491af29c1cd652d727a8","date":"2014-07-31T17:09:51Z","subject":"Rename the FastTextAutosizer \"TextAutosizer\"","bugs":[385380],"events":1},
+    {"sha":"8cb1907443c848f0ebc0f46dd8142e0d96a5543b","date":"2014-07-31T19:44:11Z","subject":"cros: Turn on EasyUnlock by default and add a policy.","bugs":[354090,397406],"position":286870,"events":1},
+    {"sha":"783b3b1811de3a0b96fe12147d3e80ea8bede329","date":"2014-08-01T06:46:44Z","subject":"Add support for case-insensitive attribute value selectors","bugs":[366563],"events":1},
+    {"sha":"c5bbe0e28607eaec46fe76ee44292daa9784e22c","date":"2014-08-01T23:23:30Z","subject":"Remember user decisions on invalid certificates behind a flag","bugs":[262615],"position":287118,"events":1},
+    {"sha":"2b8290de34458c9a8a291de664b8bbdf026f69cb","date":"2014-08-02T00:29:36Z","subject":"[New Tab Page] Add Field Trial support to the Local NTP","bugs":[399388],"position":287131,"events":1}
+  ],
+  "events": [
+    {"commit":"4ba58a8d9c463d1e04e02c1b70bdb8ba1f90a14e","flag":"enable-new-ntp","source":"about-flags","action":"removed","before":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableNewNTP","enable_switch":"switches::kEnableNewNTP"}}]},
+    {"commit":"33e319edbb3151e04359a071d949e5337ce360ff","flag":"ThreadedParserDataReceiver","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"eb061c43895c8950b2905321384dfd00e16c8454","flag":"enable-fast-text-autosizing","source":"about-flags","action":"removed","before":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableFastTextAutosizing","enable_switch":"switches::kEnableFastTextAutosizing"}}]},
+    {"commit":"84dc07c581cd8baf6670fc66b24ad877c8b97f29","flag":"NetworkInformation","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"d9cfd7dec06e4568d70e491af29c1cd652d727a8","flag":"FastTextAutosizing","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status"}]},
+    {"commit":"8cb1907443c848f0ebc0f46dd8142e0d96a5543b","flag":"enable-easy-unlock","source":"about-flags","action":"removed","before":[{"when":"defined(GOOGLE_CHROME_BUILD)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableEasyUnlock"}}]},
+    {"commit":"783b3b1811de3a0b96fe12147d3e80ea8bede329","flag":"CSSAttributeCaseSensitivity","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"c5bbe0e28607eaec46fe76ee44292daa9784e22c","flag":"remember-cert-error-decisions","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"MULTI_VALUE_TYPE","meta":{"choices":"kRememberCertificateErrorDecisionsChoices"}}]},
+    {"commit":"2b8290de34458c9a8a291de664b8bbdf026f69cb","flag":"enable-material-design-ntp","source":"about-flags","action":"added","after":[{"value":"kOsDesktop","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableMaterialDesignNTP","enable_switch":"switches::kEnableMaterialDesignNTP"}}]}
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2011-W50",
+  "commits": [
+    {"sha":"bbadb118c396322c9ed599f60873a16c34519ecf","date":"2011-12-12T16:55:28Z","subject":"Add back pipelining after M17 branch point.","bugs":[106313],"position":114025,"events":1},
+    {"sha":"35304cebb12974606cd0bb278144756f876adaac","date":"2011-12-14T23:21:01Z","subject":"Aura: Add --aura-laptop-mode to fill the workspace with a single window.","bugs":[106898],"position":114527,"events":1},
+    {"sha":"db543d32157df951f29f7a731dd2f5995ab2e5de","date":"2011-12-15T20:40:15Z","subject":"Add a command-line switch --enable-per-tile-painting and make it consistent by changing --enable-accelerated-drawing to --enable-accelerated-painting.","bugs":[],"position":114694,"events":3},
+    {"sha":"ed1e3950641ca52188ddc8c84b3628b5d7ba78e3","date":"2011-12-16T14:39:35Z","subject":"Improve HistoryURL scoring by making it more aggressive.","bugs":[],"position":114800,"events":1},
+    {"sha":"3fbd9c17a738598053f5ad5cba746370075166cb","date":"2011-12-16T21:35:11Z","subject":"Aura: Rename laptop mode to compact mode, move status area to top-right","bugs":[106898],"position":114861,"events":2}
+  ],
+  "events": [
+    {"commit":"bbadb118c396322c9ed599f60873a16c34519ecf","flag":"enable-http-pipelining","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableHttpPipelining"}}]},
+    {"commit":"35304cebb12974606cd0bb278144756f876adaac","flag":"aura-laptop-mode","source":"about-flags","action":"added","after":[{"when":"defined(USE_AURA)","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kAuraLaptopMode"}}]},
+    {"commit":"db543d32157df951f29f7a731dd2f5995ab2e5de","flag":"accelerated-drawing","source":"about-flags","action":"removed","before":[{"when":"!defined(USE_SKIA)","value":"0","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableAcceleratedDrawing"}},{"when":"defined(USE_SKIA)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableAcceleratedDrawing"}}]},
+    {"commit":"db543d32157df951f29f7a731dd2f5995ab2e5de","flag":"accelerated-painting","source":"about-flags","action":"added","after":[{"when":"!defined(USE_SKIA)","value":"0","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableAcceleratedPainting"}},{"when":"defined(USE_SKIA)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableAcceleratedPainting"}}]},
+    {"commit":"db543d32157df951f29f7a731dd2f5995ab2e5de","flag":"per-tile-painting","source":"about-flags","action":"added","after":[{"when":"!defined(USE_SKIA)","value":"0","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePerTilePainting"}},{"when":"defined(USE_SKIA)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePerTilePainting"}}]},
+    {"commit":"ed1e3950641ca52188ddc8c84b3628b5d7ba78e3","flag":"omnibox-aggressive-with-history-urls","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableOmniboxAggressiveHistoryURL"}}]},
+    {"commit":"3fbd9c17a738598053f5ad5cba746370075166cb","flag":"aura-laptop-mode","source":"about-flags","action":"removed","before":[{"when":"defined(USE_AURA)","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kAuraLaptopMode"}}]},
+    {"commit":"3fbd9c17a738598053f5ad5cba746370075166cb","flag":"aura-window-mode","source":"about-flags","action":"added","after":[{"when":"defined(USE_AURA)","value":"kOsCrOS | kOsLinux | kOsWin","type":"MULTI_VALUE_TYPE","meta":{"choices":"kAuraWindowModeChoices"}}]}
+  ]
+}

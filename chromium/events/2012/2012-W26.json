@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2012-W26",
+  "commits": [
+    {"sha":"686c915914c687703d035d839738e978c7c773d3","date":"2012-06-25T17:14:02Z","subject":"Enable Pointer Lock by default, change about:flags option to multi-select.","bugs":[72754],"position":143931,"events":1},
+    {"sha":"c8daaa3ab193f692e35ad1a89f8f518b5b0210b1","date":"2012-06-25T19:15:34Z","subject":"Remove \"Disable Shortcuts provider\" flag.","bugs":[],"position":143975,"events":1},
+    {"sha":"4998b1d57f4b06385ca968321282a54697bb595d","date":"2012-06-25T21:13:06Z","subject":"Revert 143931 - Enable Pointer Lock by default, change about:flags option to multi-select.","bugs":[72754],"position":144012,"backout":true,"events":1},
+    {"sha":"a45b1bf3554a4e17485c9d2ba9b1471c263ad6f5","date":"2012-06-25T21:36:34Z","subject":"Speculative resource prefetching for URLs CL.","bugs":[],"position":144019,"events":1},
+    {"sha":"e4a81663978eae613f2c7c1ae1d7f93198b8cfc2","date":"2012-06-25T23:57:07Z","subject":"Revert 144012 - Revert 143931 - Enable Pointer Lock by default, change about:flags option to multi-select.","bugs":[72754],"position":144062,"backout":true,"events":1},
+    {"sha":"95c448efc6d532c77114d4d7bbb9760de6d2f2be","date":"2012-06-26T06:02:41Z","subject":"Remove --disable-interactive-form-validation flag and about:flags UI for it.","bugs":[],"position":144125,"events":1}
+  ],
+  "events": [
+    {"commit":"686c915914c687703d035d839738e978c7c773d3","flag":"enable-pointer-lock","source":"about-flags","action":"changed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePointerLock"}}],"after":[{"value":"kOsAll","type":"MULTI_VALUE_TYPE","meta":{"choices":"kPointerLockUIChoices"}}],"changes":["type","meta"]},
+    {"commit":"c8daaa3ab193f692e35ad1a89f8f518b5b0210b1","flag":"disable-shortcuts-provider","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableShortcutsProvider"}}]},
+    {"commit":"4998b1d57f4b06385ca968321282a54697bb595d","flag":"enable-pointer-lock","source":"about-flags","action":"changed","before":[{"value":"kOsAll","type":"MULTI_VALUE_TYPE","meta":{"choices":"kPointerLockUIChoices"}}],"after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePointerLock"}}],"changes":["type","meta"]},
+    {"commit":"a45b1bf3554a4e17485c9d2ba9b1471c263ad6f5","flag":"enable-speculative-resource-prefetching","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSpeculativeResourcePrefetching"}}]},
+    {"commit":"e4a81663978eae613f2c7c1ae1d7f93198b8cfc2","flag":"enable-pointer-lock","source":"about-flags","action":"changed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePointerLock"}}],"after":[{"value":"kOsAll","type":"MULTI_VALUE_TYPE","meta":{"choices":"kPointerLockUIChoices"}}],"changes":["type","meta"]},
+    {"commit":"95c448efc6d532c77114d4d7bbb9760de6d2f2be","flag":"disable-interactive-form-validation","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableInteractiveFormValidation"}}]}
+  ]
+}

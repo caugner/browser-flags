@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2011-W47",
+  "commits": [
+    {"sha":"407a38f923c6d76fe91de1bab7d8e190b6aa6f1d","date":"2011-11-23T18:28:29Z","subject":"Enable WebUI lock screen by default while keeping support for old lock screen by reversing flag.","bugs":[97980],"position":111370,"events":2},
+    {"sha":"edb051dca32fec6a6d4c7ffdeebe0845415c0b8c","date":"2011-11-24T23:20:51Z","subject":"Add about:flags entry for enabling gamepad.","bugs":[79050],"position":111562,"events":1}
+  ],
+  "events": [
+    {"commit":"407a38f923c6d76fe91de1bab7d8e190b6aa6f1d","flag":"disable-webui-lock-screen","source":"about-flags","action":"added","after":[{"when":"!defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE"},{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableWebUILockScreen"}}]},
+    {"commit":"407a38f923c6d76fe91de1bab7d8e190b6aa6f1d","flag":"webui-lock-screen","source":"about-flags","action":"removed","before":[{"when":"!defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE"},{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kWebUILockScreen"}}]},
+    {"commit":"edb051dca32fec6a6d4c7ffdeebe0845415c0b8c","flag":"enable-gamepad","source":"about-flags","action":"added","after":[{"value":"kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableGamepad"}}]}
+  ]
+}

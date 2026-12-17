@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2015-W49",
+  "commits": [
+    {"sha":"23c56022cb4c0e9f0559ec7f072e3f01ea8c4181","date":"2015-12-01T00:45:57Z","subject":"[Spellcheck] Remove autocorrect","bugs":[519012],"position":362289,"events":1},
+    {"sha":"5382281ed3b6f437444ccfd15ce56fce41d507b2","date":"2015-12-01T05:22:47Z","subject":"Adds a flag for the origin-specific permissions blacklist.","bugs":[561867],"position":362353,"events":1},
+    {"sha":"68d2abfc360e21c4301e97f169ba6cd45af55d0f","date":"2015-12-02T00:45:32Z","subject":"Enable tab switcher in document mode behind a flag","bugs":[520327],"position":362564,"events":1},
+    {"sha":"ecab5c08dd9b81ec45689964fa5a3f770fb3d47d","date":"2015-12-02T03:18:45Z","subject":"MD History: Add skeleton WebUI page behind a flag","bugs":[425625],"position":362612,"events":1},
+    {"sha":"98bd85306f3a170fa465c3f5a754ac2519a36be1","date":"2015-12-02T13:47:59Z","subject":"Ship promise rejection events","bugs":[495801],"position":362695,"events":1},
+    {"sha":"1ccb31ef93de87ddf595eb16f7574d6814f97ecf","date":"2015-12-02T19:07:24Z","subject":"Move high resolution event timestamp feature to stable.","bugs":[160524],"position":362763,"events":1},
+    {"sha":"f3e241833fad43bec928922e949fa8cd2f4d84ff","date":"2015-12-03T03:40:44Z","subject":"Revert of Ship promise rejection events (patchset #2 id:20001 of https://codereview.chromium.org/1496453002/ )","bugs":[495801],"position":362891,"backout":true,"events":1},
+    {"sha":"d422006e4e8d85ea9bbd37bbd08d70ce3a2484dd","date":"2015-12-03T08:01:14Z","subject":"Reland of Ship promise rejection events (patchset #1 id:1 of https://codereview.chromium.org/1498703002/ )","bugs":[495801],"position":362932,"events":1},
+    {"sha":"ee511066919908c8b8b5d6f17bb18a2a72971372","date":"2015-12-03T21:38:00Z","subject":"Add a preference to control Windows desktop search redirection.","bugs":[539963],"position":363064,"events":1},
+    {"sha":"49ae7c7da53213681a835f53380f275af4c0a4e4","date":"2015-12-04T04:37:45Z","subject":"Added --force-ui-direction flag for developers to force LTR or RTL.","bugs":[558208],"position":363135,"events":1},
+    {"sha":"8b73b08d57cf6aa217e050144947e899ff40c3aa","date":"2015-12-04T09:53:03Z","subject":"Add CSS support for Containment","bugs":[561713],"position":363178,"events":1},
+    {"sha":"9de96278720a33a70e740d8d57e59f7e26bb468d","date":"2015-12-04T15:24:18Z","subject":"Promote push messaging payloads to an experimental feature","bugs":[486040],"position":363212,"events":1},
+    {"sha":"5a37e01ecf862dc941cef513941cd0f5c83c6aa6","date":"2015-12-04T21:29:45Z","subject":"Temporarily disable the spv2 about://flags entry","bugs":[537409],"position":363299,"events":1}
+  ],
+  "events": [
+    {"commit":"23c56022cb4c0e9f0559ec7f072e3f01ea8c4181","flag":"spellcheck-autocorrect","source":"about-flags","action":"removed","before":[{"when":"defined(ENABLE_SPELLCHECK)","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSpellingAutoCorrect"}}]},
+    {"commit":"5382281ed3b6f437444ccfd15ce56fce41d507b2","flag":"enable-permissions-blacklist","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisablePermissionsBlacklist","enable_switch":"switches::kEnablePermissionsBlacklist"}}]},
+    {"commit":"68d2abfc360e21c4301e97f169ba6cd45af55d0f","flag":"enable-tab-switcher-in-document-mode","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableTabSwitcherInDocumentMode"}}]},
+    {"commit":"ecab5c08dd9b81ec45689964fa5a3f770fb3d47d","flag":"enable-md-history","source":"about-flags","action":"added","after":[{"value":"kOsAndroid | kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableMaterialDesignHistory"}}]},
+    {"commit":"98bd85306f3a170fa465c3f5a754ac2519a36be1","flag":"PromiseRejectionEvent","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"1ccb31ef93de87ddf595eb16f7574d6814f97ecf","flag":"HiResEventTimeStamp","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"f3e241833fad43bec928922e949fa8cd2f4d84ff","flag":"PromiseRejectionEvent","source":"blink-runtime","action":"changed","before":[{"value":"stable","type":"status"}],"after":[{"value":"experimental","type":"status"}],"changes":["value"]},
+    {"commit":"d422006e4e8d85ea9bbd37bbd08d70ce3a2484dd","flag":"PromiseRejectionEvent","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"ee511066919908c8b8b5d6f17bb18a2a72971372","flag":"enable-windows-desktop-search-redirection","source":"about-flags","action":"added","after":[{"when":"defined(OS_WIN)","value":"kOsWin","type":"FEATURE_VALUE_TYPE","meta":{"feature":"kWindowsDesktopSearchRedirectionFeature"}}]},
+    {"commit":"49ae7c7da53213681a835f53380f275af4c0a4e4","flag":"force-ui-direction","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"MULTI_VALUE_TYPE","meta":{"choices":"kForceUIDirectionChoices"}}]},
+    {"commit":"8b73b08d57cf6aa217e050144947e899ff40c3aa","flag":"CSSContainment","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"9de96278720a33a70e740d8d57e59f7e26bb468d","flag":"PushMessagingData","source":"blink-runtime","action":"changed","before":[{"value":"test","type":"status"}],"after":[{"value":"experimental","type":"status"}],"changes":["value"]},
+    {"commit":"5a37e01ecf862dc941cef513941cd0f5c83c6aa6","flag":"enable-slimming-paint-v2","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSlimmingPaintV2"}}]}
+  ]
+}

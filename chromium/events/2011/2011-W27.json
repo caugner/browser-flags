@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2011-W27",
+  "commits": [
+    {"sha":"0b8ee920f975c430ecbbd8c4dfa689e433675dd3","date":"2011-07-06T23:03:06Z","subject":"Remove --indexeddb-use-leveldb command-line flag.","bugs":[64078],"position":91639,"events":1},
+    {"sha":"73fb1fc539a47835811f806342f9bf72f77a15df","date":"2011-07-09T00:06:54Z","subject":"Add --enable-panels flag to about:flags.","bugs":[],"position":91922,"events":1},
+    {"sha":"7237bfcc6ded653b4ae2defaee6f1303b1744ede","date":"2011-07-10T03:44:28Z","subject":"Multi-Profiles: Enable multi-profiles by default for views ui","bugs":[],"position":91970,"events":1}
+  ],
+  "events": [
+    {"commit":"0b8ee920f975c430ecbbd8c4dfa689e433675dd3","flag":"indexeddb-use-leveldb","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kLevelDBIndexedDatabase"}}]},
+    {"commit":"73fb1fc539a47835811f806342f9bf72f77a15df","flag":"panels","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePanels"}}]},
+    {"commit":"7237bfcc6ded653b4ae2defaee6f1303b1744ede","flag":"multi-profiles","source":"about-flags","action":"changed","before":[{"value":"kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kMultiProfiles"}}],"after":[{"value":"kOsLinux | kOsMac","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kMultiProfiles"}}],"changes":["value"]}
+  ]
+}

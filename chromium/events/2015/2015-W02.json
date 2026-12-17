@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2015-W02",
+  "commits": [
+    {"sha":"4ab49111e26b67b42837750bc16f4b0960f699de","date":"2015-01-05T18:09:19Z","subject":"wifi-sync: add chrome://flags UI","bugs":[442440],"position":309922,"events":1},
+    {"sha":"d187a835e062a6b9e12b832ed7df8b378413c426","date":"2015-01-06T01:17:56Z","subject":"[Extensions Toolbar Mac] Enable the extension action redesign flag on mac","bugs":[429810],"position":310025,"events":1},
+    {"sha":"484bea833f2b97ed19b4d1360997fcd5dca5af9a","date":"2015-01-07T14:52:12Z","subject":"Remove PictureSizes Runtimeflag(status=stable)","bugs":[402536],"events":1},
+    {"sha":"f5c2030bad53043935e8e935aa76fc3249fd5807","date":"2015-01-07T16:37:51Z","subject":"Mixed Content: Remove the \"lax\" mixed content setting.","bugs":[389089],"events":1},
+    {"sha":"334d803793e5b4d5c8cce15fbf9efdec3223364a","date":"2015-01-07T23:12:18Z","subject":"Enable webview-based sign-in to chrome.","bugs":[441821],"position":310404,"events":2},
+    {"sha":"eabf1f5baba38d46921acd6edda594f942f7d6a1","date":"2015-01-08T19:06:42Z","subject":"Async DNS: Remove toggle from about:flags","bugs":[432236],"position":310552,"events":1},
+    {"sha":"1afa04d67e08d67b3c467f5a20182582b5abdd45","date":"2015-01-09T00:32:11Z","subject":"Turns off smart deploy by default.","bugs":[446868],"position":310638,"events":2},
+    {"sha":"d933d20f43696fb4b31adc60a213d6a0e8bbe833","date":"2015-01-09T21:58:41Z","subject":"Save password prompt on in-page navigation moved behind flag","bugs":[444003],"position":310864,"events":1},
+    {"sha":"c138f5dd7e317f141edf0e2f87a74c487174c172","date":"2015-01-09T23:52:52Z","subject":"Remove impl-side-painting from about:flags","bugs":[169282],"position":310895,"events":1},
+    {"sha":"56280c0b843f01f15ceba3cb952eb937b9cff198","date":"2015-01-10T19:31:20Z","subject":"Revert \"Remove impl-side-painting from about:flags\"","bugs":[169282],"position":310990,"backout":true,"reverts":["c138f5dd7e317f141edf0e2f87a74c487174c172"],"events":1},
+    {"sha":"05544103a1d3a2ce13cc674127560b4de0b64271","date":"2015-01-10T20:27:18Z","subject":"Add a \"potentially annoying security features\" flag to about:flags.","bugs":[],"position":310991,"events":1}
+  ],
+  "events": [
+    {"commit":"4ab49111e26b67b42837750bc16f4b0960f699de","flag":"enable-wifi-credential-sync","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableWifiCredentialSync"}}]},
+    {"commit":"d187a835e062a6b9e12b832ed7df8b378413c426","flag":"enable-extension-action-redesign","source":"about-flags","action":"changed","before":[{"when":"defined(ENABLE_EXTENSIONS)","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"extensions::switches::kEnableExtensionActionRedesign"}}],"after":[{"when":"defined(ENABLE_EXTENSIONS)","value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"extensions::switches::kEnableExtensionActionRedesign"}}],"changes":["value"]},
+    {"commit":"484bea833f2b97ed19b4d1360997fcd5dca5af9a","flag":"PictureSizes","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status"}]},
+    {"commit":"f5c2030bad53043935e8e935aa76fc3249fd5807","flag":"LaxMixedContentChecking","source":"blink-runtime","action":"removed","before":[{"value":"deprecated","type":"status"}]},
+    {"commit":"334d803793e5b4d5c8cce15fbf9efdec3223364a","flag":"enable-iframe-based-signin","source":"about-flags","action":"added","after":[{"value":"kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableIframeBasedSignin"}}]},
+    {"commit":"334d803793e5b4d5c8cce15fbf9efdec3223364a","flag":"enable-webview-based-signin","source":"about-flags","action":"removed","before":[{"value":"kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableWebviewBasedSignin"}}]},
+    {"commit":"eabf1f5baba38d46921acd6edda594f942f7d6a1","flag":"enable-async-dns","source":"about-flags","action":"removed","before":[{"value":"kOsCrOS | kOsLinux | kOsMac | kOsWin","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableAsyncDns","enable_switch":"switches::kEnableAsyncDns"}}]},
+    {"commit":"1afa04d67e08d67b3c467f5a20182582b5abdd45","flag":"auto-virtual-keyboard","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"keyboard::switches::kEnableAutoVirtualKeyboard"}}]},
+    {"commit":"1afa04d67e08d67b3c467f5a20182582b5abdd45","flag":"disable-smart-virtual-keyboard","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"keyboard::switches::kDisableSmartVirtualKeyboard"}}]},
+    {"commit":"d933d20f43696fb4b31adc60a213d6a0e8bbe833","flag":"enable-password-save-in-page-navigation","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"autofill::switches::kEnablePasswordSaveOnInPageNavigation"}}]},
+    {"commit":"c138f5dd7e317f141edf0e2f87a74c487174c172","flag":"impl-side-painting","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableImplSidePainting","enable_switch":"switches::kEnableImplSidePainting"}}]},
+    {"commit":"56280c0b843f01f15ceba3cb952eb937b9cff198","flag":"impl-side-painting","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableImplSidePainting","enable_switch":"switches::kEnableImplSidePainting"}}]},
+    {"commit":"05544103a1d3a2ce13cc674127560b4de0b64271","flag":"enable-potentially-annoying-security-features","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePotentiallyAnnoyingSecurityFeatures"}}]}
+  ]
+}

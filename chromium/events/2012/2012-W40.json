@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2012-W40",
+  "commits": [
+    {"sha":"ae6e53f30725b7e375caf9e377fed4e3e112494a","date":"2012-10-01T19:59:13Z","subject":"Removed discovery in ntp flag.","bugs":[],"position":159539,"events":1},
+    {"sha":"223a31e4c089c26c6f93ec5cadab97e8939c4962","date":"2012-10-04T01:12:18Z","subject":"Always enable touch on chromeos.","bugs":[130525],"position":160033,"events":1},
+    {"sha":"dab49c0b311f198e08f26c7e40be340b4b920b9b","date":"2012-10-04T05:55:35Z","subject":"Add command-line flag to enable dev tools inspection for packed platform apps","bugs":[153109],"position":160086,"events":1},
+    {"sha":"66f409c27a0865fded0d3e86edc76775d0d9d024","date":"2012-10-04T20:59:04Z","subject":"Add --nacl-debug-mask command line flag and option in about:flags to select which NaCl program should be debugged with debug stub.","bugs":[],"position":160223,"events":1},
+    {"sha":"722ad4cec8fbb666264980f0a8a94315f515c2bf","date":"2012-10-06T00:26:26Z","subject":"Bluetooth: show all devices during discovery","bugs":[],"position":160531,"events":1},
+    {"sha":"a7640ef2092e2cbd6ea9130e2c0bbca7d77a4fa4","date":"2012-10-06T00:52:08Z","subject":"Add an 'Enable NaCl IPC Proxy lab' to about:flags.","bugs":[116317],"position":160539,"events":1}
+  ],
+  "events": [
+    {"commit":"ae6e53f30725b7e375caf9e377fed4e3e112494a","flag":"enable-discovery-ntp","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableDiscoveryInNewTabPage"}}]},
+    {"commit":"223a31e4c089c26c6f93ec5cadab97e8939c4962","flag":"enable-touch-events","source":"about-flags","action":"changed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableTouchEvents"}}],"after":[{"value":"kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableTouchEvents"}}],"changes":["value"]},
+    {"commit":"dab49c0b311f198e08f26c7e40be340b4b920b9b","flag":"debug-packed-apps","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDebugPackedApps"}}]},
+    {"commit":"66f409c27a0865fded0d3e86edc76775d0d9d024","flag":"nacl-debug-mask","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"MULTI_VALUE_TYPE","meta":{"choices":"kNaClDebugMaskChoices"}}]},
+    {"commit":"722ad4cec8fbb666264980f0a8a94315f515c2bf","flag":"enable-unsupported-bluetooth-devices","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableUnsupportedBluetoothDevices"}}]},
+    {"commit":"a7640ef2092e2cbd6ea9130e2c0bbca7d77a4fa4","flag":"enable-nacl-ipc-proxy","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableNaClIPCProxy"}}]}
+  ]
+}

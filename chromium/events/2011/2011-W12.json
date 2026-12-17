@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2011-W12",
+  "commits": [
+    {"sha":"5aea18697928ef225433a2c0a334f192fc4eb8e1","date":"2011-03-23T23:55:39Z","subject":"Adds flag for selecting different sets of tabs in the tab strip.","bugs":[],"position":79216,"events":1},
+    {"sha":"411c37f60620e98545bfb6af51c2cf28e6091115","date":"2011-03-25T22:55:34Z","subject":"Do not show 'Print Preview' flag in about::flags of CrOS.","bugs":[],"position":79467,"events":1}
+  ],
+  "events": [
+    {"commit":"5aea18697928ef225433a2c0a334f192fc4eb8e1","flag":"tab-groups-context-menu","source":"about-flags","action":"added","after":[{"value":"kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableTabGroupsContextMenu"}}]},
+    {"commit":"411c37f60620e98545bfb6af51c2cf28e6091115","flag":"print-preview","source":"about-flags","action":"changed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePrintPreview"}}],"after":[{"value":"kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePrintPreview"}}],"changes":["value"]}
+  ]
+}

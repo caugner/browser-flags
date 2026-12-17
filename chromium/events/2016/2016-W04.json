@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2016-W04",
+  "commits": [
+    {"sha":"be50b2f8da0f43b7f6e37995e61c439fa988bca5","date":"2016-01-28T07:06:51Z","subject":"Turn on <link rel=preload> support by default","bugs":[471199],"position":372037,"events":1},
+    {"sha":"47eac956a56541cd7fc241929b37618148568c05","date":"2016-01-29T00:36:24Z","subject":"Delete selection gap code.","bugs":[471908],"position":372220,"events":1}
+  ],
+  "events": [
+    {"commit":"be50b2f8da0f43b7f6e37995e61c439fa988bca5","flag":"LinkPreload","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"47eac956a56541cd7fc241929b37618148568c05","flag":"SelectionPaintingWithoutSelectionGaps","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status"}]}
+  ]
+}

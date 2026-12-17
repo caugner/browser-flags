@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2011-W39",
+  "commits": [
+    {"sha":"b984117d96c91bb2e9cdaec4ab7ee1ba81365d8f","date":"2011-09-26T23:36:09Z","subject":"Expose use-more-webui flag in chrome://flags and tweak cert viewer WebUI","bugs":[98027],"position":102831,"events":1},
+    {"sha":"cd681c453a82ab32086917f92884a5072cda46ae","date":"2011-09-29T02:49:44Z","subject":"Add Chrome OS bluetooth lab to about:flags","bugs":[],"position":103231,"events":1},
+    {"sha":"8ecf70d1298ed1b370db7c5e962451440bb429ea","date":"2011-09-30T01:54:03Z","subject":"Enable GCP/Print Preview integration","bugs":[],"position":103406,"events":1},
+    {"sha":"eeddc3ce39740f97156e42830d4865099c6b2eb9","date":"2011-09-30T18:42:12Z","subject":"Removing OAuth experiment from about:flags","bugs":[98673],"position":103510,"events":1}
+  ],
+  "events": [
+    {"commit":"b984117d96c91bb2e9cdaec4ab7ee1ba81365d8f","flag":"use-more-webui","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kUseMoreWebUI"}}]},
+    {"commit":"cd681c453a82ab32086917f92884a5072cda46ae","flag":"enable-bluetooth","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableBluetooth"}}]},
+    {"commit":"8ecf70d1298ed1b370db7c5e962451440bb429ea","flag":"cloud-print","source":"about-flags","action":"changed","before":[{"value":"kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableCloudPrint"}}],"after":[{"value":"kOsMac","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableCloudPrint"}}],"changes":["value"]},
+    {"commit":"eeddc3ce39740f97156e42830d4865099c6b2eb9","flag":"sync-oauth","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSyncOAuth"}}]}
+  ]
+}

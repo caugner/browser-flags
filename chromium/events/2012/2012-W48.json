@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2012-W48",
+  "commits": [
+    {"sha":"7aa4a654323295d972bd2b228618c7826f8638a1","date":"2012-11-26T22:20:22Z","subject":"Factory reset -> Powerwash","bugs":[157425],"position":169498,"events":1},
+    {"sha":"b9c96ff2a94781a7c951718314335bf432278253","date":"2012-11-26T22:24:40Z","subject":"Add flag for disabling touch adjustment.","bugs":[158759],"position":169501,"events":1},
+    {"sha":"3e035e83cc63709f1b388156754be65614905e47","date":"2012-11-27T20:54:32Z","subject":"Add power-user keyboard mode for ChromeOS with Search key acting as a typical Fn key.","bugs":[162268],"position":169741,"events":1},
+    {"sha":"edbea620b5d0492722485fed2f334834266757e1","date":"2012-11-28T20:39:38Z","subject":"Plumb touch drag drop flag through to the renderer and add it to about:flags.","bugs":[114755],"position":170043,"events":1},
+    {"sha":"b4e4ec42f15a8781bcb4071e2c5d1cc9939ef028","date":"2012-11-29T21:42:40Z","subject":"Preparation for new Launcher: Splitting ChromeLauncherController into two separate implementations + adding a flag to swtich between them.","bugs":[145410],"position":170245,"events":1},
+    {"sha":"1dbaf5e57272da762bea634d839d1445ee8b7ae7","date":"2012-11-30T05:51:32Z","subject":"[Spellcheck] Explose the flag for autocorrect.","bugs":[7624],"position":170410,"events":1},
+    {"sha":"14f843ea9e67bea9a8d05403cd73ae82879e4138","date":"2012-12-01T20:26:29Z","subject":"Remove the flag for the Speech API and turn it on by default.","bugs":[116954],"position":170675,"events":1},
+    {"sha":"83eef80d5ea32f96f2842a41ad03f35445ec68f1","date":"2012-12-02T07:43:52Z","subject":"Implement workspace scrubbing","bugs":[160903],"position":170688,"events":1}
+  ],
+  "events": [
+    {"commit":"7aa4a654323295d972bd2b228618c7826f8638a1","flag":"disable-factory-reset","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableFactoryReset"}}]},
+    {"commit":"b9c96ff2a94781a7c951718314335bf432278253","flag":"disable-touch-adjustment","source":"about-flags","action":"added","after":[{"value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableTouchAdjustment"}}]},
+    {"commit":"3e035e83cc63709f1b388156754be65614905e47","flag":"enable-chromebook-function-key","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableChromebookFunctionKey"}}]},
+    {"commit":"edbea620b5d0492722485fed2f334834266757e1","flag":"enable-touch-drag-drop","source":"about-flags","action":"added","after":[{"value":"kOsCrOS | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableTouchDragDrop"}}]},
+    {"commit":"b4e4ec42f15a8781bcb4071e2c5d1cc9939ef028","flag":"ash-enable-per-app-launcher","source":"about-flags","action":"added","after":[{"when":"defined(USE_ASH)","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshEnablePerAppLauncher"}}]},
+    {"commit":"1dbaf5e57272da762bea634d839d1445ee8b7ae7","flag":"spellcheck-autocorrect","source":"about-flags","action":"added","after":[{"value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSpellingAutoCorrect"}}]},
+    {"commit":"14f843ea9e67bea9a8d05403cd73ae82879e4138","flag":"enable-scripted-speech","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableScriptedSpeech"}}]},
+    {"commit":"83eef80d5ea32f96f2842a41ad03f35445ec68f1","flag":"ash-enable-workspace-scrubbing","source":"about-flags","action":"added","after":[{"when":"defined(USE_ASH)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshEnableWorkspaceScrubbing"}}]}
+  ]
+}

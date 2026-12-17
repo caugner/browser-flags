@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2016-W15",
+  "commits": [
+    {"sha":"771294697bb926d21bd6d134399af8287ae5b6ef","date":"2016-04-11T12:16:35Z","subject":"Add TraceWrappables - runtime enabled feature","bugs":[468240],"position":386370,"events":1},
+    {"sha":"a9fc5462ba084936191d51a9391ec5255e79a930","date":"2016-04-11T19:09:13Z","subject":"Remove the default backspace event handler.","bugs":[],"position":386433,"events":1},
+    {"sha":"ca76f3e67afd38eebe2b4cb975ce651b6780cefc","date":"2016-04-12T19:32:24Z","subject":"Remove flag for HTMLMediaElement.srcObject.","bugs":[595326],"position":386759,"events":1},
+    {"sha":"ed75dc7053dc072bdd0e72f64a869d59ec587f4b","date":"2016-04-12T19:42:40Z","subject":"Add about:flags support for doc.write script blocking.","bugs":[602137],"position":386769,"events":2},
+    {"sha":"f4e28565ff7676e13bf8bf4b3dc2965e08e9fd88","date":"2016-04-13T02:18:50Z","subject":"Implement Tab Detaching in Fullscreen Mode on Mac OSX","bugs":[507942],"position":386899,"events":1},
+    {"sha":"86b31f0403a7bd7b7a768314b7ba9565af0c9a29","date":"2016-04-13T15:43:04Z","subject":"Reland main thread position sticky implementation.","bugs":[231752],"position":386998,"events":1},
+    {"sha":"6fe77672d634a7b0adb11d2c11f166be282da012","date":"2016-04-14T14:03:27Z","subject":"[Media, UI] Change MediaNotification style to MediaStyle","bugs":[599937],"position":387302,"events":1},
+    {"sha":"eb206e5e78915ccfe8f63f74fbb465ec74279592","date":"2016-04-15T17:48:53Z","subject":"Remove experiment for disable auto-hiding toolbar","bugs":[594670],"position":387636,"events":1}
+  ],
+  "events": [
+    {"commit":"771294697bb926d21bd6d134399af8287ae5b6ef","flag":"TraceWrappables","source":"blink-runtime","action":"added","after":[{"value":"","type":"status"}]},
+    {"commit":"a9fc5462ba084936191d51a9391ec5255e79a930","flag":"BackspaceDefaultHandler","source":"blink-runtime","action":"added","after":[{"value":"test","type":"status"}]},
+    {"commit":"ca76f3e67afd38eebe2b4cb975ce651b6780cefc","flag":"SrcObject","source":"blink-runtime","action":"removed","before":[{"value":"test","type":"status"}]},
+    {"commit":"ed75dc7053dc072bdd0e72f64a869d59ec587f4b","flag":"disallow-doc-written-script-loads","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE_AND_VALUE","meta":{"switch":"switches::kBlinkSettings","switch_value":"disallowFetchForDocWrittenScriptsInMainFrame=true"}}]},
+    {"commit":"ed75dc7053dc072bdd0e72f64a869d59ec587f4b","flag":"low-priority-iframes","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE_AND_VALUE","meta":{"switch":"switches::kBlinkSettings","switch_value":"lowPriorityIframes=true"}}]},
+    {"commit":"f4e28565ff7676e13bf8bf4b3dc2965e08e9fd88","flag":"enable-fullscreen-in-tab-detaching","source":"about-flags","action":"added","after":[{"when":"defined(OS_MACOSX)","value":"kOsMac","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableFullscreenTabDetaching"}}]},
+    {"commit":"86b31f0403a7bd7b7a768314b7ba9565af0c9a29","flag":"CSSStickyPosition","source":"blink-runtime","action":"changed","before":[{"value":"","type":"status"}],"after":[{"value":"experimental","type":"status"}],"changes":["value"]},
+    {"commit":"6fe77672d634a7b0adb11d2c11f166be282da012","flag":"media-style-notification","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"chrome::android::kMediaStyleNotification"}}]},
+    {"commit":"eb206e5e78915ccfe8f63f74fbb465ec74279592","flag":"disable-auto-hiding-toolbar-threshold","source":"about-flags","action":"removed","before":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE_AND_VALUE","meta":{"switch":"switches::kDisableAutoHidingToolbarThreshold","switch_value":"800"}}]}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2010-W38",
+  "commits": [
+    {"sha":"52fa2d51ad0335f29e471ff4cafb9c1347e7ea14","date":"2010-09-25T14:08:56Z","subject":"Add remoting to about:labs.","bugs":[55676],"position":60578,"events":1},
+    {"sha":"4fb2f11929213712d0059d74ba008c1964fc0932","date":"2010-09-25T14:56:31Z","subject":"Fix a typo introduced in r60578.","bugs":[55676],"position":60580,"events":1}
+  ],
+  "events": [
+    {"commit":"52fa2d51ad0335f29e471ff4cafb9c1347e7ea14","flag":"remoting","source":"about-flags","action":"added","after":[{"when":"!defined(OS_WINDOWS) && !defined(OS_LINUX)","value":"kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableRemoting"}},{"when":"!defined(OS_WINDOWS) && defined(OS_LINUX)","value":"kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableRemoting"}},{"when":"defined(OS_WINDOWS)","value":"kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableRemoting"}}]},
+    {"commit":"4fb2f11929213712d0059d74ba008c1964fc0932","flag":"remoting","source":"about-flags","action":"changed","before":[{"when":"!defined(OS_WINDOWS) && !defined(OS_LINUX)","value":"kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableRemoting"}},{"when":"!defined(OS_WINDOWS) && defined(OS_LINUX)","value":"kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableRemoting"}},{"when":"defined(OS_WINDOWS)","value":"kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableRemoting"}}],"after":[{"when":"!defined(OS_WIN) && !defined(OS_LINUX)","value":"kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableRemoting"}},{"when":"!defined(OS_WIN) && defined(OS_LINUX)","value":"kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableRemoting"}},{"when":"defined(OS_WIN)","value":"kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableRemoting"}}],"changes":["condition"]}
+  ]
+}

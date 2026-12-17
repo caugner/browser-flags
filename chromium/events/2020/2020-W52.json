@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2020-W52",
+  "commits": [
+    {"sha":"fd080f86a4f3a6b284ed6231b2bde007f608d3cc","date":"2020-12-21T19:47:06Z","subject":"add a flag to configure 'attach APN' on cellular","bugs":[],"revision":"2584932","position":838691,"events":2},
+    {"sha":"8004081e25e89953c2f8a7ee79e187b1eb15d439","date":"2020-12-22T06:31:34Z","subject":"Eliminate leftover of ServiceWorkerOnUI flag","bugs":[1138155],"revision":"2599641","position":838801,"events":1},
+    {"sha":"4fe87186e5c825abd43fb7dbda6e86cf8e912401","date":"2020-12-22T09:32:44Z","subject":"VCD: Add PreferConstantFrame flag","bugs":[],"revision":"2554202","position":838826,"events":2},
+    {"sha":"9a80c02ec40dd539fd55219eab6910f162ff5318","date":"2020-12-22T17:48:24Z","subject":"Disable FeaturePolicyReporting origin trial","bugs":[867471],"revision":"1713285","position":838895,"events":1},
+    {"sha":"2e80c2498eb1d8c67b36ee6b27fa6381eb8aacab","date":"2020-12-22T21:45:16Z","subject":"[Document Policy] Add SyncXHR to document policy","bugs":[1146505],"revision":"2523440","position":838966,"events":1},
+    {"sha":"c2503741db0d546a6df22842b540344ef78b8d94","date":"2020-12-23T01:45:56Z","subject":"Removing code handling the CORB/CORS allowlist.","bugs":[1098410],"revision":"2556380","position":839029,"events":3},
+    {"sha":"ffe46599e8a9e11905335f512e02dbcea9dd2f2e","date":"2020-12-23T05:18:42Z","subject":"[files-progress] Remove transfer details feature flag","bugs":[953308],"revision":"2596583","position":839058,"events":2},
+    {"sha":"11cbdfbf506852bd50636908e87b87df5b2c5d67","date":"2020-12-23T21:43:27Z","subject":"ui/display: Add a flag to control Hardware Mirroring","bugs":[1161556],"revision":"2601397","position":839184,"events":2},
+    {"sha":"d50dd69c9c3090847c66c33b19f9f094d8397b73","date":"2020-12-24T01:20:02Z","subject":"[ChromeCart] Add about flags for chrome cart module","bugs":[1157892],"revision":"2602444","position":839220,"events":2},
+    {"sha":"60a5c5d97279795e9d64d18032caa169a2459700","date":"2020-12-24T02:53:01Z","subject":"[ntp] Initializes drive module","bugs":[1159530],"revision":"2591968","position":839230,"events":2},
+    {"sha":"f31fec7fd56902eb9f20b2de0d302348ebca0620","date":"2020-12-25T04:51:20Z","subject":"Extend arc-file-picker-experiment","bugs":[],"revision":"2596572","position":839301,"events":1}
+  ],
+  "events": [
+    {"commit":"fd080f86a4f3a6b284ed6231b2bde007f608d3cc","flag":"cellular-use-attach-apn","source":"about-flags","action":"added","after":[{"when":"BUILDFLAG(IS_CHROMEOS_ASH)","value":"kOsCrOS","type":"FEATURE_VALUE_TYPE","meta":{"feature":"chromeos::features::kCellularUseAttachApn"}}]},
+    {"commit":"fd080f86a4f3a6b284ed6231b2bde007f608d3cc","flag":"cellular-use-attach-apn","source":"flag-metadata","action":"added","after":[{"value":"95","type":"milestone"}]},
+    {"commit":"8004081e25e89953c2f8a7ee79e187b1eb15d439","flag":"enable-service-worker-on-ui","source":"flag-metadata","action":"removed","before":[{"value":"87","type":"milestone"}]},
+    {"commit":"4fe87186e5c825abd43fb7dbda6e86cf8e912401","flag":"prefer-constant-frame-rate","source":"about-flags","action":"added","after":[{"when":"BUILDFLAG(IS_CHROMEOS_ASH)","value":"kOsCrOS","type":"FEATURE_VALUE_TYPE","meta":{"feature":"chromeos::features::kPreferConstantFrameRate"}}]},
+    {"commit":"4fe87186e5c825abd43fb7dbda6e86cf8e912401","flag":"prefer-constant-frame-rate","source":"flag-metadata","action":"added","after":[{"value":"96","type":"milestone"}]},
+    {"commit":"9a80c02ec40dd539fd55219eab6910f162ff5318","flag":"FeaturePolicyReporting","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status","meta":{"implied_by":"ExperimentalProductivityFeatures","origin_trial_feature_name":"FeaturePolicyReporting"}}],"after":[{"value":"experimental","type":"status","meta":{"implied_by":"ExperimentalProductivityFeatures"}}],"changes":["meta"]},
+    {"commit":"2e80c2498eb1d8c67b36ee6b27fa6381eb8aacab","flag":"DocumentPolicySyncXHR","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status","meta":{"depends_on":"DocumentPolicy"}}]},
+    {"commit":"c2503741db0d546a6df22842b540344ef78b8d94","flag":"cors-for-content-scripts","source":"flag-metadata","action":"removed","before":[{"value":"89","type":"milestone"}]},
+    {"commit":"c2503741db0d546a6df22842b540344ef78b8d94","flag":"force-empty-CORB-and-CORS-allowlist","source":"about-flags","action":"removed","before":[{"when":"BUILDFLAG(ENABLE_EXTENSIONS)","value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"extensions::switches::kForceEmptyCorbAllowlist"}}]},
+    {"commit":"c2503741db0d546a6df22842b540344ef78b8d94","flag":"force-empty-CORB-and-CORS-allowlist","source":"flag-metadata","action":"removed","before":[{"value":"89","type":"milestone"}]},
+    {"commit":"ffe46599e8a9e11905335f512e02dbcea9dd2f2e","flag":"files-transfer-details","source":"about-flags","action":"removed","before":[{"when":"BUILDFLAG(IS_CHROMEOS_ASH)","value":"kOsCrOS","type":"FEATURE_VALUE_TYPE","meta":{"feature":"chromeos::features::kFilesTransferDetails"}}]},
+    {"commit":"ffe46599e8a9e11905335f512e02dbcea9dd2f2e","flag":"files-transfer-details","source":"flag-metadata","action":"removed","before":[{"value":"88","type":"milestone"}]},
+    {"commit":"11cbdfbf506852bd50636908e87b87df5b2c5d67","flag":"enable-hardware_mirror-mode","source":"about-flags","action":"added","after":[{"when":"BUILDFLAG(IS_CHROMEOS_ASH)","value":"kOsCrOS","type":"FEATURE_VALUE_TYPE","meta":{"feature":"display::features::kEnableHardwareMirrorMode"}}]},
+    {"commit":"11cbdfbf506852bd50636908e87b87df5b2c5d67","flag":"enable-hardware_mirror-mode","source":"flag-metadata","action":"added","after":[{"value":"92","type":"milestone"}]},
+    {"commit":"d50dd69c9c3090847c66c33b19f9f094d8397b73","flag":"ntp-chrome-cart-module","source":"about-flags","action":"added","after":[{"when":"!defined(OS_ANDROID)","value":"kOsDesktop","type":"FEATURE_VALUE_TYPE","meta":{"feature":"ntp_features::kNtpChromeCartModule"}}]},
+    {"commit":"d50dd69c9c3090847c66c33b19f9f094d8397b73","flag":"ntp-chrome-cart-module","source":"flag-metadata","action":"added","after":[{"value":"91","type":"milestone"}]},
+    {"commit":"60a5c5d97279795e9d64d18032caa169a2459700","flag":"ntp-drive-module","source":"about-flags","action":"added","after":[{"when":"!defined(OS_ANDROID)","value":"kOsDesktop","type":"FEATURE_VALUE_TYPE","meta":{"feature":"ntp_features::kNtpDriveModule"}}]},
+    {"commit":"60a5c5d97279795e9d64d18032caa169a2459700","flag":"ntp-drive-module","source":"flag-metadata","action":"added","after":[{"value":"92","type":"milestone"}]},
+    {"commit":"f31fec7fd56902eb9f20b2de0d302348ebca0620","flag":"arc-file-picker-experiment","source":"flag-metadata","action":"changed","before":[{"value":"88","type":"milestone"}],"after":[{"value":"95","type":"milestone"}],"changes":["value"]}
+  ]
+}

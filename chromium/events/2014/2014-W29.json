@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2014-W29",
+  "commits": [
+    {"sha":"316191c81d4989311361731e3c59a788fe3164c8","date":"2014-07-14T12:58:48Z","subject":"Add the first very basic bits of a geofencing API.","bugs":[383125],"events":1},
+    {"sha":"6c93020f16c001604a243daaa8b271564994a5a6","date":"2014-07-16T04:08:37Z","subject":"[Mac] Make --apps-keep-chrome-alive on by default.","bugs":[333429],"position":283326,"events":1},
+    {"sha":"3ba3eb71cda723a64fe7e71ef55cc91b8291c01e","date":"2014-07-16T07:47:19Z","subject":"Add an option page for searching and managing resources and permissions by origin.","bugs":[372607],"position":283388,"events":1},
+    {"sha":"3df4a8560e995a350304770bc2314e07713fefaf","date":"2014-07-16T21:37:28Z","subject":"[Password Generation] Update Aura UI","bugs":[318977],"position":283517,"events":1},
+    {"sha":"3246344e0d23444afc94c86a94705985820b6807","date":"2014-07-17T06:45:47Z","subject":"Removed gesture tap highlight flags.","bugs":[350531],"position":283667,"events":1},
+    {"sha":"e28a40b405951b81f7e8177e70597d12fdc7255b","date":"2014-07-17T21:06:52Z","subject":"Remove EnableThreadedCompositing from the browser.","bugs":[384381,346363],"position":283870,"events":1},
+    {"sha":"13dee844b38b5a341728085da78f3b913e23d174","date":"2014-07-18T16:28:30Z","subject":"[cleanup] SAML is always enabled.","bugs":[394342],"position":284120,"events":1}
+  ],
+  "events": [
+    {"commit":"316191c81d4989311361731e3c59a788fe3164c8","flag":"Geofencing","source":"blink-runtime","action":"added","after":[{"value":"test","type":"status"}]},
+    {"commit":"6c93020f16c001604a243daaa8b271564994a5a6","flag":"apps-keep-chrome-alive","source":"about-flags","action":"removed","before":[{"when":"defined(OS_MACOSX)","value":"kOsMac","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kAppsKeepChromeAlive"}}]},
+    {"commit":"3ba3eb71cda723a64fe7e71ef55cc91b8291c01e","flag":"enable-website-settings-manager","source":"about-flags","action":"added","after":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableWebsiteSettingsManager"}}]},
+    {"commit":"3df4a8560e995a350304770bc2314e07713fefaf","flag":"enable-password-generation","source":"about-flags","action":"changed","before":[{"value":"kOsDesktop","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"autofill::switches::kDisablePasswordGeneration","enable_switch":"autofill::switches::kEnablePasswordGeneration"}}],"after":[{"value":"kOsCrOS | kOsLinux | kOsWin","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"autofill::switches::kDisablePasswordGeneration","enable_switch":"autofill::switches::kEnablePasswordGeneration"}}],"changes":["value"]},
+    {"commit":"3246344e0d23444afc94c86a94705985820b6807","flag":"enable-gesture-tap-highlight","source":"about-flags","action":"removed","before":[{"value":"kOsAndroid | kOsCrOS | kOsLinux | kOsWin","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableGestureTapHighlight","enable_switch":"switches::kEnableGestureTapHighlight"}}]},
+    {"commit":"e28a40b405951b81f7e8177e70597d12fdc7255b","flag":"threaded-compositing-mode","source":"about-flags","action":"removed","before":[{"when":"!defined(USE_AURA)","value":"kOsLinux","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableThreadedCompositing","enable_switch":"switches::kEnableThreadedCompositing"}},{"when":"defined(USE_AURA)","value":"0","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableThreadedCompositing","enable_switch":"switches::kEnableThreadedCompositing"}}]},
+    {"commit":"13dee844b38b5a341728085da78f3b913e23d174","flag":"disable-saml-signin","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"chromeos::switches::kDisableSamlSignin"}}]}
+  ]
+}

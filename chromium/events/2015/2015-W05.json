@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2015-W05",
+  "commits": [
+    {"sha":"5dfcd8a46039dbc7b571ae9696349f0c1fa4cce5","date":"2015-01-26T20:29:01Z","subject":"Removed unused native code related to wifi bootstrapping.","bugs":[451851],"position":313118,"events":1},
+    {"sha":"73bdb0b48f53c787e48e14637a32de22b8601bb3","date":"2015-01-26T23:04:16Z","subject":"Replace \"enable-encrypted-media\" flag with \"disable-encrypted-media\".","bugs":[394918],"position":313162,"events":2},
+    {"sha":"70edd1bb08518d4af538058af446f3214a314a00","date":"2015-01-27T13:18:33Z","subject":"Move ImageDataConstructor to stable.","bugs":[338804],"events":1},
+    {"sha":"ab64c156e142441797cb5868a88b5c6c96cb2854","date":"2015-01-27T17:18:49Z","subject":"Change the PushMessagingData runtime feature to be \"test\".","bugs":[449184],"events":1},
+    {"sha":"e52b234b38b4757408fa13364c283002bedfbcd6","date":"2015-01-27T22:47:39Z","subject":"Expose --site-per-process in chrome://flags","bugs":[99379],"position":313385,"events":1},
+    {"sha":"90cd5773719e5cb324b873691e2515d4a51a989c","date":"2015-01-28T22:25:36Z","subject":"Add a SlimmingPaintCompositorLayerization runtime flag, and 3D transform recorder/display item.","bugs":[],"events":1},
+    {"sha":"b138032ecd37b1225ac200f561d6232d423dd89a","date":"2015-01-29T00:04:14Z","subject":"Enable Roboto by default for testing purpose.","bugs":[448948],"position":313628,"events":2},
+    {"sha":"86f137da601b3604c3b487db7f2745285c8be067","date":"2015-01-29T09:35:04Z","subject":"Revert \"Enable Roboto by default for testing purpose.\"","bugs":[448948],"position":313686,"backout":true,"reverts":["b138032ecd37b1225ac200f561d6232d423dd89a"],"events":2},
+    {"sha":"a3f6c9fe77dad444455ae4bf5474c3ead2c01b4b","date":"2015-01-29T20:33:54Z","subject":"Removed kAshDisableTextFilteringInOverviewMode flag.","bugs":[452107],"position":313776,"events":1},
+    {"sha":"d5f777b7342dfcfb64b8bdd635ec3599303be08a","date":"2015-01-30T00:59:06Z","subject":"Reland this CL since the failed test problem cleared.","bugs":[448948],"position":313845,"events":2},
+    {"sha":"48255f3da019c9728fc22b7007e5ca84b90cd78f","date":"2015-01-30T18:13:00Z","subject":"ChromeOS: Implement periodic timezone refresh on geolocation data.","bugs":[416494],"position":313943,"events":1},
+    {"sha":"a0bac27282be73aee50ef88dbe5b1376a99e174b","date":"2015-02-01T03:59:34Z","subject":"Implement <select> Popup Menu using PagePopup","bugs":[346582],"events":1}
+  ],
+  "events": [
+    {"commit":"5dfcd8a46039dbc7b571ae9696349f0c1fa4cce5","flag":"enable-cloud-devices","source":"about-flags","action":"removed","before":[{"when":"defined(ENABLE_SERVICE_DISCOVERY)","value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableCloudDevices"}}]},
+    {"commit":"73bdb0b48f53c787e48e14637a32de22b8601bb3","flag":"disable-encrypted-media","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableEncryptedMedia"}}]},
+    {"commit":"73bdb0b48f53c787e48e14637a32de22b8601bb3","flag":"enable-encrypted-media","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableEncryptedMedia"}}]},
+    {"commit":"70edd1bb08518d4af538058af446f3214a314a00","flag":"ImageDataConstructor","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"ab64c156e142441797cb5868a88b5c6c96cb2854","flag":"PushMessagingData","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"test","type":"status"}],"changes":["value"]},
+    {"commit":"e52b234b38b4757408fa13364c283002bedfbcd6","flag":"enable-site-per-process","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kSitePerProcess"}}]},
+    {"commit":"90cd5773719e5cb324b873691e2515d4a51a989c","flag":"SlimmingPaintCompositorLayerization","source":"blink-runtime","action":"added","after":[{"value":"","type":"status"}]},
+    {"commit":"b138032ecd37b1225ac200f561d6232d423dd89a","flag":"disable-roboto-font-ui","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableRobotoFontUI"}}]},
+    {"commit":"b138032ecd37b1225ac200f561d6232d423dd89a","flag":"enable-roboto-font-ui","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableRobotoFontUI"}}]},
+    {"commit":"86f137da601b3604c3b487db7f2745285c8be067","flag":"disable-roboto-font-ui","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableRobotoFontUI"}}]},
+    {"commit":"86f137da601b3604c3b487db7f2745285c8be067","flag":"enable-roboto-font-ui","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableRobotoFontUI"}}]},
+    {"commit":"a3f6c9fe77dad444455ae4bf5474c3ead2c01b4b","flag":"ash-disable-text-filtering-in-overview-mode","source":"about-flags","action":"removed","before":[{"when":"defined(USE_ASH)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshDisableTextFilteringInOverviewMode"}}]},
+    {"commit":"d5f777b7342dfcfb64b8bdd635ec3599303be08a","flag":"disable-roboto-font-ui","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableRobotoFontUI"}}]},
+    {"commit":"d5f777b7342dfcfb64b8bdd635ec3599303be08a","flag":"enable-roboto-font-ui","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableRobotoFontUI"}}]},
+    {"commit":"48255f3da019c9728fc22b7007e5ca84b90cd78f","flag":"enable-timezone-tracking","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"chromeos::switches::kEnableTimeZoneTrackingOption"}}]},
+    {"commit":"a0bac27282be73aee50ef88dbe5b1376a99e174b","flag":"HTMLPopupMenu","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]}
+  ]
+}

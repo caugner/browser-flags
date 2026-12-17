@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2010-W52",
+  "commits": [
+    {"sha":"1a2a571b157327f75acd56bd594ef0863481dc32","date":"2010-12-31T22:08:26Z","subject":"Enable BackgroundMode by default on all non-cros platforms.","bugs":[59980],"position":70344,"events":1}
+  ],
+  "events": [
+    {"commit":"1a2a571b157327f75acd56bd594ef0863481dc32","flag":"background-webapps","source":"about-flags","action":"removed","before":[{"value":"kOsLinux","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableBackgroundMode"}}]}
+  ]
+}

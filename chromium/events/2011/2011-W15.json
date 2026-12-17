@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2011-W15",
+  "commits": [
+    {"sha":"360d2ec2b1baa71f82f99cba96e4e97e74f6f941","date":"2011-04-11T22:53:36Z","subject":"GTK: Implement rough global menu support behind an about:flags flag.","bugs":[30213],"position":81170,"events":1},
+    {"sha":"ce5737147ffa9e194590cf081dbe198a2f98f27d","date":"2011-04-14T23:35:09Z","subject":"Hide Wi-Fi 802.1X EAP-TLS and LEAP under a flag.","bugs":[],"position":81672,"events":1},
+    {"sha":"c364790639ff2ac3ea6ec187cd71ce2908b76548","date":"2011-04-15T06:40:33Z","subject":"Add VPN UI","bugs":[],"position":81710,"events":1}
+  ],
+  "events": [
+    {"commit":"360d2ec2b1baa71f82f99cba96e4e97e74f6f941","flag":"global-gnome-menu","source":"about-flags","action":"added","after":[{"when":"defined(TOOLKIT_GTK)","value":"kOsLinux","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kGlobalGnomeMenu"}}]},
+    {"commit":"ce5737147ffa9e194590cf081dbe198a2f98f27d","flag":"enable-experimental-eap","source":"about-flags","action":"added","after":[{"when":"!defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE"},{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableExperimentalEap"}}]},
+    {"commit":"c364790639ff2ac3ea6ec187cd71ce2908b76548","flag":"enable-vpn","source":"about-flags","action":"added","after":[{"when":"!defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE"},{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableVPN"}}]}
+  ]
+}

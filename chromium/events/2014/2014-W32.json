@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2014-W32",
+  "commits": [
+    {"sha":"67fe364327232a0cc101d775cf69370c9db36bfb","date":"2014-08-05T00:00:42Z","subject":"Cleanup: Only define various NaCl flags when PPAPI is enabled.","bugs":[],"position":287406,"events":1},
+    {"sha":"65a6ec4a619d604e504939a8f17086ed58553ecf","date":"2014-08-05T04:17:01Z","subject":"Delete the old SSL interstitial and Finch trial","bugs":[386033],"position":287450,"events":1},
+    {"sha":"050a8174b8ec5b079a1d5b02b24a357f20426227","date":"2014-08-05T21:33:05Z","subject":"[SVG] Promote PathOpsSVGClipping to stable.","bugs":[263911],"events":1},
+    {"sha":"9152a547933f6c154e2db13bf4f6d60969af4d79","date":"2014-08-06T05:37:45Z","subject":"Move avatar_menu to disable-enable flag. A future CL will set the default behavior to be new_avatar_menu=enabled.","bugs":[391497],"position":287684,"events":1},
+    {"sha":"33e8a016a76e58bf28d6f3e04579799389beca29","date":"2014-08-06T07:55:07Z","subject":"Add a RuntimeEnabledFeatures flag to implement contextmenu attribute.","bugs":[87553],"events":1},
+    {"sha":"257fc48c86575bd07f445423619b2b7902b0da40","date":"2014-08-06T10:07:17Z","subject":"Enable Screen Orientation API.","bugs":[162827],"events":1},
+    {"sha":"f213eb6023e3ea36c0225c6781a89f516947b51a","date":"2014-08-07T16:58:20Z","subject":"Credential Manager: basic Credential interfaces","bugs":[400674],"events":1},
+    {"sha":"cc7c069dc2c894e4ba58561000d2d899a99a5169","date":"2014-08-07T20:42:05Z","subject":"Add enable-renderer-mojo-channel to about:flags","bugs":[],"position":288138,"events":1},
+    {"sha":"bdbf5cb231ecd2f24a03126c5ed7eec3a92c25f8","date":"2014-08-07T23:38:08Z","subject":"[Password Manager] Add experiment controlling sync credential saving behavior","bugs":[386402],"position":288162,"events":1},
+    {"sha":"813baab3c7bace491664e670ad4c54aff0718b95","date":"2014-08-08T10:27:19Z","subject":"Enable HTMLMediaElement@autoplay on Android","bugs":[178297],"position":288308,"events":1},
+    {"sha":"2289b43cabb4b6e5790170045da2cb9bb92eb783","date":"2014-08-08T17:53:25Z","subject":"Revert of Enable HTMLMediaElement@autoplay on Android (https://codereview.chromium.org/447353002/)","bugs":[178297],"position":288389,"backout":true,"events":1},
+    {"sha":"06209e6951220e1b044078cb1201692718e5a89e","date":"2014-08-09T00:04:51Z","subject":"Delete the Safe Browsing V2 interstitial and Finch trial","bugs":[396275],"position":288472,"events":1},
+    {"sha":"0f1f7085c555779e37accaaf47ab6cd4427bcc5b","date":"2014-08-09T05:57:30Z","subject":"[Password Manager] Add accessor for account dashboard URL to Android.","bugs":[398617],"position":288520,"events":1}
+  ],
+  "events": [
+    {"commit":"67fe364327232a0cc101d775cf69370c9db36bfb","flag":"allow-nacl-socket-api","source":"about-flags","action":"changed","before":[{"when":"!defined(DISABLE_NACL)","value":"kOsDesktop","type":"SINGLE_VALUE_TYPE_AND_VALUE","meta":{"switch":"switches::kAllowNaClSocketAPI","switch_value":"*"}}],"after":[{"when":"defined(ENABLE_PLUGINS)","value":"kOsDesktop","type":"SINGLE_VALUE_TYPE_AND_VALUE","meta":{"switch":"switches::kAllowNaClSocketAPI","switch_value":"*"}}],"changes":["condition"]},
+    {"commit":"65a6ec4a619d604e504939a8f17086ed58553ecf","flag":"ssl-interstitial-version","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"MULTI_VALUE_TYPE","meta":{"choices":"kSSLInterstitialVersions"}}]},
+    {"commit":"050a8174b8ec5b079a1d5b02b24a357f20426227","flag":"PathOpsSVGClipping","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"9152a547933f6c154e2db13bf4f6d60969af4d79","flag":"enable-new-avatar-menu","source":"about-flags","action":"changed","before":[{"value":"kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kNewAvatarMenu"}}],"after":[{"value":"kOsLinux | kOsMac | kOsWin","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableNewAvatarMenu","enable_switch":"switches::kEnableNewAvatarMenu"}}],"changes":["type","meta"]},
+    {"commit":"33e8a016a76e58bf28d6f3e04579799389beca29","flag":"ContextMenu","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"257fc48c86575bd07f445423619b2b7902b0da40","flag":"ScreenOrientation","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"f213eb6023e3ea36c0225c6781a89f516947b51a","flag":"CredentialManager","source":"blink-runtime","action":"added","after":[{"value":"test","type":"status"}]},
+    {"commit":"cc7c069dc2c894e4ba58561000d2d899a99a5169","flag":"enable-renderer-mojo-channel","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableRendererMojoChannel"}}]},
+    {"commit":"bdbf5cb231ecd2f24a03126c5ed7eec3a92c25f8","flag":"enable-drop-sync-credential","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"MULTI_VALUE_TYPE","meta":{"choices":"kEnableDropSyncCredentialChoices"}}]},
+    {"commit":"813baab3c7bace491664e670ad4c54aff0718b95","flag":"disable-gesture-requirement-for-media-playback","source":"about-flags","action":"removed","before":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableGestureRequirementForMediaPlayback"}}]},
+    {"commit":"2289b43cabb4b6e5790170045da2cb9bb92eb783","flag":"disable-gesture-requirement-for-media-playback","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableGestureRequirementForMediaPlayback"}}]},
+    {"commit":"06209e6951220e1b044078cb1201692718e5a89e","flag":"malware-interstitial-version","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"MULTI_VALUE_TYPE","meta":{"choices":"kMalwareInterstitialVersions"}}]},
+    {"commit":"0f1f7085c555779e37accaaf47ab6cd4427bcc5b","flag":"enable-android-password-link","source":"about-flags","action":"added","after":[{"value":"kOsAndroid","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"password_manager::switches::kDisableAndroidPasswordLink","enable_switch":"password_manager::switches::kEnableAndroidPasswordLink"}}]}
+  ]
+}

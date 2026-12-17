@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2012-W24",
+  "commits": [
+    {"sha":"9b19cf8068c5124a0415f9b868524087a528291d","date":"2012-06-13T06:23:23Z","subject":"Added a command line flag that disables force-compositing-mode and modified the about:flags entry to provide a dropdown with three","bugs":[114549],"position":141862,"events":1},
+    {"sha":"bd0cd3bb5e2308154f308be5759da5a4e4eadb22","date":"2012-06-14T03:03:38Z","subject":"New checkbox and radio button appearance","bugs":[125773,123668],"position":142080,"events":1},
+    {"sha":"4bd2020359df676ca25c85c092bea06f7bd66bca","date":"2012-06-14T17:35:01Z","subject":"Remove --default-device-scale-factor because chrome now gets scale factor from device.","bugs":[],"position":142163,"events":2},
+    {"sha":"a83793114b9d51e65686ba621517b514bfbdd39f","date":"2012-06-15T00:20:43Z","subject":"app_list/chromeos: Add a flag to show only apps in app list search.","bugs":[132756],"position":142285,"events":1},
+    {"sha":"2faeaabd985888bb65583c3d7f867f0a0ebb8dbb","date":"2012-06-15T01:05:02Z","subject":"Command line switch to disable non-fullscreen mouse lock.","bugs":[132603],"position":142301,"events":1},
+    {"sha":"6aee2591f349fc05861dc6781bf633447aab0755","date":"2012-06-15T19:51:06Z","subject":"Flag to enable extended desktop","bugs":[123160],"position":142453,"events":1}
+  ],
+  "events": [
+    {"commit":"9b19cf8068c5124a0415f9b868524087a528291d","flag":"force-compositing-mode-2","source":"about-flags","action":"changed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kForceCompositingMode"}}],"after":[{"value":"kOsLinux | kOsMac | kOsWin","type":"MULTI_VALUE_TYPE","meta":{"choices":"kForceCompositingModeChoices"}}],"changes":["value","type","meta"]},
+    {"commit":"bd0cd3bb5e2308154f308be5759da5a4e4eadb22","flag":"new-checkbox-style","source":"about-flags","action":"added","after":[{"value":"kOsCrOS | kOsLinux","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kNewCheckboxStyle"}}]},
+    {"commit":"4bd2020359df676ca25c85c092bea06f7bd66bca","flag":"default-device-scale-factor","source":"about-flags","action":"removed","before":[{"value":"kOsCrOS","type":"SINGLE_VALUE_TYPE_AND_VALUE","meta":{"switch":"switches::kDefaultDeviceScaleFactor","switch_value":"2"}}]},
+    {"commit":"4bd2020359df676ca25c85c092bea06f7bd66bca","flag":"force-device-scale-factor","source":"about-flags","action":"added","after":[{"value":"kOsCrOS","type":"SINGLE_VALUE_TYPE_AND_VALUE","meta":{"switch":"switches::kForceDeviceScaleFactor","switch_value":"2"}}]},
+    {"commit":"a83793114b9d51e65686ba621517b514bfbdd39f","flag":"app-list-show-apps-only","source":"about-flags","action":"added","after":[{"when":"defined(USE_ASH)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAppListShowAppsOnly"}}]},
+    {"commit":"2faeaabd985888bb65583c3d7f867f0a0ebb8dbb","flag":"disable-non-fullscreen-mouse-lock","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableNonFullscreenMouseLock"}}]},
+    {"commit":"6aee2591f349fc05861dc6781bf633447aab0755","flag":"ash-extended-desktop","source":"about-flags","action":"added","after":[{"when":"defined(USE_ASH)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshExtendedDesktop"}}]}
+  ]
+}

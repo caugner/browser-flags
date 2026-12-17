@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2013-W12",
+  "commits": [
+    {"sha":"532fe2efe47eabfd3564b494ee505129ff414ac5","date":"2013-03-18T17:00:04Z","subject":"chrome: Make impl-side painting flag available on kOsLinux | kOsCrOS.","bugs":[178317],"position":188755,"events":1},
+    {"sha":"a5e9faaf382703cb684932ba31e475c327d6bde4","date":"2013-03-19T09:58:38Z","subject":"[Sync] Add favicon sync experiment","bugs":[154886],"position":188974,"events":2},
+    {"sha":"534e38946475ac3540479ab70c9f2a61167d08a3","date":"2013-03-19T16:24:42Z","subject":"[Autofill] Disable the browser process popup UI for non-Android platforms on M26.","bugs":[218177],"position":189034,"events":1},
+    {"sha":"1fdeac71a8e1d230530b18e9e9dc6aeef398c515","date":"2013-03-19T17:28:43Z","subject":"Revert 189034 \"[Autofill] Disable the browser process popup UI f...\"","bugs":[],"position":189053,"backout":true,"events":1},
+    {"sha":"4d5e67617fab0e96c86549a4caecaca40f8da47f","date":"2013-03-19T18:46:57Z","subject":"cc: Add --ui-foo flags for all compositor debug visualizations.","bugs":[],"position":189062,"events":2},
+    {"sha":"819e58d225f3da38641643606c054af75e57685f","date":"2013-03-20T00:16:11Z","subject":"Disable immersive fullscreen for M27","bugs":[],"position":189166,"events":2},
+    {"sha":"14371cb4edf656c23ee15d66dcadfcfcbe7e373a","date":"2013-03-21T07:46:12Z","subject":"[SPDY] Remove obsolete about:flags entry for enabling SPDY/3","bugs":[196343,176592],"position":189546,"events":2},
+    {"sha":"ac2e2acd50d662bfb99c6bbd98a69a5c4b5911f9","date":"2013-03-21T12:57:29Z","subject":"Allow extensions on chrome:// URLs, when flag is set and permission is explicitly requested in the manifest.","bugs":[174183],"position":189586,"events":1},
+    {"sha":"db3178c4764f4f6f13de6144130995edbf263ce9","date":"2013-03-21T14:54:54Z","subject":"Add \"wallet-service-use-prod\" switch to chrome://flags we can test on Wallet integration on Chromebooks","bugs":[222415],"position":189601,"events":1},
+    {"sha":"640aa2bd6b81b25343543810e4a4b520f836a7b2","date":"2013-03-22T16:00:52Z","subject":"cros: Flip app mode flags.","bugs":[222433],"position":189819,"events":2},
+    {"sha":"e9cddd5bb1a77b16981f5e28732533d273636836","date":"2013-03-23T17:37:53Z","subject":"Initial check-in enabling <adview> tag for packaged apps.","bugs":[180618],"position":190043,"events":2},
+    {"sha":"be10e9c6ad2da255dbdb2d15cdccf8a6bebfee8b","date":"2013-03-24T05:26:21Z","subject":"Removing command line switch to disable deferred 2d canvas.","bugs":[195766],"position":190208,"events":1}
+  ],
+  "events": [
+    {"commit":"532fe2efe47eabfd3564b494ee505129ff414ac5","flag":"impl-side-painting","source":"about-flags","action":"changed","before":[{"value":"kOsAndroid","type":"MULTI_VALUE_TYPE","meta":{"choices":"kImplSidePaintingChoices"}}],"after":[{"value":"kOsAndroid | kOsCrOS | kOsLinux","type":"MULTI_VALUE_TYPE","meta":{"choices":"kImplSidePaintingChoices"}}],"changes":["value"]},
+    {"commit":"a5e9faaf382703cb684932ba31e475c327d6bde4","flag":"enable-sync-favicons","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSyncFavicons"}}]},
+    {"commit":"a5e9faaf382703cb684932ba31e475c327d6bde4","flag":"sync-tab-favicons","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kSyncTabFavicons"}}]},
+    {"commit":"534e38946475ac3540479ab70c9f2a61167d08a3","flag":"enable-native-autofill-ui","source":"about-flags","action":"removed","before":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableNativeAutofillUi"}}]},
+    {"commit":"1fdeac71a8e1d230530b18e9e9dc6aeef398c515","flag":"enable-native-autofill-ui","source":"about-flags","action":"added","after":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableNativeAutofillUi"}}]},
+    {"commit":"4d5e67617fab0e96c86549a4caecaca40f8da47f","flag":"composited-layer-borders","source":"about-flags","action":"changed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kShowCompositedLayerBorders"}}],"after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"cc::switches::kShowCompositedLayerBorders"}}],"changes":["meta"]},
+    {"commit":"4d5e67617fab0e96c86549a4caecaca40f8da47f","flag":"show-fps-counter","source":"about-flags","action":"changed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kShowFPSCounter"}}],"after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"cc::switches::kShowFPSCounter"}}],"changes":["meta"]},
+    {"commit":"819e58d225f3da38641643606c054af75e57685f","flag":"ash-disable-immersive-mode","source":"about-flags","action":"removed","before":[{"when":"defined(USE_ASH)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshDisableImmersiveMode"}}]},
+    {"commit":"819e58d225f3da38641643606c054af75e57685f","flag":"ash-immersive-fullscreen","source":"about-flags","action":"added","after":[{"when":"defined(USE_ASH)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshImmersiveFullscreen"}}]},
+    {"commit":"14371cb4edf656c23ee15d66dcadfcfcbe7e373a","flag":"enable-spdy3","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSpdy3"}}]},
+    {"commit":"14371cb4edf656c23ee15d66dcadfcfcbe7e373a","flag":"enable-spdy31","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSpdy31"}}]},
+    {"commit":"ac2e2acd50d662bfb99c6bbd98a69a5c4b5911f9","flag":"extensions-on-chrome-urls","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kExtensionsOnChromeURLs"}}]},
+    {"commit":"db3178c4764f4f6f13de6144130995edbf263ce9","flag":"wallet-service-use-prod","source":"about-flags","action":"added","after":[{"value":"kOsCrOS | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kWalletServiceUseProd"}}]},
+    {"commit":"640aa2bd6b81b25343543810e4a4b520f836a7b2","flag":"enable-app-mode","source":"about-flags","action":"changed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableAppMode"}}],"after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableAppMode"}}],"changes":["meta"]},
+    {"commit":"640aa2bd6b81b25343543810e4a4b520f836a7b2","flag":"force-fullscreen-app","source":"about-flags","action":"changed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kForceFullscreenApp"}}],"after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableFullscreenApp"}}],"changes":["meta"]},
+    {"commit":"e9cddd5bb1a77b16981f5e28732533d273636836","flag":"enable-adview","source":"about-flags","action":"added","after":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableAdview"}}]},
+    {"commit":"e9cddd5bb1a77b16981f5e28732533d273636836","flag":"enable-adview-src-attribute","source":"about-flags","action":"added","after":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableAdviewSrcAttribute"}}]},
+    {"commit":"be10e9c6ad2da255dbdb2d15cdccf8a6bebfee8b","flag":"disable-deferred-2d-canvas","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableDeferred2dCanvas"}}]}
+  ]
+}

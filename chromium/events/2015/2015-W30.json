@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2015-W30",
+  "commits": [
+    {"sha":"37a198fb8c165edfb7a06598ee113531f72e8d18","date":"2015-07-20T23:16:22Z","subject":"Delete promise code as we don't see much benefit with the feature.","bugs":[],"position":339553,"events":1},
+    {"sha":"e9de905d0718066a8ea1dfc3928c49e25f99821b","date":"2015-07-21T09:46:10Z","subject":"Put navigator.mediaDevices behind a flag.","bugs":[511082],"events":1},
+    {"sha":"be50239a5de09c49d0b795ae816dbf289b8f47fe","date":"2015-07-21T10:29:31Z","subject":"Switch link header flag to stable, enabling dns-prefetch Link headers","bugs":[503575],"events":1},
+    {"sha":"7f07d8b44ae574e3966a97199b9f631d358e0210","date":"2015-07-21T15:12:58Z","subject":"blink: permissions: add plumbing to revoke permissions","bugs":[510405],"events":1},
+    {"sha":"51f27f29da64db19c098e37ba6dc693ad546ba25","date":"2015-07-21T16:59:14Z","subject":"Add CSS image-orientation: from-image","bugs":[158753],"events":1},
+    {"sha":"6c0087ba54947efa6dd3c9e8b7dd40ea644d9947","date":"2015-07-21T18:33:31Z","subject":"cc: Change max_tiles_for_interest_rect to be screen pixels padding.","bugs":[483520],"position":339704,"events":1},
+    {"sha":"a5fa441790fedbc583832a5827ac73a4748e6ab1","date":"2015-07-22T00:57:20Z","subject":"Phase 3: Implement New Task Manager Flag in about:flags.","bugs":[471006],"position":339806,"events":1},
+    {"sha":"e76455b38f4f68fbec43f1c1e5d6d86a13809f41","date":"2015-07-22T10:32:41Z","subject":"Enable download notification by default on ChromeOS (and fix related-tests)","bugs":[503471],"position":339858,"events":1},
+    {"sha":"61db35347c186fde5f1c4c916ac208ea190d460b","date":"2015-07-23T02:54:59Z","subject":"Only execute default actions on trusted events.","bugs":[334015],"events":1},
+    {"sha":"3fd09c86c058fc9e6fd4ea1587d891716f1b6857","date":"2015-07-23T03:00:34Z","subject":"Enable CSS Motion Path","bugs":[496518],"events":1},
+    {"sha":"5ab7c7cf98786cb5178b5552d00d9ce105d0a2f4","date":"2015-07-23T07:24:23Z","subject":"Revert of Only execute default actions on trusted events. (patchset #6 id:100001 of https://codereview.chromium.org/1234613004/)","bugs":[334015],"backout":true,"events":1},
+    {"sha":"893c391bfe6218c5424c14dbfdd689aca2dcdad0","date":"2015-07-23T16:21:47Z","subject":"Only execute default actions on trusted events.","bugs":[334015],"events":1},
+    {"sha":"bf286e50cbd2f286fc33e9ece620405ffd17d07c","date":"2015-07-24T13:00:18Z","subject":"Enable tab discarding on Mac (behind a flag).","bugs":[463597],"position":340266,"events":1}
+  ],
+  "events": [
+    {"commit":"37a198fb8c165edfb7a06598ee113531f72e8d18","flag":"enable-instant-search-clicks","source":"about-flags","action":"removed","before":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableInstantSearchClicks"}}]},
+    {"commit":"e9de905d0718066a8ea1dfc3928c49e25f99821b","flag":"EnumerateDevices","source":"blink-runtime","action":"changed","before":[{"value":"stable","type":"status"}],"after":[{"value":"experimental","type":"status"}],"changes":["value"]},
+    {"commit":"be50239a5de09c49d0b795ae816dbf289b8f47fe","flag":"LinkHeader","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"7f07d8b44ae574e3966a97199b9f631d358e0210","flag":"PermissionsRequestRevoke","source":"blink-runtime","action":"added","after":[{"value":"test","type":"status"}]},
+    {"commit":"51f27f29da64db19c098e37ba6dc693ad546ba25","flag":"ImageOrientation","source":"blink-runtime","action":"added","after":[{"value":"test","type":"status"}]},
+    {"commit":"6c0087ba54947efa6dd3c9e8b7dd40ea644d9947","flag":"max-tiles-for-interest-area","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"MULTI_VALUE_TYPE","meta":{"choices":"kMaxTilesForInterestAreaChoices"}}]},
+    {"commit":"a5fa441790fedbc583832a5827ac73a4748e6ab1","flag":"enable-new-task-manager","source":"about-flags","action":"added","after":[{"when":"defined(ENABLE_TASK_MANAGER)","value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableNewTaskManager"}}]},
+    {"commit":"e76455b38f4f68fbec43f1c1e5d6d86a13809f41","flag":"enable-download-notification","source":"about-flags","action":"changed","before":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableDownloadNotification"}}],"after":[{"value":"kOsDesktop","type":"MULTI_VALUE_TYPE","meta":{"choices":"kDownloadNotificationChoices"}}],"changes":["type","meta"]},
+    {"commit":"61db35347c186fde5f1c4c916ac208ea190d460b","flag":"TrustedEventsDefaultAction","source":"blink-runtime","action":"added","after":[{"value":"","type":"status"}]},
+    {"commit":"3fd09c86c058fc9e6fd4ea1587d891716f1b6857","flag":"CSSMotionPath","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"5ab7c7cf98786cb5178b5552d00d9ce105d0a2f4","flag":"TrustedEventsDefaultAction","source":"blink-runtime","action":"removed","before":[{"value":"","type":"status"}]},
+    {"commit":"893c391bfe6218c5424c14dbfdd689aca2dcdad0","flag":"TrustedEventsDefaultAction","source":"blink-runtime","action":"added","after":[{"value":"","type":"status"}]},
+    {"commit":"bf286e50cbd2f286fc33e9ece620405ffd17d07c","flag":"enable-tab-discarding","source":"about-flags","action":"changed","before":[{"when":"defined(OS_WIN)","value":"kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableTabDiscarding"}}],"after":[{"when":"defined(OS_WIN) || defined(OS_MACOSX)","value":"kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableTabDiscarding"}}],"changes":["condition","value"]}
+  ]
+}

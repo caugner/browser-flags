@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2014-W36",
+  "commits": [
+    {"sha":"1828fb416bb87bd22a3dae5008b36ad17d1e981f","date":"2014-09-01T08:46:15Z","subject":"Add \"execCommand in JavaScript\" runtime flags","bugs":[408887],"events":1},
+    {"sha":"0db57093f55bcbdfb3a02d65315b20cbf4d49162","date":"2014-09-03T08:20:23Z","subject":"Remove --enable-filemanager-mtp flag.","bugs":[407455],"position":293098,"events":1},
+    {"sha":"678e29294ae30432c74a3da954fe69d71d3abb90","date":"2014-09-03T11:30:54Z","subject":"Move navigator.sendBeacon() to stable.","bugs":[402991],"events":1},
+    {"sha":"3c74876d8cfced3e5c19cc070bd9b8d8dcf0b104","date":"2014-09-03T23:26:35Z","subject":"Remove runtime feature flag \"WebAnimationsSVG\"","bugs":[],"events":1},
+    {"sha":"1797dab7c91b8f3a925d3759226ec86786c0b9f2","date":"2014-09-04T17:32:08Z","subject":"Remove DialogElement runtime flag (status=stable)","bugs":[402536],"events":1},
+    {"sha":"f784afd4de115dba788b0adc7034a15846765ff5","date":"2014-09-05T02:41:17Z","subject":"Move app.window API implementation to extensions","bugs":[387288],"position":293409,"events":1},
+    {"sha":"eedd8b84de9b16ad2af273dbf1f33e3971290565","date":"2014-09-05T13:03:36Z","subject":"[Android] Use the correct enhanced bookmarks enabling logic.","bugs":[386785],"position":293509,"events":3},
+    {"sha":"367a1bee843f70e3cf6e3ea439e6b1711d80f059","date":"2014-09-06T12:38:44Z","subject":"Adds touch feedback to tray icons in touchview when --ash-enable-touchview-touch-feedback flag is passed.","bugs":[398398],"position":293608,"events":1}
+  ],
+  "events": [
+    {"commit":"1828fb416bb87bd22a3dae5008b36ad17d1e981f","flag":"ExecCommandInJavaScript","source":"blink-runtime","action":"added","after":[{"value":"test","type":"status"}]},
+    {"commit":"0db57093f55bcbdfb3a02d65315b20cbf4d49162","flag":"enable-filemanager-mtp","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"MULTI_VALUE_TYPE","meta":{"choices":"kEnableFileManagerMTPChoices"}}]},
+    {"commit":"678e29294ae30432c74a3da954fe69d71d3abb90","flag":"Beacon","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"3c74876d8cfced3e5c19cc070bd9b8d8dcf0b104","flag":"WebAnimationsSVG","source":"blink-runtime","action":"removed","before":[{"value":"","type":"status"}]},
+    {"commit":"1797dab7c91b8f3a925d3759226ec86786c0b9f2","flag":"DialogElement","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status"}]},
+    {"commit":"f784afd4de115dba788b0adc7034a15846765ff5","flag":"enable-app-window-controls","source":"about-flags","action":"changed","before":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableAppWindowControls"}}],"after":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"extensions::switches::kEnableAppWindowControls"}}],"changes":["meta"]},
+    {"commit":"eedd8b84de9b16ad2af273dbf1f33e3971290565","flag":"enhanced-bookmarks-experiment","source":"about-flags","action":"changed","before":[{"value":"kOsDesktop","type":"ENABLE_DISABLE_VALUE_TYPE_AND_VALUE","meta":{"disable_switch":"switches::kEnhancedBookmarksExperiment","disable_switch_value":"0","enable_switch":"switches::kEnhancedBookmarksExperiment","enable_switch_value":"1"}}],"after":[{"value":"kOsAndroid | kOsDesktop","type":"ENABLE_DISABLE_VALUE_TYPE_AND_VALUE","meta":{"disable_switch":"switches::kEnhancedBookmarksExperiment","disable_switch_value":"0","enable_switch":"switches::kEnhancedBookmarksExperiment","enable_switch_value":"1"}}],"changes":["value"]},
+    {"commit":"eedd8b84de9b16ad2af273dbf1f33e3971290565","flag":"manual-enhanced-bookmarks","source":"about-flags","action":"changed","before":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kManualEnhancedBookmarks"}}],"after":[{"value":"kOsAndroid | kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kManualEnhancedBookmarks"}}],"changes":["value"]},
+    {"commit":"eedd8b84de9b16ad2af273dbf1f33e3971290565","flag":"manual-enhanced-bookmarks-optout","source":"about-flags","action":"changed","before":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kManualEnhancedBookmarksOptout"}}],"after":[{"value":"kOsAndroid | kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kManualEnhancedBookmarksOptout"}}],"changes":["value"]},
+    {"commit":"367a1bee843f70e3cf6e3ea439e6b1711d80f059","flag":"ash-enable-touch-view-touch-feedback","source":"about-flags","action":"added","after":[{"when":"defined(USE_ASH)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshEnableTouchViewTouchFeedback"}}]}
+  ]
+}

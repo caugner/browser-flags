@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2013-W46",
+  "commits": [
+    {"sha":"445f4fb61b4f34d539fc53d9330ab8f82d78fb17","date":"2013-11-12T11:46:52Z","subject":"Disable inline autocompletion for IME in Omnibox by default.","bugs":[310407],"position":234484,"events":1},
+    {"sha":"74dae795e1ad713ab7448de335557669f3baff0e","date":"2013-11-13T01:11:26Z","subject":"Add new flag for Notification Center features that are not ready yet.","bugs":[],"position":234694,"events":1},
+    {"sha":"bc67746e35393ba850d0aba4fda0965827094d56","date":"2013-11-14T02:41:56Z","subject":"Linux users can now turn on --apps-use-native-frame.","bugs":[225916],"position":235025,"events":1},
+    {"sha":"9a97f49dc7b6caf9d95503855f2a4ea5b7bee04e","date":"2013-11-14T03:31:03Z","subject":"Remove the flag --enable-translate-new-ux","bugs":[318355],"position":235033,"events":1},
+    {"sha":"5fa9f7485a1e4b1082a0e08b8c2f1160f8ced39a","date":"2013-11-14T06:33:08Z","subject":"Follow-up for: Disable inline autocompletion for IME in Omnibox by default.","bugs":[],"position":235065,"events":1},
+    {"sha":"1ba855dab574231f3c91b81f5eaa6be1967efbd7","date":"2013-11-14T19:54:04Z","subject":"Remove Windows native textfield and Omnibox code.","bugs":[131660],"position":235220,"events":1},
+    {"sha":"83dc38cd16e7cc8dec3d0f9224a8d4a2e453459f","date":"2013-11-15T13:24:42Z","subject":"Implement File constructor.","bugs":[164933],"events":1},
+    {"sha":"2244db69beec82a07056459c6bc14e028ebbf0ce","date":"2013-11-15T16:07:56Z","subject":"media: Enabling Opus playback by default.","bugs":[315606],"position":235337,"events":2},
+    {"sha":"d9500c91886585f410e046da2e35b9fc2c6f40e2","date":"2013-11-15T19:44:33Z","subject":"Revert 235337 \"media: Enabling Opus playback by default.\"","bugs":[],"position":235405,"backout":true,"events":2},
+    {"sha":"173a67478ae1edc460b8a67e5e91a15849117fda","date":"2013-11-15T21:42:30Z","subject":"Revert 235405 \"Revert 235337 \"media: Enabling Opus playback by d...\"","bugs":[],"position":235430,"backout":true,"events":2},
+    {"sha":"6a120bf2c8447c563a59ccd261defe073ef30dd2","date":"2013-11-17T15:53:48Z","subject":"Adding a flag to show all logged in users in the system tray","bugs":[318819],"position":235523,"events":1}
+  ],
+  "events": [
+    {"commit":"445f4fb61b4f34d539fc53d9330ab8f82d78fb17","flag":"omnibox-auto-completion-for-ime","source":"about-flags","action":"changed","before":[{"when":"defined(OS_CHROMEOS) || defined(OS_WIN)","value":"kOsCrOS | kOsWin","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableOmniboxAutoCompletionForIme","enable_switch":"switches::kEnableOmniboxAutoCompletionForIme"}}],"after":[{"when":"defined(OS_CHROMEOS) || defined(OS_WIN) || \\","value":"kOsCrOS | kOsLinux | kOsWin","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableOmniboxAutoCompletionForIme","enable_switch":"switches::kEnableOmniboxAutoCompletionForIme"}}],"changes":["condition","value"]},
+    {"commit":"74dae795e1ad713ab7448de335557669f3baff0e","flag":"enable-experimental-notification-ui","source":"about-flags","action":"added","after":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"message_center::switches::kEnableExperimentalNotificationUI"}}]},
+    {"commit":"bc67746e35393ba850d0aba4fda0965827094d56","flag":"apps-use-native-frame","source":"about-flags","action":"changed","before":[{"value":"kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kAppsUseNativeFrame"}}],"after":[{"value":"kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kAppsUseNativeFrame"}}],"changes":["value"]},
+    {"commit":"9a97f49dc7b6caf9d95503855f2a4ea5b7bee04e","flag":"enable-translate-new-ux","source":"about-flags","action":"removed","before":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableTranslateNewUX"}}]},
+    {"commit":"5fa9f7485a1e4b1082a0e08b8c2f1160f8ced39a","flag":"omnibox-auto-completion-for-ime","source":"about-flags","action":"changed","before":[{"when":"defined(OS_CHROMEOS) || defined(OS_WIN) || \\","value":"kOsCrOS | kOsLinux | kOsWin","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableOmniboxAutoCompletionForIme","enable_switch":"switches::kEnableOmniboxAutoCompletionForIme"}}],"after":[{"when":"defined(TOOLKIT_VIEWS)","value":"kOsCrOS | kOsLinux | kOsWin","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableOmniboxAutoCompletionForIme","enable_switch":"switches::kEnableOmniboxAutoCompletionForIme"}}],"changes":["condition"]},
+    {"commit":"1ba855dab574231f3c91b81f5eaa6be1967efbd7","flag":"views-textfield","source":"about-flags","action":"removed","before":[{"value":"kOsWin","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableViewsTextfield","enable_switch":"switches::kEnableViewsTextfield"}}]},
+    {"commit":"83dc38cd16e7cc8dec3d0f9224a8d4a2e453459f","flag":"FileConstructor","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"2244db69beec82a07056459c6bc14e028ebbf0ce","flag":"disable-opus-playback","source":"about-flags","action":"added","after":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableOpusPlayback"}}]},
+    {"commit":"2244db69beec82a07056459c6bc14e028ebbf0ce","flag":"enable-opus-playback","source":"about-flags","action":"removed","before":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableOpusPlayback"}}]},
+    {"commit":"d9500c91886585f410e046da2e35b9fc2c6f40e2","flag":"disable-opus-playback","source":"about-flags","action":"removed","before":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableOpusPlayback"}}]},
+    {"commit":"d9500c91886585f410e046da2e35b9fc2c6f40e2","flag":"enable-opus-playback","source":"about-flags","action":"added","after":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableOpusPlayback"}}]},
+    {"commit":"173a67478ae1edc460b8a67e5e91a15849117fda","flag":"disable-opus-playback","source":"about-flags","action":"added","after":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableOpusPlayback"}}]},
+    {"commit":"173a67478ae1edc460b8a67e5e91a15849117fda","flag":"enable-opus-playback","source":"about-flags","action":"removed","before":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableOpusPlayback"}}]},
+    {"commit":"6a120bf2c8447c563a59ccd261defe073ef30dd2","flag":"ash-enable-multi-user-tray","source":"about-flags","action":"added","after":[{"when":"defined(USE_ASH) && defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshEnableMultiUserTray"}}]}
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2015-W33",
+  "commits": [
+    {"sha":"081286e5f336151e19ff5ad8514e0ae3621d74ed","date":"2015-08-10T06:37:13Z","subject":"Add flag to show toolkit-views dialogs on Mac, start with HTTP-Auth.","bugs":[511051],"position":342586,"events":1},
+    {"sha":"087a59e68612cd38f169b6dea3e872163ea83e28","date":"2015-08-10T18:18:37Z","subject":"Add slimming paint v2 command line switch and pref","bugs":[],"position":342648,"events":1},
+    {"sha":"169749abd8e2e865ab54a5fb8daae93b8deb7dba","date":"2015-08-10T19:11:02Z","subject":"[ETW] Add trace-export-events-to-etw to about:flags.","bugs":[],"position":342660,"events":1},
+    {"sha":"ad36fb176421d31f9332122d7b94db68e11b68f6","date":"2015-08-11T21:57:16Z","subject":"Flip scroll restoration API runtime feature flag to stable","bugs":[444094,477353],"events":1},
+    {"sha":"21ba553558ed7cd65f59199b28dd8732f5dc93a0","date":"2015-08-12T00:35:09Z","subject":"Expose Durable Storage API to script","bugs":[482814],"events":1},
+    {"sha":"47026c82627337716e3e60fb6b15cd30f62725dc","date":"2015-08-12T18:32:33Z","subject":"Mark TrustedEvents as stable.","bugs":[334015],"events":1},
+    {"sha":"1739f72f373b76316e848608d39fafb6ced4f53a","date":"2015-08-12T19:10:41Z","subject":"Turn Client-Hints' DPR, Width and Viewport-Width on by default.","bugs":[458983],"events":1},
+    {"sha":"cc31bfc6eb559d8c91af9217d3e6ed0e0a424d43","date":"2015-08-12T20:30:57Z","subject":"Remove the TextBlob RuntimeEnabledFeature; it is always on.","bugs":[377845],"events":1},
+    {"sha":"a51a0a8e38e9e49b95c41043daf56503c95e981e","date":"2015-08-13T02:09:42Z","subject":"Delete blink code for scroll-blocks-on","bugs":[347272,490358],"events":1},
+    {"sha":"fa7ee3613c29b1e4eb2c574a7d58c82e290b3a62","date":"2015-08-13T22:02:29Z","subject":"Rename InputDevice to InputDeviceCapabilities and sourceDevice to sourceCapabilities","bugs":[476530],"events":2},
+    {"sha":"d9377665348aee84522828a7086ac4b8bac12972","date":"2015-08-14T07:04:11Z","subject":"Reland: Enable ServiceWorkerPerformanceTimeline flag for stable","bugs":[465640,465641,465643],"events":1},
+    {"sha":"e1495611936dfabb484e0ef6c24a0975213a2d69","date":"2015-08-14T07:38:40Z","subject":"Add REF::SelectionPaintingWithoutSelectionGaps for use developing revised highlighting.","bugs":[474759],"events":1},
+    {"sha":"35c987ef7b7ea54d1e1b0f5139c6878fbf8c0bd8","date":"2015-08-15T03:01:30Z","subject":"Change the new-task-manager flag so that the new implementation is enabled by default for all users.","bugs":[520776,471006],"position":343558,"events":2},
+    {"sha":"f01c00ef2f5b853589cf9d97b5dd3bcf6286a9a6","date":"2015-08-15T06:43:54Z","subject":"Promote scrollTopLeftInterop mode to experimental","bugs":[157855],"events":1}
+  ],
+  "events": [
+    {"commit":"081286e5f336151e19ff5ad8514e0ae3621d74ed","flag":"mac-views-dialogs","source":"about-flags","action":"added","after":[{"when":"defined(OS_MACOSX)","value":"kOsMac","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableMacViewsDialogs"}}]},
+    {"commit":"087a59e68612cd38f169b6dea3e872163ea83e28","flag":"enable-slimming-paint-v2","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSlimmingPaintV2"}}]},
+    {"commit":"169749abd8e2e865ab54a5fb8daae93b8deb7dba","flag":"trace-export-events-to-etw","source":"about-flags","action":"added","after":[{"when":"defined(OS_WIN)","value":"kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kTraceExportEventsToETW"}}]},
+    {"commit":"ad36fb176421d31f9332122d7b94db68e11b68f6","flag":"ScrollRestoration","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"21ba553558ed7cd65f59199b28dd8732f5dc93a0","flag":"DurableStorage","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"47026c82627337716e3e60fb6b15cd30f62725dc","flag":"TrustedEvents","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"1739f72f373b76316e848608d39fafb6ced4f53a","flag":"ClientHints","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"cc31bfc6eb559d8c91af9217d3e6ed0e0a424d43","flag":"TextBlob","source":"blink-runtime","action":"removed","before":[{"value":"","type":"status"}]},
+    {"commit":"a51a0a8e38e9e49b95c41043daf56503c95e981e","flag":"CSSScrollBlocksOn","source":"blink-runtime","action":"removed","before":[{"value":"experimental","type":"status"}]},
+    {"commit":"fa7ee3613c29b1e4eb2c574a7d58c82e290b3a62","flag":"InputDevice","source":"blink-runtime","action":"removed","before":[{"value":"experimental","type":"status"}]},
+    {"commit":"fa7ee3613c29b1e4eb2c574a7d58c82e290b3a62","flag":"InputDeviceCapabilities","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"d9377665348aee84522828a7086ac4b8bac12972","flag":"ServiceWorkerPerformanceTimeline","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"e1495611936dfabb484e0ef6c24a0975213a2d69","flag":"SelectionPaintingWithoutSelectionGaps","source":"blink-runtime","action":"added","after":[{"value":"","type":"status"}]},
+    {"commit":"35c987ef7b7ea54d1e1b0f5139c6878fbf8c0bd8","flag":"disable-new-task-manager","source":"about-flags","action":"added","after":[{"when":"defined(ENABLE_TASK_MANAGER)","value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableNewTaskManager"}}]},
+    {"commit":"35c987ef7b7ea54d1e1b0f5139c6878fbf8c0bd8","flag":"enable-new-task-manager","source":"about-flags","action":"removed","before":[{"when":"defined(ENABLE_TASK_MANAGER)","value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableNewTaskManager"}}]},
+    {"commit":"f01c00ef2f5b853589cf9d97b5dd3bcf6286a9a6","flag":"ScrollTopLeftInterop","source":"blink-runtime","action":"changed","before":[{"value":"","type":"status"}],"after":[{"value":"experimental","type":"status"}],"changes":["value"]}
+  ]
+}

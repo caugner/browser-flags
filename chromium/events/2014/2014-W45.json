@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2014-W45",
+  "commits": [
+    {"sha":"222991206441e3760bc972fbfba562e832e5e256","date":"2014-11-03T21:37:28Z","subject":"[Password Manager] Add link to remotely manage passowrds on desktop","bugs":[426508],"position":302486,"events":2},
+    {"sha":"91a0a8702ab11d02ff9b6a6ad9e8ab7b080c0f2f","date":"2014-11-04T03:40:49Z","subject":"content: Enable 1-copy rasterizer on all platforms but Android and MacOS.","bugs":[406404],"position":302567,"events":2},
+    {"sha":"fdfc765d2bd2a6d674bad2fa4f2b064f56701aaa","date":"2014-11-04T23:37:26Z","subject":"Remove flag to disable ignore autocomplete='off' for password forms.","bugs":[346708],"position":302707,"events":1},
+    {"sha":"0a4a16346d0a921949ad8f423934350a3b504e70","date":"2014-11-05T04:17:44Z","subject":"Add minimum TLS version control to about:flags and Finch gate it.","bugs":[427671,419870],"position":302754,"events":1},
+    {"sha":"674f12eae2c1b7bfc974cf3d2eb2e7816a0a186b","date":"2014-11-06T00:25:42Z","subject":"Add a flag to disable hardware encoding support for Cast Streaming","bugs":[404309],"position":302918,"events":1},
+    {"sha":"96bfc8d2849de91850059db5933b60940f4e0637","date":"2014-11-06T00:43:34Z","subject":"[Smart Lock] Add a setting to require close proximity in order for unlocking to work.","bugs":[403419],"position":302925,"events":1},
+    {"sha":"29e3332454104181bd20559d12fe319a472cc955","date":"2014-11-06T09:10:38Z","subject":"Remove ThemeColor runtime feature","bugs":[402536],"events":1},
+    {"sha":"66a9f969936e09b6751b166bef6dcc9d2154ab36","date":"2014-11-07T20:01:29Z","subject":"Exclude spellcheck related code properly on android/ios which doesn't have spellchecker","bugs":[397227],"position":303277,"events":2},
+    {"sha":"d98a160a540140cd04300a348c32ead5323aaa47","date":"2014-11-08T01:48:17Z","subject":"Remove Crypto runtime flag(status=stable)","bugs":[402536],"events":1}
+  ],
+  "events": [
+    {"commit":"222991206441e3760bc972fbfba562e832e5e256","flag":"enable-android-password-link","source":"about-flags","action":"removed","before":[{"value":"kOsAndroid","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"password_manager::switches::kDisableAndroidPasswordLink","enable_switch":"password_manager::switches::kEnableAndroidPasswordLink"}}]},
+    {"commit":"222991206441e3760bc972fbfba562e832e5e256","flag":"enable-password-link","source":"about-flags","action":"added","after":[{"value":"kOsAndroid | kOsDesktop","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"password_manager::switches::kDisablePasswordLink","enable_switch":"password_manager::switches::kEnablePasswordLink"}}]},
+    {"commit":"91a0a8702ab11d02ff9b6a6ad9e8ab7b080c0f2f","flag":"enable-one-copy","source":"about-flags","action":"changed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableOneCopy"}}],"after":[{"value":"kOsAll","type":"MULTI_VALUE_TYPE","meta":{"choices":"kOneCopyChoices"}}],"changes":["type","meta"]},
+    {"commit":"91a0a8702ab11d02ff9b6a6ad9e8ab7b080c0f2f","flag":"enable-zero-copy","source":"about-flags","action":"changed","before":[{"value":"kOsAll","type":"MULTI_VALUE_TYPE","meta":{"choices":"kZeroCopyChoices"}}],"after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableZeroCopy"}}],"changes":["type","meta"]},
+    {"commit":"fdfc765d2bd2a6d674bad2fa4f2b064f56701aaa","flag":"disable-ignore-autocomplete-off","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"autofill::switches::kDisableIgnoreAutocompleteOff"}}]},
+    {"commit":"0a4a16346d0a921949ad8f423934350a3b504e70","flag":"ssl-version-min","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"MULTI_VALUE_TYPE","meta":{"choices":"kSSLVersionMinChoices"}}]},
+    {"commit":"674f12eae2c1b7bfc974cf3d2eb2e7816a0a186b","flag":"disable-cast-streaming-hw-encoding","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableCastStreamingHWEncoding"}}]},
+    {"commit":"96bfc8d2849de91850059db5933b60940f4e0637","flag":"enable-easy-unlock-proximity-detection","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"proximity_auth::switches::kEnableProximityDetection"}}]},
+    {"commit":"29e3332454104181bd20559d12fe319a472cc955","flag":"ThemeColor","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status"}]},
+    {"commit":"66a9f969936e09b6751b166bef6dcc9d2154ab36","flag":"enable-spelling-feedback-field-trial","source":"about-flags","action":"changed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSpellingFeedbackFieldTrial"}}],"after":[{"when":"defined(ENABLE_SPELLCHECK)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSpellingFeedbackFieldTrial"}}],"changes":["condition"]},
+    {"commit":"66a9f969936e09b6751b166bef6dcc9d2154ab36","flag":"spellcheck-autocorrect","source":"about-flags","action":"changed","before":[{"value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSpellingAutoCorrect"}}],"after":[{"when":"defined(ENABLE_SPELLCHECK)","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSpellingAutoCorrect"}}],"changes":["condition"]},
+    {"commit":"d98a160a540140cd04300a348c32ead5323aaa47","flag":"Crypto","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status"}]}
+  ]
+}

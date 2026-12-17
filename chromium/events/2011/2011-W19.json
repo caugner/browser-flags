@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2011-W19",
+  "commits": [
+    {"sha":"38e4681f3581fb269dd676cf77ee2a35cf8608c7","date":"2011-05-09T20:49:22Z","subject":"Enable Print Preview by default for Google Chrome builds.","bugs":[],"position":84672,"events":1},
+    {"sha":"b584fb90f233ce696c9e1f26a306e4e13af78a56","date":"2011-05-10T19:28:50Z","subject":"The initial prototype code for the compact navigation (cnav) prototype, currently only active in windows. This is well hidden behind a flag and a context menu option.","bugs":[],"position":84831,"events":1},
+    {"sha":"b524ba665d49ccec20c99fb921b7f23620dd6f6a","date":"2011-05-10T19:49:40Z","subject":"CrOS - Remove --experimental-eap-methods switch, turn them on","bugs":[],"position":84834,"events":1},
+    {"sha":"997d2ddf7d799efc127fd47eb25838cf0d6305ab","date":"2011-05-10T19:58:08Z","subject":"Revert 84831 - The initial prototype code for the compact navigation (cnav) prototype, currently only active in windows. This is well hidden behind a flag and a context menu option.","bugs":[],"position":84836,"backout":true,"events":1},
+    {"sha":"ac86c98e2ff5c93c62b54392e975afec381a2855","date":"2011-05-11T13:26:05Z","subject":"The initial prototype code for the compact navigation (cnav) prototype, currently only active in windows. This is well hidden behind a flag and a context menu option.","bugs":[],"position":84971,"events":1},
+    {"sha":"f0df532fea3f2cae2c7c03bca681542e4b11e3f2","date":"2011-05-12T01:15:31Z","subject":"Turn on the History Quick Provider by default.","bugs":[],"position":85086,"events":1},
+    {"sha":"7f65fce16f9dc4906a4e4a6379e2cda0a8913f4e","date":"2011-05-13T21:47:40Z","subject":"GTK: Bring global menu out of about:flags.","bugs":[30213],"position":85330,"events":1},
+    {"sha":"331d4e5867f145db72c40124caf106cee2a6b307","date":"2011-05-13T22:44:58Z","subject":"Revert 85330 - GTK: Bring global menu out of about:flags.","bugs":[30213],"position":85341,"backout":true,"events":1}
+  ],
+  "events": [
+    {"commit":"38e4681f3581fb269dd676cf77ee2a35cf8608c7","flag":"print-preview","source":"about-flags","action":"changed","before":[{"value":"kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePrintPreview"}}],"after":[{"when":"!defined(GOOGLE_CHROME_BUILD)","value":"kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePrintPreview"}}],"changes":["condition"]},
+    {"commit":"b584fb90f233ce696c9e1f26a306e4e13af78a56","flag":"compact-navigation","source":"about-flags","action":"added","after":[{"value":"kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableCompactNavigation"}}]},
+    {"commit":"b524ba665d49ccec20c99fb921b7f23620dd6f6a","flag":"enable-experimental-eap","source":"about-flags","action":"removed","before":[{"when":"!defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE"},{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableExperimentalEap"}}]},
+    {"commit":"997d2ddf7d799efc127fd47eb25838cf0d6305ab","flag":"compact-navigation","source":"about-flags","action":"removed","before":[{"value":"kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableCompactNavigation"}}]},
+    {"commit":"ac86c98e2ff5c93c62b54392e975afec381a2855","flag":"compact-navigation","source":"about-flags","action":"added","after":[{"value":"kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableCompactNavigation"}}]},
+    {"commit":"f0df532fea3f2cae2c7c03bca681542e4b11e3f2","flag":"enable-history-quick-provider","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableHistoryQuickProvider"}}]},
+    {"commit":"7f65fce16f9dc4906a4e4a6379e2cda0a8913f4e","flag":"global-gnome-menu","source":"about-flags","action":"removed","before":[{"when":"defined(TOOLKIT_GTK)","value":"kOsLinux","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kGlobalGnomeMenu"}}]},
+    {"commit":"331d4e5867f145db72c40124caf106cee2a6b307","flag":"global-gnome-menu","source":"about-flags","action":"added","after":[{"when":"defined(TOOLKIT_GTK)","value":"kOsLinux","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kGlobalGnomeMenu"}}]}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2017-W52",
+  "commits": [
+    {"sha":"61c210920199165e81bdbbbfd57dc7cb7750bd42","date":"2017-12-28T02:34:19Z","subject":"Add the flag to enable/disable the recent fixes to Language Settings.","bugs":[640763],"revision":"845241","position":526268,"events":1},
+    {"sha":"57e79c5cd68a679468b175e05074538890fd35d7","date":"2017-12-29T04:05:11Z","subject":"[WebApps] Remove PwaMinimalUi flag.","bugs":[604390],"revision":"846439","position":526358,"events":1},
+    {"sha":"3e315ac1d3658be34f264f7bd7210b6d96636669","date":"2017-12-29T06:46:43Z","subject":"Deprecates the merge-key-char-events flag.","bugs":[797550],"revision":"844036","position":526365,"events":1}
+  ],
+  "events": [
+    {"commit":"61c210920199165e81bdbbbfd57dc7cb7750bd42","flag":"enable-improved-language-settings","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"FEATURE_VALUE_TYPE","meta":{"feature":"translate::kImprovedLanguageSettings"}}]},
+    {"commit":"57e79c5cd68a679468b175e05074538890fd35d7","flag":"pwa-minimal-ui","source":"about-flags","action":"removed","before":[{"value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kPwaMinimalUi"}}]},
+    {"commit":"3e315ac1d3658be34f264f7bd7210b6d96636669","flag":"merge-key-char-events","source":"about-flags","action":"removed","before":[{"when":"defined(OS_WIN)","value":"kOsWin","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableMergeKeyCharEvents","enable_switch":"switches::kEnableMergeKeyCharEvents"}}]}
+  ]
+}

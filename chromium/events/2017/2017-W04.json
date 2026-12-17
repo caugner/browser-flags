@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2017-W04",
+  "commits": [
+    {"sha":"be9a2649f4d349f42acc658d90cc78ef7b170d87","date":"2017-01-23T20:10:23Z","subject":"[Android] Enable spellcheck on non low-end devices by default.","bugs":[629609,683922],"position":445454,"events":1},
+    {"sha":"9da80076a5063f0f2d9c0dfb609a0948c841f4c3","date":"2017-01-24T10:31:25Z","subject":"Create an initial version of the split CBD dialog. It contains a TabLayout with a basic and and advanced version of the CBD view. The basic version only has history, cache and cookies.","bugs":[681523],"position":445691,"events":1},
+    {"sha":"a92b9b514656f3dea3286ede7d48e82fe0985675","date":"2017-01-24T14:32:47Z","subject":"Declare MediaGetSettings \"experimental\"","bugs":[681824],"position":445719,"events":1},
+    {"sha":"9686be68e53348bab6f4ce846bf07d494f1575a0","date":"2017-01-24T19:34:26Z","subject":"Enable SlimmingPaintInvalidation","bugs":[646176],"position":445778,"events":1},
+    {"sha":"c42649fbd766116b8eb45aaaa5369dcb175eaa9f","date":"2017-01-25T00:10:01Z","subject":"Optimizing single payment app flow w/ no extra payment options.","bugs":[675773],"position":445868,"events":1},
+    {"sha":"6255303776961de8fd0a8f6884291372200f3051","date":"2017-01-25T14:18:46Z","subject":"[wrapper-tracing] Remove flag and object grouping entry points","bugs":[682688],"position":446014,"events":1},
+    {"sha":"cc933ae6d6a44d3827aae9d2009336f56e245190","date":"2017-01-25T21:59:36Z","subject":"[Autofill] Enable the Credit Card Signin promo by default on Android","bugs":[625310],"position":446134,"events":1},
+    {"sha":"5f0e96f91c29ec39df8379e11b732b4c0f12f1ba","date":"2017-01-25T22:04:36Z","subject":"Move GDI printing from a command line switch to a feature flag.","bugs":[],"position":446136,"events":1},
+    {"sha":"4bc67b96bd6c94833b002162e0bab92ff17a9752","date":"2017-01-26T19:44:10Z","subject":"Remove the ash-enable-touch-view-testing flag","bugs":[682530],"position":446401,"events":1},
+    {"sha":"2476c81a93b0cb04c10c8186308fbb5cf1271627","date":"2017-01-26T20:09:26Z","subject":"Enable download home by default","bugs":[685317],"position":446420,"events":1},
+    {"sha":"45c1e695513a13455323fbb639a15276d52b5c2d","date":"2017-01-27T16:35:55Z","subject":"[NTP] Remove the ScrollView version of the NTP.","bugs":[],"position":446684,"events":2},
+    {"sha":"ebf15845426ed332bd1e2570c5a8488ad7e075ff","date":"2017-01-27T23:39:43Z","subject":"Add enable-service-worker-navigation-preload flag in chrome://flags","bugs":[649558],"position":446830,"events":1},
+    {"sha":"fb07160473f518862e5a8b5d3791266be5e5a91b","date":"2017-01-28T00:40:37Z","subject":"Rename the WebUSB Origin Trial to \"WebUSB2\".","bugs":[685756],"position":446854,"events":1},
+    {"sha":"7f89cc52e9299192015ccaf375f15e72d5da2dd1","date":"2017-01-28T02:03:33Z","subject":"Add --windows10-custom-titlebar to the about:flags page.","bugs":[505013],"position":446880,"events":1}
+  ],
+  "events": [
+    {"commit":"be9a2649f4d349f42acc658d90cc78ef7b170d87","flag":"enable-android-spellchecker","source":"about-flags","action":"changed","before":[{"when":"BUILDFLAG(ENABLE_SPELLCHECK) && defined(OS_ANDROID)","value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"spellcheck::kAndroidSpellChecker"}}],"after":[{"when":"BUILDFLAG(ENABLE_SPELLCHECK) && defined(OS_ANDROID)","value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"spellcheck::kAndroidSpellCheckerNonLowEnd"}}],"changes":["meta"]},
+    {"commit":"9da80076a5063f0f2d9c0dfb609a0948c841f4c3","flag":"tabs-in-cbd","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"chrome::android::kTabsInCBD"}}]},
+    {"commit":"a92b9b514656f3dea3286ede7d48e82fe0985675","flag":"MediaGetSettings","source":"blink-runtime","action":"changed","before":[{"value":"test","type":"status"}],"after":[{"value":"experimental","type":"status"}],"changes":["value"]},
+    {"commit":"9686be68e53348bab6f4ce846bf07d494f1575a0","flag":"SlimmingPaintInvalidation","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status","meta":{"implied_by":"SlimmingPaintV2"}}],"after":[{"value":"stable","type":"status","meta":{"implied_by":"SlimmingPaintV2"}}],"changes":["value"]},
+    {"commit":"c42649fbd766116b8eb45aaaa5369dcb175eaa9f","flag":"enable-web-payments-single-app-ui-skip","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"chrome::android::kWebPaymentsSingleAppUiSkip"}}]},
+    {"commit":"6255303776961de8fd0a8f6884291372200f3051","flag":"TraceWrappables","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status"}]},
+    {"commit":"cc933ae6d6a44d3827aae9d2009336f56e245190","flag":"enable-credit-card-signin-promo","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"FEATURE_VALUE_TYPE","meta":{"feature":"autofill::kAutofillCreditCardSigninPromo"}}]},
+    {"commit":"5f0e96f91c29ec39df8379e11b732b4c0f12f1ba","flag":"gdi-text-printing","source":"about-flags","action":"added","after":[{"when":"defined(OS_WIN)","value":"kOsWin","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kGdiTextPrinting"}}]},
+    {"commit":"4bc67b96bd6c94833b002162e0bab92ff17a9752","flag":"ash-enable-touch-view-testing","source":"about-flags","action":"removed","before":[{"when":"defined(USE_ASH)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshEnableTouchViewTesting"}}]},
+    {"commit":"2476c81a93b0cb04c10c8186308fbb5cf1271627","flag":"enable-downloads-ui","source":"about-flags","action":"removed","before":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"chrome::android::kDownloadsUiFeature"}}]},
+    {"commit":"45c1e695513a13455323fbb639a15276d52b5c2d","flag":"enable-ntp-snippets","source":"about-flags","action":"removed","before":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"FEATURE_WITH_VARIATIONS_VALUE_TYPE","meta":{"arg0":"ntp_snippets::kContentSuggestionsFeature","arg1":"kNTPSnippetsFeatureVariations","arg2":"ntp_snippets::kStudyName"}}]},
+    {"commit":"45c1e695513a13455323fbb639a15276d52b5c2d","flag":"override-ntp-suggestions-source","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"FEATURE_WITH_VARIATIONS_VALUE_TYPE","meta":{"arg0":"ntp_snippets::kContentSuggestionsSource","arg1":"kNTPSnippetsFeatureVariations","arg2":"ntp_snippets::kStudyName"}}]},
+    {"commit":"ebf15845426ed332bd1e2570c5a8488ad7e075ff","flag":"enable-service-worker-navigation-preload","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kServiceWorkerNavigationPreload"}}]},
+    {"commit":"fb07160473f518862e5a8b5d3791266be5e5a91b","flag":"WebUSB","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status","meta":{"origin_trial_feature_name":"WebUSB"}}],"after":[{"value":"experimental","type":"status","meta":{"origin_trial_feature_name":"WebUSB2"}}],"changes":["meta"]},
+    {"commit":"7f89cc52e9299192015ccaf375f15e72d5da2dd1","flag":"windows10-custom-titlebar","source":"about-flags","action":"added","after":[{"when":"defined(OS_WIN)","value":"kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kWindows10CustomTitlebar"}}]}
+  ]
+}

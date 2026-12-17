@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2013-W29",
+  "commits": [
+    {"sha":"eb8f88e0d50b1ce159b6db24f2747cb8f297be36","date":"2013-07-15T09:52:17Z","subject":"Added flags to about:flags to enable QUIC over HTTPS","bugs":[],"position":211627,"events":1},
+    {"sha":"333bdc5c406b95012e0f74a67b233fb89fcf66f3","date":"2013-07-16T00:37:04Z","subject":"[Android] Add the new NTP enabled switch.","bugs":[260328],"position":211741,"events":1},
+    {"sha":"d7969d79553611486f231b71fb6a9699ea3e2413","date":"2013-07-16T21:20:59Z","subject":"Enable ash tray audio device selection menu by default.","bugs":[259989],"position":211846,"events":1},
+    {"sha":"c129874dc579801d403c521fe0ebe38fbc1cf2f2","date":"2013-07-17T04:06:32Z","subject":"Implement Chromium backend for getSourceInfos()","bugs":[240710],"position":211922,"events":1},
+    {"sha":"4251165a510cacb88fd7ab028d3e902fcbf78195","date":"2013-07-17T04:33:40Z","subject":"Adding a first prototype of guest mode.","bugs":[103846],"position":211931,"events":1},
+    {"sha":"749959fa491bea3417622854702481196085b18b","date":"2013-07-17T12:07:31Z","subject":"Revert 211846 \"Enable ash tray audio device selection menu by de...\"","bugs":[],"position":212016,"backout":true,"events":1},
+    {"sha":"eed4c7668f0f57ee6d5599fed72b52e70bf873a3","date":"2013-07-18T04:42:43Z","subject":"Enable audio selection menu by default and fix unitializated memory issue in tray_audio.cc.","bugs":[259989],"position":212250,"events":1},
+    {"sha":"283cc569304b334f46012d6442f64328a8c82523","date":"2013-07-18T08:25:43Z","subject":"[autofill] Enable PSL domain matching for password autofill by default.","bugs":[176386],"position":212288,"events":2},
+    {"sha":"98c251a2e0c34c383054522f339eed97aca1438d","date":"2013-07-18T18:39:04Z","subject":"Blink-side Device Motion API testing.","bugs":[135804],"events":1},
+    {"sha":"8fa4c25bafeb47c8f498d51f09727f8510ddf143","date":"2013-07-18T19:43:27Z","subject":"Remove --enable-d3d11 switch.","bugs":[],"position":212402,"events":1},
+    {"sha":"ba7df7e891565fb535731032b2cf292d6795dd79","date":"2013-07-18T21:49:59Z","subject":"Add docking behavior experiment flags","bugs":[233337],"position":212443,"events":1},
+    {"sha":"0c02ce29ecc39a033538932a4ecd6bd3e611de3b","date":"2013-07-19T08:27:12Z","subject":"Files.app: Hide the Pinned Folder feature behind flags.","bugs":[245927],"position":212537,"events":1},
+    {"sha":"49d9b14df40752a2b5063a7b5910554b125c301a","date":"2013-07-19T08:50:27Z","subject":"Move UserScript and Extension switches to top-level extensions/.","bugs":[162530],"position":212549,"events":1}
+  ],
+  "events": [
+    {"commit":"eb8f88e0d50b1ce159b6db24f2747cb8f297be36","flag":"enable-quic-https","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableQuicHttps"}}]},
+    {"commit":"333bdc5c406b95012e0f74a67b233fb89fcf66f3","flag":"enable-new-ntp","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableNewNTP"}}]},
+    {"commit":"d7969d79553611486f231b71fb6a9699ea3e2413","flag":"ash-audio-device-menu","source":"about-flags","action":"changed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshEnableAudioDeviceMenu"}}],"after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"ash::switches::kAshDisableAudioDeviceMenu"}}],"changes":["type","meta"]},
+    {"commit":"c129874dc579801d403c521fe0ebe38fbc1cf2f2","flag":"enable-device-enumeration","source":"about-flags","action":"added","after":[{"when":"defined(ENABLE_WEBRTC)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableDeviceEnumeration"}}]},
+    {"commit":"4251165a510cacb88fd7ab028d3e902fcbf78195","flag":"enable-desktop-guest-mode","source":"about-flags","action":"removed","before":[{"value":"kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableDesktopGuestMode"}}]},
+    {"commit":"749959fa491bea3417622854702481196085b18b","flag":"ash-audio-device-menu","source":"about-flags","action":"changed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"ash::switches::kAshDisableAudioDeviceMenu"}}],"after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshEnableAudioDeviceMenu"}}],"changes":["type","meta"]},
+    {"commit":"eed4c7668f0f57ee6d5599fed72b52e70bf873a3","flag":"ash-audio-device-menu","source":"about-flags","action":"changed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshEnableAudioDeviceMenu"}}],"after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"ash::switches::kAshDisableAudioDeviceMenu"}}],"changes":["type","meta"]},
+    {"commit":"283cc569304b334f46012d6442f64328a8c82523","flag":"enable-password-autofill-public-suffix-domain-matching","source":"about-flags","action":"removed","before":[{"value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePasswordAutofillPublicSuffixDomainMatching"}}]},
+    {"commit":"283cc569304b334f46012d6442f64328a8c82523","flag":"password-autofill-public-suffix-domain-matching","source":"about-flags","action":"added","after":[{"value":"kOsAndroid","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisablePasswordAutofillPublicSuffixDomainMatching","enable_switch":"switches::kEnablePasswordAutofillPublicSuffixDomainMatching"}}]},
+    {"commit":"98c251a2e0c34c383054522f339eed97aca1438d","flag":"DeviceMotion","source":"blink-runtime","action":"changed","before":[{"value":"","type":"status"}],"after":[{"value":"test","type":"status"}],"changes":["value"]},
+    {"commit":"8fa4c25bafeb47c8f498d51f09727f8510ddf143","flag":"enable-d3d11","source":"about-flags","action":"removed","before":[{"value":"kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableD3D11"}}]},
+    {"commit":"ba7df7e891565fb535731032b2cf292d6795dd79","flag":"ash-enable-docked-windows","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshEnableDockedWindows"}}]},
+    {"commit":"0c02ce29ecc39a033538932a4ecd6bd3e611de3b","flag":"file-manager-enable-folder-shortcuts","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"chromeos::switches::kFileManagerEnableFolderShortcuts"}}]},
+    {"commit":"49d9b14df40752a2b5063a7b5910554b125c301a","flag":"extensions-on-chrome-urls","source":"about-flags","action":"changed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kExtensionsOnChromeURLs"}}],"after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"extensions::switches::kExtensionsOnChromeURLs"}}],"changes":["meta"]}
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2013-W36",
+  "commits": [
+    {"sha":"fb53f2673d110adf08933a86d6371c07d44d9dad","date":"2013-09-03T20:52:42Z","subject":"media: Enabling VP8 Alpha playback by default.","bugs":[147355],"position":221018,"events":2},
+    {"sha":"c2b8c642667b27fff13dbe7a416134226d008645","date":"2013-09-03T21:37:35Z","subject":"Moving disabled shape and exclusion style tests to the virtual test suite","bugs":[248304],"events":1},
+    {"sha":"02b923b6449592ce8a9db087cb9e37c4060093fe","date":"2013-09-03T21:46:06Z","subject":"Remove ParseSVGAsHTML and tighten Document* types","bugs":[],"events":1},
+    {"sha":"9e2cf275e8780741004c0f5245bce7f7e0afab4b","date":"2013-09-04T23:02:01Z","subject":"Remove new dialog style command-line flags, etc.","bugs":[166075,282698],"position":221292,"events":1},
+    {"sha":"1f923dd4d36d6cb37d6b4baf243ec897b58ff1cb","date":"2013-09-04T23:35:16Z","subject":"Enable overview mode by default.","bugs":[284891],"position":221297,"events":2},
+    {"sha":"58fb96a133c3ab6f90650a98a45062104c79406a","date":"2013-09-04T23:43:06Z","subject":"Enabling the new drag off shellf feature by default","bugs":[284772],"position":221298,"events":2},
+    {"sha":"0c31fb86e9388c56cf1f0ba5bb12dfcbdcb1f473","date":"2013-09-05T01:06:22Z","subject":"Only do partial layouts when possible.","bugs":[283623],"events":1},
+    {"sha":"f54effec70d277cdafeb4199171ceb8290ded068","date":"2013-09-05T01:09:02Z","subject":"ash:Shelf - Enable Alternate Shelf and Side Shelf by default.","bugs":[246279],"position":221325,"events":1},
+    {"sha":"e90b52da219b438647a373c62f22207df809848c","date":"2013-09-06T00:03:51Z","subject":"Add widevine_cdm_version.h to gyp for android.","bugs":[163552],"position":221548,"events":1},
+    {"sha":"374c7b238ec3f09ad326ccfc27a6d8359052c24d","date":"2013-09-06T08:20:06Z","subject":"Implement people search.","bugs":[267208],"position":221642,"events":1},
+    {"sha":"9af61ee9bad2d0509378ccf23a906fb280a96b03","date":"2013-09-06T20:31:37Z","subject":"[Webapps] Add switch to about:flags","bugs":[286156],"position":221770,"events":1},
+    {"sha":"214a88cc01c887c3b3d7d21b76867871203087dd","date":"2013-09-07T03:19:52Z","subject":"Changing the --enable-sctp-data-channels flag to --disable-sctp-data-channels so that SCTP is turned on by default.","bugs":[248486],"position":221872,"events":2},
+    {"sha":"2f7992bac28d0cfc92c00d284dfcf95984170551","date":"2013-09-08T23:44:57Z","subject":"Enable Device Discovery by default on Linux, ChromeOS and Windows.","bugs":[286157],"position":221960,"events":2}
+  ],
+  "events": [
+    {"commit":"fb53f2673d110adf08933a86d6371c07d44d9dad","flag":"disable-vp8-alpha-playback","source":"about-flags","action":"added","after":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableVp8AlphaPlayback"}}]},
+    {"commit":"fb53f2673d110adf08933a86d6371c07d44d9dad","flag":"enable-vp8-alpha-playback","source":"about-flags","action":"removed","before":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableVp8AlphaPlayback"}}]},
+    {"commit":"c2b8c642667b27fff13dbe7a416134226d008645","flag":"CSSShapes","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status","meta":{"writeable":"true"}}],"after":[{"value":"experimental","type":"status"}],"changes":["meta"]},
+    {"commit":"02b923b6449592ce8a9db087cb9e37c4060093fe","flag":"ParseSVGAsHTML","source":"blink-runtime","action":"removed","before":[{"value":"","type":"status"}]},
+    {"commit":"9e2cf275e8780741004c0f5245bce7f7e0afab4b","flag":"new-dialog-style","source":"about-flags","action":"removed","before":[{"value":"kOsCrOS | kOsWin","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableNewDialogStyle","enable_switch":"switches::kEnableNewDialogStyle"}}]},
+    {"commit":"1f923dd4d36d6cb37d6b4baf243ec897b58ff1cb","flag":"disable-overview-mode","source":"about-flags","action":"added","after":[{"when":"defined(USE_ASH)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshDisableOverviewMode"}}]},
+    {"commit":"1f923dd4d36d6cb37d6b4baf243ec897b58ff1cb","flag":"enable-overview-mode","source":"about-flags","action":"removed","before":[{"when":"defined(USE_ASH)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshEnableOverviewMode"}}]},
+    {"commit":"58fb96a133c3ab6f90650a98a45062104c79406a","flag":"ash-disable-drag-off-shelf","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshDisableDragOffShelf"}}]},
+    {"commit":"58fb96a133c3ab6f90650a98a45062104c79406a","flag":"ash-enable-drag-off-shelf","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshEnableDragOffShelf"}}]},
+    {"commit":"0c31fb86e9388c56cf1f0ba5bb12dfcbdcb1f473","flag":"PartialLayout","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"f54effec70d277cdafeb4199171ceb8290ded068","flag":"ash-use-alternate-shelf","source":"about-flags","action":"changed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshUseAlternateShelfLayout"}}],"after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"ash::switches::kAshDisableAlternateShelfLayout","enable_switch":"ash::switches::kAshUseAlternateShelfLayout"}}],"changes":["type","meta"]},
+    {"commit":"e90b52da219b438647a373c62f22207df809848c","flag":"override-encrypted-media-canplaytype","source":"about-flags","action":"changed","before":[{"value":"kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kOverrideEncryptedMediaCanPlayType"}}],"after":[{"value":"kOsAndroid | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kOverrideEncryptedMediaCanPlayType"}}],"changes":["value"]},
+    {"commit":"374c7b238ec3f09ad326ccfc27a6d8359052c24d","flag":"enable-people-search","source":"about-flags","action":"added","after":[{"value":"kOsCrOS | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePeopleSearch"}}]},
+    {"commit":"9af61ee9bad2d0509378ccf23a906fb280a96b03","flag":"enable-add-to-homescreen","source":"about-flags","action":"added","after":[{"when":"!defined(OS_ANDROID)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE"},{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableAddToHomescreen"}}]},
+    {"commit":"214a88cc01c887c3b3d7d21b76867871203087dd","flag":"disable-sctp-data-channels","source":"about-flags","action":"added","after":[{"when":"defined(ENABLE_WEBRTC)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableSCTPDataChannels"}}]},
+    {"commit":"214a88cc01c887c3b3d7d21b76867871203087dd","flag":"enable-sctp-data-channels","source":"about-flags","action":"removed","before":[{"when":"defined(ENABLE_WEBRTC)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSCTPDataChannels"}}]},
+    {"commit":"2f7992bac28d0cfc92c00d284dfcf95984170551","flag":"disable-device-discovery","source":"about-flags","action":"added","after":[{"value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableDeviceDiscovery"}}]},
+    {"commit":"2f7992bac28d0cfc92c00d284dfcf95984170551","flag":"enable-device-discovery","source":"about-flags","action":"removed","before":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableDeviceDiscovery"}}]}
+  ]
+}

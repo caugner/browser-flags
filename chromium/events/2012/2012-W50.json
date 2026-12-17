@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2012-W50",
+  "commits": [
+    {"sha":"f5d230b3a4f980478838639bb44a621dca5d5828","date":"2012-12-11T02:04:11Z","subject":"Add mac UI for password generation","bugs":[120776],"position":172231,"events":1},
+    {"sha":"92e12dd96bfd76f49987127b4de1e224c2eee48a","date":"2012-12-11T03:33:20Z","subject":"Add a command-line flag for new notifications support.","bugs":[165194],"position":172253,"events":1},
+    {"sha":"4d51c68009b9ada41e0efa2e797968876db90de5","date":"2012-12-11T11:34:55Z","subject":"History: Add plumbing to pull synced visits from the history server.","bugs":[165122],"position":172306,"events":1},
+    {"sha":"61806871bd4f447e2ad4511d3305cc835b6031c6","date":"2012-12-12T04:15:36Z","subject":"[Spellcheck] Remove the \"force synchronous spellcheck\" flag now that we've async spellcheck as the default without issue.","bugs":[156230],"position":172521,"events":1},
+    {"sha":"62018dc7d9d5950bb6f266de2e2a687431e0c5f8","date":"2012-12-13T00:37:35Z","subject":"Add option to enable launchers per diplay in flags page.","bugs":[145978],"position":172727,"events":1},
+    {"sha":"3420d9a254a91d49cdf65f6183dfc46b6c4deb1e","date":"2012-12-13T02:30:01Z","subject":"Disable web-based sign in flow by default for M25.","bugs":[81265],"position":172783,"events":2},
+    {"sha":"528ced38d52c5c44b3707b28af6b8d6abbe6ea37","date":"2012-12-14T00:40:44Z","subject":"[cros login] Add new password changed dialog, enabled by default","bugs":[124699],"position":173021,"events":1},
+    {"sha":"27572086cb1fe7861daea8126595d27826b32faf","date":"2012-12-15T04:20:56Z","subject":"Remove web intents flag on all platforms","bugs":[],"position":173275,"events":1}
+  ],
+  "events": [
+    {"commit":"f5d230b3a4f980478838639bb44a621dca5d5828","flag":"enable-password-generation","source":"about-flags","action":"changed","before":[{"value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePasswordGeneration"}}],"after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePasswordGeneration"}}],"changes":["value"]},
+    {"commit":"92e12dd96bfd76f49987127b4de1e224c2eee48a","flag":"enable-rich-notifications","source":"about-flags","action":"added","after":[{"value":"kOsCrOS | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableRichNotifications"}}]},
+    {"commit":"4d51c68009b9ada41e0efa2e797968876db90de5","flag":"full-history-sync","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kHistoryEnableFullHistorySync"}}]},
+    {"commit":"61806871bd4f447e2ad4511d3305cc835b6031c6","flag":"force-sync-spellcheck","source":"about-flags","action":"removed","before":[{"value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kForceSyncSpellCheck"}}]},
+    {"commit":"62018dc7d9d5950bb6f266de2e2a687431e0c5f8","flag":"enable-launcher-per-display","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshLauncherPerDisplay"}}]},
+    {"commit":"3420d9a254a91d49cdf65f6183dfc46b6c4deb1e","flag":"use-client-login-signin-flow","source":"about-flags","action":"removed","before":[{"value":"kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kUseClientLoginSigninFlow"}}]},
+    {"commit":"3420d9a254a91d49cdf65f6183dfc46b6c4deb1e","flag":"use-web-based-signin-flow","source":"about-flags","action":"added","after":[{"value":"kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kUseWebBasedSigninFlow"}}]},
+    {"commit":"528ced38d52c5c44b3707b28af6b8d6abbe6ea37","flag":"disable-new-password-changed-dialog","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableNewPasswordChangedDialog"}}]},
+    {"commit":"27572086cb1fe7861daea8126595d27826b32faf","flag":"enable-web-intents-invocation","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kWebIntentsInvocationEnabled"}}]}
+  ]
+}

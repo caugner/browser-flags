@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2021-W52",
+  "commits": [
+    {"sha":"32d933fe6f2744e9cff0cd78d772eb4bc6e7d572","date":"2021-12-28T08:54:24Z","subject":"flags: remove enable-assistant-app-support","bugs":[953690,1176839],"revision":"3352369","position":954263,"events":2},
+    {"sha":"ea75f7f549b4a6d64be657d5542b6f4da1b48f62","date":"2021-12-29T05:11:36Z","subject":"Add the full restore for Lacros flag.","bugs":[1239984],"revision":"3358443","position":954396,"events":2},
+    {"sha":"b78c22ea1feff35dee3b7fcee88785b661f34eda","date":"2021-12-29T21:26:17Z","subject":"[DragDrop] Add feature flag for drag and drop","bugs":[1261249],"revision":"3359296","position":954500,"events":2},
+    {"sha":"b27469c116ca001903da3cd807feaf2bae109a2b","date":"2021-12-31T00:40:30Z","subject":"Dismantle obsolete ImeMozcProto feature flag.","bugs":[],"revision":"3361657","position":954676,"events":1}
+  ],
+  "events": [
+    {"commit":"32d933fe6f2744e9cff0cd78d772eb4bc6e7d572","flag":"enable-assistant-app-support","source":"about-flags","action":"removed","before":[{"when":"BUILDFLAG(IS_CHROMEOS_ASH)","value":"kOsCrOS","type":"FEATURE_VALUE_TYPE","meta":{"feature":"chromeos::assistant::features::kAssistantAppSupport"}}]},
+    {"commit":"32d933fe6f2744e9cff0cd78d772eb4bc6e7d572","flag":"enable-assistant-app-support","source":"flag-metadata","action":"removed","before":[{"value":"88","type":"milestone"}]},
+    {"commit":"ea75f7f549b4a6d64be657d5542b6f4da1b48f62","flag":"full-restore-for-lacros","source":"about-flags","action":"added","after":[{"when":"BUILDFLAG(IS_CHROMEOS_ASH)","value":"kOsCrOS","type":"FEATURE_VALUE_TYPE","meta":{"feature":"full_restore::features::kFullRestoreForLacros"}}]},
+    {"commit":"ea75f7f549b4a6d64be657d5542b6f4da1b48f62","flag":"full-restore-for-lacros","source":"flag-metadata","action":"added","after":[{"value":"105","type":"milestone"}]},
+    {"commit":"b78c22ea1feff35dee3b7fcee88785b661f34eda","flag":"drag-and-drop-android","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"chrome::android::kDragAndDropAndroid"}}]},
+    {"commit":"b78c22ea1feff35dee3b7fcee88785b661f34eda","flag":"drag-and-drop-android","source":"flag-metadata","action":"added","after":[{"value":"104","type":"milestone"}]},
+    {"commit":"b27469c116ca001903da3cd807feaf2bae109a2b","flag":"enable-cros-ime-mozc-proto","source":"about-flags","action":"removed","before":[{"when":"BUILDFLAG(IS_CHROMEOS_ASH)","value":"kOsCrOS","type":"FEATURE_VALUE_TYPE","meta":{"feature":"chromeos::features::kImeMozcProto"}}]}
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2018-W52",
+  "commits": [
+    {"sha":"2d838ec80705f17d36fa2ae41bfe8ce456702f9e","date":"2018-12-26T19:41:16Z","subject":"[CrOS MultiDevice] Add flag for Messages usage of messages.google.com.","bugs":[917855],"position":618949,"events":2},
+    {"sha":"ffe65028319b24fe413809cdf6048d7936e252c3","date":"2018-12-27T18:25:56Z","subject":"[Payment Request] Add hasEnrolledInstrument behind runtime flag in Blink","bugs":[915907],"position":619052,"events":1},
+    {"sha":"85fd3fb7abed2eaca8310f57cd55ee17ffa3cfd1","date":"2018-12-27T20:02:43Z","subject":"[AndroidSms] Cleanup android messages urls","bugs":[917543],"position":619060,"events":2},
+    {"sha":"908ba038d0c0790e8e98eaf919f1d6856fcaf49e","date":"2018-12-28T23:19:32Z","subject":"[CI] Remove CompositeOpaqueFixedPosition runtime feature.","bugs":[626200],"position":619204,"events":1}
+  ],
+  "events": [
+    {"commit":"2d838ec80705f17d36fa2ae41bfe8ce456702f9e","flag":"use_messages_google_com_domain","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"FEATURE_VALUE_TYPE","meta":{"feature":"chromeos::features::kUseMessagesGoogleComDomain"}}]},
+    {"commit":"2d838ec80705f17d36fa2ae41bfe8ce456702f9e","flag":"use_messages_google_com_domain","source":"flag-metadata","action":"added","after":[{"value":"76","type":"milestone"}]},
+    {"commit":"ffe65028319b24fe413809cdf6048d7936e252c3","flag":"PaymentRequestHasEnrolledInstrument","source":"blink-runtime","action":"added","after":[{"value":"","type":"status"}]},
+    {"commit":"85fd3fb7abed2eaca8310f57cd55ee17ffa3cfd1","flag":"enable_android_messages_prod_endpoint","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"FEATURE_VALUE_TYPE","meta":{"feature":"chromeos::features::kAndroidMessagesProdEndpoint"}}]},
+    {"commit":"85fd3fb7abed2eaca8310f57cd55ee17ffa3cfd1","flag":"enable_android_messages_prod_endpoint","source":"flag-metadata","action":"removed","before":[{"value":"76","type":"milestone"}]},
+    {"commit":"908ba038d0c0790e8e98eaf919f1d6856fcaf49e","flag":"CompositeOpaqueFixedPosition","source":"blink-runtime","action":"removed","before":[{"value":"experimental","type":"status","meta":{"settable_from_internals":"true"}}]}
+  ]
+}

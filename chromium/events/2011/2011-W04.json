@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2011-W04",
+  "commits": [
+    {"sha":"6eff939eeb2715698a16d65505d5583c47e7fb73","date":"2011-01-26T21:46:50Z","subject":"Removes different instant behaviors that are no longer used.","bugs":[],"position":72692,"events":1},
+    {"sha":"8768b4555d2ce58da02a5a51894f455cc2dfb158","date":"2011-01-28T20:04:07Z","subject":"Makes instant suggest commit immediately. If folks like this, I can","bugs":[],"position":73006,"events":1}
+  ],
+  "events": [
+    {"commit":"6eff939eeb2715698a16d65505d5583c47e7fb73","flag":"instant-type","source":"about-flags","action":"removed","before":[{"value":"kOsWin","type":"MULTI_VALUE_TYPE","meta":{"choices":"kInstantChoices"}}]},
+    {"commit":"8768b4555d2ce58da02a5a51894f455cc2dfb158","flag":"instant-autocomplete-immediately","source":"about-flags","action":"removed","before":[{"value":"kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kInstantAutocompleteImmediately"}}]}
+  ]
+}

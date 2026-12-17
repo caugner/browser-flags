@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2011-W33",
+  "commits": [
+    {"sha":"a0e4b079e1c75fddb81f148b9bfe4f80e4dc9913","date":"2011-08-17T01:47:07Z","subject":"--downloads-new-ui completely disables the download shelf. In the future, it will also enable the experimental new ui.","bugs":[89922],"position":97079,"events":1},
+    {"sha":"5714ee367605012c8bc79198b264ef83376be988","date":"2011-08-18T01:51:24Z","subject":"Print Preview: Add \"print preview\" back to about:flags; enable it by default just once.","bugs":[93257],"position":97264,"events":1},
+    {"sha":"4fa24bfa0b637b34d92432c98b318362b014c540","date":"2011-08-20T02:15:22Z","subject":"Bring out cloud print proxy from behind a flag on Linux.","bugs":[],"position":97546,"events":1}
+  ],
+  "events": [
+    {"commit":"a0e4b079e1c75fddb81f148b9bfe4f80e4dc9913","flag":"downloads-new-ui","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDownloadsNewUI"}}]},
+    {"commit":"5714ee367605012c8bc79198b264ef83376be988","flag":"print-preview","source":"about-flags","action":"changed","before":[{"when":"!defined(GOOGLE_CHROME_BUILD)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePrintPreview"}}],"after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePrintPreview"}}],"changes":["condition"]},
+    {"commit":"4fa24bfa0b637b34d92432c98b318362b014c540","flag":"cloud-print-proxy","source":"about-flags","action":"changed","before":[{"when":"!defined(GOOGLE_CHROME_BUILD)","value":"kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableCloudPrintProxy"}},{"when":"defined(GOOGLE_CHROME_BUILD)","value":"kOsLinux","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableCloudPrintProxy"}}],"after":[{"when":"!defined(GOOGLE_CHROME_BUILD)","value":"kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableCloudPrintProxy"}},{"when":"defined(GOOGLE_CHROME_BUILD)","value":"0","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableCloudPrintProxy"}}],"changes":["value"]}
+  ]
+}

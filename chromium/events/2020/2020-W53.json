@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2020-W53",
+  "commits": [
+    {"sha":"ed3661ac40d386b273a3562cd7f879d6d3111b89","date":"2020-12-29T04:01:05Z","subject":"[ios] Remove Fullscreen Browser flag","bugs":[790886],"revision":"2576789","position":839537,"events":1},
+    {"sha":"07e3277b57d669ca2fafbc9022414dc91cf9da53","date":"2020-12-30T01:54:44Z","subject":"[ios] Persist Crash Restore flag","bugs":[1162312],"revision":"2606625","position":839681,"events":1}
+  ],
+  "events": [
+    {"commit":"ed3661ac40d386b273a3562cd7f879d6d3111b89","flag":"fullscreen-controller-browser-scoped","source":"flag-metadata","action":"removed","before":[{"value":"87","type":"milestone"}]},
+    {"commit":"07e3277b57d669ca2fafbc9022414dc91cf9da53","flag":"ios-persist-crash-restore-infobar","source":"flag-metadata","action":"added","after":[{"value":"91","type":"milestone"}]}
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2015-W44",
+  "commits": [
+    {"sha":"b8b4fdc93d5bbfcbd62f3b407cadce098fbd8e1d","date":"2015-10-26T15:13:00Z","subject":"[Chrome flag] Remove unused chrome flag entry for Suggestions Service","bugs":[],"position":356051,"events":1},
+    {"sha":"15dbc0b3a8174ace012eb7e20c8a96ca38cf8d23","date":"2015-10-28T19:50:54Z","subject":"Change variable names for \"SSID\" feature to \"DarkConnect\"","bugs":[431486],"position":356622,"events":2},
+    {"sha":"ecc58b1b58e4110063a3ff1d60503f72d11cad9f","date":"2015-10-29T01:14:11Z","subject":"Add a Runtime flag to enable CSS Typed OM.","bugs":[545318],"position":356720,"events":1},
+    {"sha":"46f41704eb26d6e977aaa2ae4ac112751ff8de5d","date":"2015-10-29T15:12:47Z","subject":"Mark KeyboardEvent.code support as stable.","bugs":[227231],"position":356843,"events":1},
+    {"sha":"e8cc107c99f8dea17c02c677270e4e8af3f943c7","date":"2015-10-30T08:20:26Z","subject":"Add PassPaintVisualRectToCompositor feature flag.","bugs":[529938],"position":357052,"events":1},
+    {"sha":"31fc911d634e465b22687e78195a494e5e62225c","date":"2015-10-30T10:19:36Z","subject":"Revert of Add PassPaintVisualRectToCompositor feature flag. (patchset #3 id:40001 of https://codereview.chromium.org/1410573008/ )","bugs":[529938],"position":357072,"backout":true,"events":1},
+    {"sha":"b76c4015154cfc781408a0501a8476c3592198a2","date":"2015-10-30T11:04:51Z","subject":"Reland of Add PassPaintVisualRectToCompositor feature flag. (patchset #1 id:1 of https://codereview.chromium.org/1424783004/ )","bugs":[529938],"position":357078,"events":1}
+  ],
+  "events": [
+    {"commit":"b8b4fdc93d5bbfcbd62f3b407cadce098fbd8e1d","flag":"enable-suggestions-service","source":"about-flags","action":"removed","before":[{"value":"kOsAndroid | kOsCrOS","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableSuggestionsService","enable_switch":"switches::kEnableSuggestionsService"}}]},
+    {"commit":"15dbc0b3a8174ace012eb7e20c8a96ca38cf8d23","flag":"wake-on-packets","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOSOwnerOnly","type":"SINGLE_VALUE_TYPE","meta":{"switch":"chromeos::switches::kWakeOnPackets"}}]},
+    {"commit":"15dbc0b3a8174ace012eb7e20c8a96ca38cf8d23","flag":"wake-on-wifi-packet","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOSOwnerOnly","type":"SINGLE_VALUE_TYPE","meta":{"switch":"chromeos::switches::kWakeOnWifiPacket"}}]},
+    {"commit":"ecc58b1b58e4110063a3ff1d60503f72d11cad9f","flag":"CSSTypedOM","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"46f41704eb26d6e977aaa2ae4ac112751ff8de5d","flag":"KeyboardEventCode","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"e8cc107c99f8dea17c02c677270e4e8af3f943c7","flag":"PassPaintVisualRectToCompositor","source":"blink-runtime","action":"added","after":[{"value":"","type":"status"}]},
+    {"commit":"31fc911d634e465b22687e78195a494e5e62225c","flag":"PassPaintVisualRectToCompositor","source":"blink-runtime","action":"removed","before":[{"value":"","type":"status"}]},
+    {"commit":"b76c4015154cfc781408a0501a8476c3592198a2","flag":"PassPaintVisualRectToCompositor","source":"blink-runtime","action":"added","after":[{"value":"","type":"status"}]}
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2011-W44",
+  "commits": [
+    {"sha":"9931875b00b2e27a04f8f15791a68e5ada43fb28","date":"2011-11-02T00:19:48Z","subject":"Enable ShortcutsProvider for omnibox on the trunk by default","bugs":[],"position":108200,"events":2},
+    {"sha":"8cc10df87807f6712821fc5bdb8cfbd7e6fca2fd","date":"2011-11-03T23:57:50Z","subject":"Aura: Add --aura-windows to about:flags","bugs":[],"position":108583,"events":1}
+  ],
+  "events": [
+    {"commit":"9931875b00b2e27a04f8f15791a68e5ada43fb28","flag":"disable-shortcuts-provider","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableShortcutsProvider"}}]},
+    {"commit":"9931875b00b2e27a04f8f15791a68e5ada43fb28","flag":"enable-shortcuts-provider","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableShortcutsProvider"}}]},
+    {"commit":"8cc10df87807f6712821fc5bdb8cfbd7e6fca2fd","flag":"aura-windows","source":"about-flags","action":"added","after":[{"when":"defined(USE_AURA)","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kAuraWindows"}}]}
+  ]
+}

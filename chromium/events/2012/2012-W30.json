@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2012-W30",
+  "commits": [
+    {"sha":"94281e0f19744db18f5b5b7f9d6fca7204bfbafc","date":"2012-07-23T18:31:36Z","subject":"Enable new checkbox style by default (Linux/CrOS only)","bugs":[125773],"position":147887,"events":2},
+    {"sha":"36d0efe6c97a516427a2d4f1ae3fff2b1b453238","date":"2012-07-23T19:30:30Z","subject":"Revert 147887 - Enable new checkbox style by default (Linux/CrOS only)","bugs":[125773],"position":147899,"backout":true,"events":2},
+    {"sha":"e03dc78d55b148fd84c7ae265748e0cc8ac7448e","date":"2012-07-24T08:21:43Z","subject":"[cros] Flip enable-new-oobe switch.","bugs":[129799],"position":148061,"events":2},
+    {"sha":"ef41b7ee167ca8ee47de9f5233100eb4238302e2","date":"2012-07-24T19:10:41Z","subject":"Enable new checkbox style by default (Linux/CrOS only)","bugs":[125773],"position":148161,"events":2},
+    {"sha":"83af85c774ac35e9f967bf08f7f83c9c6df078d7","date":"2012-07-24T21:19:08Z","subject":"Re-enable OTP sign in on trunk by reverting most of 147297.","bugs":[137772],"position":148201,"events":2},
+    {"sha":"89ef5017d02aac7577a08162e6384aed107fc79b","date":"2012-07-24T21:58:38Z","subject":"[cros] Flip enable-html5-camera switch.","bugs":[122764],"position":148214,"events":2},
+    {"sha":"b63b969d004d62f6f059c5d4a803a9c2c3eb4cbc","date":"2012-07-25T02:38:01Z","subject":"Add CSS variables feature flag to chrome://flags.","bugs":[],"position":148286,"events":1},
+    {"sha":"b3c8d985d604d6b66941f89bf4c2111e0a4058f8","date":"2012-07-25T07:03:06Z","subject":"Enable extended desktop by default.","bugs":[123160],"position":148297,"events":2},
+    {"sha":"7db8893ab741949612cebfed89e11d267daacbf9","date":"2012-07-26T00:49:40Z","subject":"Flip HW video decode from being behind an \"enable\" flag to being behind a \"disable\" flag","bugs":[133827,133828],"position":148452,"events":2},
+    {"sha":"adda89510e387872b7a87e33fffbc358b9760620","date":"2012-07-26T17:01:54Z","subject":"Experimental flag for HiDPI-aware PDF Viewer","bugs":[114674],"position":148567,"events":1},
+    {"sha":"de023766ab54e55f0e73e5cd11246c41736b472e","date":"2012-07-26T17:10:17Z","subject":"Turn on the fixed position stacking context flag by default","bugs":[],"position":148572,"events":1},
+    {"sha":"0e1b326a742cf3fc0f30dbb3181cd67d8e53d4da","date":"2012-07-27T17:15:16Z","subject":"Enable captive portal detection by default, but keep it","bugs":[87100],"position":148764,"events":1}
+  ],
+  "events": [
+    {"commit":"94281e0f19744db18f5b5b7f9d6fca7204bfbafc","flag":"new-checkbox-style","source":"about-flags","action":"removed","before":[{"value":"kOsCrOS | kOsLinux","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kNewCheckboxStyle"}}]},
+    {"commit":"94281e0f19744db18f5b5b7f9d6fca7204bfbafc","flag":"old-checkbox-style","source":"about-flags","action":"added","after":[{"value":"kOsCrOS | kOsLinux","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kOldCheckboxStyle"}}]},
+    {"commit":"36d0efe6c97a516427a2d4f1ae3fff2b1b453238","flag":"new-checkbox-style","source":"about-flags","action":"added","after":[{"value":"kOsCrOS | kOsLinux","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kNewCheckboxStyle"}}]},
+    {"commit":"36d0efe6c97a516427a2d4f1ae3fff2b1b453238","flag":"old-checkbox-style","source":"about-flags","action":"removed","before":[{"value":"kOsCrOS | kOsLinux","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kOldCheckboxStyle"}}]},
+    {"commit":"e03dc78d55b148fd84c7ae265748e0cc8ac7448e","flag":"disable-new-oobe","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableNewOobe"}}]},
+    {"commit":"e03dc78d55b148fd84c7ae265748e0cc8ac7448e","flag":"enable-new-oobe","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableNewOobe"}}]},
+    {"commit":"ef41b7ee167ca8ee47de9f5233100eb4238302e2","flag":"new-checkbox-style","source":"about-flags","action":"removed","before":[{"value":"kOsCrOS | kOsLinux","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kNewCheckboxStyle"}}]},
+    {"commit":"ef41b7ee167ca8ee47de9f5233100eb4238302e2","flag":"old-checkbox-style","source":"about-flags","action":"added","after":[{"value":"kOsCrOS | kOsLinux","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kOldCheckboxStyle"}}]},
+    {"commit":"83af85c774ac35e9f967bf08f7f83c9c6df078d7","flag":"disable-client-oauth-signin","source":"about-flags","action":"added","after":[{"value":"kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableClientOAuthSignin"}}]},
+    {"commit":"83af85c774ac35e9f967bf08f7f83c9c6df078d7","flag":"enable-client-oauth-signin","source":"about-flags","action":"removed","before":[{"value":"kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableClientOAuthSignin"}}]},
+    {"commit":"89ef5017d02aac7577a08162e6384aed107fc79b","flag":"disable-html5-camera","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableHtml5Camera"}}]},
+    {"commit":"89ef5017d02aac7577a08162e6384aed107fc79b","flag":"enable-html5-camera","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableHtml5Camera"}}]},
+    {"commit":"b63b969d004d62f6f059c5d4a803a9c2c3eb4cbc","flag":"enable-css-variables","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableCssVariables"}}]},
+    {"commit":"b3c8d985d604d6b66941f89bf4c2111e0a4058f8","flag":"ash-extended-desktop","source":"about-flags","action":"removed","before":[{"when":"defined(USE_ASH)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshExtendedDesktop"}}]},
+    {"commit":"b3c8d985d604d6b66941f89bf4c2111e0a4058f8","flag":"ash-extended-desktop-disabled","source":"about-flags","action":"added","after":[{"when":"defined(USE_ASH)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshExtendedDesktopDisabled"}}]},
+    {"commit":"7db8893ab741949612cebfed89e11d267daacbf9","flag":"disable-accelerated-video-decode","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableAcceleratedVideoDecode"}}]},
+    {"commit":"7db8893ab741949612cebfed89e11d267daacbf9","flag":"enable-accelerated-video-decode","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableAcceleratedVideoDecode"}}]},
+    {"commit":"adda89510e387872b7a87e33fffbc358b9760620","flag":"enable-hidpi-pdf-plugin","source":"about-flags","action":"added","after":[{"value":"kOsCrOS | kOsMac","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableHighDPIPDFPlugin"}}]},
+    {"commit":"de023766ab54e55f0e73e5cd11246c41736b472e","flag":"fixed-position-creates-stacking-context","source":"about-flags","action":"changed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kFixedPositionCreatesStackingContext"}}],"after":[{"value":"kOsAll","type":"MULTI_VALUE_TYPE","meta":{"choices":"kFixedPositionCreatesStackingContextChoices"}}],"changes":["type","meta"]},
+    {"commit":"0e1b326a742cf3fc0f30dbb3181cd67d8e53d4da","flag":"enable-captive-portal-detection","source":"about-flags","action":"removed","before":[{"value":"kOsCrOS | kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kCaptivePortalDetection"}}]}
+  ]
+}

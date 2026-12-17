@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2016-W23",
+  "commits": [
+    {"sha":"2e9667d6597f5c1cbf25b0cc7f89a687502927b5","date":"2016-06-06T19:41:35Z","subject":"[SPv2] Paint invalidation in PreWalkTreeWalk, plumbed on PaintInvalidationState","bugs":[510908],"position":398095,"events":1},
+    {"sha":"fac8aa8c63e77e543d6ea0afe4de1929be4c8194","date":"2016-06-08T00:43:13Z","subject":"Remove download resumption feature flag.","bugs":[7648],"position":398438,"events":1},
+    {"sha":"a47af6863779505af7776102bc5390234a985476","date":"2016-06-08T01:25:39Z","subject":"Remove the simplified-fullscreen-ui flag on Android.","bugs":[610900],"position":398448,"events":1},
+    {"sha":"2feb7b70fee5937747e7f8c637c9c90f56484d08","date":"2016-06-08T15:12:32Z","subject":"Enable filter-based -webkit-box-reflect.","bugs":[436475],"position":398556,"events":1},
+    {"sha":"7657cfce3432ad5c4ebb7b4d1329f4314716e265","date":"2016-06-09T02:02:26Z","subject":"MediaCaptureFromElement: change flag from test to experimental","bugs":[569976,575492],"position":398761,"events":1},
+    {"sha":"990b0dfe5c98990f3a27e44a2a5e512f5ed3140d","date":"2016-06-09T03:33:16Z","subject":"Remove HTML5 menu tag feature from experimental set","bugs":[412945],"position":398771,"events":1},
+    {"sha":"b7bc5783027ae86ff6eb6912d0a6112cda6a8814","date":"2016-06-09T04:59:02Z","subject":"Disable 4 and 8 digit hex CSS colors","bugs":[618518,76362],"position":398789,"events":1},
+    {"sha":"80a379647fd83d34f5fbfed7ec1151f9fe28d916","date":"2016-06-09T09:21:23Z","subject":"Make blocking of nested message loop causing APIs during microtasks experimental","bugs":[605517],"position":398822,"events":1},
+    {"sha":"b28c363973c83300ef6c99c5433f1053fef4b2a7","date":"2016-06-09T11:20:36Z","subject":"[Android] Added a runtime flag to enable autoplay of muted videos.","bugs":[617592,617595],"position":398840,"events":2},
+    {"sha":"ccf69a1673986f7af139e2940a71418fe4e3d890","date":"2016-06-09T21:38:16Z","subject":"Introduce --vr-shell flag on Android","bugs":[617946],"position":399025,"events":1},
+    {"sha":"bfed0eec404d787aaf02ad27d23382fb945b19cd","date":"2016-06-10T06:25:39Z","subject":"Move WebVR feature out of experimental (to off-by-default).","bugs":[],"position":399120,"events":1},
+    {"sha":"43b0c4f23351a0bbfaccfea8d0ce10fec85977db","date":"2016-06-11T00:39:47Z","subject":"Check rect under-invalidations","bugs":[617799,619242],"position":399331,"events":1}
+  ],
+  "events": [
+    {"commit":"2e9667d6597f5c1cbf25b0cc7f89a687502927b5","flag":"SlimmingPaintInvalidation","source":"blink-runtime","action":"changed","before":[{"value":"","type":"status"}],"after":[{"value":"","type":"status","meta":{"implied_by":"SlimmingPaintV2"}}],"changes":["meta"]},
+    {"commit":"fac8aa8c63e77e543d6ea0afe4de1929be4c8194","flag":"enable-download-resumption","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kDownloadResumption"}}]},
+    {"commit":"a47af6863779505af7776102bc5390234a985476","flag":"simplified-fullscreen-ui","source":"about-flags","action":"changed","before":[{"value":"kOsAndroid | kOsCrOS | kOsLinux | kOsWin","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kSimplifiedFullscreenUI"}}],"after":[{"value":"kOsCrOS | kOsLinux | kOsWin","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kSimplifiedFullscreenUI"}}],"changes":["value"]},
+    {"commit":"2feb7b70fee5937747e7f8c637c9c90f56484d08","flag":"CSSBoxReflectFilter","source":"blink-runtime","action":"changed","before":[{"value":"","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"7657cfce3432ad5c4ebb7b4d1329f4314716e265","flag":"MediaCaptureFromVideo","source":"blink-runtime","action":"changed","before":[{"value":"test","type":"status"}],"after":[{"value":"experimental","type":"status"}],"changes":["value"]},
+    {"commit":"990b0dfe5c98990f3a27e44a2a5e512f5ed3140d","flag":"ContextMenu","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"test","type":"status"}],"changes":["value"]},
+    {"commit":"b7bc5783027ae86ff6eb6912d0a6112cda6a8814","flag":"CSSHexAlphaColor","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"80a379647fd83d34f5fbfed7ec1151f9fe28d916","flag":"DisableBlockingMethodsDuringMicrotasks","source":"blink-runtime","action":"changed","before":[{"value":"test","type":"status"}],"after":[{"value":"experimental","type":"status"}],"changes":["value"]},
+    {"commit":"b28c363973c83300ef6c99c5433f1053fef4b2a7","flag":"AutoplayMutedVideos","source":"blink-runtime","action":"added","after":[{"value":"","type":"status","meta":{"settable_from_internals":"true"}}]},
+    {"commit":"b28c363973c83300ef6c99c5433f1053fef4b2a7","flag":"enable-autoplay-muted-videos","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableAutoplayMutedVideos"}}]},
+    {"commit":"ccf69a1673986f7af139e2940a71418fe4e3d890","flag":"enable-vr-shell","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableVrShell","enable_switch":"switches::kEnableVrShell"}}]},
+    {"commit":"bfed0eec404d787aaf02ad27d23382fb945b19cd","flag":"WebVR","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"","type":"status"}],"changes":["value"]},
+    {"commit":"43b0c4f23351a0bbfaccfea8d0ce10fec85977db","flag":"SlimmingPaintUnderInvalidationChecking","source":"blink-runtime","action":"changed","before":[{"value":"","type":"status"}],"after":[{"value":"","type":"status","meta":{"settable_from_internals":"true"}}],"changes":["meta"]}
+  ]
+}

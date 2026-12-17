@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2015-W34",
+  "commits": [
+    {"sha":"b1d5f28139d07ec521661333ff356bf286bd147c","date":"2015-08-18T13:52:41Z","subject":"This patch removes all files, directories, flags, and code related to SurfaceWorker, which is now dead.","bugs":[],"position":343909,"events":1},
+    {"sha":"e810361a4b264c024f5b9b4303386cdf4255d38f","date":"2015-08-18T19:30:13Z","subject":"[Android] Remove the --disable-click-delay flag","bugs":[306269],"position":343996,"events":1},
+    {"sha":"2b10cbd741f3d355186d28bf048cefda6706e297","date":"2015-08-20T02:09:50Z","subject":"Add a flag to enable open in window for hosted apps on Mac.","bugs":[517682],"position":344406,"events":1},
+    {"sha":"3701a07848c53d9a5f1d9ec06f6390fac312d56c","date":"2015-08-21T05:59:24Z","subject":"[webnfc]: Step 1: Add NavigatorNfc, Nfc and Layout tests.","bugs":[520391],"events":1},
+    {"sha":"315515854796adf221465262b33bdfae4c14bc28","date":"2015-08-21T10:06:27Z","subject":"Re-land: content: Enable one-copy tile updates on Android.","bugs":[460288],"position":344730,"events":2},
+    {"sha":"895f39e1c0c6c359b54471899212c3a39eae89fd","date":"2015-08-21T17:17:49Z","subject":"Implementation of the requestIdleCallback API","bugs":[514651],"events":1},
+    {"sha":"84a973cb55a94553076d0dd209641745aba2df7b","date":"2015-08-21T21:46:14Z","subject":"[Translate] Add support for Field Trial for translate bubble.","bugs":[507442],"position":344869,"events":1},
+    {"sha":"18dc5c50f35126d9f6310326fa2f450967bdd819","date":"2015-08-22T00:30:13Z","subject":"[Eraser strings] Remove flag to disable WebRTC on Android.","bugs":[190313],"position":344936,"events":1}
+  ],
+  "events": [
+    {"commit":"b1d5f28139d07ec521661333ff356bf286bd147c","flag":"enable-surface-worker","source":"about-flags","action":"removed","before":[{"when":"defined(ENABLE_EXTENSIONS)","value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"extensions::switches::kEnableSurfaceWorker"}}]},
+    {"commit":"e810361a4b264c024f5b9b4303386cdf4255d38f","flag":"disable-click-delay","source":"about-flags","action":"removed","before":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"disable-click-delay"}}]},
+    {"commit":"2b10cbd741f3d355186d28bf048cefda6706e297","flag":"disable-hosted-apps-in-windows","source":"about-flags","action":"added","after":[{"when":"defined(OS_MACOSX)","value":"kOsMac","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableHostedAppsInWindows","enable_switch":"switches::kEnableHostedAppsInWindows"}}]},
+    {"commit":"3701a07848c53d9a5f1d9ec06f6390fac312d56c","flag":"WebNFC","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"315515854796adf221465262b33bdfae4c14bc28","flag":"disable-one-copy","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableOneCopy"}}]},
+    {"commit":"315515854796adf221465262b33bdfae4c14bc28","flag":"enable-one-copy","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableOneCopy"}}]},
+    {"commit":"895f39e1c0c6c359b54471899212c3a39eae89fd","flag":"RequestIdleCallback","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"84a973cb55a94553076d0dd209641745aba2df7b","flag":"enable-translate-new-ux","source":"about-flags","action":"changed","before":[{"when":"defined(OS_MACOSX)","value":"kOsMac","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableTranslateNewUX"}}],"after":[{"when":"defined(OS_MACOSX)","value":"kOsMac","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableTranslateNewUX","enable_switch":"switches::kEnableTranslateNewUX"}}],"changes":["type","meta"]},
+    {"commit":"18dc5c50f35126d9f6310326fa2f450967bdd819","flag":"disable-webrtc","source":"about-flags","action":"removed","before":[{"when":"!defined(OS_ANDROID)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE"},{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableWebRTC"}}]}
+  ]
+}

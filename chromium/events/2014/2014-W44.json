@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2014-W44",
+  "commits": [
+    {"sha":"20730fdf2d191281277443c0a5066a0e6e991558","date":"2014-10-27T01:13:04Z","subject":"Remove FileConstructor from RuntimeFeatures.in","bugs":[],"events":1},
+    {"sha":"b2237a9c8e8c7c078157a02566bcd2f64f3eca94","date":"2014-10-28T00:59:06Z","subject":"[android] Password generation UI for android.","bugs":[412150],"position":301526,"events":1},
+    {"sha":"52c39cd96dffebeda9d51578471e696f1db666fb","date":"2014-10-29T04:55:18Z","subject":"Add runtime flag for the css-syntax based CSS Parser","bugs":[330389],"events":1},
+    {"sha":"9e4fab909b9f2a2ecbbf4bb3af9b6db88c26f6e2","date":"2014-10-29T14:25:50Z","subject":"Supervised user SafeSites: content filtering based on SafeSearch.","bugs":[417722,421815],"position":301829,"events":1},
+    {"sha":"9172bc8ad1c0514a1f0041a791dfbe9ef4549f36","date":"2014-10-29T23:38:15Z","subject":"Automatic deployment of the virtual keyboard. For now we hide this under the flag: auto-virtual-keyboard.","bugs":[373402],"position":301977,"events":1},
+    {"sha":"644ca400689094e521619420d84288cd3c554e43","date":"2014-10-30T00:52:01Z","subject":"[unpacker] Add a disable flag for the new zip unpacker.","bugs":[427775],"position":301998,"events":1},
+    {"sha":"a94d41e6a30da8e975dca511c0b7f25b296a7744","date":"2014-10-31T19:03:38Z","subject":"Update display list canvas configuration logic","bugs":[386601],"events":2},
+    {"sha":"2178ec8cf854f0996a2d66649f52841e1ed18795","date":"2014-11-01T01:59:32Z","subject":"[Cocoa] Tab audio mute control, behind a switch (off by default).","bugs":[360372,344229],"position":302378,"events":1},
+    {"sha":"b3735e35872ad7892f3eddb90e603274898175bb","date":"2014-11-01T03:55:13Z","subject":"Unexpose getPropertyCSSValue, CSSValue and friends","bugs":[331608],"events":1}
+  ],
+  "events": [
+    {"commit":"20730fdf2d191281277443c0a5066a0e6e991558","flag":"FileConstructor","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status"}]},
+    {"commit":"b2237a9c8e8c7c078157a02566bcd2f64f3eca94","flag":"enable-password-generation","source":"about-flags","action":"changed","before":[{"value":"kOsCrOS | kOsLinux | kOsMac | kOsWin","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"autofill::switches::kDisablePasswordGeneration","enable_switch":"autofill::switches::kEnablePasswordGeneration"}}],"after":[{"value":"kOsAndroid | kOsCrOS | kOsLinux | kOsMac | kOsWin","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"autofill::switches::kDisablePasswordGeneration","enable_switch":"autofill::switches::kEnablePasswordGeneration"}}],"changes":["value"]},
+    {"commit":"52c39cd96dffebeda9d51578471e696f1db666fb","flag":"NewCSSParser","source":"blink-runtime","action":"added","after":[{"value":"","type":"status"}]},
+    {"commit":"9e4fab909b9f2a2ecbbf4bb3af9b6db88c26f6e2","flag":"enable-supervised-user-safesites","source":"about-flags","action":"added","after":[{"value":"kOsAndroid | kOsCrOS | kOsLinux | kOsMac | kOsWin","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableSupervisedUserSafeSites","enable_switch":"switches::kEnableSupervisedUserSafeSites"}}]},
+    {"commit":"9172bc8ad1c0514a1f0041a791dfbe9ef4549f36","flag":"auto-virtual-keyboard","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"keyboard::switches::kAutoVirtualKeyboard"}}]},
+    {"commit":"644ca400689094e521619420d84288cd3c554e43","flag":"disable-new-zip-unpacker","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"chromeos::switches::kDisableNewZIPUnpacker"}}]},
+    {"commit":"a94d41e6a30da8e975dca511c0b7f25b296a7744","flag":"DisplayList2dCanvas","source":"blink-runtime","action":"changed","before":[{"value":"","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"a94d41e6a30da8e975dca511c0b7f25b296a7744","flag":"ForceDisplayList2dCanvas","source":"blink-runtime","action":"added","after":[{"value":"","type":"status"}]},
+    {"commit":"2178ec8cf854f0996a2d66649f52841e1ed18795","flag":"enable-tab-audio-muting","source":"about-flags","action":"changed","before":[{"when":"defined(USE_AURA)","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableTabAudioMuting"}}],"after":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableTabAudioMuting"}}],"changes":["condition","value"]},
+    {"commit":"b3735e35872ad7892f3eddb90e603274898175bb","flag":"CSSValue","source":"blink-runtime","action":"added","after":[{"value":"deprecated","type":"status"}]}
+  ]
+}

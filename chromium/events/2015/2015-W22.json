@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2015-W22",
+  "commits": [
+    {"sha":"2a18bc7516b082cdd5d8a59b4f38d93cf76c27ac","date":"2015-05-25T05:38:23Z","subject":"Omnibox - Add About Flag to Reverse Title and URLs in the Dropdown","bugs":[338066],"position":331260,"events":1},
+    {"sha":"950eeae5c2e9d3a848772820bba4783a81165e8e","date":"2015-05-25T20:01:13Z","subject":"Add a runtime flag for the column-fill property.","bugs":[],"events":1},
+    {"sha":"c9c4785de5291d444d5f4eb23b48825102ae1d1c","date":"2015-05-26T17:40:22Z","subject":"Enable RegionBasedColumns runtime flag for stable.","bugs":[334335,408123],"events":1},
+    {"sha":"663a3a2fee3f20a58791219f10ec528c55c08928","date":"2015-05-26T21:30:31Z","subject":"Add smooth scrolling to chrome://flags on Windows.","bugs":[491468],"position":331440,"events":1},
+    {"sha":"351d6b2c5d234c814e3d40c0fafebc8ed1f6ea7e","date":"2015-05-29T01:16:41Z","subject":"Add switches to control \"Add to shelf\" infobars on desktop.","bugs":[491001],"position":331903,"events":2},
+    {"sha":"880968ec26ae6ce59df1adf5a168691fc367724a","date":"2015-05-29T02:11:32Z","subject":"Add workerStart attribute to ResourceTiming","bugs":[465640],"events":1},
+    {"sha":"57ebc05f9c1c509cc91fa8fabda1af858e0b4317","date":"2015-05-29T13:14:48Z","subject":"Remove flag for virtual-viewport pinch to zoom and old paths.","bugs":[304869],"position":331955,"events":1},
+    {"sha":"cfdd80f3d2a845a2267dd9ffe81011609f74eb0c","date":"2015-05-29T17:56:57Z","subject":"Disable NPAPI support by removing the --enable-npapi switch, chrome://flags and enterprise policy override.","bugs":[493212,489066],"position":332006,"events":1},
+    {"sha":"458b91cf2756a64cfeef3ff366101029d1a97923","date":"2015-05-29T20:07:43Z","subject":"Remove policy glue for SSLVersionMin.","bugs":[487730],"position":332031,"events":1}
+  ],
+  "events": [
+    {"commit":"2a18bc7516b082cdd5d8a59b4f38d93cf76c27ac","flag":"emphasize-titles-in-omnibox-dropdown","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEmphasizeTitlesInOmniboxDropdown"}}]},
+    {"commit":"950eeae5c2e9d3a848772820bba4783a81165e8e","flag":"ColumnFill","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"c9c4785de5291d444d5f4eb23b48825102ae1d1c","flag":"RegionBasedColumns","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"663a3a2fee3f20a58791219f10ec528c55c08928","flag":"enable-smooth-scrolling","source":"about-flags","action":"changed","before":[{"value":"kOsLinux","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSmoothScrolling"}}],"after":[{"value":"kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSmoothScrolling"}}],"changes":["value"]},
+    {"commit":"351d6b2c5d234c814e3d40c0fafebc8ed1f6ea7e","flag":"bypass-app-banner-engagement-checks","source":"about-flags","action":"changed","before":[{"value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kBypassAppBannerEngagementChecks"}}],"after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kBypassAppBannerEngagementChecks"}}],"changes":["value"]},
+    {"commit":"351d6b2c5d234c814e3d40c0fafebc8ed1f6ea7e","flag":"enable-add-to-shelf","source":"about-flags","action":"added","after":[{"value":"kOsDesktop","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableAddToShelf","enable_switch":"switches::kEnableAddToShelf"}}]},
+    {"commit":"880968ec26ae6ce59df1adf5a168691fc367724a","flag":"ServiceWorkerPerformanceTimeline","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"57ebc05f9c1c509cc91fa8fabda1af858e0b4317","flag":"enable-pinch-virtual-viewport","source":"about-flags","action":"removed","before":[{"value":"kOsAndroid | kOsCrOS | kOsLinux | kOsWin","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"cc::switches::kDisablePinchVirtualViewport","enable_switch":"cc::switches::kEnablePinchVirtualViewport"}}]},
+    {"commit":"cfdd80f3d2a845a2267dd9ffe81011609f74eb0c","flag":"enable-npapi","source":"about-flags","action":"removed","before":[{"when":"defined(OS_WIN) || defined(OS_MACOSX)","value":"kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableNpapi"}}]},
+    {"commit":"458b91cf2756a64cfeef3ff366101029d1a97923","flag":"ssl-version-min","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"MULTI_VALUE_TYPE","meta":{"choices":"kSSLVersionMinChoices"}}]}
+  ]
+}

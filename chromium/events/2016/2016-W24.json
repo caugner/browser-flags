@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2016-W24",
+  "commits": [
+    {"sha":"12483f26c404123844df38d8e8083c1d6dde1426","date":"2016-06-14T03:39:53Z","subject":"[MD Settings] Add feature to enable md-settings by default.","bugs":[614758],"position":399640,"events":1},
+    {"sha":"b499c91a6b9c413b8b0693791b8c66f13daf9255","date":"2016-06-14T23:42:16Z","subject":"Turn on MediaConstraints flag by default.","bugs":[543997],"position":399803,"events":1},
+    {"sha":"d229d009b74255797c16bef6b7e398a165dbeacd","date":"2016-06-15T16:34:26Z","subject":"Turn on standard GetUserMedia versions by default.","bugs":[607439],"position":399921,"events":1},
+    {"sha":"54fd4951328e78a93e0cb928e0063e2197538fa2","date":"2016-06-17T18:27:35Z","subject":"Add an experimental flag for offlining.","bugs":[620421],"position":400462,"events":1},
+    {"sha":"52cb37c9019660636374ed606a7de250351143c8","date":"2016-06-17T20:36:46Z","subject":"Flag to disable Android Pay v1 integration.","bugs":[620173],"position":400490,"events":1},
+    {"sha":"ea63767b61ae1a8935b420685bbee58467b68b5b","date":"2016-06-17T22:19:44Z","subject":"[Custom Tabs] Implement \"Read It Later\" Behind a Flag","bugs":[620535],"position":400524,"events":1},
+    {"sha":"b1109d34016ca5df91f7341f69fe371a194def46","date":"2016-06-17T22:45:29Z","subject":"ChromeOS: enable SystemTimezoneAutomaticDetectionPolicy by default.","bugs":[575732],"position":400530,"events":2},
+    {"sha":"f39e3ddb63d7de2bfad1c9a2dda8a14653ee6bec","date":"2016-06-18T04:52:09Z","subject":"Implementation of Device End of Life Notification","bugs":[611816],"position":400578,"events":1}
+  ],
+  "events": [
+    {"commit":"12483f26c404123844df38d8e8083c1d6dde1426","flag":"enable-md-settings","source":"about-flags","action":"added","after":[{"value":"kOsDesktop","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kMaterialDesignSettingsFeature"}}]},
+    {"commit":"b499c91a6b9c413b8b0693791b8c66f13daf9255","flag":"MediaConstraints","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"d229d009b74255797c16bef6b7e398a165dbeacd","flag":"GetUserMedia","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status","meta":{"depends_on":"MediaDevices"}}],"after":[{"value":"stable","type":"status","meta":{"depends_on":"MediaDevices"}}],"changes":["value"]},
+    {"commit":"54fd4951328e78a93e0cb928e0063e2197538fa2","flag":"offline-pages-ct","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"offline_pages::kOfflinePagesCTFeature"}}]},
+    {"commit":"52cb37c9019660636374ed606a7de250351143c8","flag":"enable-android-pay-integration-v1","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"chrome::android::kAndroidPayIntegrationV1"}}]},
+    {"commit":"ea63767b61ae1a8935b420685bbee58467b68b5b","flag":"enable-read-it-later-in-menu","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"chrome::android::kReadItLaterInMenu"}}]},
+    {"commit":"b1109d34016ca5df91f7341f69fe371a194def46","flag":"disable-system-timezone-automatic-detection","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"chromeos::switches::kDisableSystemTimezoneAutomaticDetectionPolicy"}}]},
+    {"commit":"b1109d34016ca5df91f7341f69fe371a194def46","flag":"enable-system-timezone-automatic-detection","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"chromeos::switches::kEnableSystemTimezoneAutomaticDetectionPolicy"}}]},
+    {"commit":"f39e3ddb63d7de2bfad1c9a2dda8a14653ee6bec","flag":"enable-eol-notification","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"chromeos::switches::kEnableEolNotification"}}]}
+  ]
+}

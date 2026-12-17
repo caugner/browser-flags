@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2013-W02",
+  "commits": [
+    {"sha":"d643dd66eb6cd906e7bb30410223f615d330f62f","date":"2013-01-08T11:14:54Z","subject":"Flip the default value of the flag to enable scaling in ImageSkiaOperations.","bugs":[],"position":175517,"events":1},
+    {"sha":"4011f220c0d7f6697e530a420bd4311058f6abf5","date":"2013-01-10T00:51:00Z","subject":"Remove the NaCl PPAPI proxy lab.","bugs":[154443],"position":175950,"events":1},
+    {"sha":"8d68a3e0b0c300cbb8a61aae64cf1b28c10ab93e","date":"2013-01-12T15:57:10Z","subject":"Initial CL for Downloads resumption.","bugs":[7648],"position":176530,"events":1},
+    {"sha":"8df4de2548420229d878a549883addf1bb086508","date":"2013-01-12T17:17:26Z","subject":"[Autofill] Add Mac implementation for the in-browser process popup view.","bugs":[51644],"position":176558,"events":1}
+  ],
+  "events": [
+    {"commit":"d643dd66eb6cd906e7bb30410223f615d330f62f","flag":"enable-scaling-in-image-skia-operations","source":"about-flags","action":"added","after":[{"value":"kOsCrOS | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"gfx::switches::kEnableScalingInImageSkiaOperations"}}]},
+    {"commit":"4011f220c0d7f6697e530a420bd4311058f6abf5","flag":"enable-nacl-srpc-proxy","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableNaClSRPCProxy"}}]},
+    {"commit":"8d68a3e0b0c300cbb8a61aae64cf1b28c10ab93e","flag":"enable-download-resumption","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableDownloadResumption"}}]},
+    {"commit":"8df4de2548420229d878a549883addf1bb086508","flag":"enable-new-autofill-ui","source":"about-flags","action":"changed","before":[{"value":"kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableNewAutofillUi"}}],"after":[{"value":"kOsCrOS | kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableNewAutofillUi"}}],"changes":["value"]}
+  ]
+}

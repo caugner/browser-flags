@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2015-W52",
+  "commits": [
+    {"sha":"f738fce08cff27c75b238ce239685dc7a5a2c185","date":"2015-12-22T02:05:16Z","subject":"Add --disable-panels for blocking all extensions from using panels.","bugs":[467808],"position":366517,"events":1}
+  ],
+  "events": [
+    {"commit":"f738fce08cff27c75b238ce239685dc7a5a2c185","flag":"enable-panels","source":"about-flags","action":"changed","before":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePanels"}}],"after":[{"value":"kOsDesktop","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisablePanels","enable_switch":"switches::kEnablePanels"}}],"changes":["type","meta"]}
+  ]
+}

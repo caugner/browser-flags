@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2011-W41",
+  "commits": [
+    {"sha":"1d180dfec5fd129a45bda1013204bb1c0a3baf9e","date":"2011-10-11T15:31:39Z","subject":"Smooth scrolling build cleanup.","bugs":[],"position":104893,"events":1},
+    {"sha":"778ef7c1f3676eddd768e1cf77026ce5dae9b387","date":"2011-10-11T15:37:05Z","subject":"Adding disable option to prerender from omnibox switch.","bugs":[],"position":104898,"events":1},
+    {"sha":"ab873dd73be8ac1a01dde02a339f5864d6dbebeb","date":"2011-10-13T00:36:09Z","subject":"Removed cloud print flag.","bugs":[],"position":105213,"events":1},
+    {"sha":"3c63d2b104d654366e9105e99f3343db92203df9","date":"2011-10-13T02:20:59Z","subject":"Revert 105213 - Removed cloud print flag.","bugs":[],"position":105242,"backout":true,"events":1},
+    {"sha":"6ffd95214611aa08adf261ac962b6bd94595bed1","date":"2011-10-14T00:40:49Z","subject":"Removed cloud print flag.","bugs":[],"position":105426,"events":1},
+    {"sha":"cc28f9311070a9275618059cd5db241d7353a251","date":"2011-10-14T00:46:07Z","subject":"GTK: Enable multi-profiles by default","bugs":[],"position":105428,"events":1}
+  ],
+  "events": [
+    {"commit":"1d180dfec5fd129a45bda1013204bb1c0a3baf9e","flag":"enable-smooth-scrolling","source":"about-flags","action":"changed","before":[{"when":"!defined(ENABLE_SMOOTH_SCROLLING)","value":"0","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSmoothScrolling"}},{"when":"defined(ENABLE_SMOOTH_SCROLLING)","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSmoothScrolling"}}],"after":[{"value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSmoothScrolling"}}],"changes":["condition","value"]},
+    {"commit":"778ef7c1f3676eddd768e1cf77026ce5dae9b387","flag":"prerender-from-omnibox","source":"about-flags","action":"changed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kPrerenderFromOmnibox"}}],"after":[{"value":"kOsAll","type":"MULTI_VALUE_TYPE","meta":{"choices":"kPrerenderFromOmniboxChoices"}}],"changes":["type","meta"]},
+    {"commit":"ab873dd73be8ac1a01dde02a339f5864d6dbebeb","flag":"cloud-print","source":"about-flags","action":"removed","before":[{"value":"kOsMac","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableCloudPrint"}}]},
+    {"commit":"3c63d2b104d654366e9105e99f3343db92203df9","flag":"cloud-print","source":"about-flags","action":"added","after":[{"value":"kOsMac","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableCloudPrint"}}]},
+    {"commit":"6ffd95214611aa08adf261ac962b6bd94595bed1","flag":"cloud-print","source":"about-flags","action":"removed","before":[{"value":"kOsMac","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableCloudPrint"}}]},
+    {"commit":"cc28f9311070a9275618059cd5db241d7353a251","flag":"multi-profiles","source":"about-flags","action":"removed","before":[{"value":"kOsLinux","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kMultiProfiles"}}]}
+  ]
+}

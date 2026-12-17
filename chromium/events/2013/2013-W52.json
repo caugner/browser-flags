@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2013-W52",
+  "commits": [
+    {"sha":"85777bc5f4a8f82532a2380af9b734c38a26b35b","date":"2013-12-23T00:07:06Z","subject":"Reland r242290, r241609, r242134.","bugs":[],"position":242333,"events":2}
+  ],
+  "events": [
+    {"commit":"85777bc5f4a8f82532a2380af9b734c38a26b35b","flag":"enable-inline-signin","source":"about-flags","action":"removed","before":[{"value":"kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableInlineSignin"}}]},
+    {"commit":"85777bc5f4a8f82532a2380af9b734c38a26b35b","flag":"enable-web-based-signin","source":"about-flags","action":"added","after":[{"value":"kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableWebBasedSignin"}}]}
+  ]
+}

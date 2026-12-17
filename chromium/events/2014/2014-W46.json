@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2014-W46",
+  "commits": [
+    {"sha":"d2a4b92a2a42805f234cbd48476e5c9d0586da6e","date":"2014-11-10T19:38:00Z","subject":"Referrer Policy: Add a flag to reduce `referer` granularity by default. [1/2]","bugs":[431711],"events":1},
+    {"sha":"ae2d6039687df226bbe1c91f0ef36d4ff658d435","date":"2014-11-11T07:42:56Z","subject":"Referrer Policy: Add a flag to reduce `referer` granularity by default [2/2]","bugs":[431711],"position":303599,"events":1},
+    {"sha":"bf6950e11cc02813cf10cf5c537518a3f578f645","date":"2014-11-12T08:24:23Z","subject":"Clean up after getPropertyCSSValue","bugs":[331608],"events":1},
+    {"sha":"6f069ab9d46da9f8b03647ac97c51ea7d4082019","date":"2014-11-13T15:24:36Z","subject":"Introduce the NotificationEvent object.","bugs":[432527],"events":1},
+    {"sha":"82b929884f2f1bec2d316d9a60cdc2034e03815b","date":"2014-11-14T00:53:06Z","subject":"Remove EncodingAPI runtime flag(status=stable)","bugs":[402536],"events":1},
+    {"sha":"04a9958219dd71e823dc04819abe75b5f9eb7e38","date":"2014-11-14T04:05:06Z","subject":"Add mirrored screen option.","bugs":[431731],"position":304160,"events":1},
+    {"sha":"9c7159eac4aebaedb0e7d65ae04e44b891c0eb95","date":"2014-11-15T03:53:52Z","subject":"Autofill - experimentally selectively trust server heuristics for name fields","bugs":[428539,428548,429236],"position":304339,"events":1}
+  ],
+  "events": [
+    {"commit":"d2a4b92a2a42805f234cbd48476e5c9d0586da6e","flag":"ReducedReferrerGranularity","source":"blink-runtime","action":"added","after":[{"value":"","type":"status"}]},
+    {"commit":"ae2d6039687df226bbe1c91f0ef36d4ff658d435","flag":"reduced-referrer-granularity","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kReducedReferrerGranularity"}}]},
+    {"commit":"bf6950e11cc02813cf10cf5c537518a3f578f645","flag":"CSSValue","source":"blink-runtime","action":"removed","before":[{"value":"deprecated","type":"status"}]},
+    {"commit":"6f069ab9d46da9f8b03647ac97c51ea7d4082019","flag":"ServiceWorkerNotifications","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"82b929884f2f1bec2d316d9a60cdc2034e03815b","flag":"EncodingAPI","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status"}]},
+    {"commit":"04a9958219dd71e823dc04819abe75b5f9eb7e38","flag":"ash-enable-mirrored-screen","source":"about-flags","action":"added","after":[{"when":"defined(USE_ASH)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshEnableMirroredScreen"}}]},
+    {"commit":"9c7159eac4aebaedb0e7d65ae04e44b891c0eb95","flag":"disambiguate-autofill-server-name-types","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"autofill::switches::kTrustAutofillServerNameTypes","enable_switch":"autofill::switches::kDisambiguateAutofillServerNameTypes"}}]}
+  ]
+}

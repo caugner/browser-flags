@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2017-W44",
+  "commits": [
+    {"sha":"6bc5dffa87430fbe29aa4804db44c0ce1ee4245e","date":"2017-10-30T07:40:29Z","subject":"Add an experimental flat tree traversal for Incremental Shadow DOM","bugs":[776656],"revision":"737969","position":512452,"events":1},
+    {"sha":"6d0f5b7167059a7655174a01f41e2aa81739f1cd","date":"2017-10-30T11:24:38Z","subject":"Remove usage of programmatic_auth Gaia endpoint.","bugs":[775009],"revision":"737994","position":512469,"events":1},
+    {"sha":"c6e5d7be906efb4b088d55cc1e100a8f4914de47","date":"2017-10-30T18:34:27Z","subject":"cros remove the FullscreenAppList flag","bugs":[775279],"revision":"736222","position":512534,"events":1},
+    {"sha":"f4d5877181300733fcf1a9a7aa97b3ae146b4eb2","date":"2017-10-30T21:37:57Z","subject":"Add a command line switch for tab experimentation.","bugs":[778461],"revision":"740950","position":512632,"events":1},
+    {"sha":"b9539b73972a61a1bf0d38d55ee21bb2eed696a8","date":"2017-10-31T00:22:09Z","subject":"Create a --committed-interstitials Chrome flag.","bugs":[778857],"revision":"742136","position":512688,"events":1},
+    {"sha":"812aebef73a68c9243f534ab422b654b16d59812","date":"2017-10-31T18:17:26Z","subject":"VR: Add support for VR intents and transitioning into VR rendering","bugs":[752200],"revision":"722456","position":512877,"events":1},
+    {"sha":"d9fc6113b2ace2c3326f21f0912c2267f12b0e79","date":"2017-10-31T19:46:15Z","subject":"Remove the command line flags to toggle custom notification layouts","bugs":[],"revision":"747422","position":512911,"events":1},
+    {"sha":"c70d7b91e11a7fba8b5bfd22f32120ed986c4c99","date":"2017-11-01T08:06:01Z","subject":"Create a flag to implement keyboard shortcut viewer.","bugs":[778874,768932],"revision":"740943","position":513097,"events":1},
+    {"sha":"7df0011e7c0b02142de10305da65b00d7e5428f2","date":"2017-11-02T03:17:05Z","subject":"Implement Fractional MouseEvent and mousetype PointerEvent behind flags","bugs":[456625,773813],"revision":"692341","position":513390,"events":2},
+    {"sha":"fc0da1b6e997510cccc57c76f3eba921165ccd32","date":"2017-11-02T11:02:30Z","subject":"Adding flag for Native Samba implementation","bugs":[779699],"revision":"744299","position":513456,"events":1},
+    {"sha":"640da9d54140ebb1d98acb960189a81f81d61c11","date":"2017-11-03T04:05:46Z","subject":"Media Capabilities: mark the API as Experimental Web Platform.","bugs":[690364],"revision":"751982","position":513674,"events":1},
+    {"sha":"59c05b432b0def6dc11cb2865eb60721f1d94768","date":"2017-11-03T13:11:58Z","subject":"Media Controls: Add the feature flag to chrome://flags","bugs":[761305],"revision":"698064","position":513756,"events":1},
+    {"sha":"95f29fcd6f90903cbfbd71bbe6205d75cd55e915","date":"2017-11-03T14:52:51Z","subject":"Remove throttled-progress updates flag","bugs":[759799],"revision":"726844","position":513770,"events":1},
+    {"sha":"abd3ef02fce9a4038eff7e5c5a379a4a148f2c66","date":"2017-11-03T15:19:20Z","subject":"Add saveData boolean to the NetInfo API","bugs":[772566],"revision":"690318","position":513780,"events":1},
+    {"sha":"8e58ead89819ea23e43fb7b834594c2325885771","date":"2017-11-04T01:44:01Z","subject":"[TTS] Add Tap suppression using Ranker integration","bugs":[776156],"revision":"744726","position":514009,"events":3}
+  ],
+  "events": [
+    {"commit":"6bc5dffa87430fbe29aa4804db44c0ce1ee4245e","flag":"IncrementalShadowDOM","source":"blink-runtime","action":"changed","before":[{"value":"test","type":"status"}],"after":[{"value":"","type":"status"}],"changes":["value"]},
+    {"commit":"6d0f5b7167059a7655174a01f41e2aa81739f1cd","flag":"remove-deprecared-gaia-signin-endpoint","source":"about-flags","action":"added","after":[{"when":"!defined(OS_ANDROID)","value":"kOsLinux | kOsMac | kOsWin","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kRemoveUsageOfDeprecatedGaiaSigninEndpoint"}}]},
+    {"commit":"c6e5d7be906efb4b088d55cc1e100a8f4914de47","flag":"enable-fullscreen-app-list","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"FEATURE_VALUE_TYPE","meta":{"feature":"app_list::features::kEnableFullscreenAppList"}}]},
+    {"commit":"f4d5877181300733fcf1a9a7aa97b3ae146b4eb2","flag":"experimental-tab-controller","source":"about-flags","action":"added","after":[{"when":"defined(OS_WIN)","value":"kOsWin","type":"FEATURE_VALUE_TYPE","meta":{"feature":"kExperimentalTabControllerFeature"}}]},
+    {"commit":"b9539b73972a61a1bf0d38d55ee21bb2eed696a8","flag":"committed-interstitials","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kCommittedInterstitials"}}]},
+    {"commit":"812aebef73a68c9243f534ab422b654b16d59812","flag":"enable-vr-launch-intent","source":"about-flags","action":"added","after":[{"when":"BUILDFLAG(ENABLE_VR) && defined(OS_ANDROID)","value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"chrome::android::kVrLaunchIntent"}}]},
+    {"commit":"d9fc6113b2ace2c3326f21f0912c2267f12b0e79","flag":"enable-web-notification-custom-layouts","source":"about-flags","action":"removed","before":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableWebNotificationCustomLayouts","enable_switch":"switches::kEnableWebNotificationCustomLayouts"}}]},
+    {"commit":"c70d7b91e11a7fba8b5bfd22f32120ed986c4c99","flag":"ash-enable-keyboard-shortcut-viewer","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshEnableKeyboardShortcutViewer"}}]},
+    {"commit":"7df0011e7c0b02142de10305da65b00d7e5428f2","flag":"FractionalMouseEvent","source":"blink-runtime","action":"added","after":[{"value":"","type":"status"}]},
+    {"commit":"7df0011e7c0b02142de10305da65b00d7e5428f2","flag":"FractionalMouseTypePointerEvent","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"fc0da1b6e997510cccc57c76f3eba921165ccd32","flag":"native-samba","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kNativeSamba"}}]},
+    {"commit":"640da9d54140ebb1d98acb960189a81f81d61c11","flag":"MediaCapabilities","source":"blink-runtime","action":"changed","before":[{"value":"test","type":"status"}],"after":[{"value":"experimental","type":"status"}],"changes":["value"]},
+    {"commit":"59c05b432b0def6dc11cb2865eb60721f1d94768","flag":"enable-modern-media-controls","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"FEATURE_VALUE_TYPE","meta":{"feature":"media::kUseModernMediaControls"}}]},
+    {"commit":"95f29fcd6f90903cbfbd71bbe6205d75cd55e915","flag":"progress-bar-throttle","source":"about-flags","action":"removed","before":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"chrome::android::kProgressBarThrottleFeature"}}]},
+    {"commit":"abd3ef02fce9a4038eff7e5c5a379a4a148f2c66","flag":"NetInfoSaveData","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"8e58ead89819ea23e43fb7b834594c2325885771","flag":"contextual-search-ml-tap-suppression","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"chrome::android::kContextualSearchMlTapSuppression"}}]},
+    {"commit":"8e58ead89819ea23e43fb7b834594c2325885771","flag":"cs-contextual-cards-single-actions","source":"about-flags","action":"removed","before":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"chrome::android::kContextualSearchSingleActions"}}]},
+    {"commit":"8e58ead89819ea23e43fb7b834594c2325885771","flag":"cs-contextual-cards-url-actions","source":"about-flags","action":"removed","before":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"chrome::android::kContextualSearchUrlActions"}}]}
+  ]
+}

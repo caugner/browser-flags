@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2014-W20",
+  "commits": [
+    {"sha":"f4cd905675ceff596f25cd320987c945019be9e1","date":"2014-05-12T01:47:21Z","subject":"Remove --apps-new-install-bubble command line switch.","bugs":[357776],"position":269734,"events":1},
+    {"sha":"ae03c3996ab0d11de116fefbe2d0c26b34699aa8","date":"2014-05-12T21:49:30Z","subject":"Removed offline policy; it's not being used, and we have no plans to use it.","bugs":[],"position":269886,"events":1},
+    {"sha":"9858541b91d0d0af8c8bac564a499135a7c21c87","date":"2014-05-13T19:01:37Z","subject":"Add Active Script permissioning to chrome:flags.","bugs":[372244,362353],"position":270160,"events":1},
+    {"sha":"1a196945ade3e23548a3f5f34f26b44ea6c47b5b","date":"2014-05-15T17:11:51Z","subject":"Remove instant-search-clicks flag.","bugs":[373381],"position":270706,"events":1},
+    {"sha":"f9357a440ae2e023137243744cd2641325cfb4ef","date":"2014-05-15T18:44:07Z","subject":"Turning on MultiProfile by default for ChromeOS","bugs":[364604,351244,349844],"position":270753,"events":1},
+    {"sha":"812b82aeb688b772a44a813fb4e7418066611407","date":"2014-05-15T19:01:38Z","subject":"Revert of Remove instant-search-clicks flag. (https://codereview.chromium.org/286003003/)","bugs":[373381],"position":270763,"backout":true,"events":1},
+    {"sha":"4e6c96e82673ec93ab88405cfd3c3a5865cf6d99","date":"2014-05-17T18:41:19Z","subject":"Experimental flag to enable Google Cloud Devices features.","bugs":[374349],"position":271255,"events":4}
+  ],
+  "events": [
+    {"commit":"f4cd905675ceff596f25cd320987c945019be9e1","flag":"apps-new-install-bubble","source":"about-flags","action":"removed","before":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kAppsNewInstallBubble"}}]},
+    {"commit":"ae03c3996ab0d11de116fefbe2d0c26b34699aa8","flag":"enable-offline-mode","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableOfflineCacheAccess"}}]},
+    {"commit":"9858541b91d0d0af8c8bac564a499135a7c21c87","flag":"extension-active-script-permission","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"extensions::switches::kEnableScriptsRequireAction"}}]},
+    {"commit":"1a196945ade3e23548a3f5f34f26b44ea6c47b5b","flag":"enable-instant-search-clicks","source":"about-flags","action":"removed","before":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableInstantSearchClicks"}}]},
+    {"commit":"f9357a440ae2e023137243744cd2641325cfb4ef","flag":"enable-multi-profiles","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kMultiProfiles"}}]},
+    {"commit":"812b82aeb688b772a44a813fb4e7418066611407","flag":"enable-instant-search-clicks","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableInstantSearchClicks"}}]},
+    {"commit":"4e6c96e82673ec93ab88405cfd3c3a5865cf6d99","flag":"device-discovery-notifications","source":"about-flags","action":"changed","before":[{"when":"defined(ENABLE_SERVICE_DISCOVERY)","value":"kOsCrOS | kOsLinux | kOsWin","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableDeviceDiscoveryNotifications","enable_switch":"switches::kEnableDeviceDiscoveryNotifications"}}],"after":[{"when":"defined(ENABLE_SERVICE_DISCOVERY)","value":"kOsDesktop","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableDeviceDiscoveryNotifications","enable_switch":"switches::kEnableDeviceDiscoveryNotifications"}}],"changes":["value"]},
+    {"commit":"4e6c96e82673ec93ab88405cfd3c3a5865cf6d99","flag":"disable-device-discovery","source":"about-flags","action":"changed","before":[{"when":"defined(ENABLE_SERVICE_DISCOVERY)","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableDeviceDiscovery"}}],"after":[{"when":"defined(ENABLE_SERVICE_DISCOVERY)","value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableDeviceDiscovery"}}],"changes":["value"]},
+    {"commit":"4e6c96e82673ec93ab88405cfd3c3a5865cf6d99","flag":"enable-cloud-devices","source":"about-flags","action":"added","after":[{"when":"defined(ENABLE_SERVICE_DISCOVERY)","value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableCloudDevices"}}]},
+    {"commit":"4e6c96e82673ec93ab88405cfd3c3a5865cf6d99","flag":"enable-print-preview-register-promos","source":"about-flags","action":"changed","before":[{"when":"defined(ENABLE_SERVICE_DISCOVERY)","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePrintPreviewRegisterPromos"}}],"after":[{"when":"defined(ENABLE_SERVICE_DISCOVERY)","value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePrintPreviewRegisterPromos"}}],"changes":["value"]}
+  ]
+}

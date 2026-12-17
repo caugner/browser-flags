@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2010-W40",
+  "commits": [
+    {"sha":"aea2ff4820fa0dc9d14a116ce5203b882a459ed7","date":"2010-10-04T18:04:19Z","subject":"Add background webapps to about:labs.","bugs":[57608],"position":61392,"events":1},
+    {"sha":"7bee0b26ed1f679a467f70e705aa98e201caa781","date":"2010-10-05T17:00:47Z","subject":"Cloud Print Proxy UI Lab","bugs":[],"position":61523,"events":1},
+    {"sha":"d7f0b9aea42b3fc2bdf8c81ea24add0f700bb6fe","date":"2010-10-08T09:12:56Z","subject":"Enable the new page info bubble by default.","bugs":[52916],"position":61932,"events":1},
+    {"sha":"65736d4a8d1baee42a139de7f69481d4206d06f8","date":"2010-10-08T16:47:58Z","subject":"Cloud Print Proxy UI tweaks.","bugs":[],"position":61966,"events":1}
+  ],
+  "events": [
+    {"commit":"aea2ff4820fa0dc9d14a116ce5203b882a459ed7","flag":"background-webapps","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableBackgroundMode"}}]},
+    {"commit":"7bee0b26ed1f679a467f70e705aa98e201caa781","flag":"cloud-print-proxy","source":"about-flags","action":"added","after":[{"value":"kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableCloudPrintProxy"}}]},
+    {"commit":"d7f0b9aea42b3fc2bdf8c81ea24add0f700bb6fe","flag":"page-info-bubble","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableNewPageInfoBubble"}}]},
+    {"commit":"65736d4a8d1baee42a139de7f69481d4206d06f8","flag":"cloud-print-proxy","source":"about-flags","action":"changed","before":[{"value":"kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableCloudPrintProxy"}}],"after":[{"when":"!defined(GOOGLE_CHROME_BUILD)","value":"kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableCloudPrintProxy"}},{"when":"defined(GOOGLE_CHROME_BUILD)","value":"0","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableCloudPrintProxy"}}],"changes":["condition","value"]}
+  ]
+}

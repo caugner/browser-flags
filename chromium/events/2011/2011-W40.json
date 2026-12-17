@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2011-W40",
+  "commits": [
+    {"sha":"89c64cd6a0b6606a4cd0c4573ae95662a2c9fc9b","date":"2011-10-04T01:41:10Z","subject":"[ntp4] Move bookmarks pane behind an experimental flag.","bugs":[],"position":103841,"events":1},
+    {"sha":"3cf345b49d5211de2519b43e8ed54789f1f60f65","date":"2011-10-06T17:51:25Z","subject":"views: remove vertical tabs","bugs":[31763,99332],"position":104319,"events":1},
+    {"sha":"2b15fc8c218b7d9a589fceb98e744603b86fc796","date":"2011-10-07T20:52:36Z","subject":"Make instant only load searches for the default provider.","bugs":[99266],"position":104553,"events":1},
+    {"sha":"f5da41d2fa5331d208d13cb6e9d0fb6790a52fc6","date":"2011-10-08T17:40:07Z","subject":"Add --enable-video-track commandline flag for enabling <track> (otherwise disabled by default).","bugs":[],"position":104659,"events":1}
+  ],
+  "events": [
+    {"commit":"89c64cd6a0b6606a4cd0c4573ae95662a2c9fc9b","flag":"enable-ntp-bookmark-features","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableNTPBookmarkFeatures"}}]},
+    {"commit":"3cf345b49d5211de2519b43e8ed54789f1f60f65","flag":"vertical-tabs","source":"about-flags","action":"removed","before":[{"value":"kOsCrOS | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableVerticalTabs"}}]},
+    {"commit":"2b15fc8c218b7d9a589fceb98e744603b86fc796","flag":"restrict-instant-to-search","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kRestrictInstantToSearch"}}]},
+    {"commit":"f5da41d2fa5331d208d13cb6e9d0fb6790a52fc6","flag":"enable-video-track","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableVideoTrack"}}]}
+  ]
+}

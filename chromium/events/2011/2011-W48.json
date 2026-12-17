@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2011-W48",
+  "commits": [
+    {"sha":"9effe6e6d6b885d6cdc71e1aa946d5c6f469d71e","date":"2011-12-01T20:43:43Z","subject":"[ntp4] Remove bookmarks page implementation and resources.","bugs":[105941],"position":112525,"events":1}
+  ],
+  "events": [
+    {"commit":"9effe6e6d6b885d6cdc71e1aa946d5c6f469d71e","flag":"enable-ntp-bookmark-features","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableNTPBookmarkFeatures"}}]}
+  ]
+}

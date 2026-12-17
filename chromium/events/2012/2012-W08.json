@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2012-W08",
+  "commits": [
+    {"sha":"fa82b677ae1b89076965edb844279fcf28f5d17e","date":"2012-02-20T13:19:05Z","subject":"Testing MediaStream on ChromeOS seems to be a chicken-and-egg problem, so after input from kanlui and zelidrag I'm enabling this for all OSs. Tommi, let me know if this is OK for you to review, would be nice to have this in place when US returns from President's Day.","bugs":[],"position":122752,"events":1},
+    {"sha":"4961218f910c1b68013b248d8968287569e111b3","date":"2012-02-23T10:11:07Z","subject":"Add runtime flag for <style scoped>.","bugs":[115065],"position":123216,"events":1},
+    {"sha":"d23510cb84f1b095f31fe64126615a6b2e87e6f5","date":"2012-02-24T19:29:12Z","subject":"Remove Omnibox Prerender from about:flags.","bugs":[],"position":123527,"events":1}
+  ],
+  "events": [
+    {"commit":"fa82b677ae1b89076965edb844279fcf28f5d17e","flag":"enable-media-stream","source":"about-flags","action":"changed","before":[{"value":"kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableMediaStream"}}],"after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableMediaStream"}}],"changes":["value"]},
+    {"commit":"4961218f910c1b68013b248d8968287569e111b3","flag":"enable-style-scoped","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableStyleScoped"}}]},
+    {"commit":"d23510cb84f1b095f31fe64126615a6b2e87e6f5","flag":"prerender-from-omnibox","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"MULTI_VALUE_TYPE","meta":{"choices":"kPrerenderFromOmniboxChoices"}}]}
+  ]
+}

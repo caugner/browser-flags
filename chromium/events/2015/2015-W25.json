@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2015-W25",
+  "commits": [
+    {"sha":"4e09795ae7eaacce866f0de33a0c9a3c89e4464e","date":"2015-06-15T15:08:50Z","subject":"Removes TextInputFocusManager.","bugs":[474828],"position":334379,"events":1},
+    {"sha":"260fd855786fb493ad780eb0a5a3681e50d0f941","date":"2015-06-16T20:46:40Z","subject":"[SP] Enable Slimming Paint by default in Chromium and Blink.","bugs":[497950],"position":334686,"events":1},
+    {"sha":"c82dacd7af17c33b7f863ed9894f09fef5fbf59e","date":"2015-06-16T21:45:57Z","subject":"[SVG] Re-enable experimental PathOpsSVGClipping support","bugs":[263911],"events":1},
+    {"sha":"3d6c00a97432756b77dc496719a7ac8942ab1071","date":"2015-06-17T00:37:02Z","subject":"Implement enumerateDevices() according to spec.","bugs":[388648],"events":1},
+    {"sha":"caa6cf2a37e2cd0895ff29c53925171db61c19cc","date":"2015-06-17T02:53:28Z","subject":"Add sinkId/setSinkId() extension to HTMLMediaElement.","bugs":[438023],"events":1},
+    {"sha":"65b3a3aa93b7501b2414ba43bb07f68f8bdfab3b","date":"2015-06-17T12:12:40Z","subject":"Implement onunhandledrejection / onrejectionhandled events","bugs":[495801],"events":1},
+    {"sha":"2be5a2e701a222938b078f28cacdd5d5a1c9ab24","date":"2015-06-18T11:55:06Z","subject":"[Presentation API] Change Presentation API status to experimental","bugs":[412331],"events":1},
+    {"sha":"4ab52def6d1861a55fd9864b47f56c16e4b423a0","date":"2015-06-18T16:39:47Z","subject":"Adding Chrome-side WebVR interface and Cardboard implementation","bugs":[389343],"position":335062,"events":1},
+    {"sha":"d7e3f03a76a5ced552a0a4dde458ebe50c5698a8","date":"2015-06-18T20:07:10Z","subject":"Make enable-download-notification flag available on all desktop platform","bugs":[],"position":335108,"events":1},
+    {"sha":"7ebd58bc57ac3560041dd4970a2f7e4e403194ef","date":"2015-06-19T19:01:27Z","subject":"Ship Subresource Integrity","bugs":[355467],"events":1},
+    {"sha":"e33731cd7108536b56e18e722af5c9d425c47d55","date":"2015-06-19T21:19:06Z","subject":"Revert \"Adding Chrome-side WebVR interface and Cardboard implementation\"","bugs":[389343],"position":335349,"backout":true,"reverts":["4ab52def6d1861a55fd9864b47f56c16e4b423a0"],"events":1},
+    {"sha":"9eaf86777313eaa199be8e8899206d896cbc7172","date":"2015-06-20T04:32:41Z","subject":"Add Experimental Feature to Force the Complex Text Path","bugs":[446011],"events":1}
+  ],
+  "events": [
+    {"commit":"4e09795ae7eaacce866f0de33a0c9a3c89e4464e","flag":"text-input-focus-manager","source":"about-flags","action":"removed","before":[{"when":"defined(USE_AURA)","value":"kOsCrOS | kOsLinux | kOsWin","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableTextInputFocusManager","enable_switch":"switches::kEnableTextInputFocusManager"}}]},
+    {"commit":"260fd855786fb493ad780eb0a5a3681e50d0f941","flag":"disable-slimming-paint","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableSlimmingPaint"}}]},
+    {"commit":"c82dacd7af17c33b7f863ed9894f09fef5fbf59e","flag":"PathOpsSVGClipping","source":"blink-runtime","action":"changed","before":[{"value":"","type":"status"}],"after":[{"value":"experimental","type":"status"}],"changes":["value"]},
+    {"commit":"3d6c00a97432756b77dc496719a7ac8942ab1071","flag":"EnumerateDevices","source":"blink-runtime","action":"added","after":[{"value":"test","type":"status"}]},
+    {"commit":"caa6cf2a37e2cd0895ff29c53925171db61c19cc","flag":"AudioOutputDevices","source":"blink-runtime","action":"added","after":[{"value":"test","type":"status"}]},
+    {"commit":"65b3a3aa93b7501b2414ba43bb07f68f8bdfab3b","flag":"PromiseRejectionEvent","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"2be5a2e701a222938b078f28cacdd5d5a1c9ab24","flag":"Presentation","source":"blink-runtime","action":"changed","before":[{"value":"test","type":"status"}],"after":[{"value":"experimental","type":"status"}],"changes":["value"]},
+    {"commit":"4ab52def6d1861a55fd9864b47f56c16e4b423a0","flag":"enable-webvr","source":"about-flags","action":"added","after":[{"when":"defined(ENABLE_WEBVR)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableWebVR"}}]},
+    {"commit":"d7e3f03a76a5ced552a0a4dde458ebe50c5698a8","flag":"enable-download-notification","source":"about-flags","action":"changed","before":[{"value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableDownloadNotification"}}],"after":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableDownloadNotification"}}],"changes":["value"]},
+    {"commit":"7ebd58bc57ac3560041dd4970a2f7e4e403194ef","flag":"SubresourceIntegrity","source":"blink-runtime","action":"removed","before":[{"value":"experimental","type":"status"}]},
+    {"commit":"e33731cd7108536b56e18e722af5c9d425c47d55","flag":"enable-webvr","source":"about-flags","action":"removed","before":[{"when":"defined(ENABLE_WEBVR)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableWebVR"}}]},
+    {"commit":"9eaf86777313eaa199be8e8899206d896cbc7172","flag":"AlwaysUseComplexText","source":"blink-runtime","action":"added","after":[{"value":"","type":"status"}]}
+  ]
+}

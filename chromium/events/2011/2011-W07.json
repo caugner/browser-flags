@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2011-W07",
+  "commits": [
+    {"sha":"b964574e7c10dcf9ad60f3be7ac7cf9df5763b5b","date":"2011-02-18T01:03:09Z","subject":"Turning on accelerated layers by default","bugs":[73241],"position":75343,"events":1}
+  ],
+  "events": [
+    {"commit":"b964574e7c10dcf9ad60f3be7ac7cf9df5763b5b","flag":"gpu-compositing","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableAcceleratedLayers"}}]}
+  ]
+}

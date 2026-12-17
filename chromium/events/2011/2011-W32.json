@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2011-W32",
+  "commits": [
+    {"sha":"e3791ce9ce5f0682b59593839cabd3a56b327249","date":"2011-08-09T01:03:32Z","subject":"Update UMA user actions parsing, primarily to include WebUI metrics.","bugs":[],"position":95925,"events":2},
+    {"sha":"1a2966b9dce8d9fb7bebea2c1cad0acd8cb8a786","date":"2011-08-09T06:50:19Z","subject":"Consolidated OOBE/Login webui switched. Put WebUI OOBE/login in flags.","bugs":[],"position":95960,"events":1},
+    {"sha":"b02c6649b050991687d5ba6255b5a78255487807","date":"2011-08-10T15:46:09Z","subject":"ntp4: make default","bugs":[],"position":96186,"events":1},
+    {"sha":"5b0ec7ffd275db8b62625f05779dddcec2d5db6f","date":"2011-08-11T02:17:17Z","subject":"[Sync] Add sessions sync to about:flags","bugs":[92111],"position":96303,"events":1},
+    {"sha":"ebde4cae8dcb961b429631d460343e3c8cf171d3","date":"2011-08-12T10:44:45Z","subject":"Support Sync operations after user signing with --enable-sync-oauth","bugs":[92329],"position":96544,"events":1}
+  ],
+  "events": [
+    {"commit":"e3791ce9ce5f0682b59593839cabd3a56b327249","flag":"enable-nacl","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableNaCl"}}]},
+    {"commit":"e3791ce9ce5f0682b59593839cabd3a56b327249","flag":"switches::kEnableNaCl","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableNaCl"}}]},
+    {"commit":"1a2966b9dce8d9fb7bebea2c1cad0acd8cb8a786","flag":"webui-login","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kWebUILogin"}}]},
+    {"commit":"b02c6649b050991687d5ba6255b5a78255487807","flag":"new-tab-page-4","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kNewTabPage4"}}]},
+    {"commit":"5b0ec7ffd275db8b62625f05779dddcec2d5db6f","flag":"sync-sessions","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSyncSessions"}}]},
+    {"commit":"ebde4cae8dcb961b429631d460343e3c8cf171d3","flag":"sync-oauth","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSyncOAuth"}}]}
+  ]
+}

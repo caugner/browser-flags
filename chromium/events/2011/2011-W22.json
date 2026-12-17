@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2011-W22",
+  "commits": [
+    {"sha":"f2557bdc9161d9613d42c4e4f324815b391f7970","date":"2011-06-01T02:33:07Z","subject":"Preload Instant search when omnibox is focused.","bugs":[69197],"position":87420,"events":1},
+    {"sha":"64b33439c07976b4e655bb1cf43fe0a41dd1bb9b","date":"2011-06-01T05:17:59Z","subject":"Print Preview - Disable print preview on Mac.","bugs":[84499],"position":87434,"events":1}
+  ],
+  "events": [
+    {"commit":"f2557bdc9161d9613d42c4e4f324815b391f7970","flag":"preload-instant-search","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kPreloadInstantSearch"}}]},
+    {"commit":"64b33439c07976b4e655bb1cf43fe0a41dd1bb9b","flag":"print-preview","source":"about-flags","action":"changed","before":[{"when":"!defined(GOOGLE_CHROME_BUILD)","value":"kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePrintPreview"}}],"after":[{"when":"!defined(GOOGLE_CHROME_BUILD) || defined(OS_MACOSX)","value":"kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePrintPreview"}}],"changes":["condition"]}
+  ]
+}

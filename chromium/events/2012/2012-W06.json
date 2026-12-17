@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2012-W06",
+  "commits": [
+    {"sha":"b7d267f457f620910e200d2e3cec1f8de133e622","date":"2012-02-06T20:55:52Z","subject":"[uber page] Disable uber page for M18 branch. This will be reverted on trunk.","bugs":[],"position":120608,"events":2},
+    {"sha":"fa12e2d406a3c6d525950e8cca692f36dc32ed12","date":"2012-02-06T21:03:10Z","subject":"Revert 120608 - [uber page] Disable uber page for M18 branch. This will be reverted on trunk.","bugs":[],"position":120611,"backout":true,"events":2}
+  ],
+  "events": [
+    {"commit":"b7d267f457f620910e200d2e3cec1f8de133e622","flag":"disable-uber-page","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableUberPage"}}]},
+    {"commit":"b7d267f457f620910e200d2e3cec1f8de133e622","flag":"enable-uber-page","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableUberPage"}}]},
+    {"commit":"fa12e2d406a3c6d525950e8cca692f36dc32ed12","flag":"disable-uber-page","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableUberPage"}}]},
+    {"commit":"fa12e2d406a3c6d525950e8cca692f36dc32ed12","flag":"enable-uber-page","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableUberPage"}}]}
+  ]
+}

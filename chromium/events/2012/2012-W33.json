@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2012-W33",
+  "commits": [
+    {"sha":"c7d7fc7c473e2a2e9310588a101f24fe4a28262b","date":"2012-08-15T06:47:53Z","subject":"Added flag --extensions-in-action-box to split Action Box and Extensions in it.","bugs":[125307],"position":151670,"events":1},
+    {"sha":"c71fe6404a9eb07f96d737140619d673916070a8","date":"2012-08-15T15:22:55Z","subject":"Remove touch optimized layout on ChromeOS","bugs":[138281],"position":151694,"events":1}
+  ],
+  "events": [
+    {"commit":"c7d7fc7c473e2a2e9310588a101f24fe4a28262b","flag":"extensions-in-action-box","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableExtensionsInActionBox"}}]},
+    {"commit":"c71fe6404a9eb07f96d737140619d673916070a8","flag":"touch-optimized-ui","source":"about-flags","action":"changed","before":[{"value":"kOsCrOS | kOsWin","type":"MULTI_VALUE_TYPE","meta":{"choices":"kTouchOptimizedUIChoices"}}],"after":[{"value":"kOsWin","type":"MULTI_VALUE_TYPE","meta":{"choices":"kTouchOptimizedUIChoices"}}],"changes":["value"]}
+  ]
+}

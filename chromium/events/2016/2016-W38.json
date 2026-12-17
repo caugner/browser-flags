@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2016-W38",
+  "commits": [
+    {"sha":"7eb600a090209397874807d08afa0d629ca5d89d","date":"2016-09-19T01:19:06Z","subject":"Removed experimental app list flags. Experimental is now the only way.","bugs":[531059],"position":419405,"events":2},
+    {"sha":"ed7e106e0e48b3afb160a5bdbb37649e307d2b05","date":"2016-09-19T15:13:01Z","subject":"Enable CSS hyphens property on stable","bugs":[605840],"position":419461,"events":1},
+    {"sha":"6e1cdbd8349e1e44b1f99af8b981d8f63f39b21d","date":"2016-09-19T15:26:24Z","subject":"Revert of Add tests for trace wrappers (patchset #15 id:280001 of https://codereview.chromium.org/2301213003/ )","bugs":[468240],"position":419463,"backout":true,"events":1},
+    {"sha":"e024287ab825e6c8c4d04a753b8cfcd05d5be405","date":"2016-09-20T10:10:40Z","subject":"Fix build with media_use_ffmpeg=false","bugs":[],"position":419713,"events":1},
+    {"sha":"75072dc31d9c5b560ac8bd9f9dc8348fdb7c738b","date":"2016-09-20T13:43:23Z","subject":"Remove RequestIdleCallback runtime flag (status=stable)","bugs":[402536],"position":419741,"events":1},
+    {"sha":"22e15bab5fc56217572c1f6e09fc349751866fda","date":"2016-09-20T18:23:23Z","subject":"Wire WebFonts intervention v2 for ECT of 3G","bugs":[578029],"position":419817,"events":1},
+    {"sha":"5f34c35d0c98b88cf71e25e5215288d97b258735","date":"2016-09-21T04:12:19Z","subject":"[omnibox] Support new flags for security chip","bugs":[647347],"position":419970,"events":1},
+    {"sha":"64ee320eb5f9adb0281de97c0d4a17317327ad10","date":"2016-09-21T21:27:57Z","subject":"MidiManagerWinrt as base::FeatureList feature","bugs":[645403],"position":420165,"events":1},
+    {"sha":"aea2c7d5fcc45b9c606f7595c4c12f652ce03abd","date":"2016-09-21T22:22:23Z","subject":"Defaulting all downloads to go through Chrome network stack","bugs":[647755],"position":420179,"events":1},
+    {"sha":"59e835de462f99529c7312b49926e2f0a67aa36e","date":"2016-09-22T01:02:25Z","subject":"chromeos: Add a flag to launch with --mash.","bugs":[633656],"position":420219,"events":1},
+    {"sha":"72e3e282b889aa86071423648033f81d8bfc7b2d","date":"2016-09-22T02:21:05Z","subject":"CSS Motion Path: offset-anchor and offset-position","bugs":[638055],"position":420239,"events":1},
+    {"sha":"e25ee6c8c02d34d0176db8db484af8fb92cbab0d","date":"2016-09-22T03:48:39Z","subject":"PaymentRequest: Add support for payerName. (in blink side)","bugs":[648051],"position":420255,"events":1},
+    {"sha":"dbb85e451ee0ffe9d18300befb9c0d0664b5ee94","date":"2016-09-23T18:52:03Z","subject":"ScreenCapture for Android phase1, part II","bugs":[487935],"position":420679,"events":1},
+    {"sha":"61ff9143240cc8bc02688b5d84cc939cb14e7685","date":"2016-09-23T23:00:03Z","subject":"Replace hide-scrollbars flag with a web setting.","bugs":[639806],"position":420766,"events":1},
+    {"sha":"ddc621c75ee7aba48a886d48201052047212b780","date":"2016-09-23T23:26:55Z","subject":"Rename HTTP bad-related flags to be more clear","bugs":[646221],"position":420780,"events":1},
+    {"sha":"2cdad9ef3161ee39783c8e62e180da82797bfa78","date":"2016-09-24T05:44:25Z","subject":"Updated suborigin serialization to latest spec proposal","bugs":[336894],"position":420828,"events":1}
+  ],
+  "events": [
+    {"commit":"7eb600a090209397874807d08afa0d629ca5d89d","flag":"enable-centered-app-list","source":"about-flags","action":"removed","before":[{"when":"defined(ENABLE_APP_LIST)","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"app_list::switches::kEnableCenteredAppList"}}]},
+    {"commit":"7eb600a090209397874807d08afa0d629ca5d89d","flag":"enable-experimental-app-list","source":"about-flags","action":"removed","before":[{"when":"defined(ENABLE_APP_LIST)","value":"kOsCrOS | kOsLinux | kOsWin","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"app_list::switches::kDisableExperimentalAppList","enable_switch":"app_list::switches::kEnableExperimentalAppList"}}]},
+    {"commit":"ed7e106e0e48b3afb160a5bdbb37649e307d2b05","flag":"CSSHyphens","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"6e1cdbd8349e1e44b1f99af8b981d8f63f39b21d","flag":"TraceWrappables","source":"blink-runtime","action":"changed","before":[{"value":"test","type":"status"}],"after":[{"value":"","type":"status"}],"changes":["value"]},
+    {"commit":"e024287ab825e6c8c4d04a753b8cfcd05d5be405","flag":"enable-webrtc-h264-with-openh264-ffmpeg","source":"about-flags","action":"changed","before":[{"when":"defined(ENABLE_WEBRTC) && BUILDFLAG(RTC_USE_H264)","value":"kOsDesktop","type":"FEATURE_VALUE_TYPE","meta":{"feature":"content::kWebRtcH264WithOpenH264FFmpeg"}}],"after":[{"when":"defined(ENABLE_WEBRTC) && BUILDFLAG(RTC_USE_H264) && \\","value":"kOsDesktop","type":"FEATURE_VALUE_TYPE","meta":{"feature":"content::kWebRtcH264WithOpenH264FFmpeg"}}],"changes":["condition"]},
+    {"commit":"75072dc31d9c5b560ac8bd9f9dc8348fdb7c738b","flag":"RequestIdleCallback","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status"}]},
+    {"commit":"22e15bab5fc56217572c1f6e09fc349751866fda","flag":"WebFontsInterventionV2With3G","source":"blink-runtime","action":"added","after":[{"value":"","type":"status"}]},
+    {"commit":"5f34c35d0c98b88cf71e25e5215288d97b258735","flag":"material-security-verbose","source":"about-flags","action":"changed","before":[{"when":"defined(OS_MACOSX)","value":"kOsMac","type":"MULTI_VALUE_TYPE","meta":{"choices":"kSecurityVerboseChoices"}}],"after":[{"value":"kOsDesktop","type":"MULTI_VALUE_TYPE","meta":{"choices":"kSecurityVerboseChoices"}}],"changes":["condition","value"]},
+    {"commit":"64ee320eb5f9adb0281de97c0d4a17317327ad10","flag":"use-winrt-midi-api","source":"about-flags","action":"changed","before":[{"when":"defined(OS_WIN)","value":"kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kUseWinrtMidiApi"}}],"after":[{"when":"defined(OS_WIN)","value":"kOsWin","type":"FEATURE_VALUE_TYPE","meta":{"feature":"media::midi::features::kMidiManagerWinrt"}}],"changes":["type","meta"]},
+    {"commit":"aea2c7d5fcc45b9c606f7595c4c12f652ce03abd","flag":"enable-system-download-manager","source":"about-flags","action":"removed","before":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"chrome::android::kSystemDownloadManager"}}]},
+    {"commit":"59e835de462f99529c7312b49926e2f0a67aa36e","flag":"mash","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"mash"}}]},
+    {"commit":"72e3e282b889aa86071423648033f81d8bfc7b2d","flag":"CSSOffsetPositionAnchor","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"e25ee6c8c02d34d0176db8db484af8fb92cbab0d","flag":"PaymentRequestPayerName","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"dbb85e451ee0ffe9d18300befb9c0d0664b5ee94","flag":"enable-usermedia-screen-capturing","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"chrome::android::kUserMediaScreenCapturing"}}]},
+    {"commit":"61ff9143240cc8bc02688b5d84cc939cb14e7685","flag":"HideScrollbars","source":"blink-runtime","action":"removed","before":[{"value":"","type":"status","meta":{"settable_from_internals":"true"}}]},
+    {"commit":"ddc621c75ee7aba48a886d48201052047212b780","flag":"mark-non-secure-as","source":"about-flags","action":"changed","before":[{"value":"kOsAll","type":"MULTI_VALUE_TYPE","meta":{"choices":"kMarkNonSecureAsChoices"}}],"after":[{"value":"kOsAll","type":"MULTI_VALUE_TYPE","meta":{"choices":"kMarkHttpAsChoices"}}],"changes":["meta"]},
+    {"commit":"2cdad9ef3161ee39783c8e62e180da82797bfa78","flag":"Suborigins","source":"blink-runtime","action":"changed","before":[{"value":"test","type":"status"}],"after":[{"value":"experimental","type":"status"}],"changes":["value"]}
+  ]
+}

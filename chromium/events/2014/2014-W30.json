@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2014-W30",
+  "commits": [
+    {"sha":"c316e5602f2e86b1303e133cca83fa0fec64a36c","date":"2014-07-21T20:52:48Z","subject":"Initial implementation of display list backed 2D canvases","bugs":[386601],"events":1},
+    {"sha":"5f3fa0b8effa030fe416d4a871035d2c6d45ef5f","date":"2014-07-22T12:47:44Z","subject":"Ship the File constructor.","bugs":[394971],"events":1},
+    {"sha":"d0a2c3908267e409d0c9fe2a85e9c6662029ea0e","date":"2014-07-22T14:23:41Z","subject":"Ship image-rendering: pixelated to stable.","bugs":[317991,106662,260739,134040],"events":1},
+    {"sha":"9c59d70ca9c5550fc2532de4b2614b53ba3c5cd8","date":"2014-07-23T10:30:43Z","subject":"Implement DOMPoint of geometry interfaces.","bugs":[388780],"events":1},
+    {"sha":"a2bdd98815ba2bba7c407bd36f042465f6da64c4","date":"2014-07-23T12:41:28Z","subject":"Turn on the picture runtime flag by default","bugs":[368830],"events":1},
+    {"sha":"714ce65a12f7b6b46885b1a0cab9874770d255c5","date":"2014-07-23T18:39:31Z","subject":"Remove disable-pnacl flag.","bugs":[354867],"position":284997,"events":1},
+    {"sha":"f54b4267548cc68071ada1111be1e4473d66676d","date":"2014-07-23T19:28:11Z","subject":"Remove flag to disable cc touch hit testing.","bugs":[304518],"position":285013,"events":1},
+    {"sha":"44643ac68e87c7f4476edb2b9a7008a40abb5f66","date":"2014-07-24T00:54:25Z","subject":"Remove CSSTransformsUnprefixed runtime flag (status=stable)","bugs":[154772],"events":1},
+    {"sha":"72d3735a3f1723ca765b9eb0b916346115e6d875","date":"2014-07-24T02:34:41Z","subject":"Add runtime flag to enable the display list 2D canvas implementation","bugs":[392594],"position":285119,"events":1},
+    {"sha":"f17a7bb8f2c9e1a93cb37cd7efbe811f2504127f","date":"2014-07-25T07:37:46Z","subject":"Remove disable-embedded-shared-worker flag and shared worker process related codes.","bugs":[327256],"position":285521,"events":1},
+    {"sha":"42f5fe544fe4023d3bbac1e96406d3a405c524f9","date":"2014-07-25T17:59:33Z","subject":"Enable rect-based targeting in views on Linux","bugs":[391852],"position":285618,"events":1},
+    {"sha":"e79cec23720b7351ecba492b9bcad237cb13f17e","date":"2014-07-26T16:20:29Z","subject":"Prepare to enable RenderTextHarfBuzz by default","bugs":[321868],"position":285761,"events":2},
+    {"sha":"11271c81578fbaa3e7988bc579b96330bd9747f8","date":"2014-07-27T20:32:58Z","subject":"Move Text Encoding API to 'stable'","bugs":[243354],"events":1}
+  ],
+  "events": [
+    {"commit":"c316e5602f2e86b1303e133cca83fa0fec64a36c","flag":"DisplayList2dCanvas","source":"blink-runtime","action":"added","after":[{"value":"","type":"status"}]},
+    {"commit":"5f3fa0b8effa030fe416d4a871035d2c6d45ef5f","flag":"FileConstructor","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"d0a2c3908267e409d0c9fe2a85e9c6662029ea0e","flag":"ImageRenderingPixelated","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"9c59d70ca9c5550fc2532de4b2614b53ba3c5cd8","flag":"GeometryInterfaces","source":"blink-runtime","action":"added","after":[{"value":"test","type":"status"}]},
+    {"commit":"a2bdd98815ba2bba7c407bd36f042465f6da64c4","flag":"Picture","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"714ce65a12f7b6b46885b1a0cab9874770d255c5","flag":"disable-pnacl","source":"about-flags","action":"removed","before":[{"when":"!defined(DISABLE_NACL)","value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisablePnacl"}}]},
+    {"commit":"f54b4267548cc68071ada1111be1e4473d66676d","flag":"disable-compositor-touch-hit-testing","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"cc::switches::kDisableCompositorTouchHitTesting"}}]},
+    {"commit":"44643ac68e87c7f4476edb2b9a7008a40abb5f66","flag":"CSSTransformsUnprefixed","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status"}]},
+    {"commit":"72d3735a3f1723ca765b9eb0b916346115e6d875","flag":"enable-display-list-2d-canvas","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableDisplayList2dCanvas"}}]},
+    {"commit":"f17a7bb8f2c9e1a93cb37cd7efbe811f2504127f","flag":"disable-embedded-shared-worker","source":"about-flags","action":"removed","before":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableEmbeddedSharedWorker"}}]},
+    {"commit":"42f5fe544fe4023d3bbac1e96406d3a405c524f9","flag":"disable-views-rect-based-targeting","source":"about-flags","action":"changed","before":[{"when":"defined(TOOLKIT_VIEWS)","value":"kOsCrOS | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"views::switches::kDisableViewsRectBasedTargeting"}}],"after":[{"when":"defined(TOOLKIT_VIEWS)","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"views::switches::kDisableViewsRectBasedTargeting"}}],"changes":["value"]},
+    {"commit":"e79cec23720b7351ecba492b9bcad237cb13f17e","flag":"enable-harfbuzz-rendertext","source":"about-flags","action":"removed","before":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableHarfBuzzRenderText"}}]},
+    {"commit":"e79cec23720b7351ecba492b9bcad237cb13f17e","flag":"harfbuzz-rendertext","source":"about-flags","action":"added","after":[{"value":"kOsDesktop","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableHarfBuzzRenderText","enable_switch":"switches::kEnableHarfBuzzRenderText"}}]},
+    {"commit":"11271c81578fbaa3e7988bc579b96330bd9747f8","flag":"EncodingAPI","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]}
+  ]
+}

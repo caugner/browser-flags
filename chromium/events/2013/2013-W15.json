@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2013-W15",
+  "commits": [
+    {"sha":"4a9e2e0e23e744f23911ac41f7e25a021e5ae20d","date":"2013-04-08T16:19:49Z","subject":"Translate: Adding a flag to enable \"alpha language\" translation","bugs":[226895],"position":192827,"events":1},
+    {"sha":"86459e2cef0d83b80c5efb0c932463e4dd3735ee","date":"2013-04-10T13:39:24Z","subject":"Create and show the virtual keyboard.","bugs":[226986],"position":193378,"events":1},
+    {"sha":"e4cd82eb189ce76bb72726ac159242f9881f713e","date":"2013-04-10T15:20:38Z","subject":"Enable pinch & pinch-zoom scrollbars by default for CrOS.","bugs":[],"position":193387,"events":2},
+    {"sha":"38484df1f36d4803f3ecc843cc6fdf843ff3d82b","date":"2013-04-10T16:42:03Z","subject":"Add Simple Cache choice to about:flags","bugs":[173390,173381],"position":193396,"events":1},
+    {"sha":"717e4e2cd6943f057b7738c5009efc22e581beb7","date":"2013-04-10T20:52:23Z","subject":"Make the TCP Fast Open Flag modifiable from about:flags.","bugs":[],"position":193453,"events":1},
+    {"sha":"eded58145b41a68562e7084944cacaee7e3823d5","date":"2013-04-11T02:25:16Z","subject":"cc: Remove max-prepaint-tile-distance constant.","bugs":[230095],"position":193545,"events":1},
+    {"sha":"18cf89d3c417c63f981916f0e1a8c66d6df9c1a1","date":"2013-04-12T02:42:32Z","subject":"[SPDY] Add flag and about:flags entry for SPDY/4 alpha 1","bugs":[230124],"position":193832,"events":1},
+    {"sha":"e217c563ed3adcee9d4fd6135b260e8084c12401","date":"2013-04-12T19:11:48Z","subject":"Put autofill code into namepspace autofill Step 2","bugs":[140037,165534],"position":193982,"events":3},
+    {"sha":"d0a8a161de91e090e77bdf8a7cfb4fa9167b7345","date":"2013-04-13T01:37:11Z","subject":"Restrict OSes on which fast open flag is enabled.","bugs":[175623],"position":194067,"events":1},
+    {"sha":"07fd48ad182ab6655dbc35f5a687cf04d793acaa","date":"2013-04-13T02:53:27Z","subject":"InstantExtended: add support for turning on with only local resources.","bugs":[],"position":194081,"events":1}
+  ],
+  "events": [
+    {"commit":"4a9e2e0e23e744f23911ac41f7e25a021e5ae20d","flag":"enable-translate-alpha-languages","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableTranslateAlphaLanguages"}}]},
+    {"commit":"86459e2cef0d83b80c5efb0c932463e4dd3735ee","flag":"enable-virtual-keyboard","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"keyboard::switches::kEnableVirtualKeyboard"}}]},
+    {"commit":"e4cd82eb189ce76bb72726ac159242f9881f713e","flag":"enable-pinch","source":"about-flags","action":"changed","before":[{"when":"defined(USE_ASH)","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePinch"}}],"after":[{"when":"defined(USE_ASH)","value":"kOsCrOS | kOsLinux | kOsWin","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisablePinch","enable_switch":"switches::kEnablePinch"}}],"changes":["type","meta"]},
+    {"commit":"e4cd82eb189ce76bb72726ac159242f9881f713e","flag":"pinch-zoom-scrollbars","source":"about-flags","action":"added","after":[{"when":"defined(USE_ASH)","value":"kOsCrOS","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"cc::switches::kDisablePinchZoomScrollbars","enable_switch":"cc::switches::kEnablePinchZoomScrollbars"}}]},
+    {"commit":"38484df1f36d4803f3ecc843cc6fdf843ff3d82b","flag":"enable-simple-cache-backend","source":"about-flags","action":"added","after":[{"value":"kOsAndroid","type":"MULTI_VALUE_TYPE","meta":{"choices":"kSimpleCacheBackendChoices"}}]},
+    {"commit":"717e4e2cd6943f057b7738c5009efc22e581beb7","flag":"enable-tcp-fast-open","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableTcpFastOpen"}}]},
+    {"commit":"eded58145b41a68562e7084944cacaee7e3823d5","flag":"max-prepaint-tile-distance","source":"about-flags","action":"removed","before":[{"value":"kOsAndroid | kOsCrOS | kOsLinux","type":"MULTI_VALUE_TYPE","meta":{"choices":"kMaxPrepaintTileDistanceChoices"}}]},
+    {"commit":"18cf89d3c417c63f981916f0e1a8c66d6df9c1a1","flag":"enable-spdy4a1","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSpdy4a1"}}]},
+    {"commit":"e217c563ed3adcee9d4fd6135b260e8084c12401","flag":"enable-experimental-form-filling","source":"about-flags","action":"changed","before":[{"value":"kOsCrOS | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableExperimentalFormFilling"}}],"after":[{"value":"kOsCrOS | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"autofill::switches::kEnableExperimentalFormFilling"}}],"changes":["meta"]},
+    {"commit":"e217c563ed3adcee9d4fd6135b260e8084c12401","flag":"show-autofill-type-predictions","source":"about-flags","action":"changed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kShowAutofillTypePredictions"}}],"after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"autofill::switches::kShowAutofillTypePredictions"}}],"changes":["meta"]},
+    {"commit":"e217c563ed3adcee9d4fd6135b260e8084c12401","flag":"wallet-service-use-prod","source":"about-flags","action":"changed","before":[{"value":"kOsCrOS | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kWalletServiceUseProd"}}],"after":[{"value":"kOsCrOS | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"autofill::switches::kWalletServiceUseProd"}}],"changes":["meta"]},
+    {"commit":"d0a8a161de91e090e77bdf8a7cfb4fa9167b7345","flag":"enable-tcp-fast-open","source":"about-flags","action":"changed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableTcpFastOpen"}}],"after":[{"value":"kOsAndroid | kOsCrOS | kOsLinux","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableTcpFastOpen"}}],"changes":["value"]},
+    {"commit":"07fd48ad182ab6655dbc35f5a687cf04d793acaa","flag":"enable-local-only-instant-extended-api","source":"about-flags","action":"added","after":[{"value":"kOsDesktop","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableLocalOnlyInstantExtendedAPI","enable_switch":"switches::kEnableLocalOnlyInstantExtendedAPI"}}]}
+  ]
+}

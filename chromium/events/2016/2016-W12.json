@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2016-W12",
+  "commits": [
+    {"sha":"35c378e23dccd1bf2ad7da30bc93ffbb152859ea","date":"2016-03-21T11:59:32Z","subject":"Implementation of subscription restrictions.","bugs":[583753],"position":382268,"events":1},
+    {"sha":"787cdbf613ebb99b5614a9a5a2fb896dbeb355a1","date":"2016-03-22T12:35:17Z","subject":"[RemotePlayback API] Implement HTMLMediaElement.remote.state and onstatechange","bugs":[578833],"position":382558,"events":1},
+    {"sha":"743ca082b662386b4df43a5dc556f9a1be701785","date":"2016-03-22T16:38:14Z","subject":"Implemented/Tested line-drawing functions in OffscreenCanvas 2D Context","bugs":[563856],"position":382584,"events":1},
+    {"sha":"1bf9f7c6c0334454c1dcf6bd45c517b6ffe5876b","date":"2016-03-22T20:49:15Z","subject":"Implement finch flag for WebUSB","bugs":[576958],"position":382674,"events":1},
+    {"sha":"ac06ca5985e51a21ac2d8711eb9671eb55452f95","date":"2016-03-22T23:45:29Z","subject":"Implement support for link type serviceworker in link elements.","bugs":[582310],"position":382733,"events":1},
+    {"sha":"fc7ba0faafadec3816f944d186854b9491dd3098","date":"2016-03-23T00:21:18Z","subject":"Introduce PaintWorkletGlobalScope, rename renderWorklet attribute to paintWorklet.","bugs":[578252],"position":382744,"events":1},
+    {"sha":"5dd01a7d4eecdf094fad69b07040fdf9f7ce9721","date":"2016-03-23T23:10:03Z","subject":"Creating a \"Quirks Client\" to download icc files and other display info","bugs":[549349],"position":382962,"events":1},
+    {"sha":"19663e2c38d7c62202c9f4fc5b42eea3af903141","date":"2016-03-24T01:31:54Z","subject":"This cl does the following work:","bugs":[570761],"position":383006,"events":1},
+    {"sha":"177196c218135882ba6438dfd885fd540be00852","date":"2016-03-24T04:32:58Z","subject":"Add an experimental keyboard lock, where Esc must be held to exit.","bugs":[595958],"position":383031,"events":1}
+  ],
+  "events": [
+    {"commit":"35c378e23dccd1bf2ad7da30bc93ffbb152859ea","flag":"PushSubscriptionRestrictions","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"787cdbf613ebb99b5614a9a5a2fb896dbeb355a1","flag":"RemotePlayback","source":"blink-runtime","action":"changed","before":[{"value":"test","type":"status"}],"after":[{"value":"experimental","type":"status"}],"changes":["value"]},
+    {"commit":"743ca082b662386b4df43a5dc556f9a1be701785","flag":"StableBlinkFeatures","source":"blink-runtime","action":"added","after":[{"value":"stable","type":"status"}]},
+    {"commit":"1bf9f7c6c0334454c1dcf6bd45c517b6ffe5876b","flag":"enable-webusb","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kWebUsb"}}]},
+    {"commit":"ac06ca5985e51a21ac2d8711eb9671eb55452f95","flag":"LinkServiceWorker","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"fc7ba0faafadec3816f944d186854b9491dd3098","flag":"CSSPaintAPI","source":"blink-runtime","action":"changed","before":[{"value":"","type":"status"}],"after":[{"value":"test","type":"status","meta":{"depends_on":"Worklet"}}],"changes":["value","meta"]},
+    {"commit":"5dd01a7d4eecdf094fad69b07040fdf9f7ce9721","flag":"enable-quirks-client","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"quirks::switches::kEnableQuirksClient"}}]},
+    {"commit":"19663e2c38d7c62202c9f4fc5b42eea3af903141","flag":"opt-in-ime-menu","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kOptInImeMenu"}}]},
+    {"commit":"177196c218135882ba6438dfd885fd540be00852","flag":"experimental-keyboard-lock-ui","source":"about-flags","action":"added","after":[{"value":"kOsDesktop","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kExperimentalKeyboardLockUI"}}]}
+  ]
+}

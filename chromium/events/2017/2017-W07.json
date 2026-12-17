@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2017-W07",
+  "commits": [
+    {"sha":"ffd9fb25d65c80160879eb47bfc5d1b0fdfff57f","date":"2017-02-13T18:24:16Z","subject":"Remove ENABLE_VR_SHELL compile-time define.","bugs":[],"position":450017,"events":1},
+    {"sha":"b7402e0e149bc2e59d44f5378b86b26d9d35565e","date":"2017-02-13T20:04:39Z","subject":"Show a Google \"G\" in the omnibox on the New Tab Page.","bugs":[690981],"position":450056,"events":1},
+    {"sha":"43b1225755424b08683d7da6b99f8a695c6c86b4","date":"2017-02-13T21:17:34Z","subject":"Credit Card Autofill Last Used Date Experiment","bugs":[671880],"position":450089,"events":1},
+    {"sha":"6204d73a9ba735a29b5f06ff842ea36555e63e78","date":"2017-02-13T22:24:56Z","subject":"Add a feature flag for the new Windows USB backend.","bugs":[422562],"position":450119,"events":1},
+    {"sha":"9775bfee2b12b717b138928078f95ff524af5564","date":"2017-02-14T04:07:05Z","subject":"Flip flag for Long Tasks to stable","bugs":[688439],"position":450235,"events":1},
+    {"sha":"1a5774e06f5d0a8794594e28a70e7c6b00106730","date":"2017-02-14T05:17:15Z","subject":"Initial patch set to implement improved touch support for screen","bugs":[670526],"position":450259,"events":1},
+    {"sha":"90790ebcd0632f1860a89179643ef89fcf34c270","date":"2017-02-14T15:45:58Z","subject":"[NTP::SectionOrder] Add EM oriented order.","bugs":[690330],"position":450365,"events":1},
+    {"sha":"ff0742e6a8b37e90885d1700d625e17a71b44739","date":"2017-02-14T23:22:12Z","subject":"Media Capabilities: stub implementation of mediaCapabilities.query().","bugs":[690380],"position":450509,"events":1},
+    {"sha":"a23d6ceb29374e303c7bfd356c4455fde45ca208","date":"2017-02-15T00:47:09Z","subject":"Gut ash::MaterialDesignController, and remove the about:flags entry.","bugs":[690048,685837],"position":450531,"events":1},
+    {"sha":"962434d34e2c9bcd17488f499515920c298b5395","date":"2017-02-15T18:54:53Z","subject":"Don't create layout objects for children of display-none iframes.","bugs":[650433],"position":450748,"events":1},
+    {"sha":"d8b91eaadcd63c7ece9def5ed795b99256c8188a","date":"2017-02-16T03:07:12Z","subject":"Revert of Don't create layout objects for children of display-none iframes. (patchset #31 id:650001 of https://codereview.chromium.org/2564633002/ )","bugs":[650433],"position":450855,"backout":true,"events":1},
+    {"sha":"1767e59153ee506fe6394efe4018b4cd3f2a2671","date":"2017-02-17T06:43:41Z","subject":"Adding functionality for activating for the WebRTC EchoCanceller3","bugs":[688388],"position":451251,"events":1},
+    {"sha":"89ec62330efc014949d78367b94de89c4a7b5405","date":"2017-02-18T18:47:57Z","subject":"This is an updated version of issue 2586803003 which was reverted.","bugs":[655733],"position":451484,"events":2},
+    {"sha":"4ce7ff3ecc5d5b638cfdd38b956e80671426742a","date":"2017-02-18T22:27:51Z","subject":"Integrate SMS service with Desktop iOS Promotion.","bugs":[676655],"position":451496,"events":1}
+  ],
+  "events": [
+    {"commit":"ffd9fb25d65c80160879eb47bfc5d1b0fdfff57f","flag":"enable-vr-shell","source":"about-flags","action":"changed","before":[{"when":"defined(ENABLE_VR_SHELL)","value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kVrShell"}}],"after":[{"when":"defined(ENABLE_WEBVR)","value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kVrShell"}}],"changes":["condition"]},
+    {"commit":"b7402e0e149bc2e59d44f5378b86b26d9d35565e","flag":"ntp-google-g-in-omnibox","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"chrome::android::NTPShowGoogleGInOmniboxFeature"}}]},
+    {"commit":"43b1225755424b08683d7da6b99f8a695c6c86b4","flag":"enable-autofill-credit-card-last-used-date-display","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"FEATURE_WITH_VARIATIONS_VALUE_TYPE","meta":{"arg0":"autofill::kAutofillCreditCardLastUsedDateDisplay","arg1":"kAutofillCreditCardLastUsedDateFeatureVariations","arg2":"AutofillCreditCardLastUsedDate"}}]},
+    {"commit":"6204d73a9ba735a29b5f06ff842ea36555e63e78","flag":"new-usb-backend","source":"about-flags","action":"added","after":[{"when":"defined(OS_WIN)","value":"kOsWin","type":"FEATURE_VALUE_TYPE","meta":{"feature":"device::kNewUsbBackend"}}]},
+    {"commit":"9775bfee2b12b717b138928078f95ff524af5564","flag":"LongTaskObserver","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status","meta":{"origin_trial_feature_name":"LongTaskObserver"}}],"after":[{"value":"stable","type":"status"}],"changes":["value","meta"]},
+    {"commit":"1a5774e06f5d0a8794594e28a70e7c6b00106730","flag":"enable-touch-support-for-screen-magnifier","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"chromeos::switches::kEnableTouchSupportForScreenMagnifier"}}]},
+    {"commit":"90790ebcd0632f1860a89179643ef89fcf34c270","flag":"content-suggestions-category-order","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"FEATURE_WITH_VARIATIONS_VALUE_TYPE","meta":{"arg0":"ntp_snippets::kCategoryOrder","arg1":"kContentSuggestionsCategoryOrderFeatureVariations","arg2":"content-suggestions-category-order-feature-trial"}}]},
+    {"commit":"ff0742e6a8b37e90885d1700d625e17a71b44739","flag":"MediaCapabilities","source":"blink-runtime","action":"added","after":[{"value":"test","type":"status"}]},
+    {"commit":"a23d6ceb29374e303c7bfd356c4455fde45ca208","flag":"ash-md","source":"about-flags","action":"removed","before":[{"when":"defined(USE_ASH)","value":"kOsCrOS","type":"MULTI_VALUE_TYPE","meta":{"choices":"kAshMaterialDesignChoices"}}]},
+    {"commit":"962434d34e2c9bcd17488f499515920c298b5395","flag":"DisplayNoneIFrameCreatesNoLayoutObject","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"d8b91eaadcd63c7ece9def5ed795b99256c8188a","flag":"DisplayNoneIFrameCreatesNoLayoutObject","source":"blink-runtime","action":"removed","before":[{"value":"experimental","type":"status"}]},
+    {"commit":"1767e59153ee506fe6394efe4018b4cd3f2a2671","flag":"WebRtcUseEchoCanceller3","source":"about-flags","action":"added","after":[{"when":"BUILDFLAG(ENABLE_WEBRTC)","value":"kOsAll","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kWebRtcUseEchoCanceller3"}}]},
+    {"commit":"89ec62330efc014949d78367b94de89c4a7b5405","flag":"WebVRExperimentalRendering","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"89ec62330efc014949d78367b94de89c4a7b5405","flag":"enable-webvr-experimental-rendering","source":"about-flags","action":"added","after":[{"when":"defined(ENABLE_WEBVR)","value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kWebVRExperimentalRendering"}}]},
+    {"commit":"4ce7ff3ecc5d5b638cfdd38b956e80671426742a","flag":"enable-desktop-ios-promotions","source":"about-flags","action":"added","after":[{"when":"defined(OS_WIN)","value":"kOsWin","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kDesktopIOSPromotion"}}]}
+  ]
+}

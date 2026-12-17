@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2013-W50",
+  "commits": [
+    {"sha":"bf7c4b3dbfacb5ba5a3f55a84626b503e03bdc03","date":"2013-12-09T09:09:53Z","subject":"Add a runtime flag for navigator content utils","bugs":[],"events":1},
+    {"sha":"022113971f2b627edde01e03fef197431d4950af","date":"2013-12-09T18:13:14Z","subject":"Enable WebAudio support on Android/x86.","bugs":[290622,292922],"position":239518,"events":2},
+    {"sha":"d714f8cff2bae4f2b4cdbd48464ac38cff7c8d96","date":"2013-12-11T18:55:27Z","subject":"Remove supervised users from behind the flag","bugs":[293748],"position":240139,"events":1},
+    {"sha":"8bbafd41368a85683cd5846bfe68618e48e81d7a","date":"2013-12-12T23:31:06Z","subject":"Disables docked windows by default in M33","bugs":[],"position":240475,"events":2},
+    {"sha":"abe7f87271477fd03b189cc7fb72259f0990ba9c","date":"2013-12-13T11:38:06Z","subject":"Enable streamlined hosted apps in about:flags for Linux.","bugs":[318607],"position":240588,"events":1},
+    {"sha":"407d82b346ee97ed1930cd4ba60cc1e9a28210ea","date":"2013-12-13T11:50:59Z","subject":"Implemented WebUI transitions for first-run UI.","bugs":[321314],"position":240597,"events":1},
+    {"sha":"d3beaabc731c782719680e8c7ba50570ed710839","date":"2013-12-13T16:38:01Z","subject":"Add experimental flag to enable Chromecast in about:flags","bugs":[326212],"position":240673,"events":1},
+    {"sha":"dc920d62f62082f9beb8ca876fce853533b1e608","date":"2013-12-13T22:12:47Z","subject":"Adds chrome://flags for two omnibox experiments.","bugs":[304859,315944],"position":240771,"events":2}
+  ],
+  "events": [
+    {"commit":"bf7c4b3dbfacb5ba5a3f55a84626b503e03bdc03","flag":"NavigatorContentUtils","source":"blink-runtime","action":"added","after":[{"value":"","type":"status"}]},
+    {"commit":"022113971f2b627edde01e03fef197431d4950af","flag":"disable-webaudio","source":"about-flags","action":"changed","before":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableWebAudio"}}],"after":[{"when":"defined(OS_ANDROID) && !defined(ARCH_CPU_X86)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableWebAudio"}}],"changes":["condition"]},
+    {"commit":"022113971f2b627edde01e03fef197431d4950af","flag":"enable-webaudio","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID) && defined(ARCH_CPU_X86)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableWebAudio"}}]},
+    {"commit":"d714f8cff2bae4f2b4cdbd48464ac38cff7c8d96","flag":"enable-managed-users","source":"about-flags","action":"removed","before":[{"value":"kOsCrOSOwnerOnly | kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableManagedUsers"}}]},
+    {"commit":"8bbafd41368a85683cd5846bfe68618e48e81d7a","flag":"ash-disable-docked-windows","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshDisableDockedWindows"}}]},
+    {"commit":"8bbafd41368a85683cd5846bfe68618e48e81d7a","flag":"ash-enable-docked-windows","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshEnableDockedWindows"}}]},
+    {"commit":"abe7f87271477fd03b189cc7fb72259f0990ba9c","flag":"enable-streamlined-hosted-apps","source":"about-flags","action":"changed","before":[{"value":"kOsCrOS | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableStreamlinedHostedApps"}}],"after":[{"value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableStreamlinedHostedApps"}}],"changes":["value"]},
+    {"commit":"407d82b346ee97ed1930cd4ba60cc1e9a28210ea","flag":"enable-first-run-ui-transitions","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"chromeos::switches::kEnableFirstRunUITransitions"}}]},
+    {"commit":"d3beaabc731c782719680e8c7ba50570ed710839","flag":"enable-cast","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableCast"}}]},
+    {"commit":"dc920d62f62082f9beb8ca876fce853533b1e608","flag":"origin-chip","source":"about-flags","action":"added","after":[{"value":"kOsCrOS | kOsWin","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableOriginChip","enable_switch":"switches::kEnableOriginChip"}}]},
+    {"commit":"dc920d62f62082f9beb8ca876fce853533b1e608","flag":"search-button-in-omnibox","source":"about-flags","action":"added","after":[{"value":"kOsCrOS | kOsMac | kOsWin","type":"MULTI_VALUE_TYPE","meta":{"choices":"kSearchButtonInOmniboxChoices"}}]}
+  ]
+}

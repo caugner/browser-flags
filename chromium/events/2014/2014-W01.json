@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2014-W01",
+  "commits": [
+    {"sha":"a9397d683bdd0e2509462ad9688ca577178d3f7e","date":"2013-12-30T06:31:36Z","subject":"Change --enable-app-shims to --disable-app-shims","bugs":[168080],"position":242711,"events":2},
+    {"sha":"eed01acbdb23dad4587c0e8fd15655d946722f9f","date":"2013-12-31T15:42:12Z","subject":"Move CSSTouchAction feature to experimental","bugs":[241964],"events":2},
+    {"sha":"28e56e9b2d5d1677e8ef129afd238502f379ec32","date":"2014-01-03T07:52:39Z","subject":"Web MIDI: minimum support for Linux and Chrome OS (reland)","bugs":[303601],"position":242871,"events":1}
+  ],
+  "events": [
+    {"commit":"a9397d683bdd0e2509462ad9688ca577178d3f7e","flag":"disable-app-shims","source":"about-flags","action":"added","after":[{"when":"defined(OS_MACOSX)","value":"kOsMac","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableAppShims"}}]},
+    {"commit":"a9397d683bdd0e2509462ad9688ca577178d3f7e","flag":"enable-app-shims","source":"about-flags","action":"removed","before":[{"when":"defined(OS_MACOSX)","value":"kOsMac","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableAppShims"}}]},
+    {"commit":"eed01acbdb23dad4587c0e8fd15655d946722f9f","flag":"CSSTouchAction","source":"blink-runtime","action":"changed","before":[{"value":"test","type":"status"}],"after":[{"value":"experimental","type":"status"}],"changes":["value"]},
+    {"commit":"eed01acbdb23dad4587c0e8fd15655d946722f9f","flag":"CSSTouchActionDelay","source":"blink-runtime","action":"added","after":[{"value":"test","type":"status"}]},
+    {"commit":"28e56e9b2d5d1677e8ef129afd238502f379ec32","flag":"enable-web-midi","source":"about-flags","action":"changed","before":[{"value":"kOsAndroid | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableWebMIDI"}}],"after":[{"value":"kOsAndroid | kOsCrOS | kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableWebMIDI"}}],"changes":["value"]}
+  ]
+}

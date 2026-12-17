@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2016-W39",
+  "commits": [
+    {"sha":"c0947dabeaa10da67798c1bbc668dca4b280cad5","date":"2016-09-26T16:11:59Z","subject":"[Contextual Search] Change \"Now on Tap\" to \"Contextual Cards\"","bugs":[644934],"position":420899,"events":2},
+    {"sha":"ef06887f125941e96ab19fba834d9027d36d4c88","date":"2016-09-26T19:21:26Z","subject":"Enable compositing of scrolling content on low-DPI when LCD text will be maintained","bugs":[649051],"position":420955,"events":1},
+    {"sha":"2b825ef2959580599afcfc912ae8929be3c48158","date":"2016-09-26T20:23:53Z","subject":"Adding a flag for foreign sessions suggestions.","bugs":[646951],"position":420976,"events":1},
+    {"sha":"28ea58f34c71c6af9044f16e342ce395f8b2c5c1","date":"2016-09-27T12:40:57Z","subject":"Adding CSP attribute on HTMLIFrameElement","bugs":[647588],"position":421182,"events":1},
+    {"sha":"0e9eadfcdacea7659dc909851f14215258589b5c","date":"2016-09-27T15:16:32Z","subject":"Add support for touch-action: pinch-zoom.","bugs":[626086],"position":421214,"events":1},
+    {"sha":"7ff48d8465a02e51ec7d76e789758006b96ff9b1","date":"2016-09-27T19:14:38Z","subject":"shapedetection module: Introduce basic structure for face detection","bugs":[646083],"position":421290,"events":1},
+    {"sha":"902a3d6303dfbfd49a24173777afcb4b70234a17","date":"2016-09-29T14:13:21Z","subject":"Enabled Pointer Events API in stable.","bugs":[196799],"position":421811,"events":1},
+    {"sha":"d8fdfd15f52db85601307b0f2db6e2ef45d9f686","date":"2016-09-29T17:45:44Z","subject":"[HBD] Add flag in about:flags for PPS on ALLOW mode.","bugs":[649814],"position":421864,"events":1},
+    {"sha":"5dae79818eedd5b71184a6ba6883b33251baf678","date":"2016-09-29T22:44:58Z","subject":"Remove old reflection code (blink side)","bugs":[],"position":421961,"events":1},
+    {"sha":"5c0e46df680c3284a99ae05aafaf52078674ea2d","date":"2016-09-30T00:14:33Z","subject":"Promote opaque fixed position elements.","bugs":[626200],"position":421986,"events":1},
+    {"sha":"778536d860ed092880bdd114e8adee54c7f0dac3","date":"2016-09-30T19:52:59Z","subject":"Rename Lo-Fi previews to lite pages","bugs":[639439],"position":422191,"events":2},
+    {"sha":"20166be8458e48f27382ef6d4fd0679cfccf9361","date":"2016-09-30T20:23:17Z","subject":"Revert \"Temporarily enable scroll anchoring on trunk\" (r418715).","bugs":[624074],"position":422202,"backout":true,"events":1}
+  ],
+  "events": [
+    {"commit":"c0947dabeaa10da67798c1bbc668dca4b280cad5","flag":"cs-contextual-cards-bar-integration","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableContextualSearchContextualCardsBarIntegration"}}]},
+    {"commit":"c0947dabeaa10da67798c1bbc668dca4b280cad5","flag":"cs-now-on-tap-bar-integration","source":"about-flags","action":"removed","before":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableContextualSearchNowOnTapBarIntegration"}}]},
+    {"commit":"ef06887f125941e96ab19fba834d9027d36d4c88","flag":"CompositeOpaqueScrollers","source":"blink-runtime","action":"changed","before":[{"value":"","type":"status","meta":{"settable_from_internals":"true"}}],"after":[{"value":"stable","type":"status","meta":{"settable_from_internals":"true"}}],"changes":["value"]},
+    {"commit":"2b825ef2959580599afcfc912ae8929be3c48158","flag":"enable-ntp-foreign-sessions-suggestions","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"ntp_snippets::kForeignSessionsSuggestionsFeature"}}]},
+    {"commit":"28ea58f34c71c6af9044f16e342ce395f8b2c5c1","flag":"EmbedderCSPEnforcement","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"0e9eadfcdacea7659dc909851f14215258589b5c","flag":"CSSTouchActionPinchZoom","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"7ff48d8465a02e51ec7d76e789758006b96ff9b1","flag":"ShapeDetection","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"902a3d6303dfbfd49a24173777afcb4b70234a17","flag":"PointerEvent","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"d8fdfd15f52db85601307b0f2db6e2ef45d9f686","flag":"run-all-flash-in-allow-mode","source":"about-flags","action":"added","after":[{"when":"defined(ENABLE_PLUGINS)","value":"kOsDesktop","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kRunAllFlashInAllowMode"}}]},
+    {"commit":"5dae79818eedd5b71184a6ba6883b33251baf678","flag":"CSSBoxReflectFilter","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status","meta":{"implied_by":"SlimmingPaintInvalidation"}}]},
+    {"commit":"5c0e46df680c3284a99ae05aafaf52078674ea2d","flag":"CompositeOpaqueFixedPosition","source":"blink-runtime","action":"added","after":[{"value":"","type":"status","meta":{"settable_from_internals":"true"}}]},
+    {"commit":"778536d860ed092880bdd114e8adee54c7f0dac3","flag":"enable-data-reduction-proxy-lite-page","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"data_reduction_proxy::switches::kEnableDataReductionProxyLitePage"}}]},
+    {"commit":"778536d860ed092880bdd114e8adee54c7f0dac3","flag":"enable-data-reduction-proxy-lo-fi-preview","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"data_reduction_proxy::switches::kEnableDataReductionProxyLoFiPreview"}}]},
+    {"commit":"20166be8458e48f27382ef6d4fd0679cfccf9361","flag":"ScrollAnchoring","source":"blink-runtime","action":"changed","before":[{"value":"stable","type":"status","meta":{"settable_from_internals":"true"}}],"after":[{"value":"experimental","type":"status","meta":{"settable_from_internals":"true"}}],"changes":["value"]}
+  ]
+}

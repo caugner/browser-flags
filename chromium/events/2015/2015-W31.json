@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2015-W31",
+  "commits": [
+    {"sha":"94212593f88dbdb92ea8f090b28cc9a5c4a2c8e3","date":"2015-07-27T07:19:49Z","subject":"Revert of Enable ServiceWorkerPerformanceTimeline flag for stable (patchset #1 id:1 of https://codereview.chromium.org/1203953002/)","bugs":[465640,465641,465643],"backout":true,"events":1},
+    {"sha":"e1ddf6ccc2e25dd02b7e97cc861c8a87fb6eca47","date":"2015-07-27T07:51:01Z","subject":"Flag to disable SMIL support","bugs":[498081],"events":1},
+    {"sha":"2334a3bdfce0614e211a6412f2efd81e9f4f4909","date":"2015-07-27T18:15:31Z","subject":"Add a flag and a permissions attribute for iframes.","bugs":[513866],"events":1},
+    {"sha":"d7a87579e42fe09c6153e9ca70c0edceabc8bc27","date":"2015-07-28T10:34:13Z","subject":"Enable creation of closed mode shadow root.","bugs":[459136],"events":1},
+    {"sha":"6f2947a518642246159464eedceec71224a68895","date":"2015-07-28T17:45:45Z","subject":"Remove the BlinkScheduler runtime feature","bugs":[],"events":1},
+    {"sha":"06994d538bc487b3f39e0182034665a6aff6be2b","date":"2015-07-28T20:08:35Z","subject":"[cleanup] Don't let the user disable webview based sign-in.","bugs":[470893],"position":340755,"events":1},
+    {"sha":"048329929f6111e8ad9e89f92abd594cebca16a5","date":"2015-07-29T12:26:54Z","subject":"Turn on <link rel=preconnect> support by default","bugs":[449620],"events":1},
+    {"sha":"2f87b1b5d7ce34064a9f1302a9a19683abf592a8","date":"2015-07-29T13:21:26Z","subject":"Wake Lock API implementation (Blink part)","bugs":[],"events":1},
+    {"sha":"eb4d2985615af0e11698ca19745d0ff981baf005","date":"2015-07-30T03:26:35Z","subject":"CacheStorage: Add Cache.matchAll() interface behind a flag","bugs":[428363],"events":1},
+    {"sha":"b5ab150809ca86515cf4fa3fedd2696f71dfb51f","date":"2015-07-30T07:23:39Z","subject":"Enable MJPEG HW decode accelerator on Intel CrOS platforms","bugs":[426381],"position":341072,"events":2},
+    {"sha":"788f0395a5541d0336c31da5d7189cdfdfad0017","date":"2015-07-30T15:26:40Z","subject":"Removes obsolete flags.","bugs":[481556],"position":341119,"events":1},
+    {"sha":"a593c821c03738b28d924f21355696c18f869148","date":"2015-07-31T02:16:08Z","subject":"Add WebUSB bindings and client interface [part 1]","bugs":[492204],"events":1},
+    {"sha":"8ddab2501634f11a0c3e5bcafcaac3449716356e","date":"2015-07-31T04:38:58Z","subject":"Added flag simplified-fullscreen-ui.","bugs":[352425],"position":341281,"events":1},
+    {"sha":"5d14d9a3c4f02548a672837c591f6cea78918b24","date":"2015-08-01T23:18:05Z","subject":"[Android] Add phone progress bar animation behind a flag.","bugs":[352839],"position":341472,"events":1}
+  ],
+  "events": [
+    {"commit":"94212593f88dbdb92ea8f090b28cc9a5c4a2c8e3","flag":"ServiceWorkerPerformanceTimeline","source":"blink-runtime","action":"changed","before":[{"value":"stable","type":"status"}],"after":[{"value":"experimental","type":"status"}],"changes":["value"]},
+    {"commit":"e1ddf6ccc2e25dd02b7e97cc861c8a87fb6eca47","flag":"smil","source":"blink-runtime","action":"added","after":[{"value":"stable","type":"status"}]},
+    {"commit":"2334a3bdfce0614e211a6412f2efd81e9f4f4909","flag":"RestrictIFramePermissions","source":"blink-runtime","action":"added","after":[{"value":"","type":"status"}]},
+    {"commit":"d7a87579e42fe09c6153e9ca70c0edceabc8bc27","flag":"ShadowRootClosedMode","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"6f2947a518642246159464eedceec71224a68895","flag":"BlinkScheduler","source":"blink-runtime","action":"removed","before":[{"value":"","type":"status"}]},
+    {"commit":"06994d538bc487b3f39e0182034665a6aff6be2b","flag":"disable-webview-signin-flow","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"chromeos::switches::kDisableWebviewSigninFlow"}}]},
+    {"commit":"048329929f6111e8ad9e89f92abd594cebca16a5","flag":"LinkPreconnect","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"2f87b1b5d7ce34064a9f1302a9a19683abf592a8","flag":"WakeLock","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"eb4d2985615af0e11698ca19745d0ff981baf005","flag":"CacheStorageMatchAll","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"b5ab150809ca86515cf4fa3fedd2696f71dfb51f","flag":"disable-accelerated-mjpeg-decode","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableAcceleratedMjpegDecode"}}]},
+    {"commit":"b5ab150809ca86515cf4fa3fedd2696f71dfb51f","flag":"enable-accelerated-mjpeg-decode","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableAcceleratedMjpegDecode"}}]},
+    {"commit":"788f0395a5541d0336c31da5d7189cdfdfad0017","flag":"disable-new-md-input-view","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"keyboard::switches::kDisableNewMDInputView"}}]},
+    {"commit":"a593c821c03738b28d924f21355696c18f869148","flag":"WebUSB","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"8ddab2501634f11a0c3e5bcafcaac3449716356e","flag":"simplified-fullscreen-ui","source":"about-flags","action":"added","after":[{"value":"kOsDesktop","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableSimplifiedFullscreenUI","enable_switch":"switches::kEnableSimplifiedFullscreenUI"}}]},
+    {"commit":"5d14d9a3c4f02548a672837c591f6cea78918b24","flag":"progress-bar-animation","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"MULTI_VALUE_TYPE","meta":{"choices":"kProgressBarAnimationChoices"}}]}
+  ]
+}

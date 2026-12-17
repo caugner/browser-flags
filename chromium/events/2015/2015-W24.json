@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2015-W24",
+  "commits": [
+    {"sha":"5c70f0ca58fbf2e9a139e1e87aa0d71e63f603a0","date":"2015-06-09T03:00:35Z","subject":"Remove tabStop feature","bugs":[380445,496005],"events":1},
+    {"sha":"9e55696155786e6e64045d594c5fc3720e979fd5","date":"2015-06-09T18:41:57Z","subject":"Added experiment for changing viewport scroll ordering.","bugs":[443724],"position":333540,"events":1},
+    {"sha":"4bcdf7e076321d092cea4b5224bfad1f8fff3e7a","date":"2015-06-10T01:26:51Z","subject":"[Mac] Include MacViews native app windows in regular builds.","bugs":[459877],"position":333636,"events":1},
+    {"sha":"d27cef12395a2c2fd1abd76927cb90d37c438504","date":"2015-06-10T22:43:04Z","subject":"[SP] Enable SlimmingPaint in stable Blink.","bugs":[497950],"events":1},
+    {"sha":"10c3fcaaab39e07f969c5a8c549e876b2f1a66cc","date":"2015-06-10T23:37:53Z","subject":"content: Enable one-copy tile updates on Android.","bugs":[460288],"position":333846,"events":2},
+    {"sha":"fd4170a84c32f3e7b43525f4ea3765a1393039df","date":"2015-06-11T03:46:20Z","subject":"Revert \"content: Enable one-copy tile updates on Android.\"","bugs":[460288,499128],"position":333883,"backout":true,"reverts":["10c3fcaaab39e07f969c5a8c549e876b2f1a66cc"],"events":2},
+    {"sha":"976f647c3874a7b72b881e8592a04f6b57fc16f9","date":"2015-06-11T05:12:36Z","subject":"Re-land: content: Enable one-copy tile updates on Android.","bugs":[460288],"position":333894,"events":2},
+    {"sha":"21317264c21a0d7df8479c57445010de4ac0c3d3","date":"2015-06-11T07:01:12Z","subject":"Implement ShadowRoot.delegatesFocus 1/4 (focus navigation)","bugs":[496005],"events":1},
+    {"sha":"16275d4cfd5bc6c96414d2cba629acbd6efaa3fc","date":"2015-06-11T19:26:06Z","subject":"Remove non-impl-side painting as an option for blink.","bugs":[413479],"position":334003,"events":1},
+    {"sha":"3bd89f346aafe37062c393df77a17fc3a2312243","date":"2015-06-11T20:03:08Z","subject":"Tri-state Data Reduction Proxy Lo-Fi flag","bugs":[497437],"position":334021,"events":2},
+    {"sha":"70cf78d285fd8106c1e4591a677b4e0b720fefbd","date":"2015-06-12T16:05:26Z","subject":"[Code cleanup] Delete obsolete flag.","bugs":[],"position":334170,"events":1},
+    {"sha":"af7391ec1e53b6725c1effb51bd83dae54a47568","date":"2015-06-12T17:24:12Z","subject":"[SP] Enable Slimming Paint by default in Chromium and Blink.","bugs":[497950],"position":334188,"events":1},
+    {"sha":"79707766af32179af967bdcba7520961e1ff00d7","date":"2015-06-12T18:48:05Z","subject":"media: Remove kDisableInfobarForProtectedMediaIdentifier flag.","bugs":[489429],"position":334208,"events":1},
+    {"sha":"b2849613091c9a9f9ecce59309a95a4573abedc3","date":"2015-06-12T20:52:17Z","subject":"Revert \"[SP] Enable Slimming Paint by default in Chromium and Blink.\"","bugs":[],"position":334232,"backout":true,"reverts":["af7391ec1e53b6725c1effb51bd83dae54a47568"],"events":1}
+  ],
+  "events": [
+    {"commit":"5c70f0ca58fbf2e9a139e1e87aa0d71e63f603a0","flag":"TabStopAttribute","source":"blink-runtime","action":"removed","before":[{"value":"experimental","type":"status"}]},
+    {"commit":"9e55696155786e6e64045d594c5fc3720e979fd5","flag":"invert-viewport-scroll-order","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kInvertViewportScrollOrder"}}]},
+    {"commit":"4bcdf7e076321d092cea4b5224bfad1f8fff3e7a","flag":"mac-views-native-app-windows","source":"about-flags","action":"added","after":[{"when":"defined(OS_MACOSX)","value":"kOsMac","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableMacViewsNativeAppWindows","enable_switch":"switches::kEnableMacViewsNativeAppWindows"}}]},
+    {"commit":"d27cef12395a2c2fd1abd76927cb90d37c438504","flag":"SlimmingPaint","source":"blink-runtime","action":"changed","before":[{"value":"","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"10c3fcaaab39e07f969c5a8c549e876b2f1a66cc","flag":"disable-one-copy","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableOneCopy"}}]},
+    {"commit":"10c3fcaaab39e07f969c5a8c549e876b2f1a66cc","flag":"enable-one-copy","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableOneCopy","enable_switch":"switches::kEnableOneCopy"}}]},
+    {"commit":"fd4170a84c32f3e7b43525f4ea3765a1393039df","flag":"disable-one-copy","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableOneCopy"}}]},
+    {"commit":"fd4170a84c32f3e7b43525f4ea3765a1393039df","flag":"enable-one-copy","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableOneCopy","enable_switch":"switches::kEnableOneCopy"}}]},
+    {"commit":"976f647c3874a7b72b881e8592a04f6b57fc16f9","flag":"disable-one-copy","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableOneCopy"}}]},
+    {"commit":"976f647c3874a7b72b881e8592a04f6b57fc16f9","flag":"enable-one-copy","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableOneCopy","enable_switch":"switches::kEnableOneCopy"}}]},
+    {"commit":"21317264c21a0d7df8479c57445010de4ac0c3d3","flag":"ShadowRootDelegatesFocus","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"16275d4cfd5bc6c96414d2cba629acbd6efaa3fc","flag":"enable-deferred-image-decoding","source":"about-flags","action":"removed","before":[{"value":"kOsCrOS | kOsLinux | kOsMac","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableDeferredImageDecoding"}}]},
+    {"commit":"3bd89f346aafe37062c393df77a17fc3a2312243","flag":"data-reduction-proxy-lo-fi","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"MULTI_VALUE_TYPE","meta":{"choices":"kDataReductionProxyLoFiChoices"}}]},
+    {"commit":"3bd89f346aafe37062c393df77a17fc3a2312243","flag":"enable-data-reduction-proxy-lo-fi","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"data_reduction_proxy::switches::kEnableDataReductionProxyLoFi"}}]},
+    {"commit":"70cf78d285fd8106c1e4591a677b4e0b720fefbd","flag":"enable-swipe-selection","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"keyboard::switches::kEnableSwipeSelection"}}]},
+    {"commit":"af7391ec1e53b6725c1effb51bd83dae54a47568","flag":"disable-slimming-paint","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableSlimmingPaint"}}]},
+    {"commit":"79707766af32179af967bdcba7520961e1ff00d7","flag":"disable-infobar-for-protected-media-identifier","source":"about-flags","action":"removed","before":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableInfobarForProtectedMediaIdentifier"}}]},
+    {"commit":"b2849613091c9a9f9ecce59309a95a4573abedc3","flag":"disable-slimming-paint","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableSlimmingPaint"}}]}
+  ]
+}

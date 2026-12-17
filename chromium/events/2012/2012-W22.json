@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2012-W22",
+  "commits": [
+    {"sha":"ed7b67f3729a5029b9fa320c1b0def47488eb531","date":"2012-05-28T10:12:28Z","subject":"[cros] Add support for transparent background in sign in screen.","bugs":[129798,129799],"position":139233,"events":1},
+    {"sha":"a7668a1bbb5f73d631f24c2dac7ae16ab7a43433","date":"2012-05-28T22:23:48Z","subject":"Initial landing of experimental wallpaper ui(wallpaper manager).","bugs":[118684],"position":139265,"events":1},
+    {"sha":"1e1184a4047adf5096a5597e4adf1ad07130445a","date":"2012-05-30T00:03:55Z","subject":"Disable accelerated animation","bugs":[129934],"position":139433,"events":2},
+    {"sha":"efcde1301756eb49e85640e488d350f7bdf46df2","date":"2012-05-30T01:05:18Z","subject":"Revert 139433 - Disable accelerated animation","bugs":[129934],"position":139447,"backout":true,"events":2},
+    {"sha":"fcd3a7a671ecf2d5f46ea34787d27507a914d2f5","date":"2012-05-30T02:27:29Z","subject":"[Sync] Cleanup all tab sync enabling logic now that its on by default.","bugs":[],"position":139462,"events":1},
+    {"sha":"37b928e54179f9baed76b3a0c8f4c105c9fabc5f","date":"2012-05-30T09:01:10Z","subject":"Enables aynchronous spellchecking by default on Win, Linux, and Chrome OS (Take 2)","bugs":[107371],"position":139506,"events":2},
+    {"sha":"401b9079df2f9060dfe117a7995a58854a5dc531","date":"2012-05-30T11:41:13Z","subject":"Add nacl-gdb-script switch.","bugs":[117010],"position":139524,"events":1},
+    {"sha":"2cd7332a4c911f4644aa55abb8ccb9888ab7d537","date":"2012-05-30T13:15:49Z","subject":"Adding option to disable deferred 2d canvas rendering in about:flags","bugs":[129780],"position":139531,"events":1},
+    {"sha":"898febec4d984e81e9aef314e7a87aac38eafd29","date":"2012-05-31T18:15:48Z","subject":"Remove the web-ui task manager unused stuffs for non-ChromeOS.","bugs":[129285],"position":139822,"events":1},
+    {"sha":"f5364d2fd1e9f1161a321ea34e2b1a4ee878b19c","date":"2012-05-31T18:57:29Z","subject":"Re-enable the touch UI about:flags thing now that touch resources are always included on Windows.","bugs":[128260],"position":139834,"events":1}
+  ],
+  "events": [
+    {"commit":"ed7b67f3729a5029b9fa320c1b0def47488eb531","flag":"enable-new-oobe","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableNewOobe"}}]},
+    {"commit":"a7668a1bbb5f73d631f24c2dac7ae16ab7a43433","flag":"experimental-wallpaper-ui","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kExperimentalWallpaperUI"}}]},
+    {"commit":"1e1184a4047adf5096a5597e4adf1ad07130445a","flag":"disable-threaded-animation","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableThreadedAnimation"}}]},
+    {"commit":"1e1184a4047adf5096a5597e4adf1ad07130445a","flag":"enable-threaded-animation","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableThreadedAnimation"}}]},
+    {"commit":"efcde1301756eb49e85640e488d350f7bdf46df2","flag":"disable-threaded-animation","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableThreadedAnimation"}}]},
+    {"commit":"efcde1301756eb49e85640e488d350f7bdf46df2","flag":"enable-threaded-animation","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableThreadedAnimation"}}]},
+    {"commit":"fcd3a7a671ecf2d5f46ea34787d27507a914d2f5","flag":"sync-tabs","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSyncTabs"}}]},
+    {"commit":"37b928e54179f9baed76b3a0c8f4c105c9fabc5f","flag":"disable-asynchronous-spellchecking","source":"about-flags","action":"added","after":[{"when":"defined(GOOGLE_CHROME_BUILD)","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableAsynchronousSpellChecking"}}]},
+    {"commit":"37b928e54179f9baed76b3a0c8f4c105c9fabc5f","flag":"enable-asynchronous-spellchecking","source":"about-flags","action":"removed","before":[{"when":"defined(GOOGLE_CHROME_BUILD)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableAsynchronousSpellChecking"}}]},
+    {"commit":"401b9079df2f9060dfe117a7995a58854a5dc531","flag":"nacl-gdb-script","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kNaClGdbScript"}}]},
+    {"commit":"2cd7332a4c911f4644aa55abb8ccb9888ab7d537","flag":"disable-deferred-2d-canvas","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableDeferred2dCanvas"}}]},
+    {"commit":"898febec4d984e81e9aef314e7a87aac38eafd29","flag":"webui-task-manager","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kWebUITaskManager"}}]},
+    {"commit":"f5364d2fd1e9f1161a321ea34e2b1a4ee878b19c","flag":"touch-optimized-ui","source":"about-flags","action":"changed","before":[{"value":"kOsCrOS","type":"MULTI_VALUE_TYPE","meta":{"choices":"kTouchOptimizedUIChoices"}}],"after":[{"value":"kOsCrOS | kOsWin","type":"MULTI_VALUE_TYPE","meta":{"choices":"kTouchOptimizedUIChoices"}}],"changes":["value"]}
+  ]
+}

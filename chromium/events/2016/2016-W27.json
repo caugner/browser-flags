@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2016-W27",
+  "commits": [
+    {"sha":"627ddfd0de197d67567a15191f654b8835408bce","date":"2016-07-05T18:29:57Z","subject":"Reland: Make 2D canvas disable gpu acceleration when getImageData is called","bugs":[606688],"position":403806,"events":1},
+    {"sha":"ce18f330c76f5c43f85dc15543ba9d7e3316c4e5","date":"2016-07-06T11:52:52Z","subject":"Removing CustomLayout media notification logic","bugs":[613564],"position":403885,"events":1},
+    {"sha":"acc2fb2eaf19f06817b8ef90b64b195d032a662a","date":"2016-07-06T23:28:03Z","subject":"Add option to force document level passive event listeners as a runtime feature.","bugs":[625675],"position":403972,"events":2},
+    {"sha":"9e27383ef83667f3b1ec6043411b9731fb3e7c43","date":"2016-07-08T01:14:21Z","subject":"Remove runtime setting for passive event listeners.","bugs":[489802],"position":404295,"events":1},
+    {"sha":"1fd759f2c6ae0123ad09f413730b81d71ce6cea2","date":"2016-07-08T01:37:37Z","subject":"Remove runtime setting for input capabilities.","bugs":[476530],"position":404303,"events":1},
+    {"sha":"cba808f5a6b5b553da23c5612418ba6e8ce486a8","date":"2016-07-08T09:42:43Z","subject":"Limit PassiveDocumentEventListeners to touch and make it experimental","bugs":[625675],"position":404332,"events":1},
+    {"sha":"06a098504c69edf8a47b792da97e36ee807e4eb3","date":"2016-07-08T17:22:05Z","subject":"Make Desktop Capture New Feature Default On","bugs":[557222,624898],"position":404424,"events":3},
+    {"sha":"f67cb8db57391f982744179442638bfbd5595320","date":"2016-07-08T23:09:57Z","subject":"Remove ApplicationCache runtime flag (status=stable)","bugs":[402536],"position":404525,"events":1}
+  ],
+  "events": [
+    {"commit":"627ddfd0de197d67567a15191f654b8835408bce","flag":"Canvas2dFixedRenderingMode","source":"blink-runtime","action":"added","after":[{"value":"test","type":"status"}]},
+    {"commit":"ce18f330c76f5c43f85dc15543ba9d7e3316c4e5","flag":"media-style-notification","source":"about-flags","action":"removed","before":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"chrome::android::kMediaStyleNotification"}}]},
+    {"commit":"acc2fb2eaf19f06817b8ef90b64b195d032a662a","flag":"PassiveDocumentEventListeners","source":"blink-runtime","action":"added","after":[{"value":"","type":"status"}]},
+    {"commit":"acc2fb2eaf19f06817b8ef90b64b195d032a662a","flag":"document-passive-event-listeners","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kPassiveDocumentEventListeners"}}]},
+    {"commit":"9e27383ef83667f3b1ec6043411b9731fb3e7c43","flag":"PassiveEventListeners","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status"}]},
+    {"commit":"1fd759f2c6ae0123ad09f413730b81d71ce6cea2","flag":"InputDeviceCapabilities","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status"}]},
+    {"commit":"cba808f5a6b5b553da23c5612418ba6e8ce486a8","flag":"PassiveDocumentEventListeners","source":"blink-runtime","action":"changed","before":[{"value":"","type":"status"}],"after":[{"value":"experimental","type":"status"}],"changes":["value"]},
+    {"commit":"06a098504c69edf8a47b792da97e36ee807e4eb3","flag":"disable-desktop-capture-picker-new-ui","source":"about-flags","action":"added","after":[{"when":"defined(ENABLE_EXTENSIONS)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"extensions::switches::kDisableDesktopCapturePickerNewUI"}}]},
+    {"commit":"06a098504c69edf8a47b792da97e36ee807e4eb3","flag":"disable-desktop-capture-picker-old-ui","source":"about-flags","action":"removed","before":[{"when":"defined(ENABLE_EXTENSIONS)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"extensions::switches::kDisableDesktopCapturePickerOldUI"}}]},
+    {"commit":"06a098504c69edf8a47b792da97e36ee807e4eb3","flag":"tab-for-desktop-share","source":"about-flags","action":"changed","before":[{"when":"defined(ENABLE_EXTENSIONS)","value":"kOsAll","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"extensions::switches::kDisableTabForDesktopShare","enable_switch":"extensions::switches::kEnableTabForDesktopShare"}}],"after":[{"when":"defined(ENABLE_EXTENSIONS)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"extensions::switches::kDisableTabForDesktopShare"}}],"changes":["type","meta"]},
+    {"commit":"f67cb8db57391f982744179442638bfbd5595320","flag":"ApplicationCache","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status"}]}
+  ]
+}

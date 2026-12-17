@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2012-W07",
+  "commits": [
+    {"sha":"54ae4e95bde1091a54b32ee1b923fc44ec3d39d7","date":"2012-02-16T15:19:05Z","subject":"Remove WebUI dialogs controlled by IsMoreWebUI which have native equivalents.","bugs":[109023,110015],"position":122290,"events":2},
+    {"sha":"032d5e6c410fa406709084c7cb5d8672b11acf4a","date":"2012-02-17T17:53:55Z","subject":"Add Omnibox field trial for inlining HistoryQuickProvider suggestions.","bugs":[112844],"position":122529,"events":1}
+  ],
+  "events": [
+    {"commit":"54ae4e95bde1091a54b32ee1b923fc44ec3d39d7","flag":"use-more-webui","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kUseMoreWebUI"}}]},
+    {"commit":"54ae4e95bde1091a54b32ee1b923fc44ec3d39d7","flag":"webui-task-manager","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kWebUITaskManager"}}]},
+    {"commit":"032d5e6c410fa406709084c7cb5d8672b11acf4a","flag":"omnibox-inline-history-quick-provider","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"MULTI_VALUE_TYPE","meta":{"choices":"kOmniboxInlineHistoryQuickProviderChoices"}}]}
+  ]
+}

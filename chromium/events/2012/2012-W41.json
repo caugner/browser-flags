@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2012-W41",
+  "commits": [
+    {"sha":"d1459ed898f447b6ff41b00dbadc701785b75aa4","date":"2012-10-10T01:29:33Z","subject":"Allow password generation to be enabled by about:flags.","bugs":[114092],"position":161003,"events":1},
+    {"sha":"544471a24bef5e8f57855a268aa48b25efbda9bc","date":"2012-10-13T05:27:09Z","subject":"Replace extension_switch_utils.h with feature_switch.h.","bugs":[135503],"position":161725,"events":4}
+  ],
+  "events": [
+    {"commit":"d1459ed898f447b6ff41b00dbadc701785b75aa4","flag":"enable-password-generation","source":"about-flags","action":"added","after":[{"value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePasswordGeneration"}}]},
+    {"commit":"544471a24bef5e8f57855a268aa48b25efbda9bc","flag":"action-box","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"MULTI_VALUE_TYPE","meta":{"choices":"kActionBoxChoices"}}]},
+    {"commit":"544471a24bef5e8f57855a268aa48b25efbda9bc","flag":"disable-action-box","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableActionBox"}}]},
+    {"commit":"544471a24bef5e8f57855a268aa48b25efbda9bc","flag":"script-badges","source":"about-flags","action":"changed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableScriptBadges"}}],"after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kScriptBadges"}}],"changes":["meta"]},
+    {"commit":"544471a24bef5e8f57855a268aa48b25efbda9bc","flag":"script-bubble","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"MULTI_VALUE_TYPE","meta":{"choices":"kScriptBubbleChoices"}}]}
+  ]
+}

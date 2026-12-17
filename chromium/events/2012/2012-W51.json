@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2012-W51",
+  "commits": [
+    {"sha":"2d481774a178956f99423f923bd3de3893563280","date":"2012-12-17T20:16:18Z","subject":"Consolidate dialog style flags and strings; etc.","bugs":[166075],"position":173521,"events":3},
+    {"sha":"750508d57a355c3f65ae61af4ae527bb9fcf4046","date":"2012-12-18T00:52:58Z","subject":"Enable Search-key modifiers for extended key shortcuts.","bugs":[162268],"position":173607,"events":1},
+    {"sha":"f88628791d00eaf5ae34aff349bf32e39f7a462e","date":"2012-12-18T07:07:50Z","subject":"Add wrapper class to media for support of Opus audio, and add a command line flag to enable the support.","bugs":[166094],"position":173663,"events":1},
+    {"sha":"0fadf84de1767ec84a5a21db1d11497c6300033a","date":"2012-12-18T15:16:24Z","subject":"Enable new lock animations by default","bugs":[138171,139461,162646],"position":173731,"events":2},
+    {"sha":"7ac6c5df616b35d8ffca62652af042898bd89a40","date":"2012-12-18T15:44:56Z","subject":"Revert 173731 - interactive_ui_tests\" on \"Linux ChromiumOS Tests (dbg)(3)","bugs":[],"position":173734,"backout":true,"events":2},
+    {"sha":"c11aa8f1039b0a1ea7981be53a04f7648604ce8e","date":"2012-12-18T18:43:14Z","subject":"Enable new lock animations by default","bugs":[138171,139461,162646],"position":173760,"events":2},
+    {"sha":"fd38cc8b1345df36a79c95a63845e95d28910b41","date":"2012-12-19T18:19:29Z","subject":"Add a command-line flag for panel stacking support.","bugs":[],"position":173952,"events":1},
+    {"sha":"f0811ff16e139a5d7eaaf78cad55d0ed1926863b","date":"2012-12-21T01:38:59Z","subject":"Add wrapper class to media for support of VP9 video, and add a command line flag to enable the support.","bugs":[166094],"position":174311,"events":1},
+    {"sha":"6c9463c58d37922dbd8c47c535f76f72cf40dc41","date":"2012-12-21T07:20:10Z","subject":"Revert 174311","bugs":[],"position":174346,"backout":true,"events":1},
+    {"sha":"d153e6ff6dafc24c3946184c1831538efe946532","date":"2012-12-21T07:38:09Z","subject":"ash: Show immersive mode button by default in maximized window caption","bugs":[167085],"position":174353,"events":2},
+    {"sha":"e17c547493001b9195e1209b9444d2aee676c826","date":"2012-12-22T02:00:26Z","subject":"Add wrapper class to media for support of VP9 video, and add a command line flag to enable the support.","bugs":[166094],"position":174488,"events":1},
+    {"sha":"628a69a99587a81ec23064f6a7ee6261ff429e13","date":"2012-12-23T04:09:34Z","subject":"about:flag for enabling RTCDataChannel","bugs":[],"position":174548,"events":1}
+  ],
+  "events": [
+    {"commit":"2d481774a178956f99423f923bd3de3893563280","flag":"aura-google-dialog-frames","source":"about-flags","action":"removed","before":[{"when":"defined(USE_ASH)","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAuraGoogleDialogFrames"}}]},
+    {"commit":"2d481774a178956f99423f923bd3de3893563280","flag":"enable-chrome-style-dialogs","source":"about-flags","action":"removed","before":[{"value":"kOsCrOS | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableChromeStyleDialogs"}}]},
+    {"commit":"2d481774a178956f99423f923bd3de3893563280","flag":"enable-new-dialog-style","source":"about-flags","action":"added","after":[{"value":"kOsCrOS | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableNewDialogStyle"}}]},
+    {"commit":"750508d57a355c3f65ae61af4ae527bb9fcf4046","flag":"enable-chromebook-function-key","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableChromebookFunctionKey"}}]},
+    {"commit":"f88628791d00eaf5ae34aff349bf32e39f7a462e","flag":"enable-opus-playback","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableOpusPlayback"}}]},
+    {"commit":"0fadf84de1767ec84a5a21db1d11497c6300033a","flag":"disable-new-lock-animations","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshDisableNewLockAnimations"}}]},
+    {"commit":"0fadf84de1767ec84a5a21db1d11497c6300033a","flag":"new-lock-animations","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshNewLockAnimationsEnabled"}}]},
+    {"commit":"7ac6c5df616b35d8ffca62652af042898bd89a40","flag":"disable-new-lock-animations","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshDisableNewLockAnimations"}}]},
+    {"commit":"7ac6c5df616b35d8ffca62652af042898bd89a40","flag":"new-lock-animations","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshNewLockAnimationsEnabled"}}]},
+    {"commit":"c11aa8f1039b0a1ea7981be53a04f7648604ce8e","flag":"disable-new-lock-animations","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshDisableNewLockAnimations"}}]},
+    {"commit":"c11aa8f1039b0a1ea7981be53a04f7648604ce8e","flag":"new-lock-animations","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshNewLockAnimationsEnabled"}}]},
+    {"commit":"fd38cc8b1345df36a79c95a63845e95d28910b41","flag":"enable-panel-stacking","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePanelStacking"}}]},
+    {"commit":"f0811ff16e139a5d7eaaf78cad55d0ed1926863b","flag":"enable-vp9-playback","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableVp9Playback"}}]},
+    {"commit":"6c9463c58d37922dbd8c47c535f76f72cf40dc41","flag":"enable-vp9-playback","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableVp9Playback"}}]},
+    {"commit":"d153e6ff6dafc24c3946184c1831538efe946532","flag":"ash-enable-immersive-mode","source":"about-flags","action":"removed","before":[{"when":"defined(USE_ASH)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshImmersive"}}]},
+    {"commit":"d153e6ff6dafc24c3946184c1831538efe946532","flag":"ash-immersive-mode","source":"about-flags","action":"added","after":[{"when":"defined(USE_ASH)","value":"kOsCrOS","type":"MULTI_VALUE_TYPE","meta":{"choices":"kAshImmersiveModeChoices"}}]},
+    {"commit":"e17c547493001b9195e1209b9444d2aee676c826","flag":"enable-vp9-playback","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableVp9Playback"}}]},
+    {"commit":"628a69a99587a81ec23064f6a7ee6261ff429e13","flag":"enable-data-channels","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableDataChannels"}}]}
+  ]
+}

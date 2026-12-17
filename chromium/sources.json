@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "sources": [
+    {"id":"blink-runtime","label":"runtime_enabled_features.json5","format":"blink-json5","tier":"core","paths":["third_party/blink/renderer/platform/runtime_enabled_features.json5","third_party/WebKit/Source/platform/runtime_enabled_features.json5","third_party/WebKit/Source/platform/RuntimeEnabledFeatures.json5","third_party/WebKit/Source/platform/RuntimeEnabledFeatures.in","third_party/WebKit/Source/core/page/RuntimeEnabledFeatures.in"]},
+    {"id":"about-flags","label":"about_flags.cc","format":"about-flags-cc","tier":"core","paths":["chrome/browser/about_flags.cc","chrome/browser/labs.cc"]},
+    {"id":"flag-metadata","label":"flag-metadata.json","format":"flag-metadata-json","tier":"extra","paths":["chrome/browser/flag-metadata.json"]},
+    {"id":"flag-never-expire","label":"flag-never-expire-list.json","format":"flag-list-json","tier":"extra","paths":["chrome/browser/flag-never-expire-list.json"]}
+  ]
+}

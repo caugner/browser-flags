@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2011-W28",
+  "commits": [
+    {"sha":"b579afd5e836551367c5a96be8c699df6cba7554","date":"2011-07-13T00:01:27Z","subject":"Initial support for cloudprint in print preview.","bugs":[80004],"position":92275,"events":1},
+    {"sha":"807f0e14337e705ce0ede8e1107b8704321b861c","date":"2011-07-13T17:38:37Z","subject":"Bring out cloud print proxy from behind a flag on Linux.","bugs":[],"position":92377,"events":1},
+    {"sha":"4459c0141e6b4ad8c79acfd847297315ca8d43c5","date":"2011-07-13T18:29:37Z","subject":"Revert \"Bring out cloud print proxy from behind a flag on Linux.\"","bugs":[],"position":92387,"backout":true,"events":1}
+  ],
+  "events": [
+    {"commit":"b579afd5e836551367c5a96be8c699df6cba7554","flag":"print-preview","source":"about-flags","action":"changed","before":[{"when":"!defined(GOOGLE_CHROME_BUILD) || defined(OS_MACOSX)","value":"kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePrintPreview"}}],"after":[{"when":"!defined(GOOGLE_CHROME_BUILD) || defined(OS_MACOSX)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePrintPreview"}}],"changes":["value"]},
+    {"commit":"807f0e14337e705ce0ede8e1107b8704321b861c","flag":"cloud-print-proxy","source":"about-flags","action":"changed","before":[{"when":"!defined(GOOGLE_CHROME_BUILD)","value":"kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableCloudPrintProxy"}},{"when":"defined(GOOGLE_CHROME_BUILD)","value":"kOsLinux","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableCloudPrintProxy"}}],"after":[{"when":"!defined(GOOGLE_CHROME_BUILD)","value":"kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableCloudPrintProxy"}}],"changes":["condition","value"]},
+    {"commit":"4459c0141e6b4ad8c79acfd847297315ca8d43c5","flag":"cloud-print-proxy","source":"about-flags","action":"changed","before":[{"when":"!defined(GOOGLE_CHROME_BUILD)","value":"kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableCloudPrintProxy"}}],"after":[{"when":"!defined(GOOGLE_CHROME_BUILD)","value":"kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableCloudPrintProxy"}},{"when":"defined(GOOGLE_CHROME_BUILD)","value":"kOsLinux","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableCloudPrintProxy"}}],"changes":["condition","value"]}
+  ]
+}

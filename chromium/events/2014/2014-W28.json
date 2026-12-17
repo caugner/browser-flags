@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2014-W28",
+  "commits": [
+    {"sha":"409d920b0fe471476b5278d65f3747254c829f0e","date":"2014-07-08T01:32:41Z","subject":"Add command line flags for embedded extension options","bugs":[386842],"position":281622,"events":1},
+    {"sha":"d739c1db82939295b3503d4c1e131a9e8099394d","date":"2014-07-08T07:19:59Z","subject":"Video Player: Add a flag to support chromecast","bugs":[305511],"position":281683,"events":1},
+    {"sha":"ef51376b99c83c0e33ead2661c155168d366dab7","date":"2014-07-09T00:25:06Z","subject":"Remove disable-app-list-voice-search flag.","bugs":[367341],"position":281904,"events":1},
+    {"sha":"32eaa6c2911c647846e31071e4e02efe56c8cd1c","date":"2014-07-09T01:45:28Z","subject":"Revert of Remove disable-app-list-voice-search flag. (https://codereview.chromium.org/353793003/)","bugs":[367341],"position":281908,"backout":true,"events":1},
+    {"sha":"0eab3b3a788d5c7cff7106d134554d6842444a7c","date":"2014-07-09T04:16:35Z","subject":"Revert 281908 \"Revert of Remove disable-app-list-voice-search fl...\"","bugs":[],"position":281923,"backout":true,"events":1},
+    {"sha":"27487f0238e0e331e5ea253de1a38a181f796e20","date":"2014-07-09T21:16:12Z","subject":"Remove CSS Shapes runtime flag","bugs":[],"events":1},
+    {"sha":"0fa845b8d7b5426189b210f2baa7c1953e3a02dd","date":"2014-07-10T00:04:15Z","subject":"Disable SVG Fonts in CSS on all platforms except GDI Windows (XP, Vista)","bugs":[242735],"events":1},
+    {"sha":"0b97dd008809e8474b594e2e826c8b9a34aa646d","date":"2014-07-10T01:11:44Z","subject":"Change brand-color to theme-color and ship it.","bugs":[383941],"events":2},
+    {"sha":"31e82569ca816d2cd988462d365d59639ea1c172","date":"2014-07-10T17:17:25Z","subject":"Support clearing of composited selection bounds","bugs":[135959],"events":1},
+    {"sha":"f2ad22e819e53aee28118cc884a0435ccca3df72","date":"2014-07-10T17:52:08Z","subject":"Change branding of Quickoffice flag","bugs":[],"position":282372,"events":2}
+  ],
+  "events": [
+    {"commit":"409d920b0fe471476b5278d65f3747254c829f0e","flag":"enable-embedded-extension-options","source":"about-flags","action":"added","after":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"extensions::switches::kEnableEmbeddedExtensionOptions"}}]},
+    {"commit":"d739c1db82939295b3503d4c1e131a9e8099394d","flag":"enable-video-player-chromecast-support","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"chromeos::switches::kEnableVideoPlayerChromecastSupport"}}]},
+    {"commit":"ef51376b99c83c0e33ead2661c155168d366dab7","flag":"disable-app-list-voice-search","source":"about-flags","action":"removed","before":[{"when":"defined(ENABLE_APP_LIST)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"app_list::switches::kDisableVoiceSearch"}}]},
+    {"commit":"32eaa6c2911c647846e31071e4e02efe56c8cd1c","flag":"disable-app-list-voice-search","source":"about-flags","action":"added","after":[{"when":"defined(ENABLE_APP_LIST)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"app_list::switches::kDisableVoiceSearch"}}]},
+    {"commit":"0eab3b3a788d5c7cff7106d134554d6842444a7c","flag":"disable-app-list-voice-search","source":"about-flags","action":"removed","before":[{"when":"defined(ENABLE_APP_LIST)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"app_list::switches::kDisableVoiceSearch"}}]},
+    {"commit":"27487f0238e0e331e5ea253de1a38a181f796e20","flag":"CSSShapes","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status"}]},
+    {"commit":"0fa845b8d7b5426189b210f2baa7c1953e3a02dd","flag":"SVGFontsOnNonGDIPlatforms","source":"blink-runtime","action":"added","after":[{"value":"","type":"status"}]},
+    {"commit":"0b97dd008809e8474b594e2e826c8b9a34aa646d","flag":"BrandColor","source":"blink-runtime","action":"removed","before":[{"value":"experimental","type":"status"}]},
+    {"commit":"0b97dd008809e8474b594e2e826c8b9a34aa646d","flag":"ThemeColor","source":"blink-runtime","action":"added","after":[{"value":"stable","type":"status"}]},
+    {"commit":"31e82569ca816d2cd988462d365d59639ea1c172","flag":"CompositedSelectionUpdates","source":"blink-runtime","action":"added","after":[{"value":"","type":"status"}]},
+    {"commit":"f2ad22e819e53aee28118cc884a0435ccca3df72","flag":"disable-office-editing-component-app","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"chromeos::switches::kDisableOfficeEditingComponentApp"}}]},
+    {"commit":"f2ad22e819e53aee28118cc884a0435ccca3df72","flag":"disable-quickoffice-component-app","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"chromeos::switches::kDisableQuickofficeComponentApp"}}]}
+  ]
+}

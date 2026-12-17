@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2016-W01",
+  "commits": [
+    {"sha":"a57e4ebe00912cd4db9990969f86c1ba69214ed9","date":"2016-01-05T00:16:10Z","subject":"[Enhanced Bookmarks] Make enhanced bookmarks default for Android.","bugs":[502911],"position":367422,"events":1},
+    {"sha":"ed76a73141dac0d20051fe363417f3907c1a5fe3","date":"2016-01-05T16:34:57Z","subject":"Remove scroll-top-left-interop flag","bugs":[536913],"position":367547,"events":1},
+    {"sha":"28f0b65d6ba7823fba86e8feb73ce3d610552527","date":"2016-01-06T02:43:38Z","subject":"Remove REF::slimmingPaintSynchronizedPainting","bugs":[539666],"position":367754,"events":1},
+    {"sha":"4dd88f3d8cbd4d41d0558e80a307abb76c49ab9f","date":"2016-01-06T22:57:15Z","subject":"Enable smooth scrolling.","bugs":[574221],"position":367942,"events":2},
+    {"sha":"45ee3535e0501a04cd6a54bf56327d494cb0164c","date":"2016-01-08T03:41:07Z","subject":"[TabManager] Add flag to disable tab discarding.","bugs":[551995,514340],"position":368262,"events":1},
+    {"sha":"b5cff0041ec225f4eaac870e87d6189321754983","date":"2016-01-08T23:49:14Z","subject":"IntersectionObserver: second cut.","bugs":[540528],"position":368458,"events":1},
+    {"sha":"707a221a0a22c5a376dcb7979367b4ee1c314f77","date":"2016-01-09T00:37:27Z","subject":"Force all experiment enabled checks to use ExperimentalFeatures","bugs":[551609],"position":368471,"events":1}
+  ],
+  "events": [
+    {"commit":"a57e4ebe00912cd4db9990969f86c1ba69214ed9","flag":"enhanced-bookmarks-experiment","source":"about-flags","action":"removed","before":[{"value":"kOsAndroid | kOsDesktop","type":"ENABLE_DISABLE_VALUE_TYPE_AND_VALUE","meta":{"disable_switch":"switches::kEnhancedBookmarksExperiment","disable_switch_value":"0","enable_switch":"switches::kEnhancedBookmarksExperiment","enable_switch_value":"1"}}]},
+    {"commit":"ed76a73141dac0d20051fe363417f3907c1a5fe3","flag":"scroll-top-left-interop","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"ENABLE_DISABLE_VALUE_TYPE_AND_VALUE","meta":{"disable_switch":"switches::kDisableBlinkFeatures","disable_switch_value":"ScrollTopLeftInterop","enable_switch":"switches::kEnableBlinkFeatures","enable_switch_value":"ScrollTopLeftInterop"}}]},
+    {"commit":"28f0b65d6ba7823fba86e8feb73ce3d610552527","flag":"SlimmingPaintSynchronizedPainting","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status","meta":{"implied_by":"SlimmingPaintV2"}}]},
+    {"commit":"4dd88f3d8cbd4d41d0558e80a307abb76c49ab9f","flag":"disable-smooth-scrolling","source":"about-flags","action":"added","after":[{"value":"kOsAndroid | kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_DISABLE_VALUE_TYPE","meta":{"switch":"switches::kDisableSmoothScrolling"}}]},
+    {"commit":"4dd88f3d8cbd4d41d0558e80a307abb76c49ab9f","flag":"enable-smooth-scrolling","source":"about-flags","action":"removed","before":[{"value":"kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSmoothScrolling"}}]},
+    {"commit":"45ee3535e0501a04cd6a54bf56327d494cb0164c","flag":"automatic-tab-discarding","source":"about-flags","action":"added","after":[{"when":"defined(OS_WIN) || defined(OS_MACOSX)","value":"kOsMac | kOsWin","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kAutomaticTabDiscarding"}}]},
+    {"commit":"b5cff0041ec225f4eaac870e87d6189321754983","flag":"IntersectionObserver","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"707a221a0a22c5a376dcb7979367b4ee1c314f77","flag":"ExperimentalFrameworkSampleAPI","source":"blink-runtime","action":"added","after":[{"value":"","type":"status","meta":{"api_name":"Frobulate"}}]}
+  ]
+}

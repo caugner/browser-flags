@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2018-W27",
+  "commits": [
+    {"sha":"2285ed7f115cb316d9f4bb4f57963cdeae12e10b","date":"2018-07-02T16:14:41Z","subject":"Split flag for WebUSBOnDedicatedAndSharedWorkers","bugs":[837414],"revision":"1098031","position":571914,"events":3},
+    {"sha":"0f2947b97a46b754b5b1bf2d7c62bec929162eac","date":"2018-07-02T21:27:58Z","subject":"[EoC] Add a feature flag for the opt-out","bugs":[859564],"revision":"1123098","position":572003,"events":1},
+    {"sha":"fc8924e1488fb7b15eb5d54206a51621ac8bae0a","date":"2018-07-02T23:35:50Z","subject":"[CSS Env Vars] Update flag to stable","bugs":[848890],"revision":"1122852","position":572041,"events":1},
+    {"sha":"9afcc1e595f00ea24c962ef767e35aa912df0242","date":"2018-07-03T02:15:51Z","subject":"Revert \"Remove cold mode idle time spellchecker flag\"","bugs":[716642,856376,859056,859443],"revision":"1123120","position":572086,"backout":true,"reverts":["d1c99618c03544f0c8734c7340471b30ac67b1f1"],"events":1},
+    {"sha":"63a8a015649101a0ffe5998f9da33ce427cb73ac","date":"2018-07-04T01:43:39Z","subject":"Async Cookies: Enable in Origin Trials as CookieStore.","bugs":[729800],"revision":"1123411","position":572440,"events":2},
+    {"sha":"201fbf94e79a671f08f703025fb27002e0470c73","date":"2018-07-04T03:15:20Z","subject":"Add DriveFS to about:flags.","bugs":[859800],"revision":"1124211","position":572459,"events":1},
+    {"sha":"e68ef11a60d0bc6b496e0159c43208237e11f004","date":"2018-07-04T03:52:10Z","subject":"[LayoutNG] Add a chrome:://flags for LayoutNG","bugs":[591099],"revision":"1124138","position":572466,"events":1},
+    {"sha":"96b7e77a9d48258ec6f365d019d91bd188a8870c","date":"2018-07-04T10:47:26Z","subject":"Add \"Manage passwords\" to the passwords drop-down.","bugs":[851021],"revision":"1125061","position":572533,"events":1},
+    {"sha":"c2ffe93299c49e5d6c6db6d1df34fa1f6c713913","date":"2018-07-04T15:29:24Z","subject":"[css-logical] Implement flow-relative margin, padding and border shorthand properties","bugs":[850004],"revision":"1122872","position":572576,"events":1},
+    {"sha":"11b3cf2fec29e3c559b28d77f18d828fc8a11edf","date":"2018-07-04T15:32:44Z","subject":"Add component update scheduler using BackgroundTaskScheduler on Android","bugs":[801229],"revision":"1113777","position":572578,"events":1},
+    {"sha":"619fcfe59eda7f74b6d7432ed0fd9d12d732af14","date":"2018-07-05T20:13:43Z","subject":"Add an API to query whether the window has seen a user gesture.","bugs":[846858],"revision":"1076979","position":572847,"events":1},
+    {"sha":"346e25c7a244148737214b7bb8e69678166bd04b","date":"2018-07-06T15:08:15Z","subject":"[signin] Move dice configuration to AccountConsistencyModeManager","bugs":[777774],"revision":"1106163","position":572975,"events":1},
+    {"sha":"87552e04abbe541f82c5deff87b3fce96dfe3176","date":"2018-07-06T15:43:21Z","subject":"[Save card dialog] Add flag to control expiration date formatting","bugs":[860493],"revision":"1127350","position":572979,"events":1}
+  ],
+  "events": [
+    {"commit":"2285ed7f115cb316d9f4bb4f57963cdeae12e10b","flag":"WebUSBOnDedicatedAndSharedWorkers","source":"blink-runtime","action":"removed","before":[{"value":"test","type":"status","meta":{"depends_on":"WebUSB"}}]},
+    {"commit":"2285ed7f115cb316d9f4bb4f57963cdeae12e10b","flag":"WebUSBOnDedicatedWorkers","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status","meta":{"depends_on":"WebUSB"}}]},
+    {"commit":"2285ed7f115cb316d9f4bb4f57963cdeae12e10b","flag":"WebUSBOnSharedWorkers","source":"blink-runtime","action":"added","after":[{"value":"test","type":"status","meta":{"depends_on":"WebUSB"}}]},
+    {"commit":"0f2947b97a46b754b5b1bf2d7c62bec929162eac","flag":"contextual-suggestions-opt-out","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"contextual_suggestions::kContextualSuggestionsOptOut"}}]},
+    {"commit":"fc8924e1488fb7b15eb5d54206a51621ac8bae0a","flag":"CSSEnvironmentVariables","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"9afcc1e595f00ea24c962ef767e35aa912df0242","flag":"IdleTimeColdModeSpellChecking","source":"blink-runtime","action":"added","after":[{"value":"stable","type":"status"}]},
+    {"commit":"63a8a015649101a0ffe5998f9da33ce427cb73ac","flag":"AsyncCookies","source":"blink-runtime","action":"removed","before":[{"value":"experimental","type":"status"}]},
+    {"commit":"63a8a015649101a0ffe5998f9da33ce427cb73ac","flag":"CookieStore","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status","meta":{"origin_trial_feature_name":"CookieStore"}}]},
+    {"commit":"201fbf94e79a671f08f703025fb27002e0470c73","flag":"enable-drive-fs","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"FEATURE_VALUE_TYPE","meta":{"feature":"chromeos::features::kDriveFs"}}]},
+    {"commit":"e68ef11a60d0bc6b496e0159c43208237e11f004","flag":"enable-layout-ng","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"FEATURE_VALUE_TYPE","meta":{"feature":"blink::features::kLayoutNG"}}]},
+    {"commit":"96b7e77a9d48258ec6f365d019d91bd188a8870c","flag":"enable-manual-fallbacks-filling","source":"about-flags","action":"removed","before":[{"value":"kOsAndroid | kOsDesktop","type":"FEATURE_VALUE_TYPE","meta":{"feature":"password_manager::features::kManualFallbacksFilling"}}]},
+    {"commit":"c2ffe93299c49e5d6c6db6d1df34fa1f6c713913","flag":"CSSLogical","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"11b3cf2fec29e3c559b28d77f18d828fc8a11edf","flag":"background-task-component-update","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"chrome::android::kBackgroundTaskComponentUpdate"}}]},
+    {"commit":"619fcfe59eda7f74b6d7432ed0fd9d12d732af14","flag":"UserActivationAPI","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"346e25c7a244148737214b7bb8e69678166bd04b","flag":"account-consistency","source":"about-flags","action":"changed","before":[{"when":"BUILDFLAG(ENABLE_DICE_SUPPORT)","value":"kOsAll","type":"FEATURE_WITH_PARAMS_VALUE_TYPE","meta":{"feature":"signin::kAccountConsistencyFeature","trial":"AccountConsistencyVariations","variations":"kAccountConsistencyFeatureVariations"}}],"after":[{"when":"BUILDFLAG(ENABLE_DICE_SUPPORT)","value":"kOsAll","type":"FEATURE_WITH_PARAMS_VALUE_TYPE","meta":{"feature":"kAccountConsistencyFeature","trial":"AccountConsistencyVariations","variations":"kAccountConsistencyFeatureVariations"}}],"changes":["meta"]},
+    {"commit":"87552e04abbe541f82c5deff87b3fce96dfe3176","flag":"enable-autofill-save-card-dialog-unlabeled-expiration-date","source":"about-flags","action":"added","after":[{"value":"kOsDesktop","type":"FEATURE_VALUE_TYPE","meta":{"feature":"autofill::kAutofillSaveCardDialogUnlabeledExpirationDate"}}]}
+  ]
+}

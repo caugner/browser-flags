@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2015-W19",
+  "commits": [
+    {"sha":"ba9ebf77f6014b403d974ccd0ddf28390b0a2423","date":"2015-05-05T17:41:38Z","subject":"Migrates flags from InputViewConfig to KeyboardConfig.","bugs":[481556],"position":328352,"events":2},
+    {"sha":"70c8cfac46ea6afbc1858d803f45149c5b227780","date":"2015-05-05T19:59:16Z","subject":"Turn new video rendering path on by default, invert flag.","bugs":[386551,396803,438680,438766,439548,460190],"position":328386,"events":2},
+    {"sha":"b504002422fc21b01fee88d49e1f92b39f61e3c3","date":"2015-05-06T21:21:14Z","subject":"Refactors experimental keyboard flags to use tristates.","bugs":[485104],"position":328614,"events":6},
+    {"sha":"be67c3d1a41734b948b91cb0b7d57a0ecb6ef389","date":"2015-05-07T02:45:43Z","subject":"Remove the OOP PDF flag","bugs":[483870,436444],"position":328687,"events":1},
+    {"sha":"6c3dabcc997ff4565a7634153ad678fef876225d","date":"2015-05-07T05:35:52Z","subject":"Flip bit of mtp-write-support flag.","bugs":[413541],"position":328715,"events":2},
+    {"sha":"78107cdd6a19d75e3a27c499dc7abad3c9aa8f5c","date":"2015-05-07T06:17:42Z","subject":"Remove support for pseudo classes in <content select>.","bugs":[484953],"events":1},
+    {"sha":"3f362dc40ef117a8265e3a6126dd6252fd2ef1c5","date":"2015-05-07T16:21:05Z","subject":"Add entry to about:flags for scrollTopLeftInterop","bugs":[157855],"position":328772,"events":1},
+    {"sha":"d1a2bd13b5e280eae4363d2b7abcc1300c5a455a","date":"2015-05-08T03:35:54Z","subject":"Add strict cull rect clipping flag for slimmingpaint.","bugs":[472306,482254],"events":1},
+    {"sha":"7f74ea2671451f470972601be92b27bcb4c6f4f9","date":"2015-05-08T13:04:41Z","subject":"Adds a chrome flag to disable delay agnostic AEC","bugs":[450193],"position":328949,"events":1},
+    {"sha":"eb132b10e09f24e958ca31a20779da272e503575","date":"2015-05-08T21:14:17Z","subject":"Ship document.scrollingElement","bugs":[475531],"events":1}
+  ],
+  "events": [
+    {"commit":"ba9ebf77f6014b403d974ccd0ddf28390b0a2423","flag":"disable-new-md-input-view","source":"about-flags","action":"changed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"chromeos::switches::kDisableNewMDInputView"}}],"after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"keyboard::switches::kDisableNewMDInputView"}}],"changes":["meta"]},
+    {"commit":"ba9ebf77f6014b403d974ccd0ddf28390b0a2423","flag":"disable-voice-input","source":"about-flags","action":"changed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"chromeos::switches::kDisableVoiceInput"}}],"after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"keyboard::switches::kDisableVoiceInput"}}],"changes":["meta"]},
+    {"commit":"70c8cfac46ea6afbc1858d803f45149c5b227780","flag":"disable-new-video-renderer","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableNewVideoRenderer"}}]},
+    {"commit":"70c8cfac46ea6afbc1858d803f45149c5b227780","flag":"enable-new-video-renderer","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableNewVideoRenderer"}}]},
+    {"commit":"b504002422fc21b01fee88d49e1f92b39f61e3c3","flag":"enable-gesture-deletion","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"keyboard::switches::kEnableGestureDeletion"}}]},
+    {"commit":"b504002422fc21b01fee88d49e1f92b39f61e3c3","flag":"enable-gesture-selection","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"keyboard::switches::kEnableGestureSelection"}}]},
+    {"commit":"b504002422fc21b01fee88d49e1f92b39f61e3c3","flag":"enable-gesture-typing","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"keyboard::switches::kEnableGestureTyping"}}]},
+    {"commit":"b504002422fc21b01fee88d49e1f92b39f61e3c3","flag":"gesture-deletion","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"MULTI_VALUE_TYPE","meta":{"choices":"kGestureDeletionChoices"}}]},
+    {"commit":"b504002422fc21b01fee88d49e1f92b39f61e3c3","flag":"gesture-selection","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"MULTI_VALUE_TYPE","meta":{"choices":"kGestureSelectionChoices"}}]},
+    {"commit":"b504002422fc21b01fee88d49e1f92b39f61e3c3","flag":"gesture-typing","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"MULTI_VALUE_TYPE","meta":{"choices":"kGestureTypingChoices"}}]},
+    {"commit":"be67c3d1a41734b948b91cb0b7d57a0ecb6ef389","flag":"enable-out-of-process-pdf","source":"about-flags","action":"removed","before":[{"value":"kOsDesktop","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableOutOfProcessPdf","enable_switch":"switches::kEnableOutOfProcessPdf"}}]},
+    {"commit":"6c3dabcc997ff4565a7634153ad678fef876225d","flag":"disable-mtp-write-support","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"chromeos::switches::kDisableMtpWriteSupport"}}]},
+    {"commit":"6c3dabcc997ff4565a7634153ad678fef876225d","flag":"enable-mtp-write-support","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"chromeos::switches::kEnableMtpWriteSupport"}}]},
+    {"commit":"78107cdd6a19d75e3a27c499dc7abad3c9aa8f5c","flag":"PseudoClassesInMatchingCriteriaInAuthorShadowTrees","source":"blink-runtime","action":"removed","before":[{"value":"test","type":"status"}]},
+    {"commit":"3f362dc40ef117a8265e3a6126dd6252fd2ef1c5","flag":"scroll-top-left-interop","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"ENABLE_DISABLE_VALUE_TYPE_AND_VALUE","meta":{"disable_switch":"switches::kDisableBlinkFeatures","disable_switch_value":"ScrollTopLeftInterop","enable_switch":"switches::kEnableBlinkFeatures","enable_switch_value":"ScrollTopLeftInterop"}}]},
+    {"commit":"d1a2bd13b5e280eae4363d2b7abcc1300c5a455a","flag":"SlimmingPaintStrictCullRectClipping","source":"blink-runtime","action":"added","after":[{"value":"","type":"status","meta":{"depends_on":"SlimmingPaint"}}]},
+    {"commit":"7f74ea2671451f470972601be92b27bcb4c6f4f9","flag":"disable-delay-agnostic-aec","source":"about-flags","action":"added","after":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableDelayAgnosticAec"}}]},
+    {"commit":"eb132b10e09f24e958ca31a20779da272e503575","flag":"DocumentScrollingElement","source":"blink-runtime","action":"removed","before":[{"value":"experimental","type":"status"}]}
+  ]
+}

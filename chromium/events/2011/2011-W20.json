@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2011-W20",
+  "commits": [
+    {"sha":"96c6f4cadce6e374b67238ccf402ee45b3c5b432","date":"2011-05-18T19:36:22Z","subject":"Add about:flags entries for --force-compositing-mode and --ignore-gpu-blacklist","bugs":[73390],"position":85795,"events":2}
+  ],
+  "events": [
+    {"commit":"96c6f4cadce6e374b67238ccf402ee45b3c5b432","flag":"force-compositing-mode","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kForceCompositingMode"}}]},
+    {"commit":"96c6f4cadce6e374b67238ccf402ee45b3c5b432","flag":"ignore-gpu-blacklist","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kIgnoreGpuBlacklist"}}]}
+  ]
+}

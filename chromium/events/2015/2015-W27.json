@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2015-W27",
+  "commits": [
+    {"sha":"1e0de6aa93e9534a4c88abd457e4169f6fe4c863","date":"2015-06-29T02:50:43Z","subject":"Remove chrome://flags/#enable-app-list, move kEnableAppList to app_list::","bugs":[299250],"position":336524,"events":3},
+    {"sha":"31f102404a479372d3ea4299acb0a4da2340b6af","date":"2015-06-29T14:58:51Z","subject":"Add flag to enable MJPEG acceleration for video capture","bugs":[335778],"position":336560,"events":1},
+    {"sha":"6d36a5b6a3bed9fe273da63024ba11829482b452","date":"2015-06-29T18:37:39Z","subject":"Enabled \"top-chrome-md\" flag to Linux.","bugs":[501366],"position":336596,"events":1},
+    {"sha":"2e5bc2abc59938fe8c655a731abc160d7bde60fe","date":"2015-06-29T21:23:16Z","subject":"Remove the Data Reduction Proxy alternative configuration code path.","bugs":[501942],"position":336645,"events":1},
+    {"sha":"3b0386db8a58b28ee4e953ae5885976243b15b34","date":"2015-06-30T09:20:08Z","subject":"Add --v8-cache-options to chrome://flags UI.","bugs":[399580],"position":336749,"events":1},
+    {"sha":"11d7a45e203f1f36a4d85ee623159576cc548c7d","date":"2015-06-30T10:50:36Z","subject":"Add MediaSession runtime flag along with stub MediaSession object","bugs":[497735],"events":1},
+    {"sha":"f5e8ddd7a0bc17a7ff131e43706a4e10ec4eccb8","date":"2015-07-01T00:21:40Z","subject":"Start materializing chrome://downloads","bugs":[425626],"position":336930,"events":2},
+    {"sha":"8a324ff637ac36d409815ed711b629297310ee15","date":"2015-07-01T02:29:54Z","subject":"Disables \"Ask Google\" when multilingual spellcheck is enabled.","bugs":[5102],"position":336960,"events":1},
+    {"sha":"c3ceb18e60509806aad6cb6b5f592cf7684636dc","date":"2015-07-01T04:31:43Z","subject":"Make enable-drive-search-in-app-launcher flag to 3-way flag.","bugs":[502097],"position":336976,"events":2},
+    {"sha":"7f6382bc84de9c75f973b5842f449028e33ef683","date":"2015-07-02T09:57:33Z","subject":"CacheStorage: Implement Cache.addAll() behind a flag","bugs":[427652],"events":1},
+    {"sha":"964d228337cda3791c2008d331447b835317c395","date":"2015-07-03T02:36:43Z","subject":"Remove the background sync flag","bugs":[501839],"position":337275,"events":1},
+    {"sha":"08bd95395d996187cc426e705fa7902ed7da6f9e","date":"2015-07-03T04:21:23Z","subject":"Web MIDI: remove the obsolete runtime flag","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"1e0de6aa93e9534a4c88abd457e4169f6fe4c863","flag":"enable-app-list","source":"about-flags","action":"removed","before":[{"when":"defined(ENABLE_APP_LIST) && defined(OS_LINUX)","value":"kOsLinux","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableAppList"}}]},
+    {"commit":"1e0de6aa93e9534a4c88abd457e4169f6fe4c863","flag":"enable-surface-worker","source":"about-flags","action":"changed","before":[{"when":"defined(ENABLE_APP_LIST) && defined(ENABLE_EXTENSIONS)","value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"extensions::switches::kEnableSurfaceWorker"}}],"after":[{"when":"defined(ENABLE_EXTENSIONS)","value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"extensions::switches::kEnableSurfaceWorker"}}],"changes":["condition"]},
+    {"commit":"1e0de6aa93e9534a4c88abd457e4169f6fe4c863","flag":"reset-app-list-install-state","source":"about-flags","action":"changed","before":[{"value":"kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kResetAppListInstallState"}}],"after":[{"when":"defined(ENABLE_APP_LIST)","value":"kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"app_list::switches::kResetAppListInstallState"}}],"changes":["condition","meta"]},
+    {"commit":"31f102404a479372d3ea4299acb0a4da2340b6af","flag":"enable-accelerated-mjpeg-decode","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableAcceleratedMjpegDecode"}}]},
+    {"commit":"6d36a5b6a3bed9fe273da63024ba11829482b452","flag":"top-chrome-md","source":"about-flags","action":"changed","before":[{"when":"defined(ENABLE_TOPCHROME_MD)","value":"kOsCrOS | kOsWin","type":"MULTI_VALUE_TYPE","meta":{"choices":"kTopChromeMaterialDesignChoices"}}],"after":[{"when":"defined(ENABLE_TOPCHROME_MD)","value":"kOsCrOS | kOsLinux | kOsWin","type":"MULTI_VALUE_TYPE","meta":{"choices":"kTopChromeMaterialDesignChoices"}}],"changes":["value"]},
+    {"commit":"2e5bc2abc59938fe8c655a731abc160d7bde60fe","flag":"enable-data-reduction-proxy-alt","source":"about-flags","action":"removed","before":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"data_reduction_proxy::switches::kEnableDataReductionProxyAlt"}}]},
+    {"commit":"3b0386db8a58b28ee4e953ae5885976243b15b34","flag":"v8-cache-options","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"MULTI_VALUE_TYPE","meta":{"choices":"kV8CacheOptionsChoices"}}]},
+    {"commit":"11d7a45e203f1f36a4d85ee623159576cc548c7d","flag":"MediaSession","source":"blink-runtime","action":"added","after":[{"value":"","type":"status"}]},
+    {"commit":"f5e8ddd7a0bc17a7ff131e43706a4e10ec4eccb8","flag":"enable-md-downloads","source":"about-flags","action":"added","after":[{"when":"!defined(OS_ANDROID) && !defined(OS_IOS)","value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableMaterialDesignDownloads"}}]},
+    {"commit":"f5e8ddd7a0bc17a7ff131e43706a4e10ec4eccb8","flag":"enable-md-settings","source":"about-flags","action":"changed","before":[{"when":"!defined(OS_ANDROID)","value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableMaterialDesignSettings"}}],"after":[{"when":"!defined(OS_ANDROID) && !defined(OS_IOS)","value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableMaterialDesignSettings"}}],"changes":["condition"]},
+    {"commit":"8a324ff637ac36d409815ed711b629297310ee15","flag":"enable-multilingual-spellchecker","source":"about-flags","action":"added","after":[{"when":"defined(ENABLE_SPELLCHECK) && \\","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableMultilingualSpellChecker"}}]},
+    {"commit":"c3ceb18e60509806aad6cb6b5f592cf7684636dc","flag":"enable-drive-search-in-app-launcher","source":"about-flags","action":"added","after":[{"when":"defined(ENABLE_APP_LIST)","value":"kOsCrOS","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"app_list::switches::kDisableDriveSearchInChromeLauncher","enable_switch":"app_list::switches::kEnableDriveSearchInChromeLauncher"}}]},
+    {"commit":"c3ceb18e60509806aad6cb6b5f592cf7684636dc","flag":"enable-launcher-search-provider-api","source":"about-flags","action":"removed","before":[{"when":"defined(ENABLE_APP_LIST)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"app_list::switches::kEnableLauncherSearchProviderApi"}}]},
+    {"commit":"7f6382bc84de9c75f973b5842f449028e33ef683","flag":"ServiceWorkerCacheAddAll","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"964d228337cda3791c2008d331447b835317c395","flag":"enable-service-worker-sync","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableServiceWorkerSync"}}]},
+    {"commit":"08bd95395d996187cc426e705fa7902ed7da6f9e","flag":"WebMIDI","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status"}]}
+  ]
+}

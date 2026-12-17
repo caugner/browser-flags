@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2014-W40",
+  "commits": [
+    {"sha":"aabc17dd1bc4885061017feb0da415edfebf92fe","date":"2014-09-29T17:00:30Z","subject":"Support for providing media stream audio track to speech recognition - Blink implementation.","bugs":[408940],"events":1},
+    {"sha":"37f21b8e03b0647492f24606cbd87ba0647374e9","date":"2014-09-29T20:31:54Z","subject":"Move Touch Feedback flag to ui_base_switches","bugs":[398398],"position":297246,"events":2},
+    {"sha":"1958f5a80aa6eaa1d6c560d1e5bb485ca6f83092","date":"2014-10-01T04:24:13Z","subject":"easy-signin: Flip enable flag to disable.","bugs":[419013],"position":297596,"events":2},
+    {"sha":"531d29fa7137da6318c69ca7106f528bc227eacd","date":"2014-10-02T09:42:23Z","subject":"Credential Manager: Add the API to about:flags.","bugs":[400674],"position":297791,"events":1},
+    {"sha":"63b9dc02b9b2516202e27b0f0555a37005bc5eab","date":"2014-10-02T22:30:34Z","subject":"Supervised user blacklist: Make the cmdline flag an enable/disable value type.","bugs":[410824],"position":297925,"events":1},
+    {"sha":"82ad2f1895bcf3e5b46e30ce0deaef5eaee7b3a5","date":"2014-10-04T19:58:59Z","subject":"bluetooth: Initial IDL for navigator.bluetooth.","bugs":[420275],"events":1}
+  ],
+  "events": [
+    {"commit":"aabc17dd1bc4885061017feb0da415edfebf92fe","flag":"MediaStreamSpeech","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status","meta":{"depends_on":"MediaStream"}}]},
+    {"commit":"37f21b8e03b0647492f24606cbd87ba0647374e9","flag":"ash-enable-touch-view-touch-feedback","source":"about-flags","action":"removed","before":[{"when":"defined(USE_ASH)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshEnableTouchViewTouchFeedback"}}]},
+    {"commit":"37f21b8e03b0647492f24606cbd87ba0647374e9","flag":"enable-touch-feedback","source":"about-flags","action":"added","after":[{"when":"defined(USE_ASH)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableTouchFeedback"}}]},
+    {"commit":"1958f5a80aa6eaa1d6c560d1e5bb485ca6f83092","flag":"disable-easy-signin","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOSOwnerOnly","type":"SINGLE_VALUE_TYPE","meta":{"switch":"chromeos::switches::kDisableEasySignin"}}]},
+    {"commit":"1958f5a80aa6eaa1d6c560d1e5bb485ca6f83092","flag":"enable-easy-signin","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOSOwnerOnly","type":"SINGLE_VALUE_TYPE","meta":{"switch":"chromeos::switches::kEnableEasySignin"}}]},
+    {"commit":"531d29fa7137da6318c69ca7106f528bc227eacd","flag":"enable-credential-manager-api","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableCredentialManagerAPI"}}]},
+    {"commit":"63b9dc02b9b2516202e27b0f0555a37005bc5eab","flag":"enable-supervised-user-blacklist","source":"about-flags","action":"changed","before":[{"value":"kOsAndroid | kOsCrOS | kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSupervisedUserBlacklist"}}],"after":[{"value":"kOsAndroid | kOsCrOS | kOsLinux | kOsMac | kOsWin","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableSupervisedUserBlacklist","enable_switch":"switches::kEnableSupervisedUserBlacklist"}}],"changes":["type","meta"]},
+    {"commit":"82ad2f1895bcf3e5b46e30ce0deaef5eaee7b3a5","flag":"Bluetooth","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]}
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2018-W30",
+  "commits": [
+    {"sha":"0178fa897b0918e4d6078040eac14d1035c9801e","date":"2018-07-23T17:43:52Z","subject":"[Sync::USS] Introduce about flag for USS bookmark sync","bugs":[516866],"revision":"1146818","position":577200,"events":1},
+    {"sha":"4b252648be6822f74d377865c9d37e8244c0bf32","date":"2018-07-23T19:49:07Z","subject":"Add the flag for the experiment to change \"incognito\" to \"private\"","bugs":[865140],"revision":"1142448","position":577223,"events":1},
+    {"sha":"81fc4c5fd93b2b2ccd63bdc562593246d6c0dc1e","date":"2018-07-23T22:12:32Z","subject":"Show recommended apps in Zero State suggestions window.","bugs":[854238],"revision":"1145761","position":577283,"events":1},
+    {"sha":"9f16991bd8d76cd5019cc143d7c06bd907ef5d7f","date":"2018-07-23T22:40:13Z","subject":"Add a \"Did you mean to go to...\" UI for IDN navigations","bugs":[843361],"revision":"1110945","position":577309,"events":1},
+    {"sha":"cd4ff786cea9561ac99f8ef862921e5ae8665d4f","date":"2018-07-24T13:41:02Z","subject":"Adding a flag for saving with new Password Form parsing.","bugs":[831123],"revision":"1148202","position":577508,"events":1},
+    {"sha":"3b4d46e39cb5daa0b48242dc30f4c6c910cee25e","date":"2018-07-24T15:09:59Z","subject":"[blink] Use scheduler for script streaming","bugs":[865098,866868],"revision":"1145386","position":577543,"events":1},
+    {"sha":"e9b5b7fba690f6c98f3c612a7cd0d06da469531d","date":"2018-07-24T22:19:49Z","subject":"[TTS] And Unity integration about:flag feature.","bugs":[825428],"revision":"1148689","position":577708,"events":1},
+    {"sha":"2eec4dd7d1643ef0a8dd38648cd6bbcc419c1695","date":"2018-07-25T09:32:37Z","subject":"Revert \"[Autofill] Show Sign-in/Sync promo after saving a card locally and Manage Cards bubble.\"","bugs":[855186],"revision":"1149740","position":577828,"backout":true,"reverts":["c4f37ecdd97025d21e06f38be285ede6e4de5f03"],"events":1},
+    {"sha":"3e4af05209e20cbbd600a34b30d1b126a1cdca33","date":"2018-07-26T13:33:19Z","subject":"Create a CodeCache per each storage_partition to store generated code","bugs":[812168],"revision":"1120179","position":578283,"events":1},
+    {"sha":"763ece3f6bb5b9c8c1619f4f558215ddb593404c","date":"2018-07-27T00:08:19Z","subject":"Add use counter for Request.isHistoryNavigation","bugs":[],"revision":"1151186","position":578494,"events":1},
+    {"sha":"cc5e5302e3ffda76e9ef8899232ba49edb267b71","date":"2018-07-27T16:30:35Z","subject":"Omnibox UI Refresh: Implement textfield jogging behind a flag","bugs":[868157],"revision":"1152459","position":578666,"events":1},
+    {"sha":"8c2846e52ff142be26a7da3a522bdb2991adc1eb","date":"2018-07-27T18:44:39Z","subject":"Long Press Back Button to Show History","bugs":[800033],"revision":"1144641","position":578726,"events":1},
+    {"sha":"aeee73ec2493263b06346a3e8cd13378bce41069","date":"2018-07-27T19:46:13Z","subject":"Introduce EditingNG runtime enabled feature","bugs":[707656],"revision":"1152715","position":578756,"events":2}
+  ],
+  "events": [
+    {"commit":"0178fa897b0918e4d6078040eac14d1035c9801e","flag":"enable-sync-uss-bookmarks","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"FEATURE_VALUE_TYPE","meta":{"feature":"switches::kSyncUSSBookmarks"}}]},
+    {"commit":"4b252648be6822f74d377865c9d37e8244c0bf32","flag":"incognito-strings","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"chrome::android::kIncognitoStrings"}}]},
+    {"commit":"81fc4c5fd93b2b2ccd63bdc562593246d6c0dc1e","flag":"enable-zero-state-suggestions","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"FEATURE_VALUE_TYPE","meta":{"feature":"app_list::features::kEnableZeroStateSuggestions"}}]},
+    {"commit":"9f16991bd8d76cd5019cc143d7c06bd907ef5d7f","flag":"enable-idn-navigation-suggestions","source":"about-flags","action":"added","after":[{"value":"kOsDesktop","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kIdnNavigationSuggestions"}}]},
+    {"commit":"cd4ff786cea9561ac99f8ef862921e5ae8665d4f","flag":"new-password-form-parsing-for-saving","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"FEATURE_VALUE_TYPE","meta":{"feature":"password_manager::features::kNewPasswordFormParsingForSaving"}}]},
+    {"commit":"3b4d46e39cb5daa0b48242dc30f4c6c910cee25e","flag":"ScheduledScriptStreaming","source":"blink-runtime","action":"added","after":[{"value":"","type":"status"}]},
+    {"commit":"e9b5b7fba690f6c98f3c612a7cd0d06da469531d","flag":"contextual-search-unity-integration","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"chrome::android::kContextualSearchUnityIntegration"}}]},
+    {"commit":"2eec4dd7d1643ef0a8dd38648cd6bbcc419c1695","flag":"enable-autofill-save-card-sign-in-after-local-save","source":"about-flags","action":"removed","before":[{"value":"kOsDesktop","type":"FEATURE_VALUE_TYPE","meta":{"feature":"autofill::features::kAutofillSaveCardSignInAfterLocalSave"}}]},
+    {"commit":"3e4af05209e20cbbd600a34b30d1b126a1cdca33","flag":"IsolatedCodeCache","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"763ece3f6bb5b9c8c1619f4f558215ddb593404c","flag":"RequestIsHistoryNavigation","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status"}]},
+    {"commit":"cc5e5302e3ffda76e9ef8899232ba49edb267b71","flag":"omnibox-ui-jog-textfield-on-popup","source":"about-flags","action":"added","after":[{"value":"kOsDesktop","type":"FEATURE_VALUE_TYPE","meta":{"feature":"omnibox::kUIExperimentJogTextfieldOnPopup"}}]},
+    {"commit":"8c2846e52ff142be26a7da3a522bdb2991adc1eb","flag":"long-press-back-for-history","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"chrome::android::kLongPressBackForHistory"}}]},
+    {"commit":"aeee73ec2493263b06346a3e8cd13378bce41069","flag":"EditingNG","source":"blink-runtime","action":"added","after":[{"value":"","type":"status"}]},
+    {"commit":"aeee73ec2493263b06346a3e8cd13378bce41069","flag":"LayoutNG","source":"blink-runtime","action":"changed","before":[{"value":"","type":"status","meta":{"implied_by":"LayoutNGBlockFragmentation, LayoutNGFlexBox"}}],"after":[{"value":"","type":"status","meta":{"implied_by":"EditingNG, LayoutNGBlockFragmentation, LayoutNGFlexBox"}}],"changes":["meta"]}
+  ]
+}

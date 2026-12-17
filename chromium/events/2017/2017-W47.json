@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2017-W47",
+  "commits": [
+    {"sha":"9720f94bb092b0fc8692969326fde68ffbe33c8a","date":"2017-11-20T12:11:56Z","subject":"Remove the Clear Browsing Data counters flag.","bugs":[785186],"revision":"776697","position":517800,"events":1},
+    {"sha":"0b58b7d1bd47f22453023055f0acdce0a7b13c9a","date":"2017-11-20T13:07:22Z","subject":"Media Capabilities: allow API to be used via Origin Trial.","bugs":[690364],"revision":"768669","position":517810,"events":1},
+    {"sha":"6d8b790a16e4f60ddd1c28ed44228e91086ee228","date":"2017-11-20T16:17:31Z","subject":"Media Controls: Double tap on either side to jump","bugs":[779989],"revision":"757138","position":517839,"events":1},
+    {"sha":"4618948e7a3ccbacb5af68420eb27c0c16cbb25d","date":"2017-11-20T17:51:40Z","subject":"Revert \"Media Controls: Double tap on either side to jump\"","bugs":[779989],"revision":"779226","position":517855,"backout":true,"reverts":["6d8b790a16e4f60ddd1c28ed44228e91086ee228"],"events":1},
+    {"sha":"a34b99b70385b4dcf97b04f2c41e76e6ca3e314c","date":"2017-11-20T23:41:47Z","subject":"Throw DomException when playbackRate is unsupported by default.","bugs":[747082],"revision":"777772","position":517994,"events":1},
+    {"sha":"f4bdf01c99906c9f59d8e6ea4993562860ab7d3d","date":"2017-11-21T18:33:06Z","subject":"JS exposure of feature policy","bugs":[703703],"revision":"686036","position":518310,"events":1},
+    {"sha":"874b898797b8bfade5da566d870841ab76b9094e","date":"2017-11-21T22:45:39Z","subject":"Restrict StopLoadingInBackground flag to Android.","bugs":[763573],"revision":"780691","position":518422,"events":1},
+    {"sha":"ace93326cb4d51cbad7911d69d6e63cd13790fc4","date":"2017-11-22T12:33:54Z","subject":"[NTP Tiles] Remove feature flag for fetching MostLikely tiles' icons","bugs":[695810],"revision":"781780","position":518615,"events":1},
+    {"sha":"2ca74a307c745f6f8a1d9b8d83d574966abba641","date":"2017-11-22T14:40:04Z","subject":"Cleanup CacheStrategiesForCacheStorage flag","bugs":[787687],"revision":"784530","position":518630,"events":1},
+    {"sha":"4952756a5be50b834fae883719e2ef19441c9f7e","date":"2017-11-22T16:58:48Z","subject":"Reland \"Enable OpenVR devices behind a runtime flag on Windows\"","bugs":[782445],"revision":"779623","position":518657,"events":1},
+    {"sha":"bce083220582169c3bfddb603a7e2b818850c576","date":"2017-11-23T11:41:13Z","subject":"[Notifications] Add NotificationsWithMojo feature flag for tests","bugs":[595685],"revision":"782561","position":518891,"events":1},
+    {"sha":"355fedb923087f9dbd7d427bfbdad847db6391ab","date":"2017-11-23T18:09:32Z","subject":"[Custom Scheme] Remove isProtocolHandlerRegistered in the NavigatorContentUtils of blink","bugs":[121825],"revision":"784653","position":518981,"events":1},
+    {"sha":"b8e3cbc5e907064231444ad6fb06bb5a1abac02b","date":"2017-11-23T20:35:58Z","subject":"Measure how often downloading anchors are clicked in sandboxes","bugs":[539938],"revision":"787915","position":519017,"events":1},
+    {"sha":"d487043f96cb39e2fc405cb7369257dcd432de4e","date":"2017-11-24T01:04:38Z","subject":"Simplify Desktop PWA flags.","bugs":[788072],"revision":"786357","position":519038,"events":2},
+    {"sha":"cdbbe333526281ee4997e31ee5aed0e858e8c0ce","date":"2017-11-24T15:07:06Z","subject":"Apply the modern layout to the NTP.","bugs":[788342],"revision":"788371","position":519114,"events":1},
+    {"sha":"bcb1c649cef95651a958437ece5bf805f1f74079","date":"2017-11-24T16:32:14Z","subject":"Introduce ServiceWorkerScriptFullCodeCache feature","bugs":[768705],"revision":"784658","position":519130,"events":2}
+  ],
+  "events": [
+    {"commit":"9720f94bb092b0fc8692969326fde68ffbe33c8a","flag":"enable-clear-browsing-data-counters","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableClearBrowsingDataCounters","enable_switch":"switches::kEnableClearBrowsingDataCounters"}}]},
+    {"commit":"0b58b7d1bd47f22453023055f0acdce0a7b13c9a","flag":"MediaCapabilities","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"experimental","type":"status","meta":{"origin_trial_feature_name":"MediaCapabilities"}}],"changes":["meta"]},
+    {"commit":"6d8b790a16e4f60ddd1c28ed44228e91086ee228","flag":"DoubleTapToJumpOnVideo","source":"blink-runtime","action":"added","after":[{"value":"","type":"status","meta":{"settable_from_internals":"true"}}]},
+    {"commit":"4618948e7a3ccbacb5af68420eb27c0c16cbb25d","flag":"DoubleTapToJumpOnVideo","source":"blink-runtime","action":"removed","before":[{"value":"","type":"status","meta":{"settable_from_internals":"true"}}]},
+    {"commit":"a34b99b70385b4dcf97b04f2c41e76e6ca3e314c","flag":"MediaPlaybackRateOutOfRange","source":"blink-runtime","action":"removed","before":[{"value":"experimental","type":"status"}]},
+    {"commit":"f4bdf01c99906c9f59d8e6ea4993562860ab7d3d","flag":"FeaturePolicyJavaScriptInterface","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"874b898797b8bfade5da566d870841ab76b9094e","flag":"stop-loading-in-background","source":"about-flags","action":"changed","before":[{"value":"kOsAll","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kStopLoadingInBackground"}}],"after":[{"value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kStopLoadingInBackground"}}],"changes":["value"]},
+    {"commit":"ace93326cb4d51cbad7911d69d6e63cd13790fc4","flag":"enable-ntp-tiles-favicons-from-server","source":"about-flags","action":"removed","before":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"ntp_tiles::kNtpMostLikelyFaviconsFromServerFeature"}}]},
+    {"commit":"2ca74a307c745f6f8a1d9b8d83d574966abba641","flag":"v8-cache-strategies-for-cache-storage","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"MULTI_VALUE_TYPE","meta":{"choices":"kV8CacheStrategiesForCacheStorageChoices"}}]},
+    {"commit":"4952756a5be50b834fae883719e2ef19441c9f7e","flag":"openvr","source":"about-flags","action":"added","after":[{"when":"BUILDFLAG(ENABLE_VR) && BUILDFLAG(ENABLE_OPENVR)","value":"kOsWin","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kOpenVR"}}]},
+    {"commit":"bce083220582169c3bfddb603a7e2b818850c576","flag":"NotificationsWithMojo","source":"blink-runtime","action":"added","after":[{"value":"","type":"status"}]},
+    {"commit":"355fedb923087f9dbd7d427bfbdad847db6391ab","flag":"CustomSchemeHandler","source":"blink-runtime","action":"removed","before":[{"value":"experimental","type":"status","meta":{"depends_on":"NavigatorContentUtils"}}]},
+    {"commit":"b8e3cbc5e907064231444ad6fb06bb5a1abac02b","flag":"BlockingDownloadsInSandbox","source":"blink-runtime","action":"added","after":[{"value":"","type":"status"}]},
+    {"commit":"d487043f96cb39e2fc405cb7369257dcd432de4e","flag":"enable-desktop-pwa-windowing","source":"about-flags","action":"removed","before":[{"value":"kOsDesktop","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kDesktopPWAWindowing"}}]},
+    {"commit":"d487043f96cb39e2fc405cb7369257dcd432de4e","flag":"enable-desktop-pwas","source":"about-flags","action":"added","after":[{"value":"kOsDesktop","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kDesktopPWAWindowing"}}]},
+    {"commit":"cdbbe333526281ee4997e31ee5aed0e858e8c0ce","flag":"ntp-modern-layout","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"chrome::android::kNTPModernLayoutFeature"}}]},
+    {"commit":"bcb1c649cef95651a958437ece5bf805f1f74079","flag":"ServiceWorkerScriptFullCodeCache","source":"blink-runtime","action":"added","after":[{"value":"","type":"status"}]},
+    {"commit":"bcb1c649cef95651a958437ece5bf805f1f74079","flag":"enable-service-worker-script-full-code-cache","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kServiceWorkerScriptFullCodeCache"}}]}
+  ]
+}

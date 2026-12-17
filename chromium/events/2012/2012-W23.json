@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2012-W23",
+  "commits": [
+    {"sha":"816385eef56e70e1f831b5268779d2e6771043fc","date":"2012-06-05T00:17:52Z","subject":"Make OTP sign in on by default.  It can be turned off in about:flags","bugs":[81265],"position":140439,"events":2},
+    {"sha":"81c64af6da57418ddd87e527555982ec01aed0d0","date":"2012-06-06T20:15:52Z","subject":"Add about://flags flag to disable GPU canvas","bugs":[],"position":140820,"events":1},
+    {"sha":"ebb5c61df889944f57dcfc985a06f9190128d950","date":"2012-06-06T20:25:17Z","subject":"aura: Remove --aura-disable-hold-mouse-moves flag.","bugs":[],"position":140824,"events":1},
+    {"sha":"1672d9edc9bdc60abdd4c9a7ff942973f4f7941f","date":"2012-06-06T23:17:44Z","subject":"cleanup: Remove applist v1 code.","bugs":[125964],"position":140878,"events":1},
+    {"sha":"1233572cc709dabbd9f39004d0a6f630361f0800","date":"2012-06-07T02:26:56Z","subject":"Revert 140878 - cleanup: Remove applist v1 code.","bugs":[125964],"position":140935,"backout":true,"events":1},
+    {"sha":"f5f3c7576ee8867b562afe4c7e91820eea853730","date":"2012-06-07T05:16:02Z","subject":"Reland 140878 - cleanup: Remove applist v1 code.","bugs":[125964],"position":140959,"events":1},
+    {"sha":"c3ac84f49a0a08345676890570e20b7ffb0aa220","date":"2012-06-07T18:53:58Z","subject":"Removed kEnableSyncSignin switch since it's obsolete.","bugs":[131077],"position":141052,"events":1},
+    {"sha":"6831780567b0d91a52b75ab7a69215707220965e","date":"2012-06-07T19:13:23Z","subject":"Omnibox HistoryQuickProvider: add about:flag to control new scoring","bugs":[],"position":141059,"events":1},
+    {"sha":"b1c4de4c2e2713ed8431d230d1e638efefaa7693","date":"2012-06-08T00:04:56Z","subject":"Change --enable-browser-plugin to --browser-plugin=enabled or --browser-plugin=platform-apps-only.","bugs":[],"position":141118,"events":1},
+    {"sha":"fc7a93c058921f39fa01ce85ec1b5fbd22006f42","date":"2012-06-08T20:25:39Z","subject":"Add Windows commandline switch --enable-views-textfield.","bugs":[131660],"position":141272,"events":1}
+  ],
+  "events": [
+    {"commit":"816385eef56e70e1f831b5268779d2e6771043fc","flag":"disable-client-oauth-signin","source":"about-flags","action":"added","after":[{"value":"kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableClientOAuthSignin"}}]},
+    {"commit":"816385eef56e70e1f831b5268779d2e6771043fc","flag":"enable-client-oauth-signin","source":"about-flags","action":"removed","before":[{"value":"kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableClientOAuthSignin"}}]},
+    {"commit":"81c64af6da57418ddd87e527555982ec01aed0d0","flag":"disable-accelerated-2d-canvas","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableAccelerated2dCanvas"}}]},
+    {"commit":"ebb5c61df889944f57dcfc985a06f9190128d950","flag":"aura-disable-hold-mouse-moves","source":"about-flags","action":"removed","before":[{"when":"defined(USE_AURA)","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kAuraDisableHoldMouseMoves"}}]},
+    {"commit":"1672d9edc9bdc60abdd4c9a7ff942973f4f7941f","flag":"enable-applist-v2","source":"about-flags","action":"removed","before":[{"when":"defined(USE_ASH)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kEnableAppListV2"}}]},
+    {"commit":"1233572cc709dabbd9f39004d0a6f630361f0800","flag":"enable-applist-v2","source":"about-flags","action":"added","after":[{"when":"defined(USE_ASH)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kEnableAppListV2"}}]},
+    {"commit":"f5f3c7576ee8867b562afe4c7e91820eea853730","flag":"enable-applist-v2","source":"about-flags","action":"removed","before":[{"when":"defined(USE_ASH)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kEnableAppListV2"}}]},
+    {"commit":"c3ac84f49a0a08345676890570e20b7ffb0aa220","flag":"enable-sync-signin","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSyncSignin"}}]},
+    {"commit":"6831780567b0d91a52b75ab7a69215707220965e","flag":"omnibox-history-quick-provider-new-scoring","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"MULTI_VALUE_TYPE","meta":{"choices":"kOmniboxHistoryQuickProviderNewScoringChoices"}}]},
+    {"commit":"b1c4de4c2e2713ed8431d230d1e638efefaa7693","flag":"enable-browser-plugin","source":"about-flags","action":"changed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableBrowserPlugin"}}],"after":[{"value":"kOsAll","type":"MULTI_VALUE_TYPE","meta":{"choices":"kBrowserPluginChoices"}}],"changes":["type","meta"]},
+    {"commit":"fc7a93c058921f39fa01ce85ec1b5fbd22006f42","flag":"enable-views-textfield","source":"about-flags","action":"added","after":[{"value":"kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableViewsTextfield"}}]}
+  ]
+}

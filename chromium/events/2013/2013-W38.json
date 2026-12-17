@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2013-W38",
+  "commits": [
+    {"sha":"e4e4927de0b6aebd6d2ed110040b00c6332cf346","date":"2013-09-17T22:27:28Z","subject":"Add an enable D3D11 flag and blacklist specific intel drivers and windows vista from using D3D11.","bugs":[256863],"position":223716,"events":1},
+    {"sha":"9bd7ecb61489be7a18dbfc15a4bd9dae5e1c7512","date":"2013-09-18T17:20:40Z","subject":"Revert \"Enable device discovery notifications.\"","bugs":[292754],"position":223894,"backout":true,"reverts":["15e19ede41054676329caafa49f0b29065e5f1e3"],"events":2},
+    {"sha":"04fa3d5e5c55fe5875e0c2753734df82f1b8f04e","date":"2013-09-18T19:05:44Z","subject":"Enable unprefixed Media Source API by default.","bugs":[239506],"events":1},
+    {"sha":"a2dc3329eb2bacf4da16e98f6dbaa609e3cc7440","date":"2013-09-19T06:05:43Z","subject":"Remove Mac-only chrome://flags flag for enabling the app launcher.","bugs":[266325,267831],"position":224050,"events":1},
+    {"sha":"c9e5990004f43e8097ec848c36239ebfadc6cedd","date":"2013-09-19T15:14:50Z","subject":"Enable Device Motion API in Blink by default.","bugs":[135804],"events":1},
+    {"sha":"9486892c19d4d922afb24a29ab6f8a69553a35bf","date":"2013-09-19T18:00:55Z","subject":"Revert 223894 \"Revert \"Enable device discovery notifications.\"\"","bugs":[],"position":224162,"backout":true,"reverts":["15e19ede41054676329caafa49f0b29065e5f1e3"],"events":2},
+    {"sha":"4c063e76b668154b79dd28ea256212be89376fc3","date":"2013-09-19T18:07:57Z","subject":"Enable Device Motion API on all platforms by default.","bugs":[135804],"position":224164,"events":1},
+    {"sha":"23eecbd0a328c257455ed188523cde6113493fde","date":"2013-09-19T18:13:37Z","subject":"Add an entry to chrome://flags for overlay scrollbars.","bugs":[274010],"position":224167,"events":1},
+    {"sha":"d81240b016aa46e9df07ca34d247564baa502719","date":"2013-09-20T21:05:28Z","subject":"cros: Add a flag to enable multi-profiles.","bugs":[288765,293641],"position":224488,"events":1},
+    {"sha":"fc28c977a4969a3ff4c4e8dee98fe67ce111ed86","date":"2013-09-20T21:30:29Z","subject":"InstantExtended: add a toggle to about://flags for the cacheable NTP.","bugs":[],"position":224497,"events":1},
+    {"sha":"854d4ae42e5e4483d056e50e114fa55af405acfb","date":"2013-09-21T05:27:54Z","subject":"Rename NavigationController -> ServiceWorker","bugs":[],"events":2},
+    {"sha":"c574f265a88cb6e5fab05b09aa410d9c0814e52e","date":"2013-09-21T06:13:46Z","subject":"Enable srcset support in HTMLImageElement","bugs":[284722],"events":1},
+    {"sha":"9173153012776b2367a7820081231d7bf06b66f6","date":"2013-09-21T16:01:40Z","subject":"Putting the shelf menu multi profile feature behind a flag.","bugs":[294234],"position":224579,"events":1},
+    {"sha":"d394d9761b6749ad61a001b0ea69850f937f60c9","date":"2013-09-22T06:00:25Z","subject":"Flags to disable and force devices notifications.","bugs":[245379],"position":224625,"events":2}
+  ],
+  "events": [
+    {"commit":"e4e4927de0b6aebd6d2ed110040b00c6332cf346","flag":"enable-d3d11","source":"about-flags","action":"added","after":[{"value":"kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableD3D11"}}]},
+    {"commit":"9bd7ecb61489be7a18dbfc15a4bd9dae5e1c7512","flag":"disable-device-discovery","source":"about-flags","action":"changed","before":[{"when":"defined(ENABLE_MDNS)","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableDeviceDiscovery"}}],"after":[{"value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableDeviceDiscovery"}}],"changes":["condition"]},
+    {"commit":"9bd7ecb61489be7a18dbfc15a4bd9dae5e1c7512","flag":"disable-device-discovery-notifications","source":"about-flags","action":"removed","before":[{"when":"defined(ENABLE_MDNS)","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableDeviceDiscoveryNotifications"}}]},
+    {"commit":"04fa3d5e5c55fe5875e0c2753734df82f1b8f04e","flag":"MediaSource","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"a2dc3329eb2bacf4da16e98f6dbaa609e3cc7440","flag":"enable-app-list-shim","source":"about-flags","action":"removed","before":[{"when":"defined(OS_MACOSX)","value":"kOsMac","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableAppListShim"}}]},
+    {"commit":"c9e5990004f43e8097ec848c36239ebfadc6cedd","flag":"DeviceMotion","source":"blink-runtime","action":"changed","before":[{"value":"test","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"9486892c19d4d922afb24a29ab6f8a69553a35bf","flag":"disable-device-discovery","source":"about-flags","action":"changed","before":[{"value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableDeviceDiscovery"}}],"after":[{"when":"defined(ENABLE_MDNS)","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableDeviceDiscovery"}}],"changes":["condition"]},
+    {"commit":"9486892c19d4d922afb24a29ab6f8a69553a35bf","flag":"disable-device-discovery-notifications","source":"about-flags","action":"added","after":[{"when":"defined(ENABLE_MDNS)","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableDeviceDiscoveryNotifications"}}]},
+    {"commit":"4c063e76b668154b79dd28ea256212be89376fc3","flag":"enable-device-motion","source":"about-flags","action":"removed","before":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableDeviceMotion"}}]},
+    {"commit":"23eecbd0a328c257455ed188523cde6113493fde","flag":"enable-overlay-scrollbars","source":"about-flags","action":"added","after":[{"value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableOverlayScrollbars"}}]},
+    {"commit":"d81240b016aa46e9df07ca34d247564baa502719","flag":"enable-multi-profiles","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kMultiProfiles"}}]},
+    {"commit":"fc28c977a4969a3ff4c4e8dee98fe67ce111ed86","flag":"use-cacheable-new-tab-page","source":"about-flags","action":"added","after":[{"value":"kOsCrOS | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kUseCacheableNewTabPage"}}]},
+    {"commit":"854d4ae42e5e4483d056e50e114fa55af405acfb","flag":"NavigationController","source":"blink-runtime","action":"removed","before":[{"value":"experimental","type":"status"}]},
+    {"commit":"854d4ae42e5e4483d056e50e114fa55af405acfb","flag":"ServiceWorker","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"c574f265a88cb6e5fab05b09aa410d9c0814e52e","flag":"Srcset","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"9173153012776b2367a7820081231d7bf06b66f6","flag":"ash-enable-multi-profile-shelf","source":"about-flags","action":"added","after":[{"when":"defined(USE_ASH) && defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshEnableMultiProfileShelfMenu"}}]},
+    {"commit":"d394d9761b6749ad61a001b0ea69850f937f60c9","flag":"device-discovery-notifications","source":"about-flags","action":"added","after":[{"when":"defined(ENABLE_MDNS)","value":"kOsCrOS | kOsLinux | kOsWin","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableDeviceDiscoveryNotifications","enable_switch":"switches::kEnableDeviceDiscoveryNotifications"}}]},
+    {"commit":"d394d9761b6749ad61a001b0ea69850f937f60c9","flag":"disable-device-discovery-notifications","source":"about-flags","action":"removed","before":[{"when":"defined(ENABLE_MDNS)","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableDeviceDiscoveryNotifications"}}]}
+  ]
+}

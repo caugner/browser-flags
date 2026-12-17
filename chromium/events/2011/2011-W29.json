@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2011-W29",
+  "commits": [
+    {"sha":"09b36763ce6743310f55c73d18f45ebc513d75b7","date":"2011-07-19T01:19:12Z","subject":"Remove --enable-p2papi flag.","bugs":[],"position":92940,"events":1},
+    {"sha":"a5d094990341a8bb4d89b2243fd764d975f6b3a9","date":"2011-07-19T16:29:09Z","subject":"Split the about flags for pre- and auto-login apart, and leave pre-login","bugs":[],"position":93032,"events":3},
+    {"sha":"b4291aefaf817107e62694d540c427a7d115bdea","date":"2011-07-22T08:29:03Z","subject":"Enable PrintPreview by default on Mac","bugs":[84500],"position":93581,"events":1},
+    {"sha":"906e2965b4ef7a553c0ff3222a63cf62d828205b","date":"2011-07-22T16:23:42Z","subject":"AsyncHostResolver: enable --dns-server flag for all platforms.","bugs":[60149],"position":93652,"events":1},
+    {"sha":"e4798609a8fc094c94f73908819fbfeb51e0f509","date":"2011-07-22T19:35:11Z","subject":"Bring out cloud print proxy from behind a flag on Linux.","bugs":[],"position":93683,"events":1},
+    {"sha":"5d10d57ddde53b1eebdbc6fa0c84b7e60a108a59","date":"2011-07-22T22:16:31Z","subject":"Revert 93683 - Bring out cloud print proxy from behind a flag on Linux.","bugs":[],"position":93714,"backout":true,"events":1},
+    {"sha":"d4ce4ce748d07acb195e3f9f3c571f97278a633c","date":"2011-07-23T01:27:39Z","subject":"Remove Autofill Feedback infobar in preparation for the branch.","bugs":[],"position":93751,"events":1}
+  ],
+  "events": [
+    {"commit":"09b36763ce6743310f55c73d18f45ebc513d75b7","flag":"p2papi","source":"about-flags","action":"removed","before":[{"when":"!defined(ENABLE_P2P_APIS)","value":"kOsAll","type":"SINGLE_VALUE_TYPE"},{"when":"defined(ENABLE_P2P_APIS)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableP2PApi"}}]},
+    {"commit":"a5d094990341a8bb4d89b2243fd764d975f6b3a9","flag":"disable-auto-login","source":"about-flags","action":"removed","before":[{"value":"kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableAutoLogin"}}]},
+    {"commit":"a5d094990341a8bb4d89b2243fd764d975f6b3a9","flag":"disable-pre-login","source":"about-flags","action":"added","after":[{"value":"kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisablePreLogin"}}]},
+    {"commit":"a5d094990341a8bb4d89b2243fd764d975f6b3a9","flag":"enable-auto-login","source":"about-flags","action":"added","after":[{"value":"kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableAutoLogin"}}]},
+    {"commit":"b4291aefaf817107e62694d540c427a7d115bdea","flag":"print-preview","source":"about-flags","action":"changed","before":[{"when":"!defined(GOOGLE_CHROME_BUILD) || defined(OS_MACOSX)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePrintPreview"}}],"after":[{"when":"!defined(GOOGLE_CHROME_BUILD)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePrintPreview"}}],"changes":["condition"]},
+    {"commit":"906e2965b4ef7a553c0ff3222a63cf62d828205b","flag":"dns-server","source":"about-flags","action":"changed","before":[{"value":"kOsLinux","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDnsServer"}}],"after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDnsServer"}}],"changes":["value"]},
+    {"commit":"e4798609a8fc094c94f73908819fbfeb51e0f509","flag":"cloud-print-proxy","source":"about-flags","action":"changed","before":[{"when":"!defined(GOOGLE_CHROME_BUILD)","value":"kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableCloudPrintProxy"}},{"when":"defined(GOOGLE_CHROME_BUILD)","value":"kOsLinux","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableCloudPrintProxy"}}],"after":[{"when":"!defined(GOOGLE_CHROME_BUILD)","value":"kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableCloudPrintProxy"}},{"when":"defined(GOOGLE_CHROME_BUILD)","value":"0","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableCloudPrintProxy"}}],"changes":["value"]},
+    {"commit":"5d10d57ddde53b1eebdbc6fa0c84b7e60a108a59","flag":"cloud-print-proxy","source":"about-flags","action":"changed","before":[{"when":"!defined(GOOGLE_CHROME_BUILD)","value":"kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableCloudPrintProxy"}},{"when":"defined(GOOGLE_CHROME_BUILD)","value":"0","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableCloudPrintProxy"}}],"after":[{"when":"!defined(GOOGLE_CHROME_BUILD)","value":"kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableCloudPrintProxy"}},{"when":"defined(GOOGLE_CHROME_BUILD)","value":"kOsLinux","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableCloudPrintProxy"}}],"changes":["value"]},
+    {"commit":"d4ce4ce748d07acb195e3f9f3c571f97278a633c","flag":"enable-autofill-feedback","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableAutofillFeedback"}}]}
+  ]
+}

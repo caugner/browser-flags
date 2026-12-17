@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2015-W13",
+  "commits": [
+    {"sha":"243a7bef2979e79f185bc42844a943184160465b","date":"2015-03-24T03:08:24Z","subject":"Revert 191506 \"Revert 191098 \"Enable HTMLPopupMenu in stable\"\"","bugs":[346582],"backout":true,"events":1},
+    {"sha":"c64b7f52dabdb24968cc5a4201c6a5373877a92b","date":"2015-03-25T06:20:52Z","subject":"Move CSS font-size-adjust feature to experimental","bugs":[451346],"events":1},
+    {"sha":"0ad7e3344e09bb78960e3b83a0c7d2197c3c5941","date":"2015-03-25T06:44:39Z","subject":"Removes flag --enable-new-md-input-view and add a opposite flag: --disable-new-md-input-view.","bugs":[422869,470405],"position":322124,"events":2},
+    {"sha":"c9c5b39ae64108a5ee3a7b1bdbb63b0bab091a80","date":"2015-03-25T19:59:32Z","subject":"Revert \"Remove spellcheck feedback.\"","bugs":[466794],"position":322222,"backout":true,"events":1},
+    {"sha":"6875e066280c22256ff1f7bdd6f26249ca416d6f","date":"2015-03-25T22:41:11Z","subject":"Revert of Revert 191506 \"Revert 191098 \"Enable HTMLPopupMenu in stable\"\" (patchset #1 id:1 of https://codereview.chromium.org/1005873006/)","bugs":[346582],"backout":true,"events":1},
+    {"sha":"93272ab9ec84b4dd90a93fb2aab8ddd94f250d63","date":"2015-03-25T23:55:11Z","subject":"Add checkbox for reporting invalid TLS/SSL cert chains","bugs":[461588],"position":322265,"events":1},
+    {"sha":"da25ea38666ec4b7d5f1b0a71dcb36cf91121b5c","date":"2015-03-26T01:54:37Z","subject":"Per blink-style discussion, the isTabStop property","bugs":[380445],"events":2},
+    {"sha":"9895f21f6dc360957a1034fb32326a6a3528bec0","date":"2015-03-26T10:27:21Z","subject":"compositor-worker: Introduce CompositorWorker.","bugs":[436952],"events":1},
+    {"sha":"8fd5f1b4313318f8f619d5df2ffd3084907ef62a","date":"2015-03-26T12:03:21Z","subject":"Remove BatteryStatus runtime flag [status=stable] for blink","bugs":[402536],"events":1},
+    {"sha":"4e5b2bba9ab61d1c8ad282873b822379b6045f2e","date":"2015-03-26T16:07:33Z","subject":"[Icons NTP] Add a flag to enable large icons on the NTP.","bugs":[467712],"position":322392,"events":1},
+    {"sha":"c57eb4f60b3d2ae600daa21842cf66c65c89601b","date":"2015-03-27T00:32:50Z","subject":"Promote new CSS parser to experimental","bugs":[330389],"events":1}
+  ],
+  "events": [
+    {"commit":"243a7bef2979e79f185bc42844a943184160465b","flag":"HTMLPopupMenu","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"c64b7f52dabdb24968cc5a4201c6a5373877a92b","flag":"CSSFontSizeAdjust","source":"blink-runtime","action":"changed","before":[{"value":"test","type":"status"}],"after":[{"value":"experimental","type":"status"}],"changes":["value"]},
+    {"commit":"0ad7e3344e09bb78960e3b83a0c7d2197c3c5941","flag":"disable-new-md-input-view","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"chromeos::switches::kDisableNewMDInputView"}}]},
+    {"commit":"0ad7e3344e09bb78960e3b83a0c7d2197c3c5941","flag":"enable-new-md-input-view","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"chromeos::switches::kEnableNewMDInputView"}}]},
+    {"commit":"c9c5b39ae64108a5ee3a7b1bdbb63b0bab091a80","flag":"enable-spelling-feedback-field-trial","source":"about-flags","action":"added","after":[{"when":"defined(ENABLE_SPELLCHECK)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSpellingFeedbackFieldTrial"}}]},
+    {"commit":"6875e066280c22256ff1f7bdd6f26249ca416d6f","flag":"HTMLPopupMenu","source":"blink-runtime","action":"changed","before":[{"value":"stable","type":"status"}],"after":[{"value":"experimental","type":"status"}],"changes":["value"]},
+    {"commit":"93272ab9ec84b4dd90a93fb2aab8ddd94f250d63","flag":"enable-cert-collection","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableInvalidCertCollection"}}]},
+    {"commit":"da25ea38666ec4b7d5f1b0a71dcb36cf91121b5c","flag":"IsTabStopAttribute","source":"blink-runtime","action":"removed","before":[{"value":"experimental","type":"status"}]},
+    {"commit":"da25ea38666ec4b7d5f1b0a71dcb36cf91121b5c","flag":"TabStopAttribute","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"9895f21f6dc360957a1034fb32326a6a3528bec0","flag":"CompositorWorker","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"8fd5f1b4313318f8f619d5df2ffd3084907ef62a","flag":"BatteryStatus","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status"}]},
+    {"commit":"4e5b2bba9ab61d1c8ad282873b822379b6045f2e","flag":"enable-icon-ntp","source":"about-flags","action":"added","after":[{"value":"kOsAndroid | kOsCrOS | kOsLinux | kOsMac | kOsWin","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableIconNtp","enable_switch":"switches::kEnableIconNtp"}}]},
+    {"commit":"c57eb4f60b3d2ae600daa21842cf66c65c89601b","flag":"NewCSSParser","source":"blink-runtime","action":"changed","before":[{"value":"","type":"status"}],"after":[{"value":"experimental","type":"status"}],"changes":["value"]}
+  ]
+}

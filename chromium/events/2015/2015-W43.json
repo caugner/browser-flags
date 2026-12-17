@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2015-W43",
+  "commits": [
+    {"sha":"3ff399d30c468e2513e78357d2fad5f98239d4f2","date":"2015-10-19T10:42:49Z","subject":"Restrict web-bluetooth flag to ChromeOS, MacOS and Android","bugs":[529547],"position":354754,"events":1},
+    {"sha":"4d99f1d9235c49f77d31e6029dd1c5312836e661","date":"2015-10-19T11:05:22Z","subject":"Initial skeleton of custom layouts for Web Notifications.","bugs":[541617],"position":354759,"events":1},
+    {"sha":"8ab2ba28e9dafe5b45ad914a274197128017221f","date":"2015-10-19T15:35:38Z","subject":"Throttle rendering pipeline for invisible frames","bugs":[487937],"position":354780,"events":1},
+    {"sha":"26507d0e00b7beb248d751512cc045c9bee3e359","date":"2015-10-19T20:13:33Z","subject":"Start of foreign fetch implementation.","bugs":[540509],"position":354845,"events":1},
+    {"sha":"a329908b559cc0cd2f2c37c59285ef257646aa49","date":"2015-10-20T11:19:36Z","subject":"This CL adds support for the ConstrainBoolean, ConstrainDouble, ConstrainDOMString","bugs":[],"position":355035,"events":1},
+    {"sha":"2f5ffbda7e294845fe59be6fd4aaa74dec5d3cc6","date":"2015-10-21T08:28:25Z","subject":"Remove MediaController (already diabled by REF)","bugs":[],"position":355260,"events":1},
+    {"sha":"ef4ab6012fddc80992b8848cfc6700e731dc39b1","date":"2015-10-22T10:27:39Z","subject":"RTCCertificate, RTCPeerConnection.generateCertificate (WebRTC JavaScript) added.","bugs":[528250],"position":355520,"events":1},
+    {"sha":"1da1f0b3d7ab1ff625779e09c55c75b452888f7b","date":"2015-10-22T15:23:09Z","subject":"[bindings] add support for integer-indexed @@iterator","bugs":[538558],"position":355541,"events":1},
+    {"sha":"d42aa4d0beb61d4e44d946550149d1c1a56a07be","date":"2015-10-22T18:09:53Z","subject":"Add EventListenerOptions implementation.","bugs":[543685],"position":355581,"events":1},
+    {"sha":"58d42ae1d6690a9f625e23f160b346e9cebeab01","date":"2015-10-23T22:31:07Z","subject":"Remove plumbing for the inert-visual-viewport flag.","bugs":[489206],"position":355907,"events":1},
+    {"sha":"6b0fe6c757aa2b884be424c7a90c567e8ca39701","date":"2015-10-24T16:35:00Z","subject":"Let synchronized painting generate correct paint invalidation rects","bugs":[536999,529938],"position":355977,"events":1}
+  ],
+  "events": [
+    {"commit":"3ff399d30c468e2513e78357d2fad5f98239d4f2","flag":"enable-web-bluetooth","source":"about-flags","action":"changed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableWebBluetooth"}}],"after":[{"value":"kOsAndroid | kOsCrOS | kOsMac","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableWebBluetooth"}}],"changes":["value"]},
+    {"commit":"4d99f1d9235c49f77d31e6029dd1c5312836e661","flag":"enable-web-notification-custom-layouts","source":"about-flags","action":"added","after":[{"when":"defined(ENABLE_NOTIFICATIONS) && defined(OS_ANDROID)","value":"kOsAndroid","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableWebNotificationCustomLayouts","enable_switch":"switches::kEnableWebNotificationCustomLayouts"}}]},
+    {"commit":"8ab2ba28e9dafe5b45ad914a274197128017221f","flag":"RenderingPipelineThrottling","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"26507d0e00b7beb248d751512cc045c9bee3e359","flag":"ForeignFetch","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"a329908b559cc0cd2f2c37c59285ef257646aa49","flag":"MediaConstraints","source":"blink-runtime","action":"added","after":[{"value":"test","type":"status"}]},
+    {"commit":"2f5ffbda7e294845fe59be6fd4aaa74dec5d3cc6","flag":"MediaController","source":"blink-runtime","action":"removed","before":[{"value":"experimental","type":"status","meta":{"depends_on":"Media"}}]},
+    {"commit":"ef4ab6012fddc80992b8848cfc6700e731dc39b1","flag":"RTCCertificate","source":"blink-runtime","action":"added","after":[{"value":"test","type":"status"}]},
+    {"commit":"1da1f0b3d7ab1ff625779e09c55c75b452888f7b","flag":"IterableCollections","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"d42aa4d0beb61d4e44d946550149d1c1a56a07be","flag":"EventListenerOptions","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"58d42ae1d6690a9f625e23f160b346e9cebeab01","flag":"inert-visual-viewport","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kInertVisualViewport"}}]},
+    {"commit":"6b0fe6c757aa2b884be424c7a90c567e8ca39701","flag":"SlimmingPaintOffsetCaching","source":"blink-runtime","action":"changed","before":[{"value":"","type":"status","meta":{"implied_by":"SlimmingPaintSynchronizedPainting"}}],"after":[{"value":"","type":"status","meta":{"implied_by":"SlimmingPaintV2"}}],"changes":["meta"]}
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2019-W48",
+  "commits": [
+    {"sha":"f1dc63bfc96d3a779c69753fb68d47f2802f7f34","date":"2019-11-25T00:43:01Z","subject":"[piex-wasm] M80 Use piex-wasm module for RAW image extraction","bugs":[1027017,935285,904630,396702],"revision":"1930289","position":718495,"events":2},
+    {"sha":"2cc1741324d9c749e5d4e1ce1f5b238b6125cf5b","date":"2019-11-25T09:04:40Z","subject":"Change sandbox download policy to disallowing all downloads","bugs":[539938],"revision":"1872306","position":718560,"events":2},
+    {"sha":"a5ef61bf727ee6de5a2db7d78de36d5eb7021aab","date":"2019-11-26T02:44:39Z","subject":"Remove AppServiceAsh flag.","bugs":[1016159],"revision":"1933673","position":718969,"events":2},
+    {"sha":"e9e90c5ac4ba0cfe292a5addb2d9b0e6788bcec4","date":"2019-11-26T21:44:03Z","subject":"Add flag DuetTabStripIntegrationAndroid","bugs":[1022827],"revision":"1935439","position":719344,"events":2},
+    {"sha":"364c198fd53675404f066c4105ae109837522052","date":"2019-11-26T23:49:38Z","subject":"Implement new Windows fling animation curve","bugs":[647137],"revision":"1906299","position":719418,"events":1},
+    {"sha":"4d34851737e6a7d520fcb3001da3d7cda6e8f434","date":"2019-11-27T01:38:52Z","subject":"[Media Router] Remove launched features and supporting code.","bugs":[900723,969091,969098,1028753],"revision":"1937138","position":719459,"events":1},
+    {"sha":"28d648109ff9f23449e8e38ee362323722968ace","date":"2019-11-27T16:49:03Z","subject":"VideoSurfaceLayer: remove SurfaceLayerMode::kOnDemand and chrome://flags.","bugs":[901513],"revision":"1756396","position":719631,"events":1},
+    {"sha":"194e6e91cd146a780a01c7cd9cdfc5d38c40b029","date":"2019-11-28T01:44:51Z","subject":"Extend Assistant app support flag expiration","bugs":[],"revision":"1939684","position":719840,"events":1},
+    {"sha":"3715f4e58f52239196e730004467e1f7c7fce9a5","date":"2019-11-28T16:26:42Z","subject":"[css-scroll-snap] Resnap containers after layout changes","bugs":[866127],"revision":"1912906","position":720007,"events":1},
+    {"sha":"a98e73682382fc6c29b45f9e2318e6d505e7426f","date":"2019-11-28T18:26:43Z","subject":"Remove flag and de-parameterize browser-plugin tests.","bugs":[533069],"revision":"1869121","position":720036,"events":3}
+  ],
+  "events": [
+    {"commit":"f1dc63bfc96d3a779c69753fb68d47f2802f7f34","flag":"file-manager-piex-wasm","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"FEATURE_VALUE_TYPE","meta":{"feature":"chromeos::features::kEnableFileManagerPiexWasm"}}]},
+    {"commit":"f1dc63bfc96d3a779c69753fb68d47f2802f7f34","flag":"file-manager-piex-wasm","source":"flag-metadata","action":"removed","before":[{"value":"79","type":"milestone"}]},
+    {"commit":"2cc1741324d9c749e5d4e1ce1f5b238b6125cf5b","flag":"BlockingDownloadsInSandbox","source":"blink-runtime","action":"added","after":[{"value":"test","type":"status"}]},
+    {"commit":"2cc1741324d9c749e5d4e1ce1f5b238b6125cf5b","flag":"BlockingDownloadsInSandboxWithoutUserActivation","source":"blink-runtime","action":"removed","before":[{"value":"test","type":"status"}]},
+    {"commit":"a5ef61bf727ee6de5a2db7d78de36d5eb7021aab","flag":"app-service-ash","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kAppServiceAsh"}}]},
+    {"commit":"a5ef61bf727ee6de5a2db7d78de36d5eb7021aab","flag":"app-service-ash","source":"flag-metadata","action":"removed","before":[{"value":"79","type":"milestone"}]},
+    {"commit":"e9e90c5ac4ba0cfe292a5addb2d9b0e6788bcec4","flag":"enable-duet-tabstrip-integration","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"chrome::android::kDuetTabStripIntegrationAndroid"}}]},
+    {"commit":"e9e90c5ac4ba0cfe292a5addb2d9b0e6788bcec4","flag":"enable-duet-tabstrip-integration","source":"flag-metadata","action":"added","after":[{"value":"84","type":"milestone"}]},
+    {"commit":"364c198fd53675404f066c4105ae109837522052","flag":"enable-experimental-fling-animation","source":"about-flags","action":"changed","before":[{"when":"defined(OS_WIN)","value":"kOsWin","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kExperimentalFlingAnimation"}}],"after":[{"value":"kOsAll","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kExperimentalFlingAnimation"}}],"changes":["condition","value"]},
+    {"commit":"4d34851737e6a7d520fcb3001da3d7cda6e8f434","flag":"dial-media-route-provider","source":"about-flags","action":"removed","before":[{"when":"!defined(OS_ANDROID)","value":"kOsDesktop","type":"FEATURE_VALUE_TYPE","meta":{"feature":"media_router::kDialMediaRouteProvider"}}]},
+    {"commit":"28d648109ff9f23449e8e38ee362323722968ace","flag":"enable-surfaces-for-videos","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"FEATURE_VALUE_TYPE","meta":{"feature":"media::kUseSurfaceLayerForVideo"}}]},
+    {"commit":"194e6e91cd146a780a01c7cd9cdfc5d38c40b029","flag":"enable-assistant-app-support","source":"flag-metadata","action":"changed","before":[{"value":"80","type":"milestone"}],"after":[{"value":"82","type":"milestone"}],"changes":["value"]},
+    {"commit":"3715f4e58f52239196e730004467e1f7c7fce9a5","flag":"ScrollSnapAfterLayout","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"a98e73682382fc6c29b45f9e2318e6d505e7426f","flag":"MimeHandlerViewInCrossProcessFrame","source":"blink-runtime","action":"removed","before":[{"value":"","type":"status"}]},
+    {"commit":"a98e73682382fc6c29b45f9e2318e6d505e7426f","flag":"mime-handler-view-in-cross-process-frame","source":"about-flags","action":"removed","before":[{"when":"BUILDFLAG(ENABLE_EXTENSIONS) && BUILDFLAG(ENABLE_PLUGINS)","value":"kOsDesktop","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kMimeHandlerViewInCrossProcessFrame"}}]},
+    {"commit":"a98e73682382fc6c29b45f9e2318e6d505e7426f","flag":"mime-handler-view-in-cross-process-frame","source":"flag-metadata","action":"removed","before":[{"value":"80","type":"milestone"}]}
+  ]
+}

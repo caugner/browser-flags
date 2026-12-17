@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2012-W34",
+  "commits": [
+    {"sha":"9505857261d50aba30e49b60a13a194f6b8d2afa","date":"2012-08-20T14:57:29Z","subject":"Initial crack at new workspace behavior. Each workspace now has its","bugs":[137342],"position":152322,"events":1},
+    {"sha":"60d77bde7e6aac08a05b00ce2b82f94144934965","date":"2012-08-22T00:10:07Z","subject":"Some printers has issue with metafiles produces from PDF so added switch and about:flag as workaround for affected users.","bugs":[133527],"position":152681,"events":1},
+    {"sha":"fe47062bf089e59b7402e60572668428a4c51917","date":"2012-08-22T04:19:26Z","subject":"Removed extensions-in-action-box flag from chrome://flags UI untill we ready to expose it.","bugs":[],"position":152737,"events":1},
+    {"sha":"adf83228b018ab4d06cc62cba355a3fdfc8325f4","date":"2012-08-22T18:43:06Z","subject":"Put slider bezel operations behind a flag and make them noise robust","bugs":[141720],"position":152794,"events":1},
+    {"sha":"ae2fb66d97654b3586da8022edc20cca0ef0e4dc","date":"2012-08-22T19:18:30Z","subject":"Revert 152794 - Put slider bezel operations behind a flag and make them noise robust","bugs":[141720],"position":152798,"backout":true,"events":1},
+    {"sha":"026876f3ae7230b47c65276764a0ab1c8524ed8f","date":"2012-08-22T23:53:40Z","subject":"[net] Add AsyncDns field trial.","bugs":[143454],"position":152876,"events":1},
+    {"sha":"1995d80dc6b7c27359c503a80296100d8b17bf48","date":"2012-08-23T02:58:47Z","subject":"Put slider bezel operations behind a flag and make them noise robust","bugs":[141720],"position":152931,"events":1},
+    {"sha":"9a8e9352d12c519c70656ee70b643b67493f1993","date":"2012-08-24T00:45:17Z","subject":"Enable the Website Settings UI by default on trunk.","bugs":[106072],"position":153125,"events":2},
+    {"sha":"3cbb0baaf1fdec150433fa73cd0abca063a3a1cd","date":"2012-08-24T00:49:02Z","subject":"Remove --enable-hidpi-pdf-plugin flags, enable by default","bugs":[142076],"position":153127,"events":1},
+    {"sha":"3e9589a8bcdb2682ef0c78343b42133a3729079c","date":"2012-08-24T20:08:24Z","subject":"Convert built-in wallpaper in chrome binary to local files in disk.","bugs":[141427],"position":153269,"events":2}
+  ],
+  "events": [
+    {"commit":"9505857261d50aba30e49b60a13a194f6b8d2afa","flag":"enable-workspace2","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshEnableWorkspace2"}}]},
+    {"commit":"60d77bde7e6aac08a05b00ce2b82f94144934965","flag":"print-raster","source":"about-flags","action":"added","after":[{"when":"defined(OS_WIN)","value":"kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kPrintRaster"}}]},
+    {"commit":"fe47062bf089e59b7402e60572668428a4c51917","flag":"extensions-in-action-box","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableExtensionsInActionBox"}}]},
+    {"commit":"adf83228b018ab4d06cc62cba355a3fdfc8325f4","flag":"disable-bezel-touch","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableBezelTouch"}}]},
+    {"commit":"ae2fb66d97654b3586da8022edc20cca0ef0e4dc","flag":"disable-bezel-touch","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableBezelTouch"}}]},
+    {"commit":"026876f3ae7230b47c65276764a0ab1c8524ed8f","flag":"enable-async-dns","source":"about-flags","action":"changed","before":[{"value":"kOsCrOS | kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableAsyncDns"}}],"after":[{"value":"kOsLinux | kOsMac | kOsWin","type":"MULTI_VALUE_TYPE","meta":{"choices":"kAsyncDnsChoices"}}],"changes":["value","type","meta"]},
+    {"commit":"1995d80dc6b7c27359c503a80296100d8b17bf48","flag":"disable-bezel-touch","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableBezelTouch"}}]},
+    {"commit":"9a8e9352d12c519c70656ee70b643b67493f1993","flag":"disable-website-settings","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableWebsiteSettings"}}]},
+    {"commit":"9a8e9352d12c519c70656ee70b643b67493f1993","flag":"enable-website-settings","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableWebsiteSettings"}}]},
+    {"commit":"3cbb0baaf1fdec150433fa73cd0abca063a3a1cd","flag":"enable-hidpi-pdf-plugin","source":"about-flags","action":"removed","before":[{"value":"kOsCrOS | kOsMac","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableHighDPIPDFPlugin"}}]},
+    {"commit":"3e9589a8bcdb2682ef0c78343b42133a3729079c","flag":"experimental-wallpaper-ui","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kExperimentalWallpaperUI"}}]},
+    {"commit":"3e9589a8bcdb2682ef0c78343b42133a3729079c","flag":"new-wallpaper-ui","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableNewWallpaperUI"}}]}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2011-W38",
+  "commits": [
+    {"sha":"9030921aba55470c4161d043bcee31025c883ffe","date":"2011-09-21T23:20:19Z","subject":"[ChromeOS] Remove webui login from flags.","bugs":[],"position":102192,"events":1},
+    {"sha":"deaba6d50853124583d0c00d017811dc2e5ce716","date":"2011-09-23T14:47:12Z","subject":"Add about:flags entry to disable WebGL.","bugs":[],"position":102497,"events":1}
+  ],
+  "events": [
+    {"commit":"9030921aba55470c4161d043bcee31025c883ffe","flag":"webui-login","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kWebUILogin"}}]},
+    {"commit":"deaba6d50853124583d0c00d017811dc2e5ce716","flag":"disable-webgl","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableExperimentalWebGL"}}]}
+  ]
+}

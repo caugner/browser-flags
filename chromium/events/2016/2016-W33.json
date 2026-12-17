@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2016-W33",
+  "commits": [
+    {"sha":"9ab053f5fdca88cb43cd1a70a06fba521d1f8ece","date":"2016-08-15T08:59:18Z","subject":"Revert \"Enable ash window cycle UI by default.\"","bugs":[626111,637671],"position":411949,"backout":true,"reverts":["f7648dcc7f7474f89028af0e4643678a6a97a846"],"events":1},
+    {"sha":"bd6470a3994c772c9d34be522e024013ca6b8649","date":"2016-08-15T16:03:52Z","subject":"Expose CustomElementsRegistry as an experimental web platform feature.","bugs":[594918],"position":411971,"events":1},
+    {"sha":"6efe6e4b42ab875fee4ed7029f693fefc04c2658","date":"2016-08-15T18:59:37Z","subject":"Start sending auxclick instead of click for non-primary buttons","bugs":[625847,255],"position":412005,"events":1},
+    {"sha":"eaa897a95e8b10bb18d9bc6ed58005cf8e977a9b","date":"2016-08-15T21:08:04Z","subject":"Reland \"Enable ash window cycle UI by default.\"","bugs":[626111],"position":412046,"events":1},
+    {"sha":"59bb2579a58499fc1f8f9e2ccc0ef5c930d34159","date":"2016-08-15T23:34:38Z","subject":"Add flag to force touch events to be passive during fling as a runtime feature.","bugs":[595327],"position":412094,"events":2},
+    {"sha":"33d6dc519bd369a51953e47cf072e93282ba5a4f","date":"2016-08-16T23:31:34Z","subject":"Add an about:flag to control WebApk enablement.","bugs":[633803],"position":412372,"events":1},
+    {"sha":"762478d1961b46576d67263bf766d7c391f8514d","date":"2016-08-17T09:53:03Z","subject":"a provider of Physical Web pages.","bugs":[635893],"position":412484,"events":1},
+    {"sha":"2b22b720242d5c9681a0b53cd56b542757ad7016","date":"2016-08-17T14:37:34Z","subject":"Hide non-composited native scrollbars.","bugs":[617618],"position":412520,"events":1},
+    {"sha":"6dd7342f95b5de8a5a273c31fee7452532c19030","date":"2016-08-17T15:27:06Z","subject":"[Feature Policy] Add command-line flag and about://flags interface for Feature Policy","bugs":[638238],"position":412534,"events":2},
+    {"sha":"77fbfc4061196ea9c83c24891aab37850157600a","date":"2016-08-18T15:36:09Z","subject":"Remove LinkPreload runtime flag (status=stable)","bugs":[402536],"position":412836,"events":1},
+    {"sha":"936aa9ea40216e8f196671817773450235a1fe4f","date":"2016-08-19T21:32:53Z","subject":"Add new feature flag to enable background loader for downloads","bugs":[],"position":413242,"events":1},
+    {"sha":"49a0965d306375f84d25cc1c208339de7c5e3a57","date":"2016-08-20T20:27:00Z","subject":"Revert \"Add new feature flag to enable background loader for downloads\"","bugs":[639618],"position":413349,"backout":true,"reverts":["936aa9ea40216e8f196671817773450235a1fe4f"],"events":1}
+  ],
+  "events": [
+    {"commit":"9ab053f5fdca88cb43cd1a70a06fba521d1f8ece","flag":"ash-enable-window-cycle-ui","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshEnableWindowCycleUi"}}]},
+    {"commit":"bd6470a3994c772c9d34be522e024013ca6b8649","flag":"CustomElementsV1","source":"blink-runtime","action":"changed","before":[{"value":"test","type":"status"}],"after":[{"value":"experimental","type":"status"}],"changes":["value"]},
+    {"commit":"6efe6e4b42ab875fee4ed7029f693fefc04c2658","flag":"Auxclick","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"eaa897a95e8b10bb18d9bc6ed58005cf8e977a9b","flag":"ash-enable-window-cycle-ui","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshEnableWindowCycleUi"}}]},
+    {"commit":"59bb2579a58499fc1f8f9e2ccc0ef5c930d34159","flag":"PassiveEventListenersDueToFling","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"59bb2579a58499fc1f8f9e2ccc0ef5c930d34159","flag":"passive-event-listeners-due-to-fling","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kPassiveEventListenersDueToFling"}}]},
+    {"commit":"33d6dc519bd369a51953e47cf072e93282ba5a4f","flag":"enable-webapk","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableWebApk"}}]},
+    {"commit":"762478d1961b46576d67263bf766d7c391f8514d","flag":"enable-ntp-physical-web-page-suggestions","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"ntp_snippets::kPhysicalWebPageSuggestionsFeature"}}]},
+    {"commit":"2b22b720242d5c9681a0b53cd56b542757ad7016","flag":"HideScrollbars","source":"blink-runtime","action":"added","after":[{"value":"","type":"status","meta":{"settable_from_internals":"true"}}]},
+    {"commit":"6dd7342f95b5de8a5a273c31fee7452532c19030","flag":"FeaturePolicy","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"6dd7342f95b5de8a5a273c31fee7452532c19030","flag":"enable-feature-policy","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kFeaturePolicy"}}]},
+    {"commit":"77fbfc4061196ea9c83c24891aab37850157600a","flag":"LinkPreload","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status"}]},
+    {"commit":"936aa9ea40216e8f196671817773450235a1fe4f","flag":"background-loader-for-downloads","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"offline_pages::kBackgroundLoaderForDownloadsFeature"}}]},
+    {"commit":"49a0965d306375f84d25cc1c208339de7c5e3a57","flag":"background-loader-for-downloads","source":"about-flags","action":"removed","before":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"offline_pages::kBackgroundLoaderForDownloadsFeature"}}]}
+  ]
+}

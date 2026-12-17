@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2011-W37",
+  "commits": [
+    {"sha":"5d7a8757c73ead1497462c86070ec2b7d53662ef","date":"2011-09-14T22:44:13Z","subject":"Enable multiprofiles by default on Mac and Windows.","bugs":[60105],"position":101176,"events":1}
+  ],
+  "events": [
+    {"commit":"5d7a8757c73ead1497462c86070ec2b7d53662ef","flag":"multi-profiles","source":"about-flags","action":"changed","before":[{"value":"kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kMultiProfiles"}}],"after":[{"value":"kOsLinux","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kMultiProfiles"}}],"changes":["value"]}
+  ]
+}

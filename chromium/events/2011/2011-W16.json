@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2011-W16",
+  "commits": [
+    {"sha":"20b5df96dbc8e6bb367e8ec05c069210e9389eb0","date":"2011-04-18T22:07:43Z","subject":"Add multiprofiles to about:flags","bugs":[],"position":82010,"events":1},
+    {"sha":"94bda20ef8a54236851e0240094da166afa47724","date":"2011-04-18T23:31:00Z","subject":"Wired existing media player code with the new file browser. Added a new private method to view selected files:","bugs":[],"position":82029,"events":1},
+    {"sha":"a026daa258eb0400aeb6357dd5ab3653cb182490","date":"2011-04-20T15:49:51Z","subject":"Wrap the p2p transport API in a compile time flag.","bugs":[],"position":82295,"events":1},
+    {"sha":"cc057b01668c93e6c769e709c429d1a0c8f15065","date":"2011-04-21T17:19:04Z","subject":"Add obout:flags entry for enabling the HQP.","bugs":[],"position":82506,"events":1},
+    {"sha":"aad1dcf7c95ee59a48ad27b3108128f77b19e915","date":"2011-04-23T04:27:42Z","subject":"Landing http://codereview.chromium.org/6894022/ on behalf of dgozman@ since my other CL depends on it.","bugs":[],"position":82782,"events":1}
+  ],
+  "events": [
+    {"commit":"20b5df96dbc8e6bb367e8ec05c069210e9389eb0","flag":"multi-profiles","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kMultiProfiles"}}]},
+    {"commit":"94bda20ef8a54236851e0240094da166afa47724","flag":"media-player","source":"about-flags","action":"removed","before":[{"when":"!defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE"},{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableMediaPlayer"}}]},
+    {"commit":"a026daa258eb0400aeb6357dd5ab3653cb182490","flag":"p2papi","source":"about-flags","action":"changed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableP2PApi"}}],"after":[{"when":"!defined(ENABLE_P2P_APIS)","value":"kOsAll","type":"SINGLE_VALUE_TYPE"},{"when":"defined(ENABLE_P2P_APIS)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableP2PApi"}}],"changes":["condition","meta"]},
+    {"commit":"cc057b01668c93e6c769e709c429d1a0c8f15065","flag":"enable-history-quick-provider","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableHistoryQuickProvider"}}]},
+    {"commit":"aad1dcf7c95ee59a48ad27b3108128f77b19e915","flag":"advanced-file-system","source":"about-flags","action":"removed","before":[{"when":"!defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE"},{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableAdvancedFileSystem"}}]}
+  ]
+}

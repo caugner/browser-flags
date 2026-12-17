@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2015-W53",
+  "commits": [
+    {"sha":"842ece221157e8d2082181282d14788e099f46a7","date":"2015-12-28T23:54:57Z","subject":"Read feature param for Physical Web experiment","bugs":[529962],"position":367025,"events":1},
+    {"sha":"fbec913fc94fbf68bfbb3e9d46449d2cc8b31e10","date":"2015-12-30T14:57:49Z","subject":"Add brotli content-encoding filter.","bugs":[472009],"position":367153,"events":1},
+    {"sha":"ce51db3b092a98fda99625204eb8abf4d4de79db","date":"2015-12-30T16:25:41Z","subject":"Add chrome://flags for update menu item","bugs":[566085],"position":367155,"events":4}
+  ],
+  "events": [
+    {"commit":"842ece221157e8d2082181282d14788e099f46a7","flag":"enable-physical-web","source":"about-flags","action":"changed","before":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePhysicalWeb"}}],"after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"chrome::android::kPhysicalWebFeature"}}],"changes":["type","meta"]},
+    {"commit":"fbec913fc94fbf68bfbb3e9d46449d2cc8b31e10","flag":"enable-brotli","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kBrotliEncoding"}}]},
+    {"commit":"ce51db3b092a98fda99625204eb8abf4d4de79db","flag":"force-show-update-menu-badge","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kForceShowUpdateMenuBadge"}}]},
+    {"commit":"ce51db3b092a98fda99625204eb8abf4d4de79db","flag":"force-show-update-menu-item","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kForceShowUpdateMenuItem"}}]},
+    {"commit":"ce51db3b092a98fda99625204eb8abf4d4de79db","flag":"set-market-url-for-testing","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE_AND_VALUE","meta":{"switch":"switches::kMarketUrlForTesting","switch_value":"https://play.google.com/store/apps/details?id=com.android.chrome"}}]},
+    {"commit":"ce51db3b092a98fda99625204eb8abf4d4de79db","flag":"update-menu-item-summary","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"MULTI_VALUE_TYPE","meta":{"choices":"kUpdateMenuItemSummaryChoices"}}]}
+  ]
+}

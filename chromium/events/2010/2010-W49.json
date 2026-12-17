@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2010-W49",
+  "commits": [
+    {"sha":"3aa8203e4e4d24d36a1ad14ab5501cd219bf2ec3","date":"2010-12-07T22:17:22Z","subject":"Put BG mode back behind a flag for now.","bugs":[65657],"position":68523,"events":1},
+    {"sha":"172026f8ba9b893920936e03f716e56ba716cbd6","date":"2010-12-08T18:33:45Z","subject":"Bring BG mode out from behind the flag on Windows.","bugs":[65657],"position":68614,"events":1},
+    {"sha":"62e43e2d4624ab293be9f2f673c4b209752c94ba","date":"2010-12-10T21:48:51Z","subject":"Nuke the about:flag for Mac Instant now that there is a real pref.","bugs":[66089],"position":68890,"events":1}
+  ],
+  "events": [
+    {"commit":"3aa8203e4e4d24d36a1ad14ab5501cd219bf2ec3","flag":"background-webapps","source":"about-flags","action":"changed","before":[{"value":"kOsCrOS | kOsLinux | kOsMac","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableBackgroundMode"}}],"after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableBackgroundMode"}}],"changes":["value"]},
+    {"commit":"172026f8ba9b893920936e03f716e56ba716cbd6","flag":"background-webapps","source":"about-flags","action":"changed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableBackgroundMode"}}],"after":[{"value":"kOsCrOS | kOsLinux | kOsMac","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableBackgroundMode"}}],"changes":["value"]},
+    {"commit":"62e43e2d4624ab293be9f2f673c4b209752c94ba","flag":"match-preview","source":"about-flags","action":"removed","before":[{"value":"kOsMac","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePredictiveInstant"}}]}
+  ]
+}

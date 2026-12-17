@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2012-W18",
+  "commits": [
+    {"sha":"8533373020aacbb54eec03b01ddbf1f2cd6636b0","date":"2012-05-01T19:02:24Z","subject":"Add flag to experiments to force high DPI mode.","bugs":[124412],"position":134741,"events":1},
+    {"sha":"190349fdef93456ac773bf3c9038a94d35a038c9","date":"2012-05-02T00:10:47Z","subject":"Support for cros touchpad 3-finger click as middle button.","bugs":[],"position":134829,"events":1},
+    {"sha":"858cd72f3264a78bc251e81d6ea76f0922d06903","date":"2012-05-02T00:58:14Z","subject":"Make Omnibox HistoryURL Provider always aggressive.","bugs":[],"position":134839,"events":1},
+    {"sha":"60673ad7d0c0ef8bf3c81f7267b148c3a63c2c4a","date":"2012-05-02T06:16:33Z","subject":"Adds a flag to enable stacked tabs when not in touch mode.","bugs":[],"position":134874,"events":1},
+    {"sha":"8ea05a1d1dbfdec0ab22125befbd785f037248b0","date":"2012-05-02T09:17:47Z","subject":"I am adding a new flag, --enable-peer-connection, that solely controls the availability of the WebKit PeerConnection classes. This flag is in addition to --enable-media-stream.","bugs":[124993],"position":134883,"events":1},
+    {"sha":"a94cd898774ce7f03c7472509442afba069b675c","date":"2012-05-03T00:03:58Z","subject":"Enables aynchronous spellchecking by default on Win, Linux, and Chrome OS.","bugs":[107371],"position":135040,"events":2},
+    {"sha":"aab64e014eb487ca97688c525c680c66eae4646f","date":"2012-05-03T19:24:16Z","subject":"Add support in sign in manager for ClientOAuth style signin behind a flag.  This code should handle accounts that have 2-factor enabled, but it has not been tested since the server is not ready yet.","bugs":[81265],"position":135190,"events":1},
+    {"sha":"d4a2a6e246cfb38e317892fa679015b39d2c60e9","date":"2012-05-04T04:34:06Z","subject":"Unlaunch the HIDDEN mode.","bugs":[],"position":135298,"events":1},
+    {"sha":"8e466ddcc0f79f427549838327ec413afe059a4b","date":"2012-05-04T19:16:05Z","subject":"Revert 135040 - Enables aynchronous spellchecking by default on Win, Linux, and Chrome OS.","bugs":[107371],"position":135387,"backout":true,"events":2},
+    {"sha":"6474b118d27f184d1348357c400fa043ff7cc9e9","date":"2012-05-04T19:35:27Z","subject":"Save Page As MHTML","bugs":[120416],"position":135390,"events":1},
+    {"sha":"a295e6378cd3e264bd81fcb45901b2b45cd48d03","date":"2012-05-04T21:20:15Z","subject":"Disable Chrome To Mobile by default; enable via chrome://flags.","bugs":[102709,120905],"position":135442,"events":2}
+  ],
+  "events": [
+    {"commit":"8533373020aacbb54eec03b01ddbf1f2cd6636b0","flag":"default-device-scale-factor","source":"about-flags","action":"added","after":[{"value":"kOsCrOS","type":"SINGLE_VALUE_TYPE_AND_VALUE","meta":{"switch":"switches::kDefaultDeviceScaleFactor","switch_value":"2"}}]},
+    {"commit":"190349fdef93456ac773bf3c9038a94d35a038c9","flag":"allow-touchpad-three-finger-click","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableTouchpadThreeFingerClick"}}]},
+    {"commit":"858cd72f3264a78bc251e81d6ea76f0922d06903","flag":"omnibox-aggressive-with-history-url","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"MULTI_VALUE_TYPE","meta":{"choices":"kOmniboxAggressiveHistoryURLChoices"}}]},
+    {"commit":"60673ad7d0c0ef8bf3c81f7267b148c3a63c2c4a","flag":"stacked-tab-strip","source":"about-flags","action":"added","after":[{"value":"kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableStackedTabStrip"}}]},
+    {"commit":"8ea05a1d1dbfdec0ab22125befbd785f037248b0","flag":"enable-peer-connection","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePeerConnection"}}]},
+    {"commit":"a94cd898774ce7f03c7472509442afba069b675c","flag":"disable-asynchronous-spellchecking","source":"about-flags","action":"added","after":[{"value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableAsynchronousSpellChecking"}}]},
+    {"commit":"a94cd898774ce7f03c7472509442afba069b675c","flag":"enable-asynchronous-spellchecking","source":"about-flags","action":"removed","before":[{"when":"defined(GOOGLE_CHROME_BUILD)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableAsynchronousSpellChecking"}}]},
+    {"commit":"aab64e014eb487ca97688c525c680c66eae4646f","flag":"enable-client-oauth-signin","source":"about-flags","action":"added","after":[{"value":"kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableClientOAuthSignin"}}]},
+    {"commit":"d4a2a6e246cfb38e317892fa679015b39d2c60e9","flag":"preload-instant-search","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kPreloadInstantSearch"}}]},
+    {"commit":"8e466ddcc0f79f427549838327ec413afe059a4b","flag":"disable-asynchronous-spellchecking","source":"about-flags","action":"removed","before":[{"value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableAsynchronousSpellChecking"}}]},
+    {"commit":"8e466ddcc0f79f427549838327ec413afe059a4b","flag":"enable-asynchronous-spellchecking","source":"about-flags","action":"added","after":[{"when":"defined(GOOGLE_CHROME_BUILD)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableAsynchronousSpellChecking"}}]},
+    {"commit":"6474b118d27f184d1348357c400fa043ff7cc9e9","flag":"save-page-as-mhtml","source":"about-flags","action":"added","after":[{"value":"kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kSavePageAsMHTML"}}]},
+    {"commit":"a295e6378cd3e264bd81fcb45901b2b45cd48d03","flag":"disable-chrome-to-mobile","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableChromeToMobile"}}]},
+    {"commit":"a295e6378cd3e264bd81fcb45901b2b45cd48d03","flag":"enable-chrome-to-mobile","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableChromeToMobile"}}]}
+  ]
+}

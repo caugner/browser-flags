@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2016-W28",
+  "commits": [
+    {"sha":"0a9c9cdd253d3b0963b7676166bd612cdab7838a","date":"2016-07-11T08:47:02Z","subject":"Disable Quick View by default and add about flag to enable it.","bugs":[613465],"position":404617,"events":1},
+    {"sha":"d123f9a4d82543ae3769094df5c4cac24cd2d693","date":"2016-07-12T01:00:29Z","subject":"Added Web Share (navigator.share) experimental web API (stub).","bugs":[595608],"position":404759,"events":1},
+    {"sha":"73b851c4a2a52d3a75616e202e3278e3da18ac7e","date":"2016-07-13T08:42:35Z","subject":"Remove AppListMixer field trial.","bugs":[487494],"position":405084,"events":1},
+    {"sha":"989b9ede81502507d5dc5bb8872f6535ce264d23","date":"2016-07-13T16:20:29Z","subject":"Remove obsolete flags.","bugs":[612245],"position":405177,"events":1},
+    {"sha":"5f9ae975c6d36883e44ff5e43127abea282b15d5","date":"2016-07-14T10:27:38Z","subject":"Remove AppBanner runtime flag (status=stable)","bugs":[402536],"position":405464,"events":1},
+    {"sha":"8484d565379e3aa2df9db03eba7c5eddfebb34fd","date":"2016-07-14T22:32:33Z","subject":"Remove kOzoneTestSingleOverlaySupport.","bugs":[],"position":405606,"events":1}
+  ],
+  "events": [
+    {"commit":"0a9c9cdd253d3b0963b7676166bd612cdab7838a","flag":"files-quick-view","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"chromeos::switches::kDisableFilesQuickView","enable_switch":"chromeos::switches::kEnableFilesQuickView"}}]},
+    {"commit":"d123f9a4d82543ae3769094df5c4cac24cd2d693","flag":"WebShare","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"73b851c4a2a52d3a75616e202e3278e3da18ac7e","flag":"enable-new-app-list-mixer","source":"about-flags","action":"removed","before":[{"when":"defined(ENABLE_APP_LIST)","value":"kOsCrOS | kOsLinux | kOsMac | kOsWin","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"app_list::switches::kDisableNewAppListMixer","enable_switch":"app_list::switches::kEnableNewAppListMixer"}}]},
+    {"commit":"989b9ede81502507d5dc5bb8872f6535ce264d23","flag":"enable-tab-switcher-in-document-mode","source":"about-flags","action":"removed","before":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableTabSwitcherInDocumentMode"}}]},
+    {"commit":"5f9ae975c6d36883e44ff5e43127abea282b15d5","flag":"AppBanner","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status"}]},
+    {"commit":"8484d565379e3aa2df9db03eba7c5eddfebb34fd","flag":"ozone-test-single-overlay-support","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS) && defined(USE_OZONE)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kOzoneTestSingleOverlaySupport"}}]}
+  ]
+}

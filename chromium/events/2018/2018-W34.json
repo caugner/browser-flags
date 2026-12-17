@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2018-W34",
+  "commits": [
+    {"sha":"afb1ab4d73cca4aa533ac2dc0c47e11803cc1cc8","date":"2018-08-20T13:03:45Z","subject":"Remove the Budget API","bugs":[873540,874450],"revision":"1176083","position":584418,"events":2},
+    {"sha":"8a181fcf3c019a824148346d409585a9df51c8fb","date":"2018-08-20T17:15:49Z","subject":"Add a flag for enabling Chrome OS Account Manager","bugs":[816954],"revision":"1180210","position":584479,"events":1},
+    {"sha":"83d94ab1af02bcad12fb52c7ada434d5bc9d1a05","date":"2018-08-20T18:10:41Z","subject":"Experimentally reject cache.addAll() calls with duplicate entries.","bugs":[720919],"revision":"1179943","position":584499,"events":1},
+    {"sha":"cf5a6c6a39cf3450942309115f78152fd297faba","date":"2018-08-20T19:34:03Z","subject":"Remove features::kTokenBinding","bugs":[875046],"revision":"1178980","position":584532,"events":1},
+    {"sha":"3fa3df5cdc0cfa96f7c46a1d837e3e1e8e16b2da","date":"2018-08-20T21:45:44Z","subject":"[Autofill Views] Adding Layout Experiment","bugs":[870342],"revision":"1152217","position":584572,"events":1},
+    {"sha":"43c0e8adb8cd58c2f64c68066f88f9bff3087da1","date":"2018-08-21T02:46:23Z","subject":"Add a feature guard to implement CrOS VA-API JPEG decode acceleration.","bugs":[868400],"revision":"1180292","position":584606,"events":1},
+    {"sha":"ce5efe90e29ce7a1db92a6807cf78d96907b1bbb","date":"2018-08-21T08:28:17Z","subject":"[v8][wasm] Implement the origin trial flag for WebAssembly threads","bugs":[868844],"revision":"1167187","position":584685,"events":1},
+    {"sha":"9f6e9abc047b0332a81408bef39f9b00cf90887f","date":"2018-08-21T15:20:45Z","subject":"[AF Android] Creating Dropdown Refresh Impl","bugs":[874077],"revision":"1171558","position":584749,"events":1},
+    {"sha":"fff5908bf2e267b94429206162defb84ca0d8dfa","date":"2018-08-21T18:27:39Z","subject":"MSE: Ship SourceBuffer.changeType","bugs":[605134],"revision":"1182292","position":584848,"events":1},
+    {"sha":"8eefdcdd34bcfa6891f1486fe8417486ca87824d","date":"2018-08-22T16:50:19Z","subject":"[scheduler] Move stop-in-background feature to blink::features and change availability to Android-only","bugs":[876123],"revision":"1182516","position":585087,"events":2},
+    {"sha":"5955e6d67f3799a0cdd9dba7df8fa5460499f99f","date":"2018-08-22T17:44:26Z","subject":"Remove Modern flag and hardcode #isChromeModernDesignEnabled to true","bugs":[876051],"revision":"1183684","position":585143,"events":1},
+    {"sha":"7fa5613cb693bc6ad0fa1752d2c32d5c4c838b0a","date":"2018-08-22T22:15:23Z","subject":"Enable PostMessage overloads.","bugs":[861735],"revision":"1185725","position":585276,"events":1},
+    {"sha":"9279c680195fb6342b5ed447d387f18aaf474038","date":"2018-08-23T01:45:55Z","subject":"Add a feature parameter to disable UI for IDN navigation suggestions","bugs":[843361,847662],"revision":"1182123","position":585360,"events":1},
+    {"sha":"0e52eda37754c557cf5d3edc929d536a7906eb88","date":"2018-08-23T09:53:23Z","subject":"Attach Accept: signed-exchange headers for prefetch","bugs":[874752],"revision":"1184722","position":585442,"events":1},
+    {"sha":"37dedbdfc181d9f300e3bb03a9c88e0fbf7b3a8e","date":"2018-08-24T15:02:07Z","subject":"Prevent disabled shorthands from matching enabled longhands","bugs":[876913],"revision":"1187102","position":585839,"events":1},
+    {"sha":"e589565c71d57aba51c1e939d46c16fab68c5825","date":"2018-08-24T21:30:11Z","subject":"Add RTCQuicTransport IDL + binding skeleton","bugs":[868068],"revision":"1167902","position":585997,"events":1}
+  ],
+  "events": [
+    {"commit":"afb1ab4d73cca4aa533ac2dc0c47e11803cc1cc8","flag":"BlockMetaSetCookie","source":"blink-runtime","action":"added","after":[{"value":"stable","type":"status"}]},
+    {"commit":"afb1ab4d73cca4aa533ac2dc0c47e11803cc1cc8","flag":"BudgetQuery","source":"blink-runtime","action":"removed","before":[{"value":"experimental","type":"status","meta":{"origin_trial_feature_name":"BudgetQuery"}}]},
+    {"commit":"8a181fcf3c019a824148346d409585a9df51c8fb","flag":"enable-chromeos-account-manager","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"FEATURE_VALUE_TYPE","meta":{"feature":"chromeos::switches::kAccountManager"}}]},
+    {"commit":"83d94ab1af02bcad12fb52c7ada434d5bc9d1a05","flag":"CacheStorageAddAllRejectsDuplicates","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"cf5a6c6a39cf3450942309115f78152fd297faba","flag":"enable-token-binding","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kTokenBinding"}}]},
+    {"commit":"3fa3df5cdc0cfa96f7c46a1d837e3e1e8e16b2da","flag":"autofill-dropdown-layout","source":"about-flags","action":"added","after":[{"when":"!defined(OS_ANDROID)","value":"kOsDesktop","type":"FEATURE_WITH_PARAMS_VALUE_TYPE","meta":{"feature":"autofill::kAutofillDropdownLayoutExperiment","trial":"AutofillDropdownLayout","variations":"kAutofillDropdownLayoutVariations"}}]},
+    {"commit":"43c0e8adb8cd58c2f64c68066f88f9bff3087da1","flag":"enable-vaapi-jpeg-image-decode-acceleration","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kVaapiJpegImageDecodeAcceleration"}}]},
+    {"commit":"ce5efe90e29ce7a1db92a6807cf78d96907b1bbb","flag":"WebAssemblyThreads","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status","meta":{"origin_trial_feature_name":"WebAssemblyThreads"}}]},
+    {"commit":"9f6e9abc047b0332a81408bef39f9b00cf90887f","flag":"enable-autofill-native-dropdown-views","source":"about-flags","action":"changed","before":[{"value":"kOsDesktop","type":"FEATURE_VALUE_TYPE","meta":{"feature":"autofill::kAutofillExpandedPopupViews"}}],"after":[{"value":"kOsAll","type":"FEATURE_VALUE_TYPE","meta":{"feature":"autofill::kAutofillExpandedPopupViews"}}],"changes":["value"]},
+    {"commit":"fff5908bf2e267b94429206162defb84ca0d8dfa","flag":"MediaSourceChangeType","source":"blink-runtime","action":"removed","before":[{"value":"experimental","type":"status","meta":{"origin_trial_feature_name":"MediaSourceChangeType"}}]},
+    {"commit":"8eefdcdd34bcfa6891f1486fe8417486ca87824d","flag":"StopInBackground","source":"blink-runtime","action":"removed","before":[{"value":"test","type":"status"}]},
+    {"commit":"8eefdcdd34bcfa6891f1486fe8417486ca87824d","flag":"stop-in-background","source":"about-flags","action":"changed","before":[{"value":"kOsAll","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kStopInBackground"}}],"after":[{"value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"blink::features::kStopInBackground"}}],"changes":["value","meta"]},
+    {"commit":"5955e6d67f3799a0cdd9dba7df8fa5460499f99f","flag":"enable-chrome-modern-design","source":"about-flags","action":"removed","before":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"chrome::android::kChromeModernDesign"}}]},
+    {"commit":"7fa5613cb693bc6ad0fa1752d2c32d5c4c838b0a","flag":"PostMessageOptions","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"9279c680195fb6342b5ed447d387f18aaf474038","flag":"enable-idn-navigation-suggestions","source":"about-flags","action":"changed","before":[{"value":"kOsDesktop","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kIdnNavigationSuggestions"}}],"after":[{"value":"kOsDesktop","type":"FEATURE_WITH_PARAMS_VALUE_TYPE","meta":{"feature":"features::kIdnNavigationSuggestions","trial":"IdnNavigationSuggestions","variations":"kIdnNavigationSuggestionVariants"}}],"changes":["type","meta"]},
+    {"commit":"0e52eda37754c557cf5d3edc929d536a7906eb88","flag":"SignedHTTPExchange","source":"blink-runtime","action":"added","after":[{"value":"","type":"status"}]},
+    {"commit":"37dedbdfc181d9f300e3bb03a9c88e0fbf7b3a8e","flag":"CSSLogical","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"experimental","type":"status","meta":{"settable_from_internals":"true"}}],"changes":["meta"]},
+    {"commit":"e589565c71d57aba51c1e939d46c16fab68c5825","flag":"RTCQuicTransport","source":"blink-runtime","action":"added","after":[{"value":"test","type":"status"}]}
+  ]
+}

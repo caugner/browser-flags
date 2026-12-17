@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2014-W37",
+  "commits": [
+    {"sha":"fd04f1559164601a5a7a52118d0cb2612d41c83e","date":"2014-09-08T16:35:10Z","subject":"Supervised users: Add a cmdline flag and about:flags entry to enable the host blacklist","bugs":[410824],"position":293740,"events":1},
+    {"sha":"8a5b0eec9925bae52b26905593c29fed5c6a0abc","date":"2014-09-08T23:49:36Z","subject":"mac: Remove simplified fullscreen.","bugs":[],"position":293815,"events":1},
+    {"sha":"2b55692fbdd9520edda850bba750cbdf3173f3ab","date":"2014-09-10T02:45:27Z","subject":"Web Animations: Add a runtime flag for playback control","bugs":[396369],"events":1},
+    {"sha":"80e0d5daec2ff16e65267c9a2ecb78c2b24d3431","date":"2014-09-10T10:39:33Z","subject":"Do not use a Blink feature flag for Manifest.","bugs":[366145],"events":1},
+    {"sha":"01b41ba4449028da2c7b8f32775ea27b9a9ae1c2","date":"2014-09-10T16:47:42Z","subject":"Remove RuntimeEnabledFeatures flag MediaQueryParser (status=stable)","bugs":[375171],"events":1},
+    {"sha":"7f48a174b4c63c11ee0cbbfee4125b89a963b3c0","date":"2014-09-11T03:07:11Z","subject":"Remove the unmaintained performance monitor.","bugs":[411488,130212],"position":294298,"events":1},
+    {"sha":"fde6f25b66d632e49751365559841c1e1c436856","date":"2014-09-12T17:26:54Z","subject":"cros: Enable Drive apps integration in app launcher.","bugs":[412954],"position":294610,"events":2},
+    {"sha":"f51d745370bf88beeb3e9a5da4a64b5cebea8028","date":"2014-09-12T21:41:46Z","subject":"Embedded Extension Options: remove flags and trunk channel restrictions","bugs":[386830],"position":294666,"events":1},
+    {"sha":"bb6a330ba342f4bfb48ecc5f4aeed996308dc3e7","date":"2014-09-13T04:34:14Z","subject":"Web Animations: Ship playback control","bugs":[396369],"events":1}
+  ],
+  "events": [
+    {"commit":"fd04f1559164601a5a7a52118d0cb2612d41c83e","flag":"enable-supervised-user-blacklist","source":"about-flags","action":"added","after":[{"value":"kOsAndroid | kOsCrOS | kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSupervisedUserBlacklist"}}]},
+    {"commit":"8a5b0eec9925bae52b26905593c29fed5c6a0abc","flag":"enable-simplified-fullscreen","source":"about-flags","action":"removed","before":[{"when":"defined(OS_MACOSX)","value":"kOsMac","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSimplifiedFullscreen"}}]},
+    {"commit":"2b55692fbdd9520edda850bba750cbdf3173f3ab","flag":"WebAnimationsPlaybackControl","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"80e0d5daec2ff16e65267c9a2ecb78c2b24d3431","flag":"Manifest","source":"blink-runtime","action":"removed","before":[{"value":"test","type":"status"}]},
+    {"commit":"01b41ba4449028da2c7b8f32775ea27b9a9ae1c2","flag":"MediaQueryParser","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status"}]},
+    {"commit":"7f48a174b4c63c11ee0cbbfee4125b89a963b3c0","flag":"performance-monitor-gathering","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kPerformanceMonitorGathering"}}]},
+    {"commit":"fde6f25b66d632e49751365559841c1e1c436856","flag":"disable-drive-apps-in-app-list","source":"about-flags","action":"added","after":[{"when":"defined(ENABLE_APP_LIST)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"app_list::switches::kDisableDriveAppsInAppList"}}]},
+    {"commit":"fde6f25b66d632e49751365559841c1e1c436856","flag":"enable-drive-apps-in-app-list","source":"about-flags","action":"removed","before":[{"when":"defined(ENABLE_APP_LIST)","value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"app_list::switches::kEnableDriveAppsInAppList"}}]},
+    {"commit":"f51d745370bf88beeb3e9a5da4a64b5cebea8028","flag":"enable-embedded-extension-options","source":"about-flags","action":"removed","before":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"extensions::switches::kEnableEmbeddedExtensionOptions"}}]},
+    {"commit":"bb6a330ba342f4bfb48ecc5f4aeed996308dc3e7","flag":"WebAnimationsPlaybackControl","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]}
+  ]
+}

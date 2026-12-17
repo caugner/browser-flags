@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2015-W39",
+  "commits": [
+    {"sha":"615c4fc8959fefbdfc3d430e07af83149e77eded","date":"2015-09-21T21:18:00Z","subject":"media: Remove VideoRendererImpl old push based path.","bugs":[532145],"position":350017,"events":1},
+    {"sha":"b29cf423d4d202cebf7fa09661878f8c07ef1845","date":"2015-09-21T21:31:38Z","subject":"Remove Reader Mode toolbar icon flag","bugs":[530277],"position":350024,"events":1},
+    {"sha":"8946ce33f993dc67014985d88577a1ebe5b42009","date":"2015-09-22T05:24:44Z","subject":"Reland \"Subsequence caching for slimming paint v1\" (REF guarded)","bugs":[410097,533265,533260,533288],"events":1},
+    {"sha":"ad0c0ac625cc4bb6edbb80e41131ecabbc1b0a92","date":"2015-09-22T07:44:25Z","subject":"ChromeOS: read cros-regions file.","bugs":[],"position":350124,"events":1},
+    {"sha":"8944e1c83e94ced5617875077adce49b3b6e8344","date":"2015-09-22T21:13:19Z","subject":"Remove delegated-renderer and composite-to-mailbox flags","bugs":[],"position":350224,"events":1},
+    {"sha":"55f134773dbf88679ceda0dcb76d3411080c79e7","date":"2015-09-23T02:50:03Z","subject":"RuntimeEnabledFeatures::slimmingPaintOffsetCaching","bugs":[508383,533277],"events":1},
+    {"sha":"5fc48eb8afd602e8cf567740be63f578aa33d938","date":"2015-09-23T05:14:29Z","subject":"Set SelectionPaintingWithoutSelectionGaps to stable.","bugs":[474759],"events":1},
+    {"sha":"9a3ff7e5696366691dc22985199c4d749ea8576f","date":"2015-09-23T05:29:43Z","subject":"Remove obsolete deprecated status for REF generator script.","bugs":[534429],"events":1},
+    {"sha":"67c34a52e5c07c51cd6f41cde5ca25a7bc5a3672","date":"2015-09-23T22:57:53Z","subject":"Mac: Enable zero copy rasterization on Mac","bugs":[533634],"position":350379,"events":1},
+    {"sha":"ff6ca4d26a17c90379a61006a8c2afb2f755b7a6","date":"2015-09-25T01:14:28Z","subject":"Promote KeyboardEventKey to experimental from testing.","bugs":[227231],"position":350731,"events":1},
+    {"sha":"80bdce2c101c3c6a8a2383b8d7035df7bdd5c0c4","date":"2015-09-26T01:14:19Z","subject":"Enable subsequence caching","bugs":[410097],"position":350965,"events":1}
+  ],
+  "events": [
+    {"commit":"615c4fc8959fefbdfc3d430e07af83149e77eded","flag":"disable-new-video-renderer","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableNewVideoRenderer"}}]},
+    {"commit":"b29cf423d4d202cebf7fa09661878f8c07ef1845","flag":"enable-reader-mode-toolbar-icon","source":"about-flags","action":"removed","before":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableReaderModeToolbarIcon"}}]},
+    {"commit":"8946ce33f993dc67014985d88577a1ebe5b42009","flag":"SlimmingPaintSubsequenceCaching","source":"blink-runtime","action":"added","after":[{"value":"","type":"status","meta":{"implied_by":"SlimmingPaintV2"}}]},
+    {"commit":"ad0c0ac625cc4bb6edbb80e41131ecabbc1b0a92","flag":"cros-regions-mode","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"MULTI_VALUE_TYPE","meta":{"choices":"kCrosRegionsModeChoices"}}]},
+    {"commit":"8944e1c83e94ced5617875077adce49b3b6e8344","flag":"delegated-renderer","source":"about-flags","action":"removed","before":[{"when":"defined(OS_ANDROID) || defined(OS_MACOSX)","value":"kOsAndroid","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableDelegatedRenderer","enable_switch":"switches::kEnableDelegatedRenderer"}}]},
+    {"commit":"55f134773dbf88679ceda0dcb76d3411080c79e7","flag":"SlimmingPaintOffsetCaching","source":"blink-runtime","action":"added","after":[{"value":"","type":"status","meta":{"implied_by":"SlimmingPaintV2"}}]},
+    {"commit":"5fc48eb8afd602e8cf567740be63f578aa33d938","flag":"SelectionPaintingWithoutSelectionGaps","source":"blink-runtime","action":"changed","before":[{"value":"","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"9a3ff7e5696366691dc22985199c4d749ea8576f","flag":"PrefixedEncryptedMedia","source":"blink-runtime","action":"changed","before":[{"value":"deprecated","type":"status"}],"after":[{"value":"test","type":"status"}],"changes":["value"]},
+    {"commit":"67c34a52e5c07c51cd6f41cde5ca25a7bc5a3672","flag":"enable-zero-copy","source":"about-flags","action":"changed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableZeroCopy"}}],"after":[{"value":"kOsAll","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableZeroCopy","enable_switch":"switches::kEnableZeroCopy"}}],"changes":["type","meta"]},
+    {"commit":"ff6ca4d26a17c90379a61006a8c2afb2f755b7a6","flag":"KeyboardEventKey","source":"blink-runtime","action":"changed","before":[{"value":"test","type":"status"}],"after":[{"value":"experimental","type":"status"}],"changes":["value"]},
+    {"commit":"80bdce2c101c3c6a8a2383b8d7035df7bdd5c0c4","flag":"SlimmingPaintSubsequenceCaching","source":"blink-runtime","action":"changed","before":[{"value":"","type":"status","meta":{"implied_by":"SlimmingPaintV2"}}],"after":[{"value":"stable","type":"status","meta":{"implied_by":"SlimmingPaintV2"}}],"changes":["value"]}
+  ]
+}

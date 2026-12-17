@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2013-W08",
+  "commits": [
+    {"sha":"5b93e167ade39fe66f166dee77eda31e3325385a","date":"2013-02-19T06:33:09Z","subject":"Add flag in about:flags page to enable / disable apps-devtool.","bugs":[149036],"position":183172,"events":1},
+    {"sha":"270f034e14c40c74be9eef5749a344f230fe85c9","date":"2013-02-20T01:19:44Z","subject":"Enable/Disable SpdyProxy via chrome://flags","bugs":[176057,175895],"position":183356,"events":1},
+    {"sha":"d32c1aee33516297d8fcc4e6e29404af26f2945d","date":"2013-02-20T11:34:31Z","subject":"[cros] Remove PasswordChangedView dialog","bugs":[124218],"position":183475,"events":1},
+    {"sha":"2eb12c294d86e05a47d0fbe08683b86da3bfa845","date":"2013-02-20T21:12:12Z","subject":"[cros] Remove 'old' OOBE/login UI implementation","bugs":[124218],"position":183617,"events":1},
+    {"sha":"0e2f43b6a863a7e6f0840ca60e0f598d28e4e413","date":"2013-02-21T00:47:15Z","subject":"Add touch editing flag to about:flags","bugs":[115237],"position":183682,"events":1},
+    {"sha":"7b4f0fd0a473c13a596bbef8e2b42f69c03504ff","date":"2013-02-21T05:51:23Z","subject":"[Autofill] Enable heuristic detection of credit card issuer fields.","bugs":[176451],"position":183752,"events":1},
+    {"sha":"199def221b25b21ff515e9cc9e74752b4f4440a5","date":"2013-02-21T17:52:29Z","subject":"Support spdy proxy origin settings via gyp.","bugs":[176057,175895],"position":183832,"events":2},
+    {"sha":"57e67ac2893ee64d012ec8cc2342ba50ccd661db","date":"2013-02-22T03:37:22Z","subject":"Enable autofill dialog codepath on Android.","bugs":[177508],"position":183997,"events":1},
+    {"sha":"9323fdd1f5c48a41a10b7f9c88a8d6a4454853b6","date":"2013-02-23T00:31:36Z","subject":"Add flag to disable impl-side painting","bugs":[173303],"position":184224,"events":1},
+    {"sha":"4ec9380487bf82001200a0f814dfb24d97f43ca5","date":"2013-02-23T05:56:22Z","subject":"[Autofill] Flip the native Autofill popup UI to be enabled by default, rather than disabled by default.","bugs":[171513],"position":184285,"events":2}
+  ],
+  "events": [
+    {"commit":"5b93e167ade39fe66f166dee77eda31e3325385a","flag":"enable-apps-devtool-app","source":"about-flags","action":"added","after":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kAppsDevtool"}}]},
+    {"commit":"270f034e14c40c74be9eef5749a344f230fe85c9","flag":"enable-spdy-proxy","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSpdyProxy"}}]},
+    {"commit":"d32c1aee33516297d8fcc4e6e29404af26f2945d","flag":"disable-new-password-changed-dialog","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableNewPasswordChangedDialog"}}]},
+    {"commit":"2eb12c294d86e05a47d0fbe08683b86da3bfa845","flag":"disable-new-oobe","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableNewOobe"}}]},
+    {"commit":"0e2f43b6a863a7e6f0840ca60e0f598d28e4e413","flag":"enable-touch-editing","source":"about-flags","action":"added","after":[{"value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableTouchEditing"}}]},
+    {"commit":"7b4f0fd0a473c13a596bbef8e2b42f69c03504ff","flag":"enable-new-autofill-heuristics","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableNewAutofillHeuristics"}}]},
+    {"commit":"199def221b25b21ff515e9cc9e74752b4f4440a5","flag":"enable-spdy-proxy","source":"about-flags","action":"removed","before":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSpdyProxy"}}]},
+    {"commit":"199def221b25b21ff515e9cc9e74752b4f4440a5","flag":"enable-spdy-proxy-auth","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSpdyProxyAuth"}}]},
+    {"commit":"57e67ac2893ee64d012ec8cc2342ba50ccd661db","flag":"enable-interactive-autocomplete","source":"about-flags","action":"changed","before":[{"value":"kOsCrOS | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableInteractiveAutocomplete"}}],"after":[{"value":"kOsAndroid | kOsCrOS | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableInteractiveAutocomplete"}}],"changes":["value"]},
+    {"commit":"9323fdd1f5c48a41a10b7f9c88a8d6a4454853b6","flag":"impl-side-painting","source":"about-flags","action":"added","after":[{"value":"kOsAndroid","type":"MULTI_VALUE_TYPE","meta":{"choices":"kImplSidePaintingChoices"}}]},
+    {"commit":"4ec9380487bf82001200a0f814dfb24d97f43ca5","flag":"disable-native-autofill-ui","source":"about-flags","action":"added","after":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableNativeAutofillUi"}}]},
+    {"commit":"4ec9380487bf82001200a0f814dfb24d97f43ca5","flag":"enable-new-autofill-ui","source":"about-flags","action":"removed","before":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableNewAutofillUi"}}]}
+  ]
+}

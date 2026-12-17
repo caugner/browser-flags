@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2012-W03",
+  "commits": [
+    {"sha":"eb00a767eb1a343202cacd57e0c74bac2fb8c44b","date":"2012-01-18T07:29:28Z","subject":"Print preview: Change the print preview about:flags entry for Google Chrome.","bugs":[107600],"position":118075,"events":2},
+    {"sha":"88864dbac6423fee6189001c2aebdadf7825bf48","date":"2012-01-18T20:56:35Z","subject":"Add --disable-swiftshader and about:flags entry to disable swiftshader","bugs":[],"position":118146,"events":1},
+    {"sha":"eaae8b461225ee3733f642143c3bf728d8763655","date":"2012-01-20T22:20:39Z","subject":"aura: Replace UI-feature GYP flags with switches.","bugs":[109209,109052],"position":118522,"events":1}
+  ],
+  "events": [
+    {"commit":"eb00a767eb1a343202cacd57e0c74bac2fb8c44b","flag":"disable-print-preview","source":"about-flags","action":"added","after":[{"when":"defined(GOOGLE_CHROME_BUILD)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisablePrintPreview"}}]},
+    {"commit":"eb00a767eb1a343202cacd57e0c74bac2fb8c44b","flag":"print-preview","source":"about-flags","action":"changed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePrintPreview"}}],"after":[{"when":"!defined(GOOGLE_CHROME_BUILD)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePrintPreview"}}],"changes":["condition"]},
+    {"commit":"88864dbac6423fee6189001c2aebdadf7825bf48","flag":"disable-software-rasterizer","source":"about-flags","action":"added","after":[{"when":"!defined(ENABLE_SWIFTSHADER)","value":"0","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableSoftwareRasterizer"}},{"when":"defined(ENABLE_SWIFTSHADER)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableSoftwareRasterizer"}}]},
+    {"commit":"eaae8b461225ee3733f642143c3bf728d8763655","flag":"aura-window-mode","source":"about-flags","action":"changed","before":[{"when":"defined(AURA_SHOW_ABOUT_FLAG_WINDOW_MODE)","value":"kOsCrOS | kOsLinux | kOsWin","type":"MULTI_VALUE_TYPE","meta":{"choices":"kAuraWindowModeChoices"}}],"after":[{"when":"defined(USE_AURA)","value":"kOsCrOS | kOsLinux | kOsWin","type":"MULTI_VALUE_TYPE","meta":{"choices":"kAuraWindowModeChoices"}}],"changes":["condition"]}
+  ]
+}

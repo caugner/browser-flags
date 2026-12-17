@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2015-W40",
+  "commits": [
+    {"sha":"8d78c8044e418d86d3d257ac916ce1f32936534f","date":"2015-09-28T09:50:17Z","subject":"Simplify the support string in the Clear Browsing Data dialog.","bugs":[535890],"position":351049,"events":1},
+    {"sha":"9b92c13df0e3c771a89a5beb6ea892704fd2ed05","date":"2015-09-28T19:25:51Z","subject":"Make window.scroll properties relative to the layout viewport.","bugs":[489206],"position":351104,"events":1},
+    {"sha":"aa791903d52df6a7c0340491ee0f63eee76c658e","date":"2015-09-28T21:45:47Z","subject":"Revert of Enable subsequence caching (patchset #3 id:40001 of https://codereview.chromium.org/1366163002/ )","bugs":[410097,536764,536674,533717],"position":351167,"backout":true,"events":1},
+    {"sha":"7e332118a18f2dc3863cf2fccd8cced9e0f4eb26","date":"2015-09-29T01:35:59Z","subject":"RuntimeEnabledFeatures::slimmingPaintSynchronizedPainting","bugs":[536999],"position":351226,"events":1},
+    {"sha":"3400c4c967774776d3ed9df3f27226693ed12bce","date":"2015-09-29T12:40:10Z","subject":"Remove chrome flag to enable Delay Agnostic AEC in WebRTC","bugs":[450193],"position":351296,"events":2},
+    {"sha":"14d4055bf0261e27d68ada55f540010f462187ea","date":"2015-09-29T14:56:49Z","subject":"Ship requestIdleCallback.","bugs":[514656,514651],"position":351314,"events":1},
+    {"sha":"7fc53a3fbecd4fbb0c7d00a7db57960ed702fbc0","date":"2015-09-29T19:46:12Z","subject":"Don't compile download notification code on !CrOS.","bugs":[535617],"position":351375,"events":1},
+    {"sha":"9745511be6490f393f829aa8acb85e66aba26cb9","date":"2015-09-30T13:29:49Z","subject":"Added PPAPI win32k lockdown options to chrome://flags.","bugs":[523278],"position":351542,"events":1},
+    {"sha":"3f745c808dc852acc4089741f6172129f0aed5f2","date":"2015-10-01T14:08:49Z","subject":"Blink:move MediaStreamRecorder from test to experimental","bugs":[262211],"position":351791,"events":1},
+    {"sha":"bfabb071f4c01c0e0ff3c733946771f986bc4b9d","date":"2015-10-02T16:31:03Z","subject":"Use high precision time for Event.timeStamp (behind REF)","bugs":[160524],"position":352051,"events":1},
+    {"sha":"d27de1da20bca35f1194410fde9b6ce2dfdb01fb","date":"2015-10-02T22:33:42Z","subject":"Add Navigation Tracing to about_flags","bugs":[537869],"position":352154,"events":2}
+  ],
+  "events": [
+    {"commit":"8d78c8044e418d86d3d257ac916ce1f32936534f","flag":"simple-clear-browsing-data-support-string","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kSimpleClearBrowsingDataSupportString"}}]},
+    {"commit":"9b92c13df0e3c771a89a5beb6ea892704fd2ed05","flag":"inert-visual-viewport","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kInertVisualViewport"}}]},
+    {"commit":"aa791903d52df6a7c0340491ee0f63eee76c658e","flag":"SlimmingPaintSubsequenceCaching","source":"blink-runtime","action":"changed","before":[{"value":"stable","type":"status","meta":{"implied_by":"SlimmingPaintV2"}}],"after":[{"value":"","type":"status","meta":{"implied_by":"SlimmingPaintV2"}}],"changes":["value"]},
+    {"commit":"7e332118a18f2dc3863cf2fccd8cced9e0f4eb26","flag":"SlimmingPaintSynchronizedPainting","source":"blink-runtime","action":"added","after":[{"value":"","type":"status","meta":{"implied_by":"SlimmingPaintV2"}}]},
+    {"commit":"3400c4c967774776d3ed9df3f27226693ed12bce","flag":"disable-delay-agnostic-aec","source":"about-flags","action":"changed","before":[{"value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableDelayAgnosticAec"}}],"after":[{"value":"kOsCrOS | kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableDelayAgnosticAec"}}],"changes":["value"]},
+    {"commit":"3400c4c967774776d3ed9df3f27226693ed12bce","flag":"enable-delay-agnostic-aec","source":"about-flags","action":"removed","before":[{"value":"kOsMac","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableDelayAgnosticAec"}}]},
+    {"commit":"14d4055bf0261e27d68ada55f540010f462187ea","flag":"RequestIdleCallback","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"7fc53a3fbecd4fbb0c7d00a7db57960ed702fbc0","flag":"enable-download-notification","source":"about-flags","action":"changed","before":[{"value":"kOsDesktop","type":"MULTI_VALUE_TYPE","meta":{"choices":"kDownloadNotificationChoices"}}],"after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"MULTI_VALUE_TYPE","meta":{"choices":"kDownloadNotificationChoices"}}],"changes":["condition","value"]},
+    {"commit":"9745511be6490f393f829aa8acb85e66aba26cb9","flag":"enable-ppapi-win32k-lockdown","source":"about-flags","action":"added","after":[{"when":"defined(OS_WIN)","value":"kOsWin","type":"MULTI_VALUE_TYPE","meta":{"choices":"kPpapiWin32kLockdown"}}]},
+    {"commit":"3f745c808dc852acc4089741f6172129f0aed5f2","flag":"MediaRecorder","source":"blink-runtime","action":"changed","before":[{"value":"test","type":"status"}],"after":[{"value":"experimental","type":"status"}],"changes":["value"]},
+    {"commit":"bfabb071f4c01c0e0ff3c733946771f986bc4b9d","flag":"HiResEventTimeStamp","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"d27de1da20bca35f1194410fde9b6ce2dfdb01fb","flag":"enable-navigation-tracing","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableNavigationTracing"}}]},
+    {"commit":"d27de1da20bca35f1194410fde9b6ce2dfdb01fb","flag":"trace-upload-url","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"MULTI_VALUE_TYPE","meta":{"choices":"kTraceUploadURL"}}]}
+  ]
+}

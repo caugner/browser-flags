@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2015-W41",
+  "commits": [
+    {"sha":"fb8dc62b48a488f1dcd65948e6b34316c5c3c257","date":"2015-10-06T14:46:26Z","subject":"Implement new password separated sign in flow for chrome.","bugs":[533004],"position":352598,"events":1},
+    {"sha":"3ef2644f5b822155c2eb7edff674f73840253282","date":"2015-10-06T21:25:20Z","subject":"LayoutObject::invalidatePaintIfNeededForSynchronizedPainting() and plumbing","bugs":[536999],"position":352688,"events":1},
+    {"sha":"c9018a4fe33078586afd9a0d3568f6fb15d44335","date":"2015-10-07T08:42:55Z","subject":"Flag for Material Design policy construction page","bugs":[134849],"position":352800,"events":1},
+    {"sha":"d48315ddba058fc6db44e49e8c4d169897f6bdf8","date":"2015-10-07T16:19:50Z","subject":"Remove --enable-touch-editing flag","bugs":[304873],"position":352855,"events":1},
+    {"sha":"3349c270eb4b6adc7decc49d467cca5e7ca129a9","date":"2015-10-07T17:48:06Z","subject":"Remove the --enable-bleeding-edge-rendering-fast-paths flag and supporting code.","bugs":[526694],"position":352880,"events":2},
+    {"sha":"0526bc8dc2cd554c51bfe6ecfee0701297c70b21","date":"2015-10-08T18:42:15Z","subject":"[Presentation API, Android] Enable MediaRouter for Android","bugs":[524131],"position":353104,"events":1},
+    {"sha":"cb0b75575e1ebab71e76aaeb8784c18f95c0c145","date":"2015-10-08T18:44:10Z","subject":"Combine the WM_CHAR with WM_KEY* for key event flow.","bugs":[517773],"position":353106,"events":1},
+    {"sha":"16fc75c80eda6f80f09c55c0cebe7d62b6585c24","date":"2015-10-08T18:45:22Z","subject":"Enable multilingual spellcheck by default.","bugs":[5102],"position":353107,"events":1}
+  ],
+  "events": [
+    {"commit":"fb8dc62b48a488f1dcd65948e6b34316c5c3c257","flag":"enable-password-separated-signin-flow","source":"about-flags","action":"added","after":[{"value":"kOsLinux | kOsWin","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisablePasswordSeparatedSigninFlow","enable_switch":"switches::kEnablePasswordSeparatedSigninFlow"}}]},
+    {"commit":"3ef2644f5b822155c2eb7edff674f73840253282","flag":"SlimmingPaintOffsetCaching","source":"blink-runtime","action":"changed","before":[{"value":"","type":"status","meta":{"implied_by":"SlimmingPaintV2"}}],"after":[{"value":"","type":"status","meta":{"implied_by":"SlimmingPaintSynchronizedPainting"}}],"changes":["meta"]},
+    {"commit":"c9018a4fe33078586afd9a0d3568f6fb15d44335","flag":"enable-md-policy-page","source":"about-flags","action":"added","after":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableMaterialDesignPolicyPage"}}]},
+    {"commit":"d48315ddba058fc6db44e49e8c4d169897f6bdf8","flag":"enable-touch-editing","source":"about-flags","action":"removed","before":[{"value":"kOsCrOS | kOsLinux | kOsWin","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableTouchEditing","enable_switch":"switches::kEnableTouchEditing"}}]},
+    {"commit":"3349c270eb4b6adc7decc49d467cca5e7ca129a9","flag":"BleedingEdgeFastPaths","source":"blink-runtime","action":"removed","before":[{"value":"","type":"status"}]},
+    {"commit":"3349c270eb4b6adc7decc49d467cca5e7ca129a9","flag":"bleeding-edge-renderer-mode","source":"about-flags","action":"removed","before":[{"value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableBleedingEdgeRenderingFastPaths"}}]},
+    {"commit":"0526bc8dc2cd554c51bfe6ecfee0701297c70b21","flag":"enable-media-router","source":"about-flags","action":"changed","before":[{"when":"defined(ENABLE_MEDIA_ROUTER)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableMediaRouter"}}],"after":[{"when":"defined(ENABLE_MEDIA_ROUTER) && !defined(OS_ANDROID)","value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableMediaRouter"}}],"changes":["condition","value"]},
+    {"commit":"cb0b75575e1ebab71e76aaeb8784c18f95c0c145","flag":"merge-key-char-events","source":"about-flags","action":"added","after":[{"when":"defined(OS_WIN)","value":"kOsWin","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableMergeKeyCharEvents","enable_switch":"switches::kEnableMergeKeyCharEvents"}}]},
+    {"commit":"16fc75c80eda6f80f09c55c0cebe7d62b6585c24","flag":"enable-multilingual-spellchecker","source":"about-flags","action":"changed","before":[{"when":"defined(ENABLE_SPELLCHECK) && \\","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableMultilingualSpellChecker"}}],"after":[{"when":"defined(ENABLE_SPELLCHECK) && \\","value":"kOsCrOS | kOsLinux | kOsWin","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableMultilingualSpellChecker","enable_switch":"switches::kEnableMultilingualSpellChecker"}}],"changes":["type","meta"]}
+  ]
+}

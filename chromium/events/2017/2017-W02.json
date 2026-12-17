@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2017-W02",
+  "commits": [
+    {"sha":"1352c4d7f1deb4196f3498cc76462c45cf325622","date":"2017-01-09T01:31:05Z","subject":"Add new runtime enabled features CSSPaintAPIArguments","bugs":[672647],"position":442189,"events":1},
+    {"sha":"b1be35c4c222d904ae02ea5c5dfdf1972d031f1e","date":"2017-01-09T17:22:36Z","subject":"Implement the new basic card specification.","bugs":[665190],"position":442281,"events":1},
+    {"sha":"a997405962fb2ee1a66979195cb3462e3993e355","date":"2017-01-09T19:22:21Z","subject":"Enable Basic Card payment method by default.","bugs":[665190],"position":442307,"events":1},
+    {"sha":"b9147616bf449986d216f2a67f1bd48924c793a7","date":"2017-01-10T17:28:24Z","subject":"Hide docked windows behind a flag","bugs":[668355],"position":442620,"events":1},
+    {"sha":"6e8fc783e647eab80bde154c9783d0995d20b4ad","date":"2017-01-10T20:26:16Z","subject":"ui: Add debug flag for slowing down all UI animations.","bugs":[678236],"position":442673,"events":1},
+    {"sha":"53b088cdab1b90a81d475d96e9e052a125a85590","date":"2017-01-10T22:03:43Z","subject":"Remove flag for OCR theme.","bugs":[678642],"position":442703,"events":1},
+    {"sha":"f3cf6cd4d7eac508f40f1650cbb8dbeac4f13ebb","date":"2017-01-11T01:40:16Z","subject":"Remove --enable-apps-file-associations flag.","bugs":[540055],"position":442763,"events":1},
+    {"sha":"d3e6557ef017c1583d589907af48cf1761393abe","date":"2017-01-11T12:59:26Z","subject":"Remove enable-touch-hover flag","bugs":[418188,617437],"position":442886,"reverts":["d74bc3e1c493f6d253c688adb4ebac2192655ea3"],"events":1},
+    {"sha":"c2a83f80ca89c9a6c5305816ea4212bad71a1eed","date":"2017-01-12T00:27:43Z","subject":"Remove Print As Image for Mac and Win","bugs":[],"position":443080,"events":1},
+    {"sha":"20d9207c7997b8d0d2a978032e25a3a4274a9f5f","date":"2017-01-12T03:54:24Z","subject":"first-paint and first-contentful paint","bugs":[657825],"position":443142,"events":1},
+    {"sha":"d6fffa909e840af681a223f53a2c19dd80942a2d","date":"2017-01-12T16:15:47Z","subject":"Experiment with hiding <script>'s 'nonce' content attribute.","bugs":[680419],"position":443252,"events":1},
+    {"sha":"ab7a0ee9d3485c19da8b50af2d1cfc95fd6e4a98","date":"2017-01-13T13:30:41Z","subject":"Experiment with restricting form submission with open elements.","bugs":[680462],"position":443544,"events":1},
+    {"sha":"96f33ef6f7c21303a68dc52c3e27a925fb200ce5","date":"2017-01-13T22:05:44Z","subject":"Revert \"Round the scroll offset synced back to main instead of flooring.\" and disable CompositeOpaqueFixedPosition","bugs":[677686,663291,661754],"position":443691,"backout":true,"events":1},
+    {"sha":"519589379f0aa766e7fe2357515b0f506f001d12","date":"2017-01-14T00:34:29Z","subject":"Introduce Origin-Trial for Service Worker Navigation Preload.","bugs":[649558],"position":443742,"events":1}
+  ],
+  "events": [
+    {"commit":"1352c4d7f1deb4196f3498cc76462c45cf325622","flag":"CSSPaintAPIArguments","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status","meta":{"depends_on":"CSSPaintAPI"}}]},
+    {"commit":"b1be35c4c222d904ae02ea5c5dfdf1972d031f1e","flag":"PaymentRequestBasicCard","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"a997405962fb2ee1a66979195cb3462e3993e355","flag":"PaymentRequestBasicCard","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"b9147616bf449986d216f2a67f1bd48924c793a7","flag":"ash-enable-docked-windows","source":"about-flags","action":"added","after":[{"when":"defined(USE_ASH)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshEnableDockedWindows"}}]},
+    {"commit":"6e8fc783e647eab80bde154c9783d0995d20b4ad","flag":"ui-slow-animations","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kUISlowAnimations"}}]},
+    {"commit":"53b088cdab1b90a81d475d96e9e052a125a85590","flag":"autofill-scan-theme-dialog","source":"about-flags","action":"removed","before":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"chrome::android::kAutofillScanThemeDialog"}}]},
+    {"commit":"f3cf6cd4d7eac508f40f1650cbb8dbeac4f13ebb","flag":"enable-apps-file-associations","source":"about-flags","action":"removed","before":[{"value":"kOsMac","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableAppsFileAssociations"}}]},
+    {"commit":"d3e6557ef017c1583d589907af48cf1761393abe","flag":"enable-touch-hover","source":"about-flags","action":"removed","before":[{"value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"enable-touch-hover"}}]},
+    {"commit":"c2a83f80ca89c9a6c5305816ea4212bad71a1eed","flag":"print-pdf-as-image","source":"about-flags","action":"changed","before":[{"when":"BUILDFLAG(ENABLE_PRINT_PREVIEW)","value":"kOsDesktop","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kPrintPdfAsImage"}}],"after":[{"when":"BUILDFLAG(ENABLE_PRINT_PREVIEW) && !defined(OS_WIN) && !defined(OS_MACOSX)","value":"kOsDesktop","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kPrintPdfAsImage"}}],"changes":["condition"]},
+    {"commit":"20d9207c7997b8d0d2a978032e25a3a4274a9f5f","flag":"PerformancePaintTiming","source":"blink-runtime","action":"added","after":[{"value":"test","type":"status"}]},
+    {"commit":"d6fffa909e840af681a223f53a2c19dd80942a2d","flag":"HideNonceContentAttribute","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"ab7a0ee9d3485c19da8b50af2d1cfc95fd6e4a98","flag":"UnclosedFormControlIsInvalid","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"96f33ef6f7c21303a68dc52c3e27a925fb200ce5","flag":"CompositeOpaqueFixedPosition","source":"blink-runtime","action":"changed","before":[{"value":"stable","type":"status","meta":{"settable_from_internals":"true"}}],"after":[{"value":"test","type":"status","meta":{"settable_from_internals":"true"}}],"changes":["value"]},
+    {"commit":"519589379f0aa766e7fe2357515b0f506f001d12","flag":"ServiceWorkerNavigationPreload","source":"blink-runtime","action":"changed","before":[{"value":"","type":"status"}],"after":[{"value":"","type":"status","meta":{"origin_trial_feature_name":"ServiceWorkerNavigationPreload"}}],"changes":["meta"]}
+  ]
+}

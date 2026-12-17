@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2013-W21",
+  "commits": [
+    {"sha":"5c342976bc00b6bce7bb001a43530f43ac148044","date":"2013-05-20T05:00:33Z","subject":"Add HTMLImports features flag.","bugs":[240592],"events":1},
+    {"sha":"410f01033302114f08bbd01b0bba915bd5eb6bf8","date":"2013-05-21T03:26:45Z","subject":"Disable intreactive autocomplete and remove command line flag for Android","bugs":[239478],"position":201209,"events":1},
+    {"sha":"de8d00d0184523c1ffe4d6dc603931d43057dd25","date":"2013-05-21T17:07:14Z","subject":"Deprecate kAshDisableNewNetworkStatusArea","bugs":[240859],"position":201322,"events":1},
+    {"sha":"3a6016d8b8bfc70d1a83b1843241d26a413c90b5","date":"2013-05-22T15:12:39Z","subject":"Remove the compile time flag for DATALIST Element.","bugs":[],"events":1},
+    {"sha":"dc1cb7d8b1fc1a92a7ad22cf92316a0338787f5f","date":"2013-05-22T18:00:00Z","subject":"Revert \"Disable intreactive autocomplete and remove command line flag for Android\"","bugs":[239478],"position":201571,"backout":true,"reverts":["410f01033302114f08bbd01b0bba915bd5eb6bf8"],"events":1},
+    {"sha":"d8221b23e71fbfc77873895d174a521efe7fdd91","date":"2013-05-23T05:35:43Z","subject":"Enable promotion of RenderLayers with transitions for high-DPI","bugs":[178119],"position":201711,"events":1},
+    {"sha":"d816ddc015b0153817ef53d6d331d1b4ef586d76","date":"2013-05-23T14:28:30Z","subject":"Adding a flag for SCTP RTCPeerConnection data channels.","bugs":[222724],"position":201795,"events":1},
+    {"sha":"30c80d595fcd02b6aea241a1a7efb9934e0543da","date":"2013-05-23T20:00:10Z","subject":"Bluetooth: remove enable-experimental-bluetooth flag","bugs":[221813],"position":201871,"events":1},
+    {"sha":"a4ed7e1803e23609bba6b41e696e686fec1efa57","date":"2013-05-24T01:00:28Z","subject":"[Android] Added a flag for the draggable menu button feature.","bugs":[241613],"position":201949,"events":1},
+    {"sha":"bb9e4001b68d8af55f6ef7825716ffae747cabf2","date":"2013-05-24T05:38:32Z","subject":"Rename WebAnimation runtime flag to WebAnimations","bugs":[240653],"events":2},
+    {"sha":"431689319910a610e81c9406eda77c2748feedf3","date":"2013-05-24T06:35:18Z","subject":"Enable the Synced Notification Flag on architectures other than Windows.","bugs":[242652],"position":201985,"events":1},
+    {"sha":"380532aa316df3370f1c26d85b239771eea6c52f","date":"2013-05-24T11:59:35Z","subject":"WebUI for Profile Settings Reset","bugs":[235037],"position":202064,"events":1},
+    {"sha":"bf6b17aaa206a601527c8cb4afcac9511d0f582a","date":"2013-05-26T00:31:07Z","subject":"Initial support for experimental touch-action CSS feature","bugs":[241964],"events":1}
+  ],
+  "events": [
+    {"commit":"5c342976bc00b6bce7bb001a43530f43ac148044","flag":"HTMLImports","source":"blink-runtime","action":"added","after":[{"value":"test","type":"status"}]},
+    {"commit":"410f01033302114f08bbd01b0bba915bd5eb6bf8","flag":"enable-interactive-autocomplete","source":"about-flags","action":"changed","before":[{"value":"kOsAndroid | kOsCrOS | kOsWin","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"autofill::switches::kDisableInteractiveAutocomplete","enable_switch":"autofill::switches::kEnableInteractiveAutocomplete"}}],"after":[{"value":"kOsCrOS | kOsWin","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"autofill::switches::kDisableInteractiveAutocomplete","enable_switch":"autofill::switches::kEnableInteractiveAutocomplete"}}],"changes":["value"]},
+    {"commit":"de8d00d0184523c1ffe4d6dc603931d43057dd25","flag":"ash-disable-new-network-status-area","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshDisableNewNetworkStatusArea"}}]},
+    {"commit":"3a6016d8b8bfc70d1a83b1843241d26a413c90b5","flag":"DataListElement","source":"blink-runtime","action":"added","after":[{"value":"stable","type":"status"}]},
+    {"commit":"dc1cb7d8b1fc1a92a7ad22cf92316a0338787f5f","flag":"enable-interactive-autocomplete","source":"about-flags","action":"changed","before":[{"value":"kOsCrOS | kOsWin","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"autofill::switches::kDisableInteractiveAutocomplete","enable_switch":"autofill::switches::kEnableInteractiveAutocomplete"}}],"after":[{"value":"kOsAndroid | kOsCrOS | kOsWin","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"autofill::switches::kDisableInteractiveAutocomplete","enable_switch":"autofill::switches::kEnableInteractiveAutocomplete"}}],"changes":["value"]},
+    {"commit":"d8221b23e71fbfc77873895d174a521efe7fdd91","flag":"enable-compositing-for-transition","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"MULTI_VALUE_TYPE","meta":{"choices":"kEnableCompositingForTransitionChoices"}}]},
+    {"commit":"d816ddc015b0153817ef53d6d331d1b4ef586d76","flag":"enable-sctp-data-channels","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSCTPDataChannels"}}]},
+    {"commit":"30c80d595fcd02b6aea241a1a7efb9934e0543da","flag":"enable-experimental-bluetooth","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"chromeos::switches::kEnableExperimentalBluetooth"}}]},
+    {"commit":"a4ed7e1803e23609bba6b41e696e686fec1efa57","flag":"enable-draggable-menu-button","source":"about-flags","action":"added","after":[{"value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableDraggableMenuButton"}}]},
+    {"commit":"bb9e4001b68d8af55f6ef7825716ffae747cabf2","flag":"WebAnimation","source":"blink-runtime","action":"removed","before":[{"value":"","type":"status"}]},
+    {"commit":"bb9e4001b68d8af55f6ef7825716ffae747cabf2","flag":"WebAnimations","source":"blink-runtime","action":"added","after":[{"value":"","type":"status"}]},
+    {"commit":"431689319910a610e81c9406eda77c2748feedf3","flag":"enable-sync-synced-notifications","source":"about-flags","action":"changed","before":[{"value":"kOsCrOS | kOsWin","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableSyncSyncedNotifications","enable_switch":"switches::kEnableSyncSyncedNotifications"}}],"after":[{"value":"kOsDesktop","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableSyncSyncedNotifications","enable_switch":"switches::kEnableSyncSyncedNotifications"}}],"changes":["value"]},
+    {"commit":"380532aa316df3370f1c26d85b239771eea6c52f","flag":"enable-reset-profile-settings","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableResetProfileSettings"}}]},
+    {"commit":"bf6b17aaa206a601527c8cb4afcac9511d0f582a","flag":"CSSTouchAction","source":"blink-runtime","action":"added","after":[{"value":"test","type":"status"}]}
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2012-W46",
+  "commits": [
+    {"sha":"51075f8c766f1905937845f0557342dc1da57e1f","date":"2012-11-13T01:48:16Z","subject":"Add ctrl-drag based tab scrubbing","bugs":[124830],"position":167281,"events":1},
+    {"sha":"0d3b9dda19ce9f3fb74e601146ac9f1f1d68dfbe","date":"2012-11-14T04:14:48Z","subject":"ui/gfx: Create a new gfx switches file to put gfx specific switches there.","bugs":[103304],"position":167592,"events":1},
+    {"sha":"5d90a0a29d28df268692a34183aac47967e8030a","date":"2012-11-15T02:43:40Z","subject":"[Sync] Add support for remotely enabling keystore encryption","bugs":[129665],"position":167829,"events":1},
+    {"sha":"3373f0b654b2890237c75d05f72f70375d36856c","date":"2012-11-15T19:37:07Z","subject":"Revert direction of unlock user pod animation.","bugs":[138171],"position":167985,"backout":true,"events":1},
+    {"sha":"81977586fa122abd20c3877d3fc6bd6e89c5cb75","date":"2012-11-16T14:59:46Z","subject":"[cros] Remove old pre-WebRTC avatar picker UI.","bugs":[161232],"position":168205,"events":1},
+    {"sha":"badba1ad344a4854a5b78112e1b83934c3dd7781","date":"2012-11-16T17:21:46Z","subject":"Add --enable-network-state-handler flag","bugs":[],"position":168232,"events":1},
+    {"sha":"e42b1f81e35f636bac562d1158f481bdb9bddbe0","date":"2012-11-16T21:18:46Z","subject":"overscroll: Add experimental overscroll navigation support for aura.","bugs":[160668],"position":168291,"events":1}
+  ],
+  "events": [
+    {"commit":"51075f8c766f1905937845f0557342dc1da57e1f","flag":"ash-enable-tab-scrubbing","source":"about-flags","action":"added","after":[{"when":"defined(USE_ASH)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kAshEnableTabScrubbing"}}]},
+    {"commit":"0d3b9dda19ce9f3fb74e601146ac9f1f1d68dfbe","flag":"enable-webkit-text-subpixel-positioning","source":"about-flags","action":"changed","before":[{"value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableWebkitTextSubpixelPositioning"}}],"after":[{"value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"gfx::switches::kEnableWebkitTextSubpixelPositioning"}}],"changes":["meta"]},
+    {"commit":"5d90a0a29d28df268692a34183aac47967e8030a","flag":"sync-keystore-encryption","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kSyncKeystoreEncryption"}}]},
+    {"commit":"3373f0b654b2890237c75d05f72f70375d36856c","flag":"new-lock-animations-reverse","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshReverseNewLockAnimations"}}]},
+    {"commit":"81977586fa122abd20c3877d3fc6bd6e89c5cb75","flag":"disable-html5-camera","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableHtml5Camera"}}]},
+    {"commit":"badba1ad344a4854a5b78112e1b83934c3dd7781","flag":"enable-new-network-handlers","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"chromeos::switches::kEnableNewNetworkHandlers"}}]},
+    {"commit":"e42b1f81e35f636bac562d1158f481bdb9bddbe0","flag":"enable-overscroll-history-navigation","source":"about-flags","action":"added","after":[{"when":"defined(USE_AURA)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableOverscrollHistoryNavigation"}}]}
+  ]
+}

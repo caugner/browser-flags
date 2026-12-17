@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2015-W47",
+  "commits": [
+    {"sha":"9300d9f610831095e43812c457b3001cf16d3d51","date":"2015-11-17T08:30:54Z","subject":"Revert \"Enable theme-color on Chrome tabbed mode for phones by default.\"","bugs":[556902],"position":360035,"backout":true,"reverts":["151479f43c58255e210c1d0f730ebf979ea360f6"],"events":1},
+    {"sha":"5dcfb59223c91af5a8c72bb4e6d0227c9b30851a","date":"2015-11-17T09:49:31Z","subject":"Reland \"Enable theme-color on Chrome tabbed mode for phones by default.\"","bugs":[556902],"position":360043,"events":1},
+    {"sha":"1a99c0a77a800b8f578afb76c43024cfc7c4390b","date":"2015-11-20T02:00:50Z","subject":"Change threshold for disabling auto-hiding toolbar in chrome://flags","bugs":[558706],"position":360714,"events":1},
+    {"sha":"0d9dc49cbbd262dd957f9fc447543123e1a530ab","date":"2015-11-20T05:01:14Z","subject":"Enable PrivetV3Session without checking command line flag","bugs":[524788],"position":360749,"events":1}
+  ],
+  "events": [
+    {"commit":"9300d9f610831095e43812c457b3001cf16d3d51","flag":"enable-theme-color-in-tabbed-mode","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableThemeColorInTabbedMode"}}]},
+    {"commit":"5dcfb59223c91af5a8c72bb4e6d0227c9b30851a","flag":"enable-theme-color-in-tabbed-mode","source":"about-flags","action":"removed","before":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableThemeColorInTabbedMode"}}]},
+    {"commit":"1a99c0a77a800b8f578afb76c43024cfc7c4390b","flag":"disable-auto-hiding-toolbar-threshold","source":"about-flags","action":"changed","before":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE_AND_VALUE","meta":{"switch":"switches::kDisableAutoHidingToolbarThreshold","switch_value":"0"}}],"after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE_AND_VALUE","meta":{"switch":"switches::kDisableAutoHidingToolbarThreshold","switch_value":"800"}}],"changes":["meta"]},
+    {"commit":"0d9dc49cbbd262dd957f9fc447543123e1a530ab","flag":"enable-privet-v3","source":"about-flags","action":"removed","before":[{"when":"defined(ENABLE_SERVICE_DISCOVERY)","value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePrivetV3"}}]}
+  ]
+}

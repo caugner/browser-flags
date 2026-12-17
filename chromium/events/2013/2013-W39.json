@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2013-W39",
+  "commits": [
+    {"sha":"8b52c1b854bf6639495160c7dd1b7077a0c9a6f0","date":"2013-09-23T07:28:22Z","subject":"about:flags: Add deadline scheduling enable/disable option","bugs":[243461],"position":224688,"events":2},
+    {"sha":"044a16692f8403424f837cee47e903e1904e5394","date":"2013-09-23T08:22:15Z","subject":"Support subtitles for native fullscreen video","bugs":[262945],"events":1},
+    {"sha":"48fb6674a1602e9735979cc4099f3b0d364bc98f","date":"2013-09-24T05:59:19Z","subject":"Rename legacyEncryptedMediaEnabled to prefixedEncryptedMediaEnabled.","bugs":[],"events":2},
+    {"sha":"bc9235c2aa91aa7eaf1c214bb136e938b3835f85","date":"2013-09-24T07:32:44Z","subject":"Fix name for kDisableWebKitMediaSource in about://flags.","bugs":[],"position":224944,"events":2},
+    {"sha":"bc1b6bcd9bbb80285a7721f988661a2ee9976cc1","date":"2013-09-24T17:04:16Z","subject":"Only allow overly scrollbars experiement on ChromeOS.","bugs":[274010],"position":225015,"events":1},
+    {"sha":"3c56ec1ffc5e4e8bf83a61f4ee378e5db53f36ee","date":"2013-09-25T02:03:42Z","subject":"Add a flag to disable infobar popup when accessing media drm credentials","bugs":[297643],"position":225123,"events":1},
+    {"sha":"888982f96efc790b0679daefc09860a7c13a1b8d","date":"2013-09-26T08:53:00Z","subject":"Disable overview mode by default.","bugs":[297636],"position":225406,"events":2},
+    {"sha":"e76d92f04a17f40503580e07b31ae487b70708cd","date":"2013-09-26T20:03:35Z","subject":"Rename \"disable-legacy-encrytped-media\" flag to \"disable-prefixed-encrypted-media\".","bugs":[],"position":225540,"events":2},
+    {"sha":"5c978833f944f6e2aca0660d662af52a8da3dfda","date":"2013-09-26T20:50:00Z","subject":"Remove flag to disable tab scrubbing in CrOS. Tab scrubbing has been on by default since M27. It is time to remove the flag to disable the feature.","bugs":[298642],"position":225559,"events":1},
+    {"sha":"98bb32ad04125467f3cc16d82c5eedb686978856","date":"2013-09-26T22:11:13Z","subject":"Add an about:flag to control video casting. The feature will be off by default.","bugs":[298386],"position":225586,"reverts":["b70403fc1eb901266182d2f40b57849b60fe6716"],"events":1},
+    {"sha":"bbb4beaefda19ce861268530316271fd98ed369b","date":"2013-09-27T17:20:31Z","subject":"Added flag enabling new first-run UI to about:flags.","bugs":[269294],"position":225723,"events":1},
+    {"sha":"004d817b8ef328c101bc35e5cb058aad41a6c5cf","date":"2013-09-27T18:42:17Z","subject":"Turn webcrtypo from \"test\" to \"experimental\".","bugs":[245025],"events":1},
+    {"sha":"cf21af6bcfdec291bd2d05f6b64843f0b67dc0cd","date":"2013-09-27T19:36:03Z","subject":"Reenable overview mode by default (revert of 225406).","bugs":[297636],"position":225764,"events":2},
+    {"sha":"1e5a893d696d3482f53a4213d4dfcc5ddc834ace","date":"2013-09-28T04:27:43Z","subject":"Changed runtime flag from 'test' to 'stable' for distributing extra logical height to rowspans.","bugs":[78724],"events":1}
+  ],
+  "events": [
+    {"commit":"8b52c1b854bf6639495160c7dd1b7077a0c9a6f0","flag":"deadline-scheduling","source":"about-flags","action":"added","after":[{"value":"kOsAndroid | kOsCrOS | kOsLinux | kOsMac | kOsWin","type":"MULTI_VALUE_TYPE","meta":{"choices":"kDeadlineSchedulingChoices"}}]},
+    {"commit":"8b52c1b854bf6639495160c7dd1b7077a0c9a6f0","flag":"ui-deadline-scheduling","source":"about-flags","action":"added","after":[{"when":"defined(USE_AURA)","value":"kOsCrOS | kOsLinux | kOsWin","type":"MULTI_VALUE_TYPE","meta":{"choices":"kUIDeadlineSchedulingChoices"}}]},
+    {"commit":"044a16692f8403424f837cee47e903e1904e5394","flag":"OverlayFullscreenVideo","source":"blink-runtime","action":"added","after":[{"value":"","type":"status"}]},
+    {"commit":"48fb6674a1602e9735979cc4099f3b0d364bc98f","flag":"LegacyEncryptedMedia","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status"}]},
+    {"commit":"48fb6674a1602e9735979cc4099f3b0d364bc98f","flag":"PrefixedEncryptedMedia","source":"blink-runtime","action":"added","after":[{"value":"stable","type":"status"}]},
+    {"commit":"bc9235c2aa91aa7eaf1c214bb136e938b3835f85","flag":"disable-media-source","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableWebKitMediaSource"}}]},
+    {"commit":"bc9235c2aa91aa7eaf1c214bb136e938b3835f85","flag":"disable-webkit-media-source","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableWebKitMediaSource"}}]},
+    {"commit":"bc1b6bcd9bbb80285a7721f988661a2ee9976cc1","flag":"enable-overlay-scrollbars","source":"about-flags","action":"changed","before":[{"value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableOverlayScrollbars"}}],"after":[{"value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableOverlayScrollbars"}}],"changes":["value"]},
+    {"commit":"3c56ec1ffc5e4e8bf83a61f4ee378e5db53f36ee","flag":"disable-infobar-for-protected-media-identifier","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableInfobarForProtectedMediaIdentifier"}}]},
+    {"commit":"888982f96efc790b0679daefc09860a7c13a1b8d","flag":"disable-overview-mode","source":"about-flags","action":"removed","before":[{"when":"defined(USE_ASH)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshDisableOverviewMode"}}]},
+    {"commit":"888982f96efc790b0679daefc09860a7c13a1b8d","flag":"enable-overview-mode","source":"about-flags","action":"added","after":[{"when":"defined(USE_ASH)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshEnableOverviewMode"}}]},
+    {"commit":"e76d92f04a17f40503580e07b31ae487b70708cd","flag":"disable-encrypted-media","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableLegacyEncryptedMedia"}}]},
+    {"commit":"e76d92f04a17f40503580e07b31ae487b70708cd","flag":"disable-prefixed-encrypted-media","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisablePrefixedEncryptedMedia"}}]},
+    {"commit":"5c978833f944f6e2aca0660d662af52a8da3dfda","flag":"ash-disable-tab-scrubbing","source":"about-flags","action":"removed","before":[{"when":"defined(USE_ASH)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kAshDisableTabScrubbing"}}]},
+    {"commit":"98bb32ad04125467f3cc16d82c5eedb686978856","flag":"enable-cast","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableCast"}}]},
+    {"commit":"bbb4beaefda19ce861268530316271fd98ed369b","flag":"enable-first-run-ui","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"chromeos::switches::kEnableFirstRunUI"}}]},
+    {"commit":"004d817b8ef328c101bc35e5cb058aad41a6c5cf","flag":"Crypto","source":"blink-runtime","action":"changed","before":[{"value":"test","type":"status"}],"after":[{"value":"experimental","type":"status"}],"changes":["value"]},
+    {"commit":"cf21af6bcfdec291bd2d05f6b64843f0b67dc0cd","flag":"disable-overview-mode","source":"about-flags","action":"added","after":[{"when":"defined(USE_ASH)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshDisableOverviewMode"}}]},
+    {"commit":"cf21af6bcfdec291bd2d05f6b64843f0b67dc0cd","flag":"enable-overview-mode","source":"about-flags","action":"removed","before":[{"when":"defined(USE_ASH)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshEnableOverviewMode"}}]},
+    {"commit":"1e5a893d696d3482f53a4213d4dfcc5ddc834ace","flag":"RowSpanLogicalHeightSpreading","source":"blink-runtime","action":"changed","before":[{"value":"test","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]}
+  ]
+}

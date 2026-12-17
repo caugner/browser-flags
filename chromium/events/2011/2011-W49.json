@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2011-W49",
+  "commits": [
+    {"sha":"b087a37b6ac92aabba88430b8d3b7e82f670b048","date":"2011-12-05T21:44:19Z","subject":"Remove HTTP Pipelining from about:flags, and the command","bugs":[106313],"position":113035,"events":1},
+    {"sha":"60dea125596cd794c6205a286c1fe6d1f8618b09","date":"2011-12-06T00:32:45Z","subject":"Added option to enable accelerated drawing to about:flags.","bugs":[],"position":113076,"events":1},
+    {"sha":"063765d03dfbaa99ec169184469eda2a0ff8d4c2","date":"2011-12-06T18:26:41Z","subject":"Replace the Slideshow with the Photo Editor","bugs":[],"position":113236,"events":1},
+    {"sha":"0258055bdc8530c38bdcc4f45ef036bb75ec4579","date":"2011-12-08T02:36:26Z","subject":"Add Mac implementation of data_fetcher for gamepad.","bugs":[79050],"position":113538,"events":1},
+    {"sha":"7e7a280906a7a8e6a7e96a35936e0c8b0fd9191f","date":"2011-12-09T22:24:55Z","subject":"Panels back behind a flag except for dev/canary.","bugs":[],"position":113866,"events":2},
+    {"sha":"20cea59e679b5a2d46ef6aa0de71b5b29c275c86","date":"2011-12-10T01:55:30Z","subject":"Aura: Separate window dragging and translucent frame flags","bugs":[106890],"position":113921,"events":3}
+  ],
+  "events": [
+    {"commit":"b087a37b6ac92aabba88430b8d3b7e82f670b048","flag":"enable-http-pipelining","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableHttpPipelining"}}]},
+    {"commit":"60dea125596cd794c6205a286c1fe6d1f8618b09","flag":"accelerated-drawing","source":"about-flags","action":"added","after":[{"when":"!defined(USE_SKIA)","value":"0","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableAcceleratedDrawing"}},{"when":"defined(USE_SKIA)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableAcceleratedDrawing"}}]},
+    {"commit":"063765d03dfbaa99ec169184469eda2a0ff8d4c2","flag":"enable-photo-editor","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePhotoEditor"}}]},
+    {"commit":"0258055bdc8530c38bdcc4f45ef036bb75ec4579","flag":"enable-gamepad","source":"about-flags","action":"changed","before":[{"value":"kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableGamepad"}}],"after":[{"value":"kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableGamepad"}}],"changes":["value"]},
+    {"commit":"7e7a280906a7a8e6a7e96a35936e0c8b0fd9191f","flag":"disable-panels","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisablePanels"}}]},
+    {"commit":"7e7a280906a7a8e6a7e96a35936e0c8b0fd9191f","flag":"enable-panels","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePanels"}}]},
+    {"commit":"20cea59e679b5a2d46ef6aa0de71b5b29c275c86","flag":"aura-translucent-frames","source":"about-flags","action":"added","after":[{"when":"defined(USE_AURA)","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kAuraTranslucentFrames"}}]},
+    {"commit":"20cea59e679b5a2d46ef6aa0de71b5b29c275c86","flag":"aura-windows","source":"about-flags","action":"removed","before":[{"when":"defined(USE_AURA)","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kAuraWindows"}}]},
+    {"commit":"20cea59e679b5a2d46ef6aa0de71b5b29c275c86","flag":"aura-workspace-manager","source":"about-flags","action":"added","after":[{"when":"defined(USE_AURA)","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kAuraWorkspaceManager"}}]}
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2011-W25",
+  "commits": [
+    {"sha":"40ac331674fa7488b139fa3633a36aade05defdc","date":"2011-06-20T20:03:25Z","subject":"Add a debugging flag to annotate web forms with their Autofill field type predictions.","bugs":[],"position":89716,"events":1},
+    {"sha":"679782384a0cb99c6a496bf0acbb7fee246ec5be","date":"2011-06-20T20:21:42Z","subject":"Revert 89716 - Add a debugging flag to annotate web forms with their Autofill field type predictions.","bugs":[],"position":89720,"backout":true,"events":1},
+    {"sha":"3eb5728c989094f6f6b24a392fd49255e5b1e5dc","date":"2011-06-20T22:32:24Z","subject":"Add a debugging flag to annotate web forms with their Autofill field type predictions.","bugs":[],"position":89745,"events":1},
+    {"sha":"ff38513de6a912dba7f3b539e455448be226c982","date":"2011-06-21T16:19:36Z","subject":"Added about:flags entries for --enable-accelerated-drawing flag.","bugs":[],"position":89835,"events":1},
+    {"sha":"7d155e97457eae44d00863d3e47b926b4744f6e4","date":"2011-06-21T16:39:21Z","subject":"When a user logs into sync, the appropriate cookies are retrieved so that","bugs":[],"position":89842,"events":1},
+    {"sha":"bff4d3edb9b4001ec46519bbc020d806bf000ad9","date":"2011-06-21T23:58:52Z","subject":"Add typed url sync flag to about:flags.","bugs":[],"position":89935,"events":1},
+    {"sha":"a22ebd8195be28d72b49073cbcaa4d9b750d495d","date":"2011-06-23T00:05:39Z","subject":"Linux/CrOS smooth scrolling support - behind a flag.","bugs":[575,61140],"position":90136,"events":1},
+    {"sha":"81a6b0b57290b80a5cc292b1ee293feda5123c66","date":"2011-06-24T17:55:40Z","subject":"Added prerendering to omnibox. Enable through --prerender-from-omnibox command-line-flag or through the about:flag with the same name. Only effective if prerender is enabled and instant is disabled or restricted to search.","bugs":[87124],"position":90384,"events":1}
+  ],
+  "events": [
+    {"commit":"40ac331674fa7488b139fa3633a36aade05defdc","flag":"show-autofill-type-predictions","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kShowAutofillTypePredictions"}}]},
+    {"commit":"679782384a0cb99c6a496bf0acbb7fee246ec5be","flag":"show-autofill-type-predictions","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kShowAutofillTypePredictions"}}]},
+    {"commit":"3eb5728c989094f6f6b24a392fd49255e5b1e5dc","flag":"show-autofill-type-predictions","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kShowAutofillTypePredictions"}}]},
+    {"commit":"ff38513de6a912dba7f3b539e455448be226c982","flag":"accelerated-drawing","source":"about-flags","action":"added","after":[{"value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableAcceleratedDrawing"}}]},
+    {"commit":"7d155e97457eae44d00863d3e47b926b4744f6e4","flag":"disable-auto-login","source":"about-flags","action":"added","after":[{"value":"kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableAutoLogin"}}]},
+    {"commit":"bff4d3edb9b4001ec46519bbc020d806bf000ad9","flag":"sync-typed-urls","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSyncTypedUrls"}}]},
+    {"commit":"a22ebd8195be28d72b49073cbcaa4d9b750d495d","flag":"enable-smooth-scrolling","source":"about-flags","action":"added","after":[{"when":"!defined(ENABLE_SMOOTH_SCROLLING)","value":"0","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSmoothScrolling"}},{"when":"defined(ENABLE_SMOOTH_SCROLLING)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSmoothScrolling"}}]},
+    {"commit":"81a6b0b57290b80a5cc292b1ee293feda5123c66","flag":"prerender-from-omnibox","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kPrerenderFromOmnibox"}}]}
+  ]
+}

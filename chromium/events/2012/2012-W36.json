@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2012-W36",
+  "commits": [
+    {"sha":"f6f8283f35f39c9d565aa75f8e347eb90ac89bec","date":"2012-09-04T17:12:04Z","subject":"Split default font settings into webkit and browser settings having separate flags to enable subpixel positioning.","bugs":[145020],"position":154767,"events":1},
+    {"sha":"256b3bd60a8e8c4b5aa23f4ca982a07e8f6b78ef","date":"2012-09-04T19:35:03Z","subject":"Remove --enable-video-track flag","bugs":[144679],"position":154795,"events":2},
+    {"sha":"f78c1c3111c0088f4941191affb73eb6c670d00b","date":"2012-09-04T23:19:33Z","subject":"Use new wallpaper picker by default","bugs":[],"position":154847,"events":2},
+    {"sha":"ca898dce3ae43076b91768769305fc56a71a4c01","date":"2012-09-04T23:30:47Z","subject":"Revert 154847 - Use new wallpaper picker by default","bugs":[],"position":154848,"backout":true,"events":2},
+    {"sha":"5064c56e908793f78d77f358e5b6628a1a20ced4","date":"2012-09-05T18:15:27Z","subject":"Reland \"154847 - Use new wallpaper picker by default\"","bugs":[],"position":154988,"events":2},
+    {"sha":"6885b7338bd3d0e3520115ecb431f954a7effecc","date":"2012-09-05T20:47:58Z","subject":"Makes workspace2 enabled by default.","bugs":[137342],"position":155010,"events":2},
+    {"sha":"958f2f062ba2bf0e2de869eb506751c34f752704","date":"2012-09-06T08:42:20Z","subject":"Change enable-action-box flag to disable-action-box, so action box is enabled by default.","bugs":[125307],"position":155146,"events":2},
+    {"sha":"da43c08ba42f2a1e1a36b627116f43c38d3824b0","date":"2012-09-07T18:56:11Z","subject":"Enable Media Source API by default.","bugs":[144669],"position":155438,"events":1},
+    {"sha":"b65169079505f1065ba4371900e0471cf9f2fb71","date":"2012-09-07T21:33:16Z","subject":"Update the text for disabling the track element in chrome://flags","bugs":[146788],"position":155486,"events":1}
+  ],
+  "events": [
+    {"commit":"f6f8283f35f39c9d565aa75f8e347eb90ac89bec","flag":"enable-webkit-text-subpixel-positioning","source":"about-flags","action":"added","after":[{"value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableWebkitTextSubpixelPositioning"}}]},
+    {"commit":"256b3bd60a8e8c4b5aa23f4ca982a07e8f6b78ef","flag":"disable-video-track","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableVideoTrack"}}]},
+    {"commit":"256b3bd60a8e8c4b5aa23f4ca982a07e8f6b78ef","flag":"enable-video-track","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableVideoTrack"}}]},
+    {"commit":"f78c1c3111c0088f4941191affb73eb6c670d00b","flag":"disable-new-wallpaper-picker-ui","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableNewWallpaperUI"}}]},
+    {"commit":"f78c1c3111c0088f4941191affb73eb6c670d00b","flag":"new-wallpaper-ui","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableNewWallpaperUI"}}]},
+    {"commit":"ca898dce3ae43076b91768769305fc56a71a4c01","flag":"disable-new-wallpaper-picker-ui","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableNewWallpaperUI"}}]},
+    {"commit":"ca898dce3ae43076b91768769305fc56a71a4c01","flag":"new-wallpaper-ui","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableNewWallpaperUI"}}]},
+    {"commit":"5064c56e908793f78d77f358e5b6628a1a20ced4","flag":"disable-new-wallpaper-picker-ui","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableNewWallpaperUI"}}]},
+    {"commit":"5064c56e908793f78d77f358e5b6628a1a20ced4","flag":"new-wallpaper-ui","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableNewWallpaperUI"}}]},
+    {"commit":"6885b7338bd3d0e3520115ecb431f954a7effecc","flag":"disable-workspace2","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshDisableWorkspace2"}}]},
+    {"commit":"6885b7338bd3d0e3520115ecb431f954a7effecc","flag":"enable-workspace2","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshEnableWorkspace2"}}]},
+    {"commit":"958f2f062ba2bf0e2de869eb506751c34f752704","flag":"action-box","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableActionBox"}}]},
+    {"commit":"958f2f062ba2bf0e2de869eb506751c34f752704","flag":"disable-action-box","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableActionBox"}}]},
+    {"commit":"da43c08ba42f2a1e1a36b627116f43c38d3824b0","flag":"enable-media-source","source":"about-flags","action":"changed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableMediaSource"}}],"after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableMediaSource"}}],"changes":["meta"]},
+    {"commit":"b65169079505f1065ba4371900e0471cf9f2fb71","flag":"disable-video-track","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableVideoTrack"}}]}
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2015-W15",
+  "commits": [
+    {"sha":"a15be7b0c8ca766276bb5eec23806361b3bdd8d7","date":"2015-04-07T00:56:27Z","subject":"Remove --respect-autocomplete-off-autofill flag.","bugs":[425672],"position":323993,"events":1},
+    {"sha":"6ac071f7b837e4c519d480155fe2b62488877aac","date":"2015-04-07T21:50:04Z","subject":"Initial CL for Data Saver (Flywheel) prompt when cellular network detected","bugs":[454959],"position":324126,"events":1},
+    {"sha":"e2082a0e325cd4d19b9608cc699ee81a347537bf","date":"2015-04-08T10:16:04Z","subject":"Supervised user SafeSites: Add a field trial to turn on/off.","bugs":[417722],"position":324208,"events":3},
+    {"sha":"150bb8b65bb5df816e233710bcd4a586a4da07cc","date":"2015-04-09T22:30:42Z","subject":"Add declarations for --enable-media-router.","bugs":[461815,464208],"position":324525,"events":1},
+    {"sha":"283c159cb3f1ba723d8c086ea48ba363dc38d9fb","date":"2015-04-12T22:27:32Z","subject":"Add initial link preload support","bugs":[471199],"events":1}
+  ],
+  "events": [
+    {"commit":"a15be7b0c8ca766276bb5eec23806361b3bdd8d7","flag":"ignore-autocomplete-off-autofill","source":"about-flags","action":"removed","before":[{"value":"kOsCrOS | kOsLinux | kOsMac | kOsWin","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"autofill::switches::kRespectAutocompleteOffForAutofill","enable_switch":"autofill::switches::kIgnoreAutocompleteOffForAutofill"}}]},
+    {"commit":"6ac071f7b837e4c519d480155fe2b62488877aac","flag":"enable-datasaver-prompt","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"MULTI_VALUE_TYPE","meta":{"choices":"kDataSaverPromptChoices"}}]},
+    {"commit":"e2082a0e325cd4d19b9608cc699ee81a347537bf","flag":"enable-supervised-user-blacklist","source":"about-flags","action":"removed","before":[{"value":"kOsAndroid | kOsCrOS | kOsLinux | kOsMac | kOsWin","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableSupervisedUserBlacklist","enable_switch":"switches::kEnableSupervisedUserBlacklist"}}]},
+    {"commit":"e2082a0e325cd4d19b9608cc699ee81a347537bf","flag":"enable-supervised-user-safesites","source":"about-flags","action":"removed","before":[{"value":"kOsAndroid | kOsCrOS | kOsLinux | kOsMac | kOsWin","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableSupervisedUserSafeSites","enable_switch":"switches::kEnableSupervisedUserSafeSites"}}]},
+    {"commit":"e2082a0e325cd4d19b9608cc699ee81a347537bf","flag":"supervised-user-safesites","source":"about-flags","action":"added","after":[{"value":"kOsAndroid | kOsCrOS | kOsLinux | kOsMac | kOsWin","type":"MULTI_VALUE_TYPE","meta":{"choices":"kSupervisedUserSafeSitesChoices"}}]},
+    {"commit":"150bb8b65bb5df816e233710bcd4a586a4da07cc","flag":"enable-media-router","source":"about-flags","action":"changed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableMediaRouter"}}],"after":[{"when":"defined(ENABLE_MEDIA_ROUTER)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableMediaRouter"}}],"changes":["condition"]},
+    {"commit":"283c159cb3f1ba723d8c086ea48ba363dc38d9fb","flag":"LinkPreload","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]}
+  ]
+}

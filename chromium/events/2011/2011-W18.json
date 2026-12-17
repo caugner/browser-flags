@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2011-W18",
+  "commits": [
+    {"sha":"08338b86f539e08fc8b7dec4624abf0b16c8e19c","date":"2011-05-05T20:22:23Z","subject":"Lands http://codereview.chromium.org/6930020/ for sreeram:","bugs":[61888],"position":84295,"events":1},
+    {"sha":"5b3ef633091515f3e5ed5cce1abc700806d40afc","date":"2011-05-06T18:32:39Z","subject":"Turn on the History Quick Provider by default.","bugs":[],"position":84474,"events":1},
+    {"sha":"889565c71c334d3c2281180cf6e2ab4919a5253d","date":"2011-05-06T20:56:44Z","subject":"Revert 84474 (broke OmniboxViewTest.DeleteItem like the tryjobs predicted)- Turn on the History Quick Provider by default.","bugs":[],"position":84495,"backout":true,"events":1}
+  ],
+  "events": [
+    {"commit":"08338b86f539e08fc8b7dec4624abf0b16c8e19c","flag":"restrict-instant-to-search","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kRestrictInstantToSearch"}}]},
+    {"commit":"5b3ef633091515f3e5ed5cce1abc700806d40afc","flag":"enable-history-quick-provider","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableHistoryQuickProvider"}}]},
+    {"commit":"889565c71c334d3c2281180cf6e2ab4919a5253d","flag":"enable-history-quick-provider","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableHistoryQuickProvider"}}]}
+  ]
+}

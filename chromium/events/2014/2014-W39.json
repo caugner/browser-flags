@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2014-W39",
+  "commits": [
+    {"sha":"ce25ab1b8e5c544e40cd1172b2f4273a554e33e4","date":"2014-09-22T07:18:43Z","subject":"Remove ObjectFitPosition Runtime Flag(status=stable)","bugs":[402536],"events":1},
+    {"sha":"727cae88098c3fd91df47afa64cb756b54050b20","date":"2014-09-22T13:50:02Z","subject":"Let --js-flags work when Harmony is enabled in about:flags","bugs":[],"position":295960,"events":1},
+    {"sha":"e275624158e664f5845047ad40ac0a07f5c06d7c","date":"2014-09-22T14:38:49Z","subject":"Revert of Let --js-flags work when Harmony is enabled in about:flags (patchset #2 id:20001 of https://codereview.chromium.org/588543003/)","bugs":[],"position":295970,"backout":true,"events":1},
+    {"sha":"0cf8168e4d3d95065efdff9fc964b554d1aa12a5","date":"2014-09-23T01:45:27Z","subject":"Route selection bounds updates through WebLayerTreeView","bugs":[135959],"events":2},
+    {"sha":"70468aef2452ac6bd15b6efa2ff1206434c2b891","date":"2014-09-25T00:07:20Z","subject":"Add a runtime enabled feature for Background Sync.","bugs":[415888],"events":1},
+    {"sha":"e4edd8e0bbc6582bad59816d924e87c850cc338d","date":"2014-09-25T05:50:15Z","subject":"Revert of Ship image-rendering: pixelated to stable. (patchset #1 id:1 of https://codereview.chromium.org/396063007/)","bugs":[317991,106662,260739,134040],"backout":true,"events":1},
+    {"sha":"2eee6cb90276be4e16fe7f2cf898ec558863a2d1","date":"2014-09-25T17:02:41Z","subject":"Add a flag to disable threaded scrolling","bugs":[414323],"position":296725,"events":1},
+    {"sha":"cf855b0eaae67f468937826b8810e11d2e7896e2","date":"2014-09-25T18:10:06Z","subject":"Allow --disable-touch-adjustment on Android","bugs":[417534],"position":296743,"events":1},
+    {"sha":"b251cb9f6c2db0c48785125af5e629e7acfc5199","date":"2014-09-25T23:49:14Z","subject":"Let --js-flags work when Harmony is enabled in about:flags (reland)","bugs":[],"position":296834,"events":1},
+    {"sha":"094342f995ebe8303c942933560eb96c72894596","date":"2014-09-26T03:10:12Z","subject":"Tab audio mute control (views UI), behind a switch (off by default).","bugs":[360372,384179],"position":296869,"events":1},
+    {"sha":"f614f50aeeafef61f6a70f20a94ce5982ce1ab55","date":"2014-09-26T22:50:23Z","subject":"Adding blink side flag that allows disabling YUV decoding","bugs":[],"events":1}
+  ],
+  "events": [
+    {"commit":"ce25ab1b8e5c544e40cd1172b2f4273a554e33e4","flag":"ObjectFitPosition","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status"}]},
+    {"commit":"727cae88098c3fd91df47afa64cb756b54050b20","flag":"enable-javascript-harmony","source":"about-flags","action":"changed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE_AND_VALUE","meta":{"switch":"switches::kJavaScriptFlags","switch_value":"--harmony"}}],"after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kJavaScriptHarmony"}}],"changes":["type","meta"]},
+    {"commit":"e275624158e664f5845047ad40ac0a07f5c06d7c","flag":"enable-javascript-harmony","source":"about-flags","action":"changed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kJavaScriptHarmony"}}],"after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE_AND_VALUE","meta":{"switch":"switches::kJavaScriptFlags","switch_value":"--harmony"}}],"changes":["type","meta"]},
+    {"commit":"0cf8168e4d3d95065efdff9fc964b554d1aa12a5","flag":"CompositedSelectionUpdate","source":"blink-runtime","action":"added","after":[{"value":"","type":"status"}]},
+    {"commit":"0cf8168e4d3d95065efdff9fc964b554d1aa12a5","flag":"CompositedSelectionUpdates","source":"blink-runtime","action":"removed","before":[{"value":"","type":"status"}]},
+    {"commit":"70468aef2452ac6bd15b6efa2ff1206434c2b891","flag":"BackgroundSync","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"e4edd8e0bbc6582bad59816d924e87c850cc338d","flag":"ImageRenderingPixelated","source":"blink-runtime","action":"changed","before":[{"value":"stable","type":"status"}],"after":[{"value":"experimental","type":"status"}],"changes":["value"]},
+    {"commit":"2eee6cb90276be4e16fe7f2cf898ec558863a2d1","flag":"disable-threaded-scrolling","source":"about-flags","action":"added","after":[{"value":"kOsAndroid | kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableThreadedScrolling"}}]},
+    {"commit":"cf855b0eaae67f468937826b8810e11d2e7896e2","flag":"disable-touch-adjustment","source":"about-flags","action":"changed","before":[{"value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableTouchAdjustment"}}],"after":[{"value":"kOsAndroid | kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableTouchAdjustment"}}],"changes":["value"]},
+    {"commit":"b251cb9f6c2db0c48785125af5e629e7acfc5199","flag":"enable-javascript-harmony","source":"about-flags","action":"changed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE_AND_VALUE","meta":{"switch":"switches::kJavaScriptFlags","switch_value":"--harmony"}}],"after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kJavaScriptHarmony"}}],"changes":["type","meta"]},
+    {"commit":"094342f995ebe8303c942933560eb96c72894596","flag":"enable-tab-audio-muting","source":"about-flags","action":"added","after":[{"when":"defined(USE_AURA)","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableTabAudioMuting"}}]},
+    {"commit":"f614f50aeeafef61f6a70f20a94ce5982ce1ab55","flag":"DecodeToYUV","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]}
+  ]
+}

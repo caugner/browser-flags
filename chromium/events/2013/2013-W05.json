@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2013-W05",
+  "commits": [
+    {"sha":"c45859d3b5470cbaefb8fb8219e2357c010982c4","date":"2013-01-29T01:24:58Z","subject":"Allow launcher alignment menu by default.","bugs":[],"position":179241,"events":1},
+    {"sha":"f1c3924f50b7063ac8832254f9a0df552f509441","date":"2013-01-29T16:13:01Z","subject":"Made --enable-rich-notifications flag available to message_center.","bugs":[172358],"position":179341,"events":1},
+    {"sha":"7cb1648b5a3f1c4ff999c869ff2b568152d5af15","date":"2013-01-29T22:30:15Z","subject":"Remove \"enable interactive autocomplete\" switch for M25.","bugs":[],"position":179441,"events":1},
+    {"sha":"6e6efe45bfa6dd49bfde12d5d47255e92a33304d","date":"2013-01-30T00:04:50Z","subject":"Revert 179441","bugs":[],"position":179475,"backout":true,"events":1},
+    {"sha":"e1310361441af20baa730cc163ea15919b4de66d","date":"2013-01-30T09:59:41Z","subject":"Enable cloud policy by default.","bugs":[141123],"position":179578,"events":2},
+    {"sha":"3b157e2a86b787b27cc200537b88c7040b05d2bf","date":"2013-01-30T17:36:21Z","subject":"Removing the --enable-data-channels flag since real-world testing of the feature hasn't triggered any new bugs.","bugs":[165426],"position":179668,"events":1},
+    {"sha":"75d4a2a3316518fc26ea8073667f90e1d8b4af9e","date":"2013-01-31T01:54:31Z","subject":"Turn the new launcher on by default","bugs":[171453],"position":179765,"events":2},
+    {"sha":"d9da9586037db3b0501985670147456ce6a65fb8","date":"2013-01-31T04:59:05Z","subject":"Add command line switch --enable-webrtc on Android.","bugs":[161417],"position":179794,"events":1},
+    {"sha":"36d9841105bd83e0b362451ae66a0b14231c08ee","date":"2013-01-31T20:28:53Z","subject":"Enable Encrypted Media Extensions by default.","bugs":[171992,173059],"position":179944,"events":2},
+    {"sha":"3f4181a35b24d814f498362c98eab0e161154427","date":"2013-02-01T21:31:07Z","subject":"Screensaver implementation for ChromeOS.","bugs":[163681],"position":180189,"events":1}
+  ],
+  "events": [
+    {"commit":"c45859d3b5470cbaefb8fb8219e2357c010982c4","flag":"show-launcher-alignment-menu","source":"about-flags","action":"removed","before":[{"when":"defined(USE_ASH)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kShowLauncherAlignmentMenu"}}]},
+    {"commit":"f1c3924f50b7063ac8832254f9a0df552f509441","flag":"enable-rich-notifications","source":"about-flags","action":"changed","before":[{"value":"kOsCrOS | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableRichNotifications"}}],"after":[{"when":"defined(ENABLE_MESSAGE_CENTER)","value":"kOsCrOS | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"message_center::switches::kEnableRichNotifications"}}],"changes":["condition","meta"]},
+    {"commit":"7cb1648b5a3f1c4ff999c869ff2b568152d5af15","flag":"enable-interactive-autocomplete","source":"about-flags","action":"removed","before":[{"value":"kOsCrOS | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableInteractiveAutocomplete"}}]},
+    {"commit":"6e6efe45bfa6dd49bfde12d5d47255e92a33304d","flag":"enable-interactive-autocomplete","source":"about-flags","action":"added","after":[{"value":"kOsCrOS | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableInteractiveAutocomplete"}}]},
+    {"commit":"e1310361441af20baa730cc163ea15919b4de66d","flag":"disable-cloud-policy-on-signin","source":"about-flags","action":"added","after":[{"value":"kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableCloudPolicyOnSignin"}}]},
+    {"commit":"e1310361441af20baa730cc163ea15919b4de66d","flag":"load-cloud-policy-on-signin","source":"about-flags","action":"removed","before":[{"value":"kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kLoadCloudPolicyOnSignin"}}]},
+    {"commit":"3b157e2a86b787b27cc200537b88c7040b05d2bf","flag":"enable-data-channels","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableDataChannels"}}]},
+    {"commit":"75d4a2a3316518fc26ea8073667f90e1d8b4af9e","flag":"ash-disable-per-app-launcher","source":"about-flags","action":"added","after":[{"when":"defined(USE_ASH)","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshDisablePerAppLauncher"}}]},
+    {"commit":"75d4a2a3316518fc26ea8073667f90e1d8b4af9e","flag":"ash-enable-per-app-launcher","source":"about-flags","action":"removed","before":[{"when":"defined(USE_ASH)","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshEnablePerAppLauncher"}}]},
+    {"commit":"d9da9586037db3b0501985670147456ce6a65fb8","flag":"enable-webrtc","source":"about-flags","action":"added","after":[{"when":"!defined(OS_ANDROID)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE"},{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableWebRTC"}}]},
+    {"commit":"36d9841105bd83e0b362451ae66a0b14231c08ee","flag":"disable-encrypted-media","source":"about-flags","action":"added","after":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableEncryptedMedia"}}]},
+    {"commit":"36d9841105bd83e0b362451ae66a0b14231c08ee","flag":"enable-encrypted-media","source":"about-flags","action":"removed","before":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableEncryptedMedia"}}]},
+    {"commit":"3f4181a35b24d814f498362c98eab0e161154427","flag":"enable-screensaver-extension","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"chromeos::switches::kEnableScreensaverExtensions"}}]}
+  ]
+}

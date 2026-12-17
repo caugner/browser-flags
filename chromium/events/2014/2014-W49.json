@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2014-W49",
+  "commits": [
+    {"sha":"a30ebba811bf0ec710193473bc9b7b26ce3c09fc","date":"2014-12-01T21:56:14Z","subject":"Add --enable-seccomp-filter-sandbox to about:flags on Android.","bugs":[166704],"position":306263,"events":1},
+    {"sha":"d24d766f3bf1549e35582971aadf82b9532c3aec","date":"2014-12-01T23:56:08Z","subject":"Enable Touch Feedback Experiment by default","bugs":[],"position":306298,"events":2},
+    {"sha":"6d1594deb6fe3e201efdacacbc853d06cdb36cc5","date":"2014-12-02T01:44:11Z","subject":"Enable streamlined-apps flag on Chrome for Mac.","bugs":[437138],"position":306319,"events":1},
+    {"sha":"41e0875e3d578d8f9a3f8bbb3546b945f49bfcd7","date":"2014-12-02T16:43:27Z","subject":"Stub implementation of Permissions API module.","bugs":[437770],"events":1},
+    {"sha":"318737affd4f1693251185bb719d2e516fa66ae1","date":"2014-12-03T19:05:29Z","subject":"Reenable main thread fractional scroll under runtime flag","bugs":[414283],"events":1},
+    {"sha":"d4b87042bddf0353df7689676a6c9a3b9b2f1b97","date":"2014-12-03T22:07:29Z","subject":"Move CSS Compositing to 'stable'.","bugs":[154769],"events":1},
+    {"sha":"d74bc3e1c493f6d253c688adb4ebac2192655ea3","date":"2014-12-03T23:12:52Z","subject":"Experiment with emulating mouse hover with touch hover capable devices","bugs":[418188],"position":306704,"events":1},
+    {"sha":"2cd75c128306f0975c904574750c12c6cf8ea367","date":"2014-12-04T00:27:21Z","subject":"[Hotword] Reverse the experimental flag so that it is on by default.","bugs":[432995],"position":306730,"events":2},
+    {"sha":"941f5aa156217b18e6713d543b8160202e6678e6","date":"2014-12-04T09:02:26Z","subject":"Remove Runtime Subpixelfontscaling Feature","bugs":[362112],"events":1},
+    {"sha":"dd3f991f596732894a7c40a8f44921e3f2fa1bd0","date":"2014-12-04T09:09:40Z","subject":"Implement MouseEvent buttons attribute.","bugs":[276941],"events":1},
+    {"sha":"c291fa67fd914739347a72369ee8d1029b95c645","date":"2014-12-04T23:45:38Z","subject":"[android] Add flag for single-click autofill.","bugs":[],"position":306934,"events":1},
+    {"sha":"a893e97a8453850e84be32c27c4f35b3be679054","date":"2014-12-05T09:40:28Z","subject":"Add disable-javascript-harmony-shipping flag.","bugs":[],"position":307005,"events":1},
+    {"sha":"251d66b9c1dcd3df5dea120d2f897b18a10353cc","date":"2014-12-05T16:55:32Z","subject":"Nuked hoverMediaQueryKeywordsEnabled flag","bugs":[136119],"events":1},
+    {"sha":"c5f2753822d3e69fcf186c793b67755242dd5325","date":"2014-12-05T23:36:21Z","subject":"Remove flag for Remote Assistance on Chrome OS","bugs":[439582],"position":307113,"events":1}
+  ],
+  "events": [
+    {"commit":"a30ebba811bf0ec710193473bc9b7b26ce3c09fc","flag":"enable-seccomp-filter-sandbox","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSeccompFilterSandbox"}}]},
+    {"commit":"d24d766f3bf1549e35582971aadf82b9532c3aec","flag":"disable-touch-feedback","source":"about-flags","action":"added","after":[{"when":"defined(USE_ASH)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableTouchFeedback"}}]},
+    {"commit":"d24d766f3bf1549e35582971aadf82b9532c3aec","flag":"enable-touch-feedback","source":"about-flags","action":"removed","before":[{"when":"defined(USE_ASH)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableTouchFeedback"}}]},
+    {"commit":"6d1594deb6fe3e201efdacacbc853d06cdb36cc5","flag":"enable-streamlined-hosted-apps","source":"about-flags","action":"changed","before":[{"value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableStreamlinedHostedApps"}}],"after":[{"value":"kOsCrOS | kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableStreamlinedHostedApps"}}],"changes":["value"]},
+    {"commit":"41e0875e3d578d8f9a3f8bbb3546b945f49bfcd7","flag":"Permissions","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"318737affd4f1693251185bb719d2e516fa66ae1","flag":"FractionalScrollOffsets","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"d4b87042bddf0353df7689676a6c9a3b9b2f1b97","flag":"CSSCompositing","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"d74bc3e1c493f6d253c688adb4ebac2192655ea3","flag":"enable-touch-hover","source":"about-flags","action":"added","after":[{"value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"enable-touch-hover"}}]},
+    {"commit":"2cd75c128306f0975c904574750c12c6cf8ea367","flag":"disable-experimental-hotwording","source":"about-flags","action":"added","after":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableExperimentalHotwording"}}]},
+    {"commit":"2cd75c128306f0975c904574750c12c6cf8ea367","flag":"enable-experimental-hotwording","source":"about-flags","action":"removed","before":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableExperimentalHotwording"}}]},
+    {"commit":"941f5aa156217b18e6713d543b8160202e6678e6","flag":"SubpixelFontScaling","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status"}]},
+    {"commit":"dd3f991f596732894a7c40a8f44921e3f2fa1bd0","flag":"MouseEventButtonsAttribute","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"c291fa67fd914739347a72369ee8d1029b95c645","flag":"enable-single-click-autofill","source":"about-flags","action":"changed","before":[{"value":"kOsCrOS | kOsLinux | kOsMac | kOsWin","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"autofill::switches::kDisableSingleClickAutofill","enable_switch":"autofill::switches::kEnableSingleClickAutofill"}}],"after":[{"value":"kOsAndroid | kOsCrOS | kOsLinux | kOsMac | kOsWin","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"autofill::switches::kDisableSingleClickAutofill","enable_switch":"autofill::switches::kEnableSingleClickAutofill"}}],"changes":["value"]},
+    {"commit":"a893e97a8453850e84be32c27c4f35b3be679054","flag":"disable-javascript-harmony-shipping","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableJavaScriptHarmonyShipping"}}]},
+    {"commit":"251d66b9c1dcd3df5dea120d2f897b18a10353cc","flag":"HoverMediaQueryKeywords","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status"}]},
+    {"commit":"c5f2753822d3e69fcf186c793b67755242dd5325","flag":"enable-remote-assistance","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"extensions::switches::kEnableRemoteAssistance"}}]}
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2015-W45",
+  "commits": [
+    {"sha":"70e4cfe9b1a1ed76535b5b846dccef9033418313","date":"2015-11-02T16:52:44Z","subject":"Absolute Device Orientation API: blink implementation.","bugs":[520546],"position":357374,"events":1},
+    {"sha":"9c1158564a3da22aff4d6519ca876492d8c74105","date":"2015-11-02T22:21:47Z","subject":"CSS Custom Properties (Variables)","bugs":[465126],"position":357448,"events":1},
+    {"sha":"d91b8d69bd2fc511ec8e4f0ad8c231a50604cf61","date":"2015-11-03T00:33:22Z","subject":"Revert \"CSS Custom Properties (Variables)\"","bugs":[],"position":357482,"backout":true,"reverts":["9c1158564a3da22aff4d6519ca876492d8c74105"],"events":1},
+    {"sha":"8e087947c7bf6f4d235d672b0d1ad35f5aeafe8d","date":"2015-11-03T21:01:43Z","subject":"Added field trial for enabling AppContainer and a chrome://flags entry.","bugs":[455496],"position":357620,"events":1},
+    {"sha":"d58e643f244fea3c9ab3a03d306414cbf48b5a20","date":"2015-11-03T21:45:04Z","subject":"Merge WebUSB notification flag into experimental web platform features.","bugs":[492204],"position":357639,"events":1},
+    {"sha":"95abe757ca491cf2521e8e30eb56104519d506c4","date":"2015-11-03T22:44:13Z","subject":"Displaying \"simplify page\" check box on print preview by default.","bugs":[490809],"position":357661,"events":1},
+    {"sha":"6a5f6be53895f140c03b47b1703c23de24c1ed5f","date":"2015-11-04T03:33:46Z","subject":"CSS Custom Properties (Variables)","bugs":[465126],"position":357748,"events":1},
+    {"sha":"b403bf362d3ca39cde387f7675304f8e3ca65dd0","date":"2015-11-04T09:42:25Z","subject":"RTCCertificate and RTCPeerConnection.generateCertificate as an experimental feature instead of a test feature. (Meaning you can enable it in chrome://flags instead of using --enable-blink-features=RTCCertificate).","bugs":[528250],"position":357790,"events":1},
+    {"sha":"61378cfc5fb554e2c3c673f0036d72a1a1805e4f","date":"2015-11-04T20:44:29Z","subject":"Add \"Enable Weave pairing\" flag","bugs":[524788],"position":357888,"events":1},
+    {"sha":"d2932f32226717085536a58ab0e0fbd8509eadb0","date":"2015-11-05T01:11:25Z","subject":"Add runtime enabled feature for Experimental Framework","bugs":[543141],"position":357966,"events":1},
+    {"sha":"70533f0464b41fcdfd9ca42d5e0c417edae748a6","date":"2015-11-06T06:30:06Z","subject":"Enable slimming paint synchronized painting","bugs":[536999],"position":358271,"events":1},
+    {"sha":"f474bc2dddf385414881d67f2768cc462cdc4a8d","date":"2015-11-06T17:55:21Z","subject":"Set NetInfoDownlinkMax as stable.","bugs":[527449],"position":358350,"events":1},
+    {"sha":"fdd14e98414951794cd4060072cde55979c3f01f","date":"2015-11-06T22:20:43Z","subject":"[Media Router] Replace --enable-media-router with trivalue switch","bugs":[552144],"position":358422,"events":2}
+  ],
+  "events": [
+    {"commit":"70e4cfe9b1a1ed76535b5b846dccef9033418313","flag":"DeviceOrientationAbsolute","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"9c1158564a3da22aff4d6519ca876492d8c74105","flag":"CSSVariables","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"d91b8d69bd2fc511ec8e4f0ad8c231a50604cf61","flag":"CSSVariables","source":"blink-runtime","action":"removed","before":[{"value":"experimental","type":"status"}]},
+    {"commit":"8e087947c7bf6f4d235d672b0d1ad35f5aeafe8d","flag":"enable-appcontainer","source":"about-flags","action":"added","after":[{"when":"defined(OS_WIN)","value":"kOsWin","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableAppContainer","enable_switch":"switches::kEnableAppContainer"}}]},
+    {"commit":"d58e643f244fea3c9ab3a03d306414cbf48b5a20","flag":"enable-webusb-notifications","source":"about-flags","action":"removed","before":[{"when":"!defined(OS_ANDROID) && !defined(OS_IOS)","value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableWebUsbNotifications"}}]},
+    {"commit":"95abe757ca491cf2521e8e30eb56104519d506c4","flag":"disable-print-preview-simplify","source":"about-flags","action":"added","after":[{"when":"defined(ENABLE_PRINT_PREVIEW)","value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisablePrintPreviewSimplify"}}]},
+    {"commit":"6a5f6be53895f140c03b47b1703c23de24c1ed5f","flag":"CSSVariables","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"b403bf362d3ca39cde387f7675304f8e3ca65dd0","flag":"RTCCertificate","source":"blink-runtime","action":"changed","before":[{"value":"test","type":"status"}],"after":[{"value":"experimental","type":"status"}],"changes":["value"]},
+    {"commit":"61378cfc5fb554e2c3c673f0036d72a1a1805e4f","flag":"enable-privet-v3","source":"about-flags","action":"added","after":[{"when":"defined(ENABLE_SERVICE_DISCOVERY)","value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePrivetV3"}}]},
+    {"commit":"d2932f32226717085536a58ab0e0fbd8509eadb0","flag":"ExperimentalFramework","source":"blink-runtime","action":"added","after":[{"value":"","type":"status"}]},
+    {"commit":"70533f0464b41fcdfd9ca42d5e0c417edae748a6","flag":"SlimmingPaintSynchronizedPainting","source":"blink-runtime","action":"changed","before":[{"value":"","type":"status","meta":{"implied_by":"SlimmingPaintV2"}}],"after":[{"value":"stable","type":"status","meta":{"implied_by":"SlimmingPaintV2"}}],"changes":["value"]},
+    {"commit":"f474bc2dddf385414881d67f2768cc462cdc4a8d","flag":"NetInfoDownlinkMax","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"fdd14e98414951794cd4060072cde55979c3f01f","flag":"enable-media-router","source":"about-flags","action":"removed","before":[{"when":"defined(ENABLE_MEDIA_ROUTER) && !defined(OS_ANDROID)","value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableMediaRouter"}}]},
+    {"commit":"fdd14e98414951794cd4060072cde55979c3f01f","flag":"media-router","source":"about-flags","action":"added","after":[{"when":"defined(ENABLE_MEDIA_ROUTER) && !defined(OS_ANDROID)","value":"kOsDesktop","type":"ENABLE_DISABLE_VALUE_TYPE_AND_VALUE","meta":{"disable_switch":"switches::kMediaRouter","disable_switch_value":"0","enable_switch":"switches::kMediaRouter","enable_switch_value":"1"}}]}
+  ]
+}

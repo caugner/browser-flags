@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2011-W21",
+  "commits": [
+    {"sha":"b652fc821253a36298c24986be277744b220e80b","date":"2011-05-23T07:53:05Z","subject":"Add indexeddb-use-leveldb to about:flags.","bugs":[83354],"position":86263,"events":1},
+    {"sha":"7351bdb22c983770065aad6caaebbd49e9c31964","date":"2011-05-23T19:53:23Z","subject":"GTK: Take 2: Bring global menu out of about:flags.","bugs":[30213],"position":86328,"events":1},
+    {"sha":"d208f4d8e3b567ce1f12104716c743549185b8d2","date":"2011-05-23T21:52:03Z","subject":"Cause the 'enable-nacl' flag to be locked with enabling the NaCl plugin.","bugs":[81010],"position":86346,"events":2},
+    {"sha":"b223d583d961fe5db4c0230dc9c7de711428930c","date":"2011-05-24T23:01:13Z","subject":"Contributed by [email]","bugs":[82017],"position":86510,"events":1},
+    {"sha":"8ff7f34d4f9aa91e8e7165e15f1e50b3f48cc875","date":"2011-05-25T01:49:47Z","subject":"Add disable-gpu-vsync to about:flags","bugs":[],"position":86544,"events":1},
+    {"sha":"e9f0a008ef46515a08095ac639222b496c7624cb","date":"2011-05-25T16:57:07Z","subject":"Remove --enable-vpn (enabled always)","bugs":[],"position":86642,"events":1},
+    {"sha":"fe2a2ba11a08e72d9c249b25b4cd5d6d2cb0375e","date":"2011-05-25T17:45:00Z","subject":"Revert 86642 - Remove --enable-vpn (enabled always)","bugs":[],"position":86650,"backout":true,"events":1},
+    {"sha":"5e64ec4808fbc756722cdbc55fadb80f774ecf70","date":"2011-05-25T21:12:24Z","subject":"Remove --enable-vpn (enabled always)","bugs":[],"position":86703,"events":1}
+  ],
+  "events": [
+    {"commit":"b652fc821253a36298c24986be277744b220e80b","flag":"indexeddb-use-leveldb","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kLevelDBIndexedDatabase"}}]},
+    {"commit":"7351bdb22c983770065aad6caaebbd49e9c31964","flag":"global-gnome-menu","source":"about-flags","action":"removed","before":[{"when":"defined(TOOLKIT_GTK)","value":"kOsLinux","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kGlobalGnomeMenu"}}]},
+    {"commit":"d208f4d8e3b567ce1f12104716c743549185b8d2","flag":"enable-nacl","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableNaCl"}}]},
+    {"commit":"d208f4d8e3b567ce1f12104716c743549185b8d2","flag":"switches::kEnableNaCl","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableNaCl"}}]},
+    {"commit":"b223d583d961fe5db4c0230dc9c7de711428930c","flag":"gpu-canvas-2d","source":"about-flags","action":"removed","before":[{"value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableAccelerated2dCanvas"}}]},
+    {"commit":"8ff7f34d4f9aa91e8e7165e15f1e50b3f48cc875","flag":"disable-gpu-vsync","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableGpuVsync"}}]},
+    {"commit":"e9f0a008ef46515a08095ac639222b496c7624cb","flag":"enable-vpn","source":"about-flags","action":"removed","before":[{"when":"!defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE"},{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableVPN"}}]},
+    {"commit":"fe2a2ba11a08e72d9c249b25b4cd5d6d2cb0375e","flag":"enable-vpn","source":"about-flags","action":"added","after":[{"when":"!defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE"},{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableVPN"}}]},
+    {"commit":"5e64ec4808fbc756722cdbc55fadb80f774ecf70","flag":"enable-vpn","source":"about-flags","action":"removed","before":[{"when":"!defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE"},{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableVPN"}}]}
+  ]
+}

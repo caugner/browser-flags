@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2014-W47",
+  "commits": [
+    {"sha":"31420734b24e295be76ebe2fd73673fc2444522d","date":"2014-11-17T20:05:43Z","subject":"Ignore autocomplete=\"off\" for Autofill data by default.","bugs":[425672],"position":304463,"events":1},
+    {"sha":"f0227a0e8e391c8ebffd04e1164285febf5f9374","date":"2014-11-17T23:13:53Z","subject":"Enabling the \"enable offline load stale cache\" flag for ChromeOS","bugs":[433388],"position":304513,"events":1},
+    {"sha":"d8e7c72b4316eb359e4635911c221b01abedf4fe","date":"2014-11-18T04:15:37Z","subject":"Add CSS parsing support for the scroll-blocks-on property","bugs":[347272],"events":2},
+    {"sha":"69ebfce75bade2d2831a289f3ab18979f4b05a31","date":"2014-11-18T21:04:13Z","subject":"[Hotword] Add new flag for flipping hardware features for testing.","bugs":[432995],"position":304666,"events":1},
+    {"sha":"0fa51299fbcd835fd5e8860f28f65b57a149598e","date":"2014-11-21T03:19:44Z","subject":"[Android] Add a flag to disable the pull-to-refresh effect","bugs":[428429],"position":305154,"events":1},
+    {"sha":"e23094a2fb86eb15f76caf5b55927d0b7e9ba8f5","date":"2014-11-23T14:13:35Z","subject":"We previously had a setting in chrome defaults but this deprecates that for a command line flag and utility function that always defers to the flag but otherwise returns a default based on operating system. The CL then removes some of the code that depended on the default for a more robust direct ch","bugs":[433007,428163],"position":305385,"events":1}
+  ],
+  "events": [
+    {"commit":"31420734b24e295be76ebe2fd73673fc2444522d","flag":"ignore-autocomplete-off-autofill","source":"about-flags","action":"changed","before":[{"value":"kOsCrOS | kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"autofill::switches::kIgnoreAutocompleteOffForAutofill"}}],"after":[{"value":"kOsCrOS | kOsLinux | kOsMac | kOsWin","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"autofill::switches::kRespectAutocompleteOffForAutofill","enable_switch":"autofill::switches::kIgnoreAutocompleteOffForAutofill"}}],"changes":["type","meta"]},
+    {"commit":"f0227a0e8e391c8ebffd04e1164285febf5f9374","flag":"enable-offline-load-stale-cache","source":"about-flags","action":"changed","before":[{"value":"kOsAndroid | kOsLinux | kOsMac | kOsWin","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableOfflineLoadStaleCache","enable_switch":"switches::kEnableOfflineLoadStaleCache"}}],"after":[{"value":"kOsAll","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableOfflineLoadStaleCache","enable_switch":"switches::kEnableOfflineLoadStaleCache"}}],"changes":["value"]},
+    {"commit":"d8e7c72b4316eb359e4635911c221b01abedf4fe","flag":"CSSScrollBlocksOn","source":"blink-runtime","action":"added","after":[{"value":"test","type":"status"}]},
+    {"commit":"d8e7c72b4316eb359e4635911c221b01abedf4fe","flag":"CSSTouchActionDelay","source":"blink-runtime","action":"removed","before":[{"value":"test","type":"status"}]},
+    {"commit":"69ebfce75bade2d2831a289f3ab18979f4b05a31","flag":"enable-hotword-hardware","source":"about-flags","action":"added","after":[{"value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableExperimentalHotwordHardware"}}]},
+    {"commit":"0fa51299fbcd835fd5e8860f28f65b57a149598e","flag":"disable-pull-to-refresh-effect","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisablePullToRefreshEffect"}}]},
+    {"commit":"e23094a2fb86eb15f76caf5b55927d0b7e9ba8f5","flag":"disable-link-disambiguation-popup","source":"about-flags","action":"added","after":[{"when":"defined(TOOLKIT_VIEWS)","value":"kOsCrOS | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableLinkDisambiguationPopup"}}]}
+  ]
+}

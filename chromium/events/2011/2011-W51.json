@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2011-W51",
+  "commits": [
+    {"sha":"3e14cad77812fbf6606d951b60eebd4f566680db","date":"2011-12-20T21:14:29Z","subject":"Shell related switches -> aura shell switches.","bugs":[],"position":115182,"events":2},
+    {"sha":"70c98a33e09b4991754eb94fe95b8ee61418d2b4","date":"2011-12-21T20:51:52Z","subject":"Add --enable-accelerated-filters to about:flags","bugs":[],"position":115391,"events":1},
+    {"sha":"bf88c0386e841f70d612d83a597ac7715de91cce","date":"2011-12-22T19:05:47Z","subject":"Add JavaScript Harmony flag to chrome://flags","bugs":[],"position":115570,"events":1},
+    {"sha":"55f59335f5983f427d3cad623034a6803a38c1ee","date":"2011-12-24T05:42:46Z","subject":"Rename the aura_shell namespace to ash","bugs":[],"position":115748,"events":2}
+  ],
+  "events": [
+    {"commit":"3e14cad77812fbf6606d951b60eebd4f566680db","flag":"aura-translucent-frames","source":"about-flags","action":"changed","before":[{"when":"defined(USE_AURA)","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kAuraTranslucentFrames"}}],"after":[{"when":"defined(USE_AURA)","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"aura_shell::switches::kAuraTranslucentFrames"}}],"changes":["meta"]},
+    {"commit":"3e14cad77812fbf6606d951b60eebd4f566680db","flag":"aura-workspace-manager","source":"about-flags","action":"changed","before":[{"when":"defined(USE_AURA)","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kAuraWorkspaceManager"}}],"after":[{"when":"defined(USE_AURA)","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"aura_shell::switches::kAuraWorkspaceManager"}}],"changes":["meta"]},
+    {"commit":"70c98a33e09b4991754eb94fe95b8ee61418d2b4","flag":"accelerated-filters","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableAcceleratedFilters"}}]},
+    {"commit":"bf88c0386e841f70d612d83a597ac7715de91cce","flag":"enable-javascript-harmony","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE_AND_VALUE","meta":{"switch":"switches::kJavaScriptFlags","switch_value":"--harmony"}}]},
+    {"commit":"55f59335f5983f427d3cad623034a6803a38c1ee","flag":"aura-translucent-frames","source":"about-flags","action":"changed","before":[{"when":"defined(USE_AURA)","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"aura_shell::switches::kAuraTranslucentFrames"}}],"after":[{"when":"defined(USE_AURA)","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAuraTranslucentFrames"}}],"changes":["meta"]},
+    {"commit":"55f59335f5983f427d3cad623034a6803a38c1ee","flag":"aura-workspace-manager","source":"about-flags","action":"changed","before":[{"when":"defined(USE_AURA)","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"aura_shell::switches::kAuraWorkspaceManager"}}],"after":[{"when":"defined(USE_AURA)","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAuraWorkspaceManager"}}],"changes":["meta"]}
+  ]
+}

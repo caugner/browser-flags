@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2012-W01",
+  "commits": [
+    {"sha":"7e7f378a64278a0d738b631717de283ec305b02b","date":"2012-01-05T14:35:37Z","subject":"about:flags for --enable-restore-session-state.","bugs":[],"position":116487,"events":1},
+    {"sha":"c247b5158f9aaa01b256ae1e0fe4920e65b2f095","date":"2012-01-05T15:25:39Z","subject":"Makes detached tab dragging create a real browser. It's enabled on","bugs":[98345],"position":116488,"events":1},
+    {"sha":"38183c7fd7cfb822a3aa3416777273a236ac4d2b","date":"2012-01-05T17:01:57Z","subject":"Revert 116488 - Makes detached tab dragging create a real browser. It's enabled on","bugs":[98345],"position":116499,"backout":true,"events":1},
+    {"sha":"361e5cbf9de1ee2f14a66014c90ee140f72e8a05","date":"2012-01-06T20:25:31Z","subject":"Add gamepad data fetcher for Linux","bugs":[79050],"position":116724,"events":1},
+    {"sha":"cdb285583abd42c9cee96be6ed46bab945ea0abc","date":"2012-01-06T20:34:35Z","subject":"Revert 116724 - Add gamepad data fetcher for Linux","bugs":[79050],"position":116726,"backout":true,"events":1},
+    {"sha":"a5b1b27c73ac98e610f642f7fa0e0d6347da9a06","date":"2012-01-06T20:44:37Z","subject":"Disable per-tile painting support on Windows.","bugs":[107461],"position":116729,"events":1},
+    {"sha":"47ced5e4a552bee8e0d350804044cd16082242bb","date":"2012-01-06T22:28:08Z","subject":"Add gamepad data fetcher for Linux","bugs":[79050],"position":116752,"events":1}
+  ],
+  "events": [
+    {"commit":"7e7f378a64278a0d738b631717de283ec305b02b","flag":"enable-restore-session-state","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableRestoreSessionState"}}]},
+    {"commit":"c247b5158f9aaa01b256ae1e0fe4920e65b2f095","flag":"enable-tab-browser-dragging","source":"about-flags","action":"added","after":[{"value":"kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kTabBrowserDragging"}}]},
+    {"commit":"38183c7fd7cfb822a3aa3416777273a236ac4d2b","flag":"enable-tab-browser-dragging","source":"about-flags","action":"removed","before":[{"value":"kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kTabBrowserDragging"}}]},
+    {"commit":"361e5cbf9de1ee2f14a66014c90ee140f72e8a05","flag":"enable-gamepad","source":"about-flags","action":"changed","before":[{"value":"kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableGamepad"}}],"after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableGamepad"}}],"changes":["value"]},
+    {"commit":"cdb285583abd42c9cee96be6ed46bab945ea0abc","flag":"enable-gamepad","source":"about-flags","action":"changed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableGamepad"}}],"after":[{"value":"kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableGamepad"}}],"changes":["value"]},
+    {"commit":"a5b1b27c73ac98e610f642f7fa0e0d6347da9a06","flag":"per-tile-painting","source":"about-flags","action":"changed","before":[{"when":"!defined(USE_SKIA)","value":"0","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePerTilePainting"}},{"when":"defined(USE_SKIA)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePerTilePainting"}}],"after":[{"when":"!defined(USE_SKIA)","value":"0","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePerTilePainting"}},{"when":"defined(USE_SKIA)","value":"kOsCrOS | kOsLinux | kOsMac","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePerTilePainting"}}],"changes":["value"]},
+    {"commit":"47ced5e4a552bee8e0d350804044cd16082242bb","flag":"enable-gamepad","source":"about-flags","action":"changed","before":[{"value":"kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableGamepad"}}],"after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableGamepad"}}],"changes":["value"]}
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2017-W35",
+  "commits": [
+    {"sha":"66a53db908b0cfe26b07c340c9781a7e0af80597","date":"2017-08-28T20:45:03Z","subject":"Set <video> and <audio> preload= default to metadata.","bugs":[310450],"revision":"596623","position":497864,"events":1},
+    {"sha":"77704bea397c70cdc7c054474b64b6162ae87d10","date":"2017-08-28T22:14:40Z","subject":"Add SoundContentSetting to about_flags. Also add Sound to site_details","bugs":[743001],"revision":"633464","position":497897,"events":1},
+    {"sha":"1515d7e5635f36ea707b22e799ef0673763611de","date":"2017-08-29T00:46:09Z","subject":"Using canonical way to enable launcher features flags.","bugs":[759769],"revision":"639034","position":497961,"events":2},
+    {"sha":"7c296ef28be57c85c6cc8f2f8d003e4ecc44c1ee","date":"2017-08-29T04:32:00Z","subject":"[WebApps] Introduces a flag for improved Splash Screens.","bugs":[759945],"revision":"640274","position":498024,"events":1},
+    {"sha":"6656c571fd6c5911cbf2c6b5d2663335800b05a0","date":"2017-08-29T22:29:58Z","subject":"Add an about:flags entry for DcheckIsFatal in SyzyASAN Windows builds.","bugs":[596231],"revision":"641014","position":498257,"events":1},
+    {"sha":"b43863ad9ea99cc432eb95f99c15375bd73bee5e","date":"2017-08-30T15:53:20Z","subject":"PlzNavigate: Make BlockLegacySubresources work.","bugs":[757809,435547],"revision":"625942","position":498476,"events":1},
+    {"sha":"ce924f715dce1d18dcec93a8cac4589f04c966e7","date":"2017-08-30T17:01:11Z","subject":"[DeviceMemory] Ship DeviceMemory JS API","bugs":[758302,710702],"revision":"641392","position":498503,"events":1},
+    {"sha":"d6f5cd725ddf5ebc6ec23b3976bc367aa2b08a09","date":"2017-08-31T01:37:10Z","subject":"Remove the status for \"Canvas2dImageChromium\"","bugs":[755253],"revision":"643149","position":498716,"events":1},
+    {"sha":"ef5974549da8fb92738b689372a6bf35f13156ca","date":"2017-08-31T04:52:55Z","subject":"Prepare Generic Sensor bindings for Origin Trial","bugs":[750018],"revision":"643405","position":498754,"events":1},
+    {"sha":"3cd8b6d6b28ef6e195c2d592520d37337a19f09c","date":"2017-08-31T21:45:32Z","subject":"Blob interface: remove close() / isClosed","bugs":[344820],"revision":"638915","position":499019,"events":1},
+    {"sha":"f2b30e45756aac3dcdcef7ef13834c0601b4553a","date":"2017-09-01T05:04:51Z","subject":"Files App: Add a flag for rename feature to flag descriptions","bugs":[274041],"revision":"644667","position":499134,"events":1},
+    {"sha":"81326f93d7192cb2cc0d4b75c7e628474e60a9b8","date":"2017-09-01T05:21:18Z","subject":"Fix the generation of Accept-Language headers.","bugs":[737232],"revision":"625496","position":499136,"events":1},
+    {"sha":"468b0b35bffd3dc6f5a49e93aa036d5691c2b31e","date":"2017-09-01T14:41:57Z","subject":"[CrOS] Show system information via Chrome Internal Page","bugs":[752002],"revision":"625499","position":499191,"events":1}
+  ],
+  "events": [
+    {"commit":"66a53db908b0cfe26b07c340c9781a7e0af80597","flag":"PreloadDefaultIsMetadata","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"77704bea397c70cdc7c054474b64b6162ae87d10","flag":"sound-content-setting","source":"about-flags","action":"added","after":[{"when":"!defined(OS_ANDROID)","value":"kOsDesktop","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kSoundContentSetting"}}]},
+    {"commit":"1515d7e5635f36ea707b22e799ef0673763611de","flag":"enable-background-blur","source":"about-flags","action":"changed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"app_list::switches::kEnableBackgroundBlur"}}],"after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"FEATURE_VALUE_TYPE","meta":{"feature":"app_list::features::kEnableBackgroundBlur"}}],"changes":["type","meta"]},
+    {"commit":"1515d7e5635f36ea707b22e799ef0673763611de","flag":"enable-fullscreen-app-list","source":"about-flags","action":"changed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"app_list::switches::kEnableFullscreenAppList"}}],"after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"FEATURE_VALUE_TYPE","meta":{"feature":"app_list::features::kEnableFullscreenAppList"}}],"changes":["type","meta"]},
+    {"commit":"7c296ef28be57c85c6cc8f2f8d003e4ecc44c1ee","flag":"pwa-improved-splash-screen","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"chrome::android::kPwaImprovedSplashScreen"}}]},
+    {"commit":"6656c571fd6c5911cbf2c6b5d2663335800b05a0","flag":"dcheck-is-fatal","source":"about-flags","action":"added","after":[{"when":"DCHECK_IS_ON() && defined(SYZYASAN)","value":"kOsWin","type":"FEATURE_VALUE_TYPE","meta":{"feature":"base::kSyzyAsanDCheckIsFatalFeature"}}]},
+    {"commit":"b43863ad9ea99cc432eb95f99c15375bd73bee5e","flag":"BlockLegacySubresources","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status"}]},
+    {"commit":"ce924f715dce1d18dcec93a8cac4589f04c966e7","flag":"NavigatorDeviceMemory","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"d6f5cd725ddf5ebc6ec23b3976bc367aa2b08a09","flag":"Canvas2dImageChromium","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"","type":"status"}],"changes":["value"]},
+    {"commit":"ef5974549da8fb92738b689372a6bf35f13156ca","flag":"Sensor","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"experimental","type":"status","meta":{"origin_trial_feature_name":"GenericSensor"}}],"changes":["meta"]},
+    {"commit":"3cd8b6d6b28ef6e195c2d592520d37337a19f09c","flag":"FileAPIBlobClose","source":"blink-runtime","action":"removed","before":[{"value":"experimental","type":"status"}]},
+    {"commit":"f2b30e45756aac3dcdcef7ef13834c0601b4553a","flag":"enable-external-drive-rename","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"chromeos::switches::kEnableExternalDriveRename"}}]},
+    {"commit":"81326f93d7192cb2cc0d4b75c7e628474e60a9b8","flag":"use-new-accept-language-header","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kUseNewAcceptLanguageHeader"}}]},
+    {"commit":"468b0b35bffd3dc6f5a49e93aa036d5691c2b31e","flag":"sys-internals","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kSysInternals"}}]}
+  ]
+}

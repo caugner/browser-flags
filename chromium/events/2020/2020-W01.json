@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2020-W01",
+  "commits": [
+    {"sha":"034ba71fa56fb190223960f8c22d04b75a49c3df","date":"2020-01-02T21:07:54Z","subject":"Enable HrefTranslate","bugs":[872777],"revision":"1979005","position":728015,"events":1},
+    {"sha":"6da8104d37c254c842a7fd6dfffb208bd303788d","date":"2020-01-02T23:50:27Z","subject":"Control FormControlsRefresh with only the base::Feature","bugs":[1012106,1035510],"revision":"1984748","position":728070,"events":2},
+    {"sha":"2eb499bd3a588b29878adadbb61493a94fa488ee","date":"2020-01-03T00:35:18Z","subject":"Remove the FastBorderRadius flag","bugs":[967076],"revision":"1982659","position":728085,"events":1},
+    {"sha":"1af8f10d5cea4b6ce2895487b3165222e123b8c0","date":"2020-01-04T00:51:52Z","subject":"Revert \"Enable HrefTranslate\"","bugs":[1038974,872777],"revision":"1986963","position":728345,"backout":true,"reverts":["034ba71fa56fb190223960f8c22d04b75a49c3df"],"events":1}
+  ],
+  "events": [
+    {"commit":"034ba71fa56fb190223960f8c22d04b75a49c3df","flag":"HrefTranslate","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status","meta":{"depends_on":"TranslateService","origin_trial_feature_name":"HrefTranslate"}}],"after":[{"value":"stable","type":"status","meta":{"depends_on":"TranslateService","origin_trial_feature_name":"HrefTranslate"}}],"changes":["value"]},
+    {"commit":"6da8104d37c254c842a7fd6dfffb208bd303788d","flag":"FormControlsRefresh","source":"blink-runtime","action":"removed","before":[{"value":"","type":"status"}]},
+    {"commit":"6da8104d37c254c842a7fd6dfffb208bd303788d","flag":"PasswordReveal","source":"blink-runtime","action":"changed","before":[{"value":"","type":"status","meta":{"depends_on":"FormControlsRefresh"}}],"after":[{"value":"","type":"status"}],"changes":["meta"]},
+    {"commit":"2eb499bd3a588b29878adadbb61493a94fa488ee","flag":"FastBorderRadius","source":"blink-runtime","action":"removed","before":[{"value":"experimental","type":"status"}]},
+    {"commit":"1af8f10d5cea4b6ce2895487b3165222e123b8c0","flag":"HrefTranslate","source":"blink-runtime","action":"changed","before":[{"value":"stable","type":"status","meta":{"depends_on":"TranslateService","origin_trial_feature_name":"HrefTranslate"}}],"after":[{"value":"experimental","type":"status","meta":{"depends_on":"TranslateService","origin_trial_feature_name":"HrefTranslate"}}],"changes":["value"]}
+  ]
+}

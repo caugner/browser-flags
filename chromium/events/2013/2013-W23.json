@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2013-W23",
+  "commits": [
+    {"sha":"910ecfeb489b648e62163fff13b45384c6605b08","date":"2013-06-03T23:38:14Z","subject":"Create entries in about://flags for tab capture scaling quality.","bugs":[],"position":203790,"events":2},
+    {"sha":"4dfec746697b565f8b2f5331817896833c149725","date":"2013-06-04T16:49:01Z","subject":"Translate: make alpha language support enabled by default","bugs":[242178],"position":203981,"events":1},
+    {"sha":"71d4f60d21ca92f852b75c638a0398c9906cba3f","date":"2013-06-04T23:21:10Z","subject":"Added flag to enable WebGL Draft Extensions to about:flags","bugs":[167037],"position":204068,"events":1},
+    {"sha":"81e2857b2dde6ab8e919dc6799427afad4f0829e","date":"2013-06-05T15:34:48Z","subject":"Remove the ENABLE_INPUT_TYPE_COLOR compile-time flag, introduce a runtime flag.","bugs":[],"events":1},
+    {"sha":"a0d0cd8b51e1ed0e2373282c547c83f71a9adb66","date":"2013-06-05T16:47:12Z","subject":"Revert \"Revert \"Implement CSS3TextDecorations runtime flag in favor of CSS3_TEXT\"\"","bugs":[239225],"backout":true,"reverts":["8db58082becfc73002a9f3f923ab48328550523d"],"events":1},
+    {"sha":"f7d7f4aaf54d10ce78b9eda9d12b31cd516e413d","date":"2013-06-05T21:02:10Z","subject":"Support unprefixed WebRuntimeFeatures for EME & MSE.","bugs":[224791,239485],"events":1},
+    {"sha":"fd32db13a0ec7c0a18c840e0defc4235fc7f0f8f","date":"2013-06-06T20:06:36Z","subject":"Adding Google Now on chrome://flags on Macs.","bugs":[164227],"position":204567,"events":1},
+    {"sha":"3c372a1ae0e609691994bc74ade55175a3e2ea97","date":"2013-06-07T02:29:51Z","subject":"Remove uses of UseWebBasedSigninFlow().","bugs":[92948],"position":204694,"events":1},
+    {"sha":"deadc49b961ff4c6d8e7bb5a4d890542f54179f1","date":"2013-06-07T21:39:28Z","subject":"Add HiDPI flag for Windows.","bugs":[243445],"position":204939,"events":1},
+    {"sha":"5e099c6c479889e82ec84463bdb1ea22d3e0e8ad","date":"2013-06-08T05:46:23Z","subject":"Hide spelling service feedback behind a flag and a field trial","bugs":[170514,247444],"position":205042,"events":1},
+    {"sha":"77e69a51f140b77c53d351400f2f86b6f71ca7fb","date":"2013-06-08T05:56:45Z","subject":"Added about:flag to enable document editing (237052)","bugs":[237052],"position":205046,"events":1}
+  ],
+  "events": [
+    {"commit":"910ecfeb489b648e62163fff13b45384c6605b08","flag":"tab-capture-downscale-quality","source":"about-flags","action":"added","after":[{"when":"defined(USE_AURA)","value":"kOsAll","type":"MULTI_VALUE_TYPE","meta":{"choices":"kTabCaptureDownscaleQualityChoices"}}]},
+    {"commit":"910ecfeb489b648e62163fff13b45384c6605b08","flag":"tab-capture-upscale-quality","source":"about-flags","action":"added","after":[{"when":"defined(USE_AURA)","value":"kOsAll","type":"MULTI_VALUE_TYPE","meta":{"choices":"kTabCaptureUpscaleQualityChoices"}}]},
+    {"commit":"4dfec746697b565f8b2f5331817896833c149725","flag":"enable-translate-alpha-languages","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableTranslateAlphaLanguages"}}]},
+    {"commit":"71d4f60d21ca92f852b75c638a0398c9906cba3f","flag":"enable-webgl-draft-extensions","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableWebGLDraftExtensions"}}]},
+    {"commit":"81e2857b2dde6ab8e919dc6799427afad4f0829e","flag":"InputTypeColor","source":"blink-runtime","action":"added","after":[{"value":"stable","type":"status"}]},
+    {"commit":"a0d0cd8b51e1ed0e2373282c547c83f71a9adb66","flag":"CSS3TextDecorations","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"f7d7f4aaf54d10ce78b9eda9d12b31cd516e413d","flag":"MediaSource","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"fd32db13a0ec7c0a18c840e0defc4235fc7f0f8f","flag":"enable-google-now","source":"about-flags","action":"changed","before":[{"when":"defined(ENABLE_GOOGLE_NOW)","value":"kOsCrOS | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableGoogleNowIntegration"}}],"after":[{"when":"defined(ENABLE_GOOGLE_NOW)","value":"kOsCrOS | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableGoogleNowIntegration"}}],"changes":["value"]},
+    {"commit":"3c372a1ae0e609691994bc74ade55175a3e2ea97","flag":"use-client-login-signin-flow","source":"about-flags","action":"removed","before":[{"value":"kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kUseClientLoginSigninFlow"}}]},
+    {"commit":"deadc49b961ff4c6d8e7bb5a4d890542f54179f1","flag":"high-dpi-support","source":"about-flags","action":"added","after":[{"value":"kOsWin","type":"ENABLE_DISABLE_VALUE_TYPE_AND_VALUE","meta":{"disable_switch":"switches::kHighDPISupport","disable_switch_value":"0","enable_switch":"switches::kHighDPISupport","enable_switch_value":"1"}}]},
+    {"commit":"5e099c6c479889e82ec84463bdb1ea22d3e0e8ad","flag":"enable-spelling-service-feedback","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSpellingServiceFeedback"}}]},
+    {"commit":"77e69a51f140b77c53d351400f2f86b6f71ca7fb","flag":"enable-quickoffice-editing","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableQuickofficeEdit"}}]}
+  ]
+}

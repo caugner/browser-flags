@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2015-W10",
+  "commits": [
+    {"sha":"81fbd602baf254fcf091deacc447735734ecc518","date":"2015-03-02T12:47:20Z","subject":"Enable HTMLPopupMenu in stable","bugs":[346582],"events":1},
+    {"sha":"f64ae1722fbf21c6024abc2720507e051d1fa7ad","date":"2015-03-02T16:14:12Z","subject":"Removed the \"Swipe to close in overview\" feature.","bugs":[393668],"position":318706,"events":1},
+    {"sha":"59e9a996f54bb238beb5a51dd864eb0febb8728c","date":"2015-03-04T00:03:53Z","subject":"[ozone] Add an about flag to enable ozone overlay testing.","bugs":[],"position":318964,"events":1},
+    {"sha":"e35375545a20588b1cde2ce5fd7beaad89aa1d31","date":"2015-03-04T02:24:42Z","subject":"Revert \"[ozone] Add an about flag to enable ozone overlay testing.\"","bugs":[],"position":319003,"backout":true,"reverts":["59e9a996f54bb238beb5a51dd864eb0febb8728c"],"events":1},
+    {"sha":"53b97fc3b0082a383d9969bfe8cd16bba2dfd639","date":"2015-03-04T05:14:48Z","subject":"[Slimming paint] Check for under-invalidations","bugs":[450725],"events":1},
+    {"sha":"43677907826437f7fe6cf9de32c9c45357b64a9e","date":"2015-03-04T11:29:08Z","subject":"Initial implementation of font-size-adjust","bugs":[451346],"events":1},
+    {"sha":"48c17d0289573c479c58970a6756b4bed2a4136c","date":"2015-03-04T16:39:48Z","subject":"Revert of Enable HTMLPopupMenu in stable (patchset #1 id:1 of https://codereview.chromium.org/961673005/)","bugs":[346582],"backout":true,"events":1},
+    {"sha":"f42d8fc065c006e4590476b9526c8b5bd2563d6d","date":"2015-03-04T20:08:56Z","subject":"Initial Implementation of Download Notification","bugs":[446112],"position":319113,"events":1},
+    {"sha":"d17ddcb8b5e5dbf9bfe481567c63a23e9cfe0db3","date":"2015-03-04T22:16:19Z","subject":"ChromeOS: Implement CaptivePortalAuthenticationIgnoresProxy policy.","bugs":[456839],"position":319138,"events":1},
+    {"sha":"900a9c7b45cabd1bd32e0099b94b334b1dd265c0","date":"2015-03-05T04:38:08Z","subject":"Revert of Revert of Enable HTMLPopupMenu in stable (patchset #1 id:1 of https://codereview.chromium.org/976033004/)","bugs":[346582],"backout":true,"events":1},
+    {"sha":"1b27cba47f2369be42992b4e98855a2bfc8cdd7a","date":"2015-03-06T20:46:18Z","subject":"[AppBanner] Blink implementation of an event when an install banner is shown.","bugs":[460945],"events":1},
+    {"sha":"b789402e6a39838296f8b66b82a416af5d7fc112","date":"2015-03-06T21:24:45Z","subject":"Disable PathOpsSVGClipping during layout testing","bugs":[263911],"events":1}
+  ],
+  "events": [
+    {"commit":"81fbd602baf254fcf091deacc447735734ecc518","flag":"HTMLPopupMenu","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"f64ae1722fbf21c6024abc2720507e051d1fa7ad","flag":"ash-enable-swipe-to-close-in-overview-mode","source":"about-flags","action":"removed","before":[{"when":"defined(USE_ASH)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshEnableSwipeToCloseInOverviewMode"}}]},
+    {"commit":"59e9a996f54bb238beb5a51dd864eb0febb8728c","flag":"ozone-test-single-overlay-support","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS) && defined(USE_OZONE)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kOzoneTestSingleOverlaySupport"}}]},
+    {"commit":"e35375545a20588b1cde2ce5fd7beaad89aa1d31","flag":"ozone-test-single-overlay-support","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS) && defined(USE_OZONE)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kOzoneTestSingleOverlaySupport"}}]},
+    {"commit":"53b97fc3b0082a383d9969bfe8cd16bba2dfd639","flag":"SlimmingPaintUnderInvalidationChecking","source":"blink-runtime","action":"added","after":[{"value":"","type":"status","meta":{"depends_on":"SlimmingPaint"}}]},
+    {"commit":"43677907826437f7fe6cf9de32c9c45357b64a9e","flag":"CSSFontSizeAdjust","source":"blink-runtime","action":"added","after":[{"value":"test","type":"status"}]},
+    {"commit":"48c17d0289573c479c58970a6756b4bed2a4136c","flag":"HTMLPopupMenu","source":"blink-runtime","action":"changed","before":[{"value":"stable","type":"status"}],"after":[{"value":"experimental","type":"status"}],"changes":["value"]},
+    {"commit":"f42d8fc065c006e4590476b9526c8b5bd2563d6d","flag":"enable-download-notification","source":"about-flags","action":"added","after":[{"value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableDownloadNotification"}}]},
+    {"commit":"d17ddcb8b5e5dbf9bfe481567c63a23e9cfe0db3","flag":"enable-captive-portal-bypass-proxy","source":"about-flags","action":"changed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"chromeos::switches::kEnableCaptivePortalBypassProxy"}}],"after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"chromeos::switches::kEnableCaptivePortalBypassProxyOption"}}],"changes":["meta"]},
+    {"commit":"900a9c7b45cabd1bd32e0099b94b334b1dd265c0","flag":"HTMLPopupMenu","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"1b27cba47f2369be42992b4e98855a2bfc8cdd7a","flag":"AppBanner","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"b789402e6a39838296f8b66b82a416af5d7fc112","flag":"PathOpsSVGClipping","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"","type":"status"}],"changes":["value"]}
+  ]
+}

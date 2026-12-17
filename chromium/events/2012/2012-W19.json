@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2012-W19",
+  "commits": [
+    {"sha":"53520b1be02b63bee20fd48b000cd9a7850f9e6e","date":"2012-05-07T21:43:37Z","subject":"ash: First pass of Applist v2.","bugs":[125964,125044],"position":135729,"events":1},
+    {"sha":"326be0e195050e288f62696ff57de791fbec224b","date":"2012-05-08T16:06:59Z","subject":"Revert 135442 to re-enable Chrome to Mobile by default on trunk.","bugs":[102709,120905],"position":135840,"backout":true,"events":2},
+    {"sha":"6aa3687339c22462a5e271153564f41c4a80bb26","date":"2012-05-10T01:36:39Z","subject":"remove ntp app install hint","bugs":[126148],"position":136216,"events":1},
+    {"sha":"5544450654bfa0c36809e104014dd96215d05b4d","date":"2012-05-10T15:43:53Z","subject":"Adds the option of aligning the launcher to the left or right. There","bugs":[121962],"position":136312,"events":1},
+    {"sha":"db92eeb9e9003acddf76ba1237630134be67ae56","date":"2012-05-11T18:59:20Z","subject":"Internet connections in many public places (cafes, airports,","bugs":[87100,115487],"position":136627,"events":1}
+  ],
+  "events": [
+    {"commit":"53520b1be02b63bee20fd48b000cd9a7850f9e6e","flag":"enable-applist-v2","source":"about-flags","action":"added","after":[{"when":"defined(USE_ASH)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kEnableAppListV2"}}]},
+    {"commit":"326be0e195050e288f62696ff57de791fbec224b","flag":"disable-chrome-to-mobile","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableChromeToMobile"}}]},
+    {"commit":"326be0e195050e288f62696ff57de791fbec224b","flag":"enable-chrome-to-mobile","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableChromeToMobile"}}]},
+    {"commit":"6aa3687339c22462a5e271153564f41c4a80bb26","flag":"ntp-app-install-hint","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kNtpAppInstallHint"}}]},
+    {"commit":"5544450654bfa0c36809e104014dd96215d05b4d","flag":"show-launcher-alignment-menu","source":"about-flags","action":"added","after":[{"when":"defined(USE_ASH)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kShowLauncherAlignmentMenu"}}]},
+    {"commit":"db92eeb9e9003acddf76ba1237630134be67ae56","flag":"enable-captive-portal-detection","source":"about-flags","action":"added","after":[{"value":"kOsCrOS | kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kCaptivePortalDetection"}}]}
+  ]
+}

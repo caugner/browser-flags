@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2010-W39",
+  "commits": [
+    {"sha":"a6f0365ee0fc41d58422ccc90e222899d5d90e55","date":"2010-09-28T15:59:07Z","subject":"Add a lab for the Page Info Bubble for Windows and Linux; Mac coming shortly.","bugs":[],"position":60790,"events":1},
+    {"sha":"57b66d09c510ff03605c9dddc289a17dc79f17e7","date":"2010-09-30T11:24:51Z","subject":"Move disabling outdated plugins to labs and update UI to Glen's mocks.","bugs":[47731],"position":61055,"events":1},
+    {"sha":"440cb536972b33d49eb996b9d45aa4a29c65168a","date":"2010-09-30T17:32:28Z","subject":"[Mac] Convert the page info window to a bubble.","bugs":[52430,52916],"position":61077,"events":1},
+    {"sha":"b3ce30eadefd76c985a02e7f0e166e4f7a84084e","date":"2010-10-01T09:33:53Z","subject":"Expose WebKit's XSS Auditor as lab","bugs":[],"position":61159,"events":1}
+  ],
+  "events": [
+    {"commit":"a6f0365ee0fc41d58422ccc90e222899d5d90e55","flag":"page-info-bubble","source":"about-flags","action":"added","after":[{"value":"kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableNewPageInfoBubble"}}]},
+    {"commit":"57b66d09c510ff03605c9dddc289a17dc79f17e7","flag":"disable-outdated-plugins","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableOutdatedPlugins"}}]},
+    {"commit":"440cb536972b33d49eb996b9d45aa4a29c65168a","flag":"page-info-bubble","source":"about-flags","action":"changed","before":[{"value":"kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableNewPageInfoBubble"}}],"after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableNewPageInfoBubble"}}],"changes":["value"]},
+    {"commit":"b3ce30eadefd76c985a02e7f0e166e4f7a84084e","flag":"xss-auditor","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableXSSAuditor"}}]}
+  ]
+}

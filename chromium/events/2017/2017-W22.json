@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2017-W22",
+  "commits": [
+    {"sha":"cc275c99719dca651110ad31085c6401de79056a","date":"2017-05-29T09:07:31Z","subject":"Disable style sharing outside tests.","bugs":[721517],"position":475317,"events":1},
+    {"sha":"1c4bde5b5820211c8954b82648bbe089ca117336","date":"2017-05-30T17:03:27Z","subject":"Launch dangling markup mitigations for `\\n` and `<` in URLs.","bugs":[680970],"revision":"518156","position":475571,"events":1},
+    {"sha":"3a2b4be52d3f11b216be38f9e5f2ca10962a4591","date":"2017-05-30T23:51:37Z","subject":"Implement device-ram client hints header","bugs":[718622],"position":475694,"events":1},
+    {"sha":"f14ac82cdb0d6e6953e59558e0f2884ca8bf89c8","date":"2017-05-31T04:26:14Z","subject":"Initial implementation of new-style notification","bugs":[723144],"position":475798,"events":1},
+    {"sha":"51f66cecd6268a754963bec0f30c9200fc6e4cf8","date":"2017-06-01T01:15:13Z","subject":"Start work on blob mojofication.","bugs":[611935],"revision":"514426","position":476126,"events":1},
+    {"sha":"c957fa5c49f17ebaf4ffda4b2c3427c37353ef40","date":"2017-06-01T02:19:58Z","subject":"Remove the chrome flag to show/hide ARC files app in launcher.","bugs":[728344],"position":476154,"reverts":["eb85d566226621ba40a61a3e10fa7d6aeae091ad","bc979776bf3949f8111d18f3e476833de024d8e1"],"events":1},
+    {"sha":"64bff37c24aefed6abfc5066f8ff5c49e71072f7","date":"2017-06-01T13:31:01Z","subject":"Ship WebUSB","bugs":[492204],"revision":"513366","position":476267,"events":1},
+    {"sha":"cc6214142ae45020926c78c3b1dff4eea7c7eedb","date":"2017-06-01T19:40:28Z","subject":"[omnibox] Added 'OmniboxTailSuggestions' flag","bugs":[726769],"position":476391,"events":1},
+    {"sha":"a840c6a20c62e5ad20ec4e3419370173566b2850","date":"2017-06-01T21:50:39Z","subject":"Add decode() functionality to image elements.","bugs":[],"position":476445,"events":1},
+    {"sha":"f5f0bccb0526f845360270c68cdaf0aa991a8ed5","date":"2017-06-01T23:08:11Z","subject":"Add support for selecting a single feature for demoing In-Product Help","bugs":[728449],"revision":"520626","position":476472,"events":2},
+    {"sha":"b6b13c9cfe64d52a4168d9d8d1ad9bb8f0b46a2a","date":"2017-06-02T15:12:17Z","subject":"Change old SmoothScroll.js listeners into passive.","bugs":[501568],"revision":"521343","position":476654,"events":1},
+    {"sha":"6d4b3dc26ce1a7ea4916a53be8f1be8b97e63a70","date":"2017-06-02T15:39:47Z","subject":"Add account consistency flag for Desktop Identity Consistency.","bugs":[728651],"position":476673,"events":1},
+    {"sha":"55fd9698cf58d1f2899a9050c4e143bacdf503a2","date":"2017-06-02T16:32:47Z","subject":"[RemotePlayback] Disable RemotePlayback backend to save resources.","bugs":[710963,517102],"revision":"518723","position":476687,"events":1}
+  ],
+  "events": [
+    {"commit":"cc275c99719dca651110ad31085c6401de79056a","flag":"StyleSharing","source":"blink-runtime","action":"changed","before":[{"value":"stable","type":"status"}],"after":[{"value":"experimental","type":"status"}],"changes":["value"]},
+    {"commit":"1c4bde5b5820211c8954b82648bbe089ca117336","flag":"RestrictCanRequestURLCharacterSet","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"3a2b4be52d3f11b216be38f9e5f2ca10962a4591","flag":"DeviceRAMHeader","source":"blink-runtime","action":"added","after":[{"value":"test","type":"status"}]},
+    {"commit":"f14ac82cdb0d6e6953e59558e0f2884ca8bf89c8","flag":"enable-message-center-new-style-notification","source":"about-flags","action":"added","after":[{"when":"!defined(OS_ANDROID)","value":"kOsDesktop","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"switches::kDisableMessageCenterNewStyleNotification","enable_switch":"switches::kEnableMessageCenterNewStyleNotification"}}]},
+    {"commit":"51f66cecd6268a754963bec0f30c9200fc6e4cf8","flag":"MojoBlobs","source":"blink-runtime","action":"added","after":[{"value":"","type":"status"}]},
+    {"commit":"c957fa5c49f17ebaf4ffda4b2c3427c37353ef40","flag":"show-arc-files-app","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"FEATURE_VALUE_TYPE","meta":{"feature":"arc::kShowArcFilesAppFeature"}}]},
+    {"commit":"64bff37c24aefed6abfc5066f8ff5c49e71072f7","flag":"WebUSB","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status","meta":{"origin_trial_feature_name":"WebUSB2"}}],"after":[{"value":"stable","type":"status"}],"changes":["value","meta"]},
+    {"commit":"cc6214142ae45020926c78c3b1dff4eea7c7eedb","flag":"omnibox-tail-suggestions","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS) || defined(OS_LINUX) || defined(OS_MACOSX) || \\","value":"kOsDesktop","type":"FEATURE_VALUE_TYPE","meta":{"feature":"omnibox::kOmniboxTailSuggestions"}}]},
+    {"commit":"a840c6a20c62e5ad20ec4e3419370173566b2850","flag":"JSImageDecode","source":"blink-runtime","action":"added","after":[{"value":"test","type":"status"}]},
+    {"commit":"f5f0bccb0526f845360270c68cdaf0aa991a8ed5","flag":"enable-iph-demo-mode","source":"about-flags","action":"removed","before":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"feature_engagement_tracker::kIPHDemoMode"}}]},
+    {"commit":"f5f0bccb0526f845360270c68cdaf0aa991a8ed5","flag":"iph-demo-mode-choice","source":"about-flags","action":"added","after":[{"when":"defined(OS_ANDROID)","value":"kOsAndroid","type":"FEATURE_WITH_PARAMS_VALUE_TYPE","meta":{"feature":"feature_engagement_tracker::kIPHDemoMode","trial":"feature_engagement_tracker::kIPHDemoMode.name","variations":"feature_engagement_tracker::kIPHDemoModeChoiceVariations"}}]},
+    {"commit":"b6b13c9cfe64d52a4168d9d8d1ad9bb8f0b46a2a","flag":"SmoothScrollJSIntervention","source":"blink-runtime","action":"added","after":[{"value":"experimental","type":"status"}]},
+    {"commit":"6d4b3dc26ce1a7ea4916a53be8f1be8b97e63a70","flag":"enable-account-consistency","source":"about-flags","action":"changed","before":[{"when":"!defined(OS_ANDROID)","value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableAccountConsistency"}}],"after":[{"when":"!defined(OS_ANDROID)","value":"kOsLinux | kOsMac | kOsWin","type":"MULTI_VALUE_TYPE","meta":{"choices":"kAccountConsistencyChoices"}}],"changes":["value","type","meta"]},
+    {"commit":"55fd9698cf58d1f2899a9050c4e143bacdf503a2","flag":"RemotePlaybackBackend","source":"blink-runtime","action":"added","after":[{"value":"test","type":"status","meta":{"settable_from_internals":"true"}}]}
+  ]
+}

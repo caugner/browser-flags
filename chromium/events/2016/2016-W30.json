@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2016-W30",
+  "commits": [
+    {"sha":"677f301fb8de766a62d065408821722bb89f85f3","date":"2016-07-25T14:03:27Z","subject":"Componentize spellcheck [1]: create component and move switches there.","bugs":[583616,629609],"position":407469,"events":2},
+    {"sha":"7d04e1788a03ea85183af2382e37c0c01d82040d","date":"2016-07-26T21:56:05Z","subject":"Remove LinkPreconnect runtime flag (status=stable)","bugs":[402536],"position":407926,"events":1},
+    {"sha":"cf2cd6b49ba5aed9c7229dda27c5c5d8db96fc41","date":"2016-07-27T10:31:12Z","subject":"Remove HiResEventTimeStamp runtime flag (status=stable)","bugs":[402536,605501],"position":408087,"events":1},
+    {"sha":"08fa67b0f718b342b8c47725f2018c63ade8b699","date":"2016-07-27T11:42:24Z","subject":"Preparation CL for new Promise-based RTCPeerConnection.getStats.","bugs":[627816,629068],"position":408096,"events":1},
+    {"sha":"3caee2bd4c6b161211450d70f5fd7aab04260c0a","date":"2016-07-29T05:47:05Z","subject":"Move DOMConvenienceAPI to stable.","bugs":[255482],"position":408582,"events":1},
+    {"sha":"fbcc7784f1b162ff41d2b6e7678899e64c8c7f62","date":"2016-07-29T21:24:33Z","subject":"Remove ScreenOrientation runtime flag (status=stable)","bugs":[402536],"position":408762,"events":1}
+  ],
+  "events": [
+    {"commit":"677f301fb8de766a62d065408821722bb89f85f3","flag":"enable-android-spellchecker","source":"about-flags","action":"changed","before":[{"when":"defined(ENABLE_SPELLCHECK) && defined(OS_ANDROID)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableAndroidSpellChecker"}}],"after":[{"when":"defined(ENABLE_SPELLCHECK) && defined(OS_ANDROID)","value":"kOsAndroid","type":"SINGLE_VALUE_TYPE","meta":{"switch":"spellcheck::switches::kEnableAndroidSpellChecker"}}],"changes":["meta"]},
+    {"commit":"677f301fb8de766a62d065408821722bb89f85f3","flag":"enable-spelling-feedback-field-trial","source":"about-flags","action":"changed","before":[{"when":"defined(ENABLE_SPELLCHECK)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSpellingFeedbackFieldTrial"}}],"after":[{"when":"defined(ENABLE_SPELLCHECK)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"spellcheck::switches::kEnableSpellingFeedbackFieldTrial"}}],"changes":["meta"]},
+    {"commit":"7d04e1788a03ea85183af2382e37c0c01d82040d","flag":"LinkPreconnect","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status"}]},
+    {"commit":"cf2cd6b49ba5aed9c7229dda27c5c5d8db96fc41","flag":"HiResEventTimeStamp","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status"}]},
+    {"commit":"08fa67b0f718b342b8c47725f2018c63ade8b699","flag":"RTCPeerConnectionNewGetStats","source":"blink-runtime","action":"added","after":[{"value":"test","type":"status"}]},
+    {"commit":"3caee2bd4c6b161211450d70f5fd7aab04260c0a","flag":"DOMConvenienceAPI","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"fbcc7784f1b162ff41d2b6e7678899e64c8c7f62","flag":"ScreenOrientation","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status"}]}
+  ]
+}

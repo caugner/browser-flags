@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2012-W15",
+  "commits": [
+    {"sha":"07c234afb79da58678041d152d15c547077ee93a","date":"2012-04-09T18:08:09Z","subject":"Remove SPDY 2.1 support.","bugs":[121919],"position":131383,"events":1},
+    {"sha":"4801879ec26e37c437ab8b9c3f96067a2e0afcb7","date":"2012-04-11T17:53:33Z","subject":"chromeos: Remove old status-area related code.","bugs":[122295],"position":131801,"events":1},
+    {"sha":"da9b5b00a3b33d231f4f4fc5d871e124b052ad57","date":"2012-04-13T02:11:37Z","subject":"Remove print preview from about:flags. Use enterprise policy or command line switch instead.","bugs":[107600],"position":132124,"events":2}
+  ],
+  "events": [
+    {"commit":"07c234afb79da58678041d152d15c547077ee93a","flag":"enable-spdy-flow-control","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSpdyFlowControl"}}]},
+    {"commit":"4801879ec26e37c437ab8b9c3f96067a2e0afcb7","flag":"disable-ash-uber-tray","source":"about-flags","action":"removed","before":[{"when":"defined(USE_ASH)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kDisableAshUberTray"}}]},
+    {"commit":"da9b5b00a3b33d231f4f4fc5d871e124b052ad57","flag":"disable-print-preview","source":"about-flags","action":"removed","before":[{"when":"defined(GOOGLE_CHROME_BUILD)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisablePrintPreview"}}]},
+    {"commit":"da9b5b00a3b33d231f4f4fc5d871e124b052ad57","flag":"print-preview","source":"about-flags","action":"removed","before":[{"when":"!defined(GOOGLE_CHROME_BUILD)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePrintPreview"}}]}
+  ]
+}

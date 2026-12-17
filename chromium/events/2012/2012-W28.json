@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2012-W28",
+  "commits": [
+    {"sha":"1ff79fdde09062eda2447845d82f0c4e8fba1fb8","date":"2012-07-10T19:01:58Z","subject":"Disabling deferred 2d canvas rendering by default.","bugs":[133432],"position":145925,"events":1},
+    {"sha":"7aca23654cb0aa4078d600b213505e8734b4ee82","date":"2012-07-10T20:17:08Z","subject":"Revert 145925 - Disabling deferred 2d canvas rendering by default.","bugs":[133432],"position":145949,"backout":true,"events":1},
+    {"sha":"89821307a1f7c5583b15deba714a0cdaf5ff6a27","date":"2012-07-11T02:25:48Z","subject":"Add --enable-drive-api for Chrome OS","bugs":[127728],"position":146033,"events":1},
+    {"sha":"e400b386bc784979c7eeee02ceea7afdf5119675","date":"2012-07-11T19:28:48Z","subject":"Adding a field trial to enable speculative resource prefetching learning.","bugs":[],"position":146170,"events":1},
+    {"sha":"c0dd4ab74c32e6df606d495e5a7c2c0b15299236","date":"2012-07-11T22:14:11Z","subject":"Revert 146170 - Adding a field trial to enable speculative resource prefetching learning.","bugs":[],"position":146221,"backout":true,"events":1},
+    {"sha":"fcb88de1b17eb2a3822f8e8d235ea8ee18b08a95","date":"2012-07-12T22:25:32Z","subject":"Change style of ConstrainedWindowViews.","bugs":[133363],"position":146466,"events":1}
+  ],
+  "events": [
+    {"commit":"1ff79fdde09062eda2447845d82f0c4e8fba1fb8","flag":"disable-deferred-2d-canvas","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableDeferred2dCanvas"}}]},
+    {"commit":"7aca23654cb0aa4078d600b213505e8734b4ee82","flag":"disable-deferred-2d-canvas","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableDeferred2dCanvas"}}]},
+    {"commit":"89821307a1f7c5583b15deba714a0cdaf5ff6a27","flag":"enable-drive-v2-api","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableDriveV2Api"}}]},
+    {"commit":"e400b386bc784979c7eeee02ceea7afdf5119675","flag":"enable-speculative-resource-prefetching","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSpeculativeResourcePrefetching"}}]},
+    {"commit":"c0dd4ab74c32e6df606d495e5a7c2c0b15299236","flag":"enable-speculative-resource-prefetching","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSpeculativeResourcePrefetching"}}]},
+    {"commit":"fcb88de1b17eb2a3822f8e8d235ea8ee18b08a95","flag":"enable-frameless-constrained-dialogs","source":"about-flags","action":"added","after":[{"value":"kOsCrOS | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableFramelessConstrainedDialogs"}}]}
+  ]
+}

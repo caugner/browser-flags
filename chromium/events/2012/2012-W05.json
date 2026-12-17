@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2012-W05",
+  "commits": [
+    {"sha":"d2edc6705ee1da92a09d2791ca679a1e2ad4e296","date":"2012-01-30T09:13:16Z","subject":"Add enable-shadow-dom command line flag.","bugs":[111112],"position":119652,"events":1},
+    {"sha":"8a62faa4ae13ed0f124655636fb4a4b98c7c8d31","date":"2012-01-31T00:08:48Z","subject":"Move click-to-play out of chrome://flags.","bugs":[62084],"position":119773,"events":1},
+    {"sha":"b39c6d963c4cd8668c12c2c1baaaed0d80b8cd04","date":"2012-01-31T16:38:41Z","subject":"Chrome part of exception handling support. The debugger is attached when new chrome process","bugs":[],"position":119898,"events":1},
+    {"sha":"d2840ef6903b4b7faab74e90de656d3381eab588","date":"2012-02-01T05:10:36Z","subject":"Aura: Rework window mode flags to compact/overlapping/managed","bugs":[112139],"position":120035,"events":1},
+    {"sha":"9860c68b6cba0cdeed285276e96356a3acfb08e6","date":"2012-02-02T01:58:09Z","subject":"Implementation of the Extension Activity Log UI behind a flag.","bugs":[39802],"position":120146,"events":1},
+    {"sha":"8bed69d89fc1595ac8a25f01824bfa0917fda686","date":"2012-02-02T06:46:00Z","subject":"add [+] to NTP","bugs":[106580],"position":120169,"events":1}
+  ],
+  "events": [
+    {"commit":"d2edc6705ee1da92a09d2791ca679a1e2ad4e296","flag":"enable-shadow-dom","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableShadowDOM"}}]},
+    {"commit":"8a62faa4ae13ed0f124655636fb4a4b98c7c8d31","flag":"click-to-play","source":"about-flags","action":"removed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableClickToPlay"}}]},
+    {"commit":"b39c6d963c4cd8668c12c2c1baaaed0d80b8cd04","flag":"enable-nacl-exception-handling","source":"about-flags","action":"added","after":[{"value":"kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableNaClExceptionHandling"}}]},
+    {"commit":"d2840ef6903b4b7faab74e90de656d3381eab588","flag":"aura-workspace-manager","source":"about-flags","action":"removed","before":[{"when":"defined(USE_AURA)","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAuraWorkspaceManager"}}]},
+    {"commit":"9860c68b6cba0cdeed285276e96356a3acfb08e6","flag":"enable-extension-activity-ui","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableExtensionActivityUI"}}]},
+    {"commit":"8bed69d89fc1595ac8a25f01824bfa0917fda686","flag":"ntp-app-install-hint","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kNtpAppInstallHint"}}]}
+  ]
+}

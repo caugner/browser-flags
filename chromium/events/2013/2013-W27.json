@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2013-W27",
+  "commits": [
+    {"sha":"6ac6c88c110391acda07fd24590d5b4e5e073d71","date":"2013-07-01T18:42:36Z","subject":"Remove the \"Enable Rich Notifications\" flag on ChromeOS.","bugs":[254719],"position":209461,"events":1},
+    {"sha":"809b7263e3cb077ea1c7eec1469800ec7d322ed0","date":"2013-07-01T19:13:48Z","subject":"Call didProgrammaticallyScroll only when ProgrammaticScrollNotifications is enabled, which is a runtime flag.","bugs":[255662],"events":1},
+    {"sha":"88c9201abfce799772a6d22ad2835d0955218caf","date":"2013-07-02T11:56:34Z","subject":"This CL is basically the same as https://codereview.chromium.org/11016023/ + https://codereview.chromium.org/17151010 except that the fast tab closure functionality is implemented behind a flag.","bugs":[142458,156896],"position":209674,"events":1},
+    {"sha":"dcf6cf3248e7c005ad3ba9318b18fcee57bf27d6","date":"2013-07-03T10:53:28Z","subject":"Add a flag for disabling the app list to make it easier to test.","bugs":[251415],"position":209951,"events":1},
+    {"sha":"fddc44feb4aefb8fd0d992452c7dd7a761b07cd2","date":"2013-07-04T00:03:51Z","subject":"Remove touchpad three-finger-swipe.","bugs":[223480],"position":210078,"events":1}
+  ],
+  "events": [
+    {"commit":"6ac6c88c110391acda07fd24590d5b4e5e073d71","flag":"enable-rich-notifications","source":"about-flags","action":"changed","before":[{"value":"kOsCrOS | kOsMac | kOsWin","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"message_center::switches::kDisableRichNotifications","enable_switch":"message_center::switches::kEnableRichNotifications"}}],"after":[{"value":"kOsMac | kOsWin","type":"ENABLE_DISABLE_VALUE_TYPE","meta":{"disable_switch":"message_center::switches::kDisableRichNotifications","enable_switch":"message_center::switches::kEnableRichNotifications"}}],"changes":["value"]},
+    {"commit":"809b7263e3cb077ea1c7eec1469800ec7d322ed0","flag":"ProgrammaticScrollNotifications","source":"blink-runtime","action":"added","after":[{"value":"test","type":"status"}]},
+    {"commit":"88c9201abfce799772a6d22ad2835d0955218caf","flag":"enable-fast-unload","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableFastUnload"}}]},
+    {"commit":"dcf6cf3248e7c005ad3ba9318b18fcee57bf27d6","flag":"disable-app-launcher","source":"about-flags","action":"added","after":[{"when":"defined(OS_WIN)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableAppList"}}]},
+    {"commit":"fddc44feb4aefb8fd0d992452c7dd7a761b07cd2","flag":"allow-touchpad-three-finger-swipe","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"chromeos::switches::kEnableTouchpadThreeFingerSwipe"}}]}
+  ]
+}

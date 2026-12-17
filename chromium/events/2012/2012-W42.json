@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2012-W42",
+  "commits": [
+    {"sha":"205f07892dff29e1b69f8aa7cfe333c6a88bd6e9","date":"2012-10-16T20:26:22Z","subject":"Add flag for carrier switch to about:flags.","bugs":[],"position":162230,"events":1},
+    {"sha":"c96b981c0c43e0cf6e0ef0035706fbea869dd939","date":"2012-10-17T16:04:04Z","subject":"Removes worskpace 1 code. Will rename next.","bugs":[],"position":162420,"events":1},
+    {"sha":"26d045f95490022133a65fbc7ff1f0859011e422","date":"2012-10-18T21:18:43Z","subject":"Add flag to crash GPU process on hang.","bugs":[],"position":162792,"events":1},
+    {"sha":"65bfd9976b93353a62da4946206448a0e4dd0ba1","date":"2012-10-19T03:39:37Z","subject":"Move CC switches to cc/switches.h.","bugs":[],"position":162921,"events":2}
+  ],
+  "events": [
+    {"commit":"205f07892dff29e1b69f8aa7cfe333c6a88bd6e9","flag":"enable-carrier-switching","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableCarrierSwitching"}}]},
+    {"commit":"c96b981c0c43e0cf6e0ef0035706fbea869dd939","flag":"disable-workspace2","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshDisableWorkspace2"}}]},
+    {"commit":"26d045f95490022133a65fbc7ff1f0859011e422","flag":"crash-on-gpu-hang","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kCrashOnGpuHang"}}]},
+    {"commit":"65bfd9976b93353a62da4946206448a0e4dd0ba1","flag":"disable-threaded-animation","source":"about-flags","action":"changed","before":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableThreadedAnimation"}}],"after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"cc::switches::kDisableThreadedAnimation"}}],"changes":["meta"]},
+    {"commit":"65bfd9976b93353a62da4946206448a0e4dd0ba1","flag":"per-tile-painting","source":"about-flags","action":"changed","before":[{"when":"!defined(USE_SKIA)","value":"0","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePerTilePainting"}},{"when":"defined(USE_SKIA)","value":"kOsCrOS | kOsLinux | kOsMac","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnablePerTilePainting"}}],"after":[{"when":"!defined(USE_SKIA)","value":"0","type":"SINGLE_VALUE_TYPE","meta":{"switch":"cc::switches::kEnablePerTilePainting"}},{"when":"defined(USE_SKIA)","value":"kOsCrOS | kOsLinux | kOsMac","type":"SINGLE_VALUE_TYPE","meta":{"switch":"cc::switches::kEnablePerTilePainting"}}],"changes":["meta"]}
+  ]
+}

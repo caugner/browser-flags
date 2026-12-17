@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2013-W06",
+  "commits": [
+    {"sha":"88471ffea5fcdfab97e07975c670ebe9ff4fec4a","date":"2013-02-04T20:39:00Z","subject":"Enable NetworkStateHandler always","bugs":[161869],"position":180505,"events":2},
+    {"sha":"e4b812270d6143e0aa8bafb7037b45f073287e34","date":"2013-02-05T15:38:42Z","subject":"Not great - but temporary of nature: Disabling the new launcher per default, but leaving the old flags for unit test reasons in.","bugs":[174052],"position":180704,"events":2},
+    {"sha":"50f9ad57874b74ebcffe92cd044a5ba1846a5f58","date":"2013-02-05T17:47:28Z","subject":"ash: Turn immersive mode off by default for M26","bugs":[174060],"position":180720,"events":1},
+    {"sha":"fdce35e5374b352f84c686c39e6214255f4d2d7a","date":"2013-02-05T19:09:29Z","subject":"Revert 180720 - I missed a case where immersive mode could still be triggered","bugs":[],"position":180750,"backout":true,"events":1},
+    {"sha":"75ac23b0b9f31483f76bec2805a8e54cad208cc5","date":"2013-02-05T19:55:05Z","subject":"Reland: ash: Turn immersive mode off by default for M26","bugs":[174060],"position":180768,"events":1},
+    {"sha":"fb85419c9ac320c735ece633593946b230f636f6","date":"2013-02-06T01:30:04Z","subject":"Add about:flags experiment to enable/disable fixed position element compositing.","bugs":[172738],"position":180847,"events":1},
+    {"sha":"17e2769b254a0c5ecf45c118578a849ac43aceb5","date":"2013-02-06T17:02:09Z","subject":"This patch adds the ability to disable accelerated overflow scroll via about:flags.","bugs":[172305],"position":180995,"events":1},
+    {"sha":"35a4cedbe8b51abf8e608aaa708c0964e25efadc","date":"2013-02-06T23:24:42Z","subject":"Revert 179241 alignment stays behind flag for 26, will attempt to launch with 27","bugs":[],"position":181091,"backout":true,"events":1},
+    {"sha":"20c5f22df4dee2fa8277f54f87da60b1e1937ce2","date":"2013-02-07T03:22:32Z","subject":"Removed unused OAuth1 related chrome.","bugs":[],"position":181174,"events":1},
+    {"sha":"06b146d2d9d1652209227b7b5cff295ce4feaf6a","date":"2013-02-07T06:06:47Z","subject":"cros: Add strings and a flag for kiosk apps.","bugs":[173749,173756],"position":181228,"events":1},
+    {"sha":"177b96b340223f6f280307f7ee7d77cf10ee245d","date":"2013-02-07T17:46:58Z","subject":"Remove disable-cloud-policy from about:flags","bugs":[174353],"position":181332,"events":1},
+    {"sha":"fd03014710ee7848ad0ff098c38aae1cf239772b","date":"2013-02-08T02:04:38Z","subject":"Add --enable-usermedia-screen-capturing in about:flags","bugs":[134249],"position":181405,"events":1},
+    {"sha":"062b7e3092b4c0514cbee0e231cf83a244040d94","date":"2013-02-08T05:21:35Z","subject":"Enable dictionary sync by default","bugs":[72910],"position":181430,"events":1}
+  ],
+  "events": [
+    {"commit":"88471ffea5fcdfab97e07975c670ebe9ff4fec4a","flag":"ash-enable-new-network-status-area","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshEnableNewNetworkStatusArea"}}]},
+    {"commit":"88471ffea5fcdfab97e07975c670ebe9ff4fec4a","flag":"enable-new-network-handlers","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"chromeos::switches::kEnableNewNetworkHandlers"}}]},
+    {"commit":"e4b812270d6143e0aa8bafb7037b45f073287e34","flag":"ash-disable-per-app-launcher","source":"about-flags","action":"removed","before":[{"when":"defined(USE_ASH)","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshDisablePerAppLauncher"}}]},
+    {"commit":"e4b812270d6143e0aa8bafb7037b45f073287e34","flag":"ash-enable-per-app-launcher","source":"about-flags","action":"added","after":[{"when":"defined(USE_ASH)","value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshEnablePerAppLauncher"}}]},
+    {"commit":"50f9ad57874b74ebcffe92cd044a5ba1846a5f58","flag":"ash-immersive-mode","source":"about-flags","action":"changed","before":[{"when":"defined(USE_ASH)","value":"kOsCrOS","type":"MULTI_VALUE_TYPE","meta":{"choices":"kAshImmersiveModeChoices"}}],"after":[{"when":"defined(USE_ASH)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshImmersiveMode"}}],"changes":["type","meta"]},
+    {"commit":"fdce35e5374b352f84c686c39e6214255f4d2d7a","flag":"ash-immersive-mode","source":"about-flags","action":"changed","before":[{"when":"defined(USE_ASH)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshImmersiveMode"}}],"after":[{"when":"defined(USE_ASH)","value":"kOsCrOS","type":"MULTI_VALUE_TYPE","meta":{"choices":"kAshImmersiveModeChoices"}}],"changes":["type","meta"]},
+    {"commit":"75ac23b0b9f31483f76bec2805a8e54cad208cc5","flag":"ash-immersive-mode","source":"about-flags","action":"changed","before":[{"when":"defined(USE_ASH)","value":"kOsCrOS","type":"MULTI_VALUE_TYPE","meta":{"choices":"kAshImmersiveModeChoices"}}],"after":[{"when":"defined(USE_ASH)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"ash::switches::kAshImmersiveMode"}}],"changes":["type","meta"]},
+    {"commit":"fb85419c9ac320c735ece633593946b230f636f6","flag":"enable-compositing-for-fixed-position","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"MULTI_VALUE_TYPE","meta":{"choices":"kEnableCompositingForFixedPositionChoices"}}]},
+    {"commit":"17e2769b254a0c5ecf45c118578a849ac43aceb5","flag":"force-accelerated-composited-scrolling","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"MULTI_VALUE_TYPE","meta":{"choices":"kForceAcceleratedOverflowScrollModeChoices"}}]},
+    {"commit":"35a4cedbe8b51abf8e608aaa708c0964e25efadc","flag":"show-launcher-alignment-menu","source":"about-flags","action":"added","after":[{"when":"defined(USE_ASH)","value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kShowLauncherAlignmentMenu"}}]},
+    {"commit":"20c5f22df4dee2fa8277f54f87da60b1e1937ce2","flag":"force-oauth1","source":"about-flags","action":"removed","before":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"::switches::kForceOAuth1"}}]},
+    {"commit":"06b146d2d9d1652209227b7b5cff295ce4feaf6a","flag":"enable-app-mode","source":"about-flags","action":"added","after":[{"when":"defined(OS_CHROMEOS)","value":"kOsCrOS","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableAppMode"}}]},
+    {"commit":"177b96b340223f6f280307f7ee7d77cf10ee245d","flag":"disable-cloud-policy-on-signin","source":"about-flags","action":"removed","before":[{"value":"kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableCloudPolicyOnSignin"}}]},
+    {"commit":"fd03014710ee7848ad0ff098c38aae1cf239772b","flag":"enable-usermedia-screen-capture","source":"about-flags","action":"added","after":[{"value":"kOsDesktop","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableUserMediaScreenCapturing"}}]},
+    {"commit":"062b7e3092b4c0514cbee0e231cf83a244040d94","flag":"enable-sync-dictionary","source":"about-flags","action":"removed","before":[{"value":"kOsCrOS | kOsLinux | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableSyncDictionary"}}]}
+  ]
+}
