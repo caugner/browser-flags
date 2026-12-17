@@ -26,7 +26,7 @@ cargo run --release -- validate --data data
 cargo run --release -- stats --data data
 ```
 
-Add `--full` to rebuild from the start of history. With a shallow `--repo`, pass `--graph-repo` with a full-history clone (a treeless `--filter=tree:0` clone is enough, see `scripts/fetch-firefox-graph.sh`): `flags.json` replays events in topological order, which a shallow clone cannot provide. Exit codes: 0 ok, 2 usage, 3 state commit missing or not an ancestor, 4 shallow boundary hit.
+Add `--full` to rebuild from the start of history. With a shallow `--repo`, pass `--graph-repo` with a full-history clone (a treeless `--filter=tree:0` clone is enough, see `scripts/fetch-graph.sh`): `flags.json` replays events in topological order, which a shallow clone cannot provide. Exit codes: 0 ok, 2 usage, 3 state commit missing or not an ancestor, 4 shallow boundary hit.
 
 For Chromium, first write `data/chromium/milestones.json`, which maps commit positions to milestones (from the `<milestone>.0.<build>.0` tags in `--repo` and the log of a `chromium-releases` clone), then run `update --browser chromium`:
 

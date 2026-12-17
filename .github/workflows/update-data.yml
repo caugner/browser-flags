@@ -19,6 +19,8 @@ jobs:
       contents: write
     outputs:
       changed: ${{ steps.commit.outputs.changed }}
+    env:
+      BROWSER: firefox
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -32,16 +34,16 @@ jobs:
           toolchain: stable
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       - run: cargo build --release
-      - run: scripts/fetch-firefox.sh firefox-src
+      - run: scripts/fetch-src.sh "$BROWSER" "$BROWSER-src"
       # Saved under a new key each run, so the next run only fetches new commits.
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: firefox-graph
-          key: firefox-graph-${{ github.run_id }}
-          restore-keys: firefox-graph-
+          path: ${{ env.BROWSER }}-graph
+          key: ${{ env.BROWSER }}-graph-${{ github.run_id }}
+          restore-keys: ${{ env.BROWSER }}-graph-
       # After the shallow clone, so the graph contains its head.
-      - run: scripts/fetch-firefox-graph.sh firefox-graph
-      - run: scripts/update.sh firefox-src firefox-graph
+      - run: scripts/fetch-graph.sh "$BROWSER" "$BROWSER-graph"
+      - run: scripts/update.sh "$BROWSER" "$BROWSER-src" "$BROWSER-graph"
       - id: commit
         run: |
           git -C data add -A
@@ -49,10 +51,10 @@ jobs:
             echo changed=false >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          sha=$(jq -r .last_commit data/firefox/meta.json | cut -c1-12)
+          sha=$(jq -r .last_commit "data/$BROWSER/meta.json" | cut -c1-12)
           git -C data -c user.name="github-actions[bot]" \
             -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-            commit -m "chore(data): update firefox to $sha"
+            commit -m "chore(data): update $BROWSER to $sha"
           git -C data push origin HEAD:data
           echo changed=true >> "$GITHUB_OUTPUT"
 

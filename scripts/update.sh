@@ -1,18 +1,19 @@
 #!/usr/bin/env bash
 # Run the incremental extractor, deepening the shallow clone and retrying on exit 3 or 4.
-# The optional second argument is a full-history (treeless) clone for the replay order.
+# The optional third argument is a full-history (treeless) clone for the replay order.
 set -euo pipefail
 
-if [ $# -lt 1 ] || [ $# -gt 2 ]; then
-  echo "usage: $0 <dir> [<graph-dir>]" >&2
+if [ $# -lt 2 ] || [ $# -gt 3 ]; then
+  echo "usage: $0 <browser> <dir> [<graph-dir>]" >&2
   exit 2
 fi
-dir=$1
+browser=$1
+dir=$2
 graph_args=()
-if [ $# -eq 2 ]; then
-  graph_args=(--graph-repo "$2")
+if [ $# -eq 3 ]; then
+  graph_args=(--graph-repo "$3")
 fi
-meta=${META_JSON:-data/firefox/meta.json}
+meta=${META_JSON:-data/$browser/meta.json}
 bin=${BROWSER_FLAGS_BIN:-target/release/browser-flags}
 max_retries=2
 
@@ -21,8 +22,8 @@ days=21
 
 for attempt in $(seq 0 "$max_retries"); do
   status=0
-  "$bin" update --browser firefox --repo "$dir" ${graph_args[@]+"${graph_args[@]}"} --data data --ref origin/main ||
-    status=$?
+  "$bin" update --browser "$browser" --repo "$dir" ${graph_args[@]+"${graph_args[@]}"} \
+    --data data --ref origin/main || status=$?
 
   case "$status" in
     0) exit 0 ;;
