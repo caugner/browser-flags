@@ -3,12 +3,14 @@ import { repeat } from "lit/directives/repeat.js";
 import type { Commit, Meta, SourceSpec } from "../data/contract.ts";
 import type { RowEvent } from "./bf-event-row.ts";
 import { formatDateTime, plural } from "../lib/format.ts";
+import { browserDisplay } from "../lib/browsers.ts";
 import { bugUrl, commitUrl, revisionUrl } from "../lib/links.ts";
 import { sharedStyles } from "../styles/shared.ts";
 import "./bf-event-row.ts";
 
 /** Short SHA, bugs, revision, version, date and backout badge, as inline siblings. */
-export function renderCommitMeta(c: Commit, u: Meta["urls"] | undefined) {
+export function renderCommitMeta(c: Commit, u: Meta["urls"] | undefined, browser = "") {
+  const d = browserDisplay(browser);
   return html`${
       u
         ? html`<a class="mono" href=${commitUrl(u, c.sha)}>${c.sha.slice(0, 12)}</a>`
@@ -16,11 +18,11 @@ export function renderCommitMeta(c: Commit, u: Meta["urls"] | undefined) {
     }
     ${
       u
-        ? c.bugs.map((b) => html`<a href=${bugUrl(u, b)}>Bug ${b}</a>`)
-        : c.bugs.map((b) => html`<span>Bug ${b}</span>`)
+        ? c.bugs.map((b) => html`<a href=${bugUrl(u, b)}>${d.bug(b)}</a>`)
+        : c.bugs.map((b) => html`<span>${d.bug(b)}</span>`)
     }
-    ${u && c.revision ? html`<a href=${revisionUrl(u, c.revision)}>${c.revision}</a>` : nothing}
-    ${c.version ? html`<span>v${c.version}</span>` : nothing}
+    ${u && c.revision ? html`<a href=${revisionUrl(u, c.revision)}>${d.revision(c.revision)}</a>` : nothing}
+    ${c.version ? html`<span>${d.version(c.version)}</span>` : nothing}
     <time datetime=${c.date}>${formatDateTime(c.date)}</time>
     ${c.backout ? html`<span class="badge backout">backout</span>` : nothing}`;
 }
@@ -100,7 +102,7 @@ export class BfCommitCard extends LitElement {
   ];
 
   private renderMeta(c: Commit) {
-    return html`<div class="meta">${renderCommitMeta(c, this.urls)}</div>`;
+    return html`<div class="meta">${renderCommitMeta(c, this.urls, this.browser)}</div>`;
   }
 
   private renderEvents() {

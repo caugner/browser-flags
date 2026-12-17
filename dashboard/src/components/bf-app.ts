@@ -1,6 +1,7 @@
 import { css, html, LitElement, nothing } from "lit";
 import { api } from "../data/api.ts";
 import type { BrowserIndex, IndexFile } from "../data/prepared.ts";
+import { browserDisplay } from "../lib/browsers.ts";
 import { formatDate } from "../lib/format.ts";
 import { commitUrl } from "../lib/links.ts";
 import {
@@ -244,7 +245,7 @@ export class BfApp extends LitElement {
     return html`<footer>
       Data of ${m.label} up to
       <time datetime=${m.last_commit_date}>${formatDate(m.last_commit_date)}</time>
-      (version ${m.version}, commit
+      (${browserDisplay(m.browser).trunk(m.version)}, commit
       <a class="mono" href=${commitUrl(m.urls, m.last_commit)}>${m.last_commit.slice(0, 12)}</a>).
     </footer>`;
   }

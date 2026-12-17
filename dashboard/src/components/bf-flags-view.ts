@@ -3,6 +3,7 @@ import { repeat } from "lit/directives/repeat.js";
 import { api } from "../data/api.ts";
 import type { SourceSpec } from "../data/contract.ts";
 import type { BrowserIndex, CompactRef, FlagRow } from "../data/prepared.ts";
+import { browserDisplay } from "../lib/browsers.ts";
 import { formatDate } from "../lib/format.ts";
 import { flagHref, navigate } from "../lib/router.ts";
 import type { FlagsParams, FlagSort, FlagStatusFilter } from "../lib/router.ts";
@@ -16,10 +17,12 @@ import "./bf-filter-bar.ts";
 
 const PAGE = 200;
 
-const ref = (label: string, r: CompactRef | null) =>
+const ref = (browser: string, label: string, r: CompactRef | null) =>
   r
     ? html`<span class="ref"
-        >${label} <time datetime=${r[0]}>${formatDate(r[0])}</time>${r[1] ? ` (${r[1]})` : ""}</span
+        >${label}
+        <time datetime=${r[0]}>${formatDate(r[0])}</time
+        >${r[1] ? ` (${browserDisplay(browser).listVersion(r[1])})` : ""}</span
       >`
     : nothing;
 
@@ -228,7 +231,8 @@ export class BfFlagsView extends LitElement {
         <span class="srcs">
           ${r.sources.map((s) => html`<span class="badge plain" title=${s}>${sources.get(s)?.label ?? s}</span>`)}
         </span>
-        ${ref("first", r.first)} ${ref("last change", r.last)} ${ref("removed", r.removed)}
+        ${ref(this.browser!.id, "first", r.first)} ${ref(this.browser!.id, "last change", r.last)}
+        ${ref(this.browser!.id, "removed", r.removed)}
       </span>
     </li>`;
   }

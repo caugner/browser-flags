@@ -3,11 +3,13 @@ import { repeat } from "lit/directives/repeat.js";
 import { api } from "../data/api.ts";
 import type { Commit, SourceSpec, Variant } from "../data/contract.ts";
 import type { BrowserIndex, FlagRow, HistoryEntry, HistoryEvent } from "../data/prepared.ts";
+import { browserDisplay } from "../lib/browsers.ts";
+import { expiredSince } from "../lib/expiry.ts";
 import { formatDate, plural } from "../lib/format.ts";
 import { commitUrl, fileUrl, lineUrl } from "../lib/links.ts";
 import { formatRoute } from "../lib/router.ts";
 import { defaultFlagsParams } from "../lib/router.ts";
-import { variantAttrs } from "../lib/values.ts";
+import { variantAttrs, whenLabel } from "../lib/values.ts";
 import { sharedStyles } from "../styles/shared.ts";
 import { renderValue } from "./bf-variants.ts";
 import "./bf-commit-card.ts";
@@ -257,8 +259,16 @@ export class BfFlagView extends LitElement {
             ${variants.map(
               (v, i) =>
                 html`<tr>
-                  <td class="cond">${v.when ?? html`<span class="muted">always</span>`}</td>
-                  <td>${renderValue(v.value)}</td>
+                  <td class="cond">
+                    ${
+                      v.when
+                        ? whenLabel(v.when) === v.when
+                          ? v.when
+                          : html`<span title=${v.when}>${whenLabel(v.when)}</span>`
+                        : html`<span class="muted">always</span>`
+                    }
+                  </td>
+                  <td>${renderValue(v.value, v.type)}</td>
                   <td class="type"><code>${v.type}</code></td>
                   <td>${variantAttrs(v).join(", ") || html`<span class="muted">none</span>`}</td>
                   ${
@@ -284,13 +294,24 @@ export class BfFlagView extends LitElement {
     })}`;
   }
 
+  private renderExpired(row: FlagRow | undefined, entry: HistoryEntry | undefined) {
+    const b = this.browser;
+    if (!b || !row || !entry || row.status !== "active" || !browserDisplay(b.id).expiry) {
+      return nothing;
+    }
+    const since = expiredSince(entry.defs, Number(b.meta.version));
+    return since === null
+      ? nothing
+      : html`<span class="badge removed" title="expired since M${since}">expired</span>`;
+  }
+
   private renderRef(label: string, r: { date: string; version: string } | null, sha?: string) {
     if (!r) return nothing;
     const u = this.browser!.meta.urls;
     return html`<dt>${label}</dt>
       <dd>
         <time datetime=${r.date}>${formatDate(r.date)}</time
-        >${r.version ? ` (version ${r.version})` : ""}
+        >${r.version ? ` (${browserDisplay(this.browser!.id).refVersion(r.version)})` : ""}
         ${sha ? html`<a class="mono" href=${commitUrl(u, sha)}>${sha.slice(0, 12)}</a>` : nothing}
       </dd>`;
   }
@@ -363,6 +384,7 @@ export class BfFlagView extends LitElement {
       <h1>
         ${this.flag}<bf-copy-button .text=${this.flag} label="Copy flag name"></bf-copy-button>
         ${row ? html`<span class="badge ${row.status === "removed" ? "removed" : "added"}">${row.status}</span>` : nothing}
+        ${this.renderExpired(row, this.entry)}
       </h1>
       ${body}`;
   }

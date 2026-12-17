@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "label": "Chromium",
+  "repo": "https://github.com/chromium/chromium",
+  "ref": "main",
+  "last_commit": "916a5abc6420159dbfb2684f9043c5297182b705",
+  "last_commit_date": "2022-06-26T12:30:00Z",
+  "version": "105",
+  "urls": {
+    "commit": "https://chromium.googlesource.com/chromium/src/+/{sha}",
+    "bug": "https://crbug.com/{bug}",
+    "revision": "https://crrev.com/c/{revision}",
+    "file": "https://github.com/chromium/chromium/blob/{sha}/{path}"
+  }
+}

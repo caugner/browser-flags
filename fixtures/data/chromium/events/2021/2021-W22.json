@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2021-W22",
+  "commits": [
+    {"sha":"9db49a59249eefb6f65231c5b6e215d362e8c358","date":"2021-06-01T11:22:47Z","subject":"[Contacts] Add address support to ContactsManager","bugs":[1161012],"revision":"2918301","position":888210,"events":1},
+    {"sha":"82b6baad96f1dddf30fa73a2a9b5c334a3efcd82","date":"2021-06-02T09:41:12Z","subject":"Add about:flags entry for accelerated video decode","bugs":[1200417],"revision":"2921050","position":888455,"events":2},
+    {"sha":"1b3a56de114a90840edbb2a5f42b41408c563e37","date":"2021-06-03T10:02:37Z","subject":"Supports :has() pseudo class matching","bugs":[669058],"revision":"2914717","position":888799,"events":1}
+  ],
+  "events": [
+    {"commit":"9db49a59249eefb6f65231c5b6e215d362e8c358","flag":"ContactsManagerAddresses","source":"blink-runtime","action":"added","after":[{"value":"test","type":"status"},{"when":"platform=Android","value":"experimental","type":"status"}]},
+    {"commit":"82b6baad96f1dddf30fa73a2a9b5c334a3efcd82","flag":"enable-accelerated-video-decode","source":"about-flags","action":"added","after":[{"value":"kOsLinux | kOsMac | kOsWin","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kDisableAcceleratedVideoDecode"}}]},
+    {"commit":"82b6baad96f1dddf30fa73a2a9b5c334a3efcd82","flag":"enable-accelerated-video-decode","source":"flag-metadata","action":"added","after":[{"value":"93","type":"milestone"}]},
+    {"commit":"1b3a56de114a90840edbb2a5f42b41408c563e37","flag":"CSSPseudoHas","source":"blink-runtime","action":"added","after":[{"value":"test","type":"status"}]}
+  ]
+}

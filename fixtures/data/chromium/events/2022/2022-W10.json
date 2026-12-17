@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2022-W10",
+  "commits": [
+    {"sha":"ef974df97065b5b30c3775f11fce7a483328527d","date":"2022-03-08T10:15:00Z","subject":"[Contacts] Enable address support in experimental features","bugs":[1161012],"revision":"3490112","position":975100,"events":1},
+    {"sha":"c05e6dd9307166cf7ac99d2690d11f07a70b5638","date":"2022-03-09T13:20:44Z","subject":"Prerender2: Add chrome://flags entry","bugs":[1132746],"revision":"3501877","position":977000,"events":2},
+    {"sha":"8526b7b2fbc3e6314ae33a7d7095f9002e8da834","date":"2022-03-09T16:45:10Z","subject":"Add experimental web platform features to the flags list","bugs":[],"revision":"3503290","position":977800,"events":2},
+    {"sha":"6f48b9479cffd32127b4073b4edc88a68d6855cb","date":"2022-03-10T09:00:00Z","subject":"[omnibox] Add bookmark paths flag","bugs":[1129524],"revision":"3497661","position":978500,"events":1},
+    {"sha":"b575df2582d8cbdcc3d322f19756c2a287d41bbd","date":"2022-03-10T15:05:09Z","subject":"Set the CSSPseudoHas feature status as experimental","bugs":[669058],"revision":"3499504","position":979763,"events":1}
+  ],
+  "events": [
+    {"commit":"ef974df97065b5b30c3775f11fce7a483328527d","flag":"ContactsManagerAddresses","source":"blink-runtime","action":"changed","before":[{"value":"test","type":"status"},{"when":"platform=Android","value":"experimental","type":"status"}],"after":[{"value":"experimental","type":"status"},{"when":"platform=Android","value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"c05e6dd9307166cf7ac99d2690d11f07a70b5638","flag":"enable-prerender2","source":"about-flags","action":"added","after":[{"value":"kOsDesktop","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kPrerender2"}}]},
+    {"commit":"c05e6dd9307166cf7ac99d2690d11f07a70b5638","flag":"enable-prerender2","source":"flag-metadata","action":"added","after":[{"value":"104","type":"milestone"}]},
+    {"commit":"8526b7b2fbc3e6314ae33a7d7095f9002e8da834","flag":"enable-experimental-web-platform-features","source":"about-flags","action":"added","after":[{"value":"kOsAll","type":"SINGLE_VALUE_TYPE","meta":{"switch":"switches::kEnableExperimentalWebPlatformFeatures"}}]},
+    {"commit":"8526b7b2fbc3e6314ae33a7d7095f9002e8da834","flag":"enable-experimental-web-platform-features","source":"flag-metadata","action":"added","after":[{"value":"-1","type":"milestone"}]},
+    {"commit":"6f48b9479cffd32127b4073b4edc88a68d6855cb","flag":"omnibox-bookmark-paths","source":"about-flags","action":"added","after":[{"when":"BUILDFLAG(IS_ANDROID)","value":"kOsAndroid","type":"FEATURE_WITH_PARAMS_VALUE_TYPE","meta":{"feature":"omnibox::kBookmarkPaths","trial":"OmniboxBundledExperimentV1","variations":"kOmniboxBookmarkPathsVariations"}},{"when":"!BUILDFLAG(IS_ANDROID)","value":"kOsDesktop","type":"FEATURE_WITH_PARAMS_VALUE_TYPE","meta":{"feature":"omnibox::kBookmarkPaths","trial":"OmniboxBundledExperimentV1","variations":"kOmniboxBookmarkPathsVariations"}}]},
+    {"commit":"b575df2582d8cbdcc3d322f19756c2a287d41bbd","flag":"CSSPseudoHas","source":"blink-runtime","action":"changed","before":[{"value":"test","type":"status"}],"after":[{"value":"experimental","type":"status"}],"changes":["value"]}
+  ]
+}

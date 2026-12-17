@@ -1,8 +1,18 @@
 // Transforms the extractor's data directory into the static files the dashboard fetches.
 // Runs directly under Node's type stripping: keep to erasable TypeScript and `.ts` import paths.
-import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
+import { access, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
-import type { Commit, Flag, FlagsFile, Meta, Ref, Shard, Sources } from "../src/data/contract.ts";
+import type {
+  Commit,
+  Flag,
+  FlagsFile,
+  Meta,
+  Milestone,
+  MilestonesFile,
+  Ref,
+  Shard,
+  Sources,
+} from "../src/data/contract.ts";
 import { FLAG_COLS } from "../src/data/prepared.ts";
 import type {
   BrowserIndex,
@@ -122,6 +132,29 @@ async function listShardFiles(eventsDir: string): Promise<string[]> {
   return files;
 }
 
+/** First milestone containing trunk `position`: the lowest with `position >=` it, else the next one. */
+export function versionForPosition(
+  milestones: readonly Pick<Milestone, "milestone" | "position">[],
+  position: number,
+): string | undefined {
+  const last = milestones[milestones.length - 1];
+  if (!last) return undefined;
+  const hit = milestones.find((m) => m.position >= position);
+  return String(hit ? hit.milestone : last.milestone + 1);
+}
+
+async function readMilestones(dir: string): Promise<Milestone[] | null> {
+  const file = path.join(dir, "milestones.json");
+  try {
+    await access(file);
+  } catch {
+    return null;
+  }
+  const { milestones } = await readJson<MilestonesFile>(file, "milestones.json");
+  if (!Array.isArray(milestones)) throw new PrepareError(`${file} has no milestones array`);
+  return milestones;
+}
+
 const compactRef = (ref: Ref | null): CompactRef | null =>
   ref ? [ref.date, ref.version ?? ""] : null;
 
@@ -161,6 +194,8 @@ async function prepareBrowser(
   if (!Array.isArray(flagsFile.flags))
     throw new PrepareError(`${dir}/flags.json has no flags array`);
 
+  const milestones = await readMilestones(dir);
+
   const out = path.join(outDir, id);
   const history = new Map<string, HistoryEntry["events"]>();
   const weeks: BrowserIndex["weeks"] = [];
@@ -171,6 +206,13 @@ async function prepareBrowser(
   for (let i = 0; i < files.length; i += READ_BATCH) {
     const batch = files.slice(i, i + READ_BATCH);
     const shards = await Promise.all(batch.map((f) => readJson<Shard>(f, "event shard")));
+    if (milestones) {
+      for (const commit of shards.flatMap((s) => s.commits)) {
+        if (commit.position !== undefined) {
+          commit.version = versionForPosition(milestones, commit.position);
+        }
+      }
+    }
     await Promise.all(
       shards.map(async (shard, j) => {
         const file = batch[j]!;

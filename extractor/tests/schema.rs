@@ -390,3 +390,24 @@ fn event_schema_rejects_malformed_events() {
         assert_eq!(errs.is_empty(), case.valid, "{}: {errs:#?}", case.name);
     }
 }
+
+#[test]
+fn chromium_fixtures_validate_against_schemas() {
+    let dir = root().join("fixtures/data/chromium");
+    let mut cases = vec![
+        ("meta", dir.join("meta.json")),
+        ("sources", dir.join("sources.json")),
+        ("flags", dir.join("flags.json")),
+        ("milestones", dir.join("milestones.json")),
+    ];
+    for year in fs::read_dir(dir.join("events")).unwrap() {
+        for file in fs::read_dir(year.unwrap().path()).unwrap() {
+            cases.push(("events", file.unwrap().path()));
+        }
+    }
+    assert!(cases.len() >= 6);
+    for (schema, file) in cases {
+        let errs = errors(&validator(schema), &read_json(&file));
+        assert!(errs.is_empty(), "{}: {errs:#?}", file.display());
+    }
+}

@@ -2,6 +2,7 @@ import { css, html, LitElement, nothing } from "lit";
 import { repeat } from "lit/directives/repeat.js";
 import type { Meta, SourceSpec } from "../data/contract.ts";
 import type { FlagGroup } from "../lib/changes.ts";
+import { browserDisplay } from "../lib/browsers.ts";
 import { formatDate } from "../lib/format.ts";
 import { changeKind } from "../lib/kinds.ts";
 import { flagHref } from "../lib/router.ts";
@@ -105,7 +106,8 @@ export class BfFlagCard extends LitElement {
         </span>
         <span class="info">
           in ${sources.join(", ")}
-          ${bugs.length ? html` · ${bugs.map((b) => `Bug ${b}`).join(", ")}` : nothing} ·
+          ${bugs.length ? html` · ${bugs.map((b) => browserDisplay(this.browser).bug(b)).join(", ")}` : nothing}
+          ·
           <time datetime=${last.date}>${formatDate(last.date)}</time>
         </span>
       </summary>
@@ -123,7 +125,7 @@ export class BfFlagCard extends LitElement {
                       .sources=${this.sources}
                     >
                       <p class="subject">${commit.subject}</p>
-                      <div class="meta">${renderCommitMeta(commit, this.urls)}</div>
+                      <div class="meta">${renderCommitMeta(commit, this.urls, this.browser)}</div>
                     </bf-event-row>
                   </li>`,
               )}

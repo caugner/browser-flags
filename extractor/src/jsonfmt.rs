@@ -139,6 +139,40 @@ mod tests {
     }
 
     #[test]
+    fn chromium_fixtures_round_trip_byte_for_byte() {
+        let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("../fixtures/data/chromium");
+        let mut files = vec!["flags.json", "sources.json", "meta.json", "milestones.json"]
+            .into_iter()
+            .map(PathBuf::from)
+            .collect::<Vec<_>>();
+        for year in fs::read_dir(dir.join("events")).unwrap() {
+            for shard in fs::read_dir(year.unwrap().path()).unwrap() {
+                let path = shard.unwrap().path();
+                files.push(path.strip_prefix(&dir).unwrap().to_path_buf());
+            }
+        }
+        assert!(files.len() >= 6, "{files:?}");
+        for file in files {
+            let text = fs::read_to_string(dir.join(&file)).unwrap();
+            let name = file.file_name().unwrap().to_string_lossy().into_owned();
+            let written = if file.starts_with("events") {
+                shard_to_string(&serde_json::from_str(&text).unwrap()).unwrap()
+            } else {
+                match name.as_str() {
+                    "flags.json" => flags_to_string(&serde_json::from_str(&text).unwrap()),
+                    "sources.json" => sources_to_string(&serde_json::from_str(&text).unwrap()),
+                    "milestones.json" => {
+                        milestones_to_string(&serde_json::from_str(&text).unwrap())
+                    }
+                    _ => meta_to_string(&serde_json::from_str(&text).unwrap()),
+                }
+                .unwrap()
+            };
+            assert_eq!(written, text, "{}", file.display());
+        }
+    }
+
+    #[test]
     fn empty_arrays_are_written_inline() {
         let shard = Shard {
             schema: 1,

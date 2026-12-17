@@ -3,6 +3,7 @@ import { repeat } from "lit/directives/repeat.js";
 import type { Meta, SourceSpec } from "../data/contract.ts";
 import type { BugGroup } from "../lib/changes.ts";
 import { formatDate, plural } from "../lib/format.ts";
+import { browserDisplay } from "../lib/browsers.ts";
 import { bugUrl } from "../lib/links.ts";
 import { changeKind, emptyCounts, KINDS } from "../lib/kinds.ts";
 import { disclosureStyles, sharedStyles } from "../styles/shared.ts";
@@ -107,8 +108,8 @@ export class BfBugGroup extends LitElement {
             g.bug === null
               ? html`<span class="mono">${first.sha.slice(0, 12)}</span>`
               : u
-                ? html`<a href=${bugUrl(u, g.bug)}>Bug ${g.bug}</a>`
-                : html`Bug ${g.bug}`
+                ? html`<a href=${bugUrl(u, g.bug)}>${browserDisplay(this.browser).bug(g.bug)}</a>`
+                : html`${browserDisplay(this.browser).bug(g.bug)}`
           }
         </h3>
         <span class="subject" title=${first.subject}>${stripBug(first.subject, g.bug)}</span>

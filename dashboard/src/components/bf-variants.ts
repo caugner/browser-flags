@@ -4,13 +4,26 @@ import type { Variant } from "../data/contract.ts";
 import { sharedStyles } from "../styles/shared.ts";
 import {
   conditionLabel,
+  hasTypedLabel,
   isUnconditionalSingle,
   substitutionLabel,
   valueLabel,
   variantAttrs,
+  whenLabel,
 } from "../lib/values.ts";
 
-export function renderValue(raw: string): TemplateResult {
+const EMPTY_TITLES: Record<string, string> = {
+  status: "No status in runtime_enabled_features.json5: off by default",
+  milestone: "No expiry milestone",
+};
+
+export function renderValue(raw: string, type = ""): TemplateResult {
+  if (hasTypedLabel(raw, type)) {
+    const label = valueLabel(raw, type);
+    return raw === ""
+      ? html`<span class="muted" title=${EMPTY_TITLES[type] ?? ""}>${label}</span>`
+      : html`<code class="value" title=${raw}>${label}</code>`;
+  }
   if (raw === "") {
     return html`<span class="muted" title="Override pref read by LookAndFeel; no default value"
       >${valueLabel(raw)}</span
@@ -90,11 +103,11 @@ export class BfVariants extends LitElement {
     const vs = this.variants;
     if (!vs.length) return nothing;
     if (!this.list && isUnconditionalSingle(vs)) {
-      return html`${renderValue(vs[0]!.value)}${this.extras(vs[0]!)}`;
+      return html`${renderValue(vs[0]!.value, vs[0]!.type)}${this.extras(vs[0]!)}`;
     }
     const cond = this.list ? null : conditionLabel(vs);
     if (cond) {
-      const raw = vs.map((v) => `${v.when}: ${valueLabel(v.value)}`).join("\n");
+      const raw = vs.map((v) => `${whenLabel(v.when!)}: ${valueLabel(v.value, v.type)}`).join("\n");
       return html`<code class="value" title=${raw}>${cond}</code>${this.extras(vs[0]!)}`;
     }
     const known = this.baseline && new Set(this.baseline.map(pairKey));
@@ -102,7 +115,7 @@ export class BfVariants extends LitElement {
       ${vs.map(
         (v) =>
           html`<li class=${known && !known.has(pairKey(v)) ? "new" : nothing}>
-            ${v.when ? html`<span class="when">${v.when}:</span> ` : nothing}${renderValue(v.value)}${this.extras(v)}
+            ${v.when ? html`<span class="when" title=${whenLabel(v.when) === v.when ? nothing : v.when}>${whenLabel(v.when)}:</span> ` : nothing}${renderValue(v.value, v.type)}${this.extras(v)}
           </li>`,
       )}
     </ul>`;

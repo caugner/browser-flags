@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "milestones": [
+    {"milestone":92,"build":4515,"branch_point":"488fc70865ddaa05324ac00a54a6eb783b4bc41c","position":885287,"branch_date":"2021-05-20T23:23:21Z","stable_date":"2021-07-20"},
+    {"milestone":93,"build":4577,"branch_point":"761ddde228655e313424edec06497d0c56b0f3c4","position":902210,"branch_date":"2021-07-15T22:57:46Z","stable_date":"2021-08-31"},
+    {"milestone":94,"build":4606,"branch_point":"35b0d5a9dc8362adfd44e2614f0d5b7402ef63d0","position":911515,"branch_date":"2021-08-12T22:13:36Z","stable_date":"2021-09-21"},
+    {"milestone":95,"build":4638,"branch_point":"159257cab5585bc8421abf347984bb32fdfe9eb9","position":920003,"branch_date":"2021-09-09T23:14:39Z","stable_date":"2021-10-19"},
+    {"milestone":96,"build":4664,"branch_point":"24dc4ee75e01a29d390d43c9c264372a169273a7","position":929512,"branch_date":"2021-10-08T00:53:01Z","stable_date":"2021-11-15"},
+    {"milestone":97,"build":4692,"branch_point":"038cd96142d384c0d2238973f1cb277725a62eba","position":938553,"branch_date":"2021-11-04T22:37:15Z","stable_date":"2022-01-04"},
+    {"milestone":98,"build":4758,"branch_point":"4a2cf4baf90326df19c3ee70ff987960d59a386e","position":950365,"branch_date":"2021-12-10T01:04:32Z","stable_date":"2022-02-01"},
+    {"milestone":99,"build":4844,"branch_point":"007241ce2e6c8e5a7b306cc36c730cd07cd38825","position":961656,"branch_date":"2022-01-20T23:32:51Z","stable_date":"2022-03-01"},
+    {"milestone":100,"build":4896,"branch_point":"1f63ff4bc27570761b35ffbc7f938f6586f7bee8","position":972766,"branch_date":"2022-02-18T01:42:16Z","stable_date":"2022-03-29"},
+    {"milestone":101,"build":4951,"branch_point":"27de6227ca357da0d57ae2c7b18da170c4651438","position":982481,"branch_date":"2022-03-17T23:08:57Z","stable_date":"2022-04-26"},
+    {"milestone":102,"build":5005,"branch_point":"5b4d9450fee01f821b6400e947b3839727643a71","position":992738,"branch_date":"2022-04-14T22:07:16Z","stable_date":"2022-05-24"},
+    {"milestone":103,"build":5060,"branch_point":"b83393d0f4038aeaf67f970a024d8101df7348d1","position":1002911,"branch_date":"2022-05-12T23:12:00Z","stable_date":"2022-06-21"},
+    {"milestone":104,"build":5112,"branch_point":"b13d3fe7b3c47a56354ef54b221008afa754412e","position":1012729,"branch_date":"2022-06-09T22:06:34Z","stable_date":"2022-08-02"}
+  ]
+}

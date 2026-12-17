@@ -3,6 +3,7 @@ import { repeat } from "lit/directives/repeat.js";
 import { api } from "../data/api.ts";
 import type { Shard, SourceSpec } from "../data/contract.ts";
 import type { BrowserIndex } from "../data/prepared.ts";
+import { browserDisplay } from "../lib/browsers.ts";
 import { groupWeeks } from "../lib/changes.ts";
 import type { WeekGroup } from "../lib/changes.ts";
 import { plural } from "../lib/format.ts";
@@ -199,7 +200,7 @@ export class BfChangesView extends LitElement {
             @change=${(e: Event) => this.setParams({ group: (e.target as HTMLSelectElement).value as ChangeGrouping })}
           >
             <option value="flag">Flag</option>
-            <option value="bug">Bug</option>
+            <option value="bug">${browserDisplay(b.id).bugName}</option>
           </select>
         </div>
         <div class="field">
@@ -209,7 +210,9 @@ export class BfChangesView extends LitElement {
             .value=${p.sort}
             @change=${(e: Event) => this.setParams({ sort: (e.target as HTMLSelectElement).value as ChangeSort })}
           >
-            <option value="name">${p.group === "bug" ? "Bug number" : "Name"}</option>
+            <option value="name">
+              ${p.group === "bug" ? `${browserDisplay(b.id).bugName} number` : "Name"}
+            </option>
             <option value="date">Date</option>
           </select>
         </div>

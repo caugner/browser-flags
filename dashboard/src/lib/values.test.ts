@@ -9,6 +9,7 @@ import {
   truncate,
   valueLabel,
   variantAttrs,
+  whenLabel,
 } from "./values.ts";
 
 describe("valueLabel", () => {
@@ -251,5 +252,80 @@ describe("variantAttrs and truncate", () => {
     { name: "long", text: "abcdef", max: 5, want: "abcd…" },
   ])("truncate $name", ({ text, max, want }) => {
     expect(truncate(text, max)).toBe(want);
+  });
+});
+
+describe("typed value labels", () => {
+  it.each([
+    { name: "no status", value: "", type: "status", want: "no status" },
+    { name: "status stays raw", value: "experimental", type: "status", want: "experimental" },
+    { name: "never expires", value: "-1", type: "milestone", want: "never expires" },
+    { name: "expiry", value: "104", type: "milestone", want: "expires after M104" },
+    { name: "no expiry", value: "", type: "milestone", want: "no expiry" },
+    { name: "never-expire list", value: "true", type: "never-expire", want: "never expires" },
+    { name: "all platforms", value: "kOsAll", type: "SINGLE_VALUE_TYPE", want: "all platforms" },
+    {
+      name: "platform mask",
+      value: "kOsLinux | kOsMac | kOsWin",
+      type: "FEATURE_VALUE_TYPE",
+      want: "Linux, macOS, Windows",
+    },
+    {
+      name: "owner only and Lacros",
+      value: "kOsCrOSOwnerOnly | kOsLacros",
+      type: "FEATURE_WITH_PARAMS_VALUE_TYPE",
+      want: "ChromeOS (owner only), Lacros",
+    },
+    { name: "no platforms", value: "0", type: "SINGLE_VALUE_TYPE", want: "no platforms" },
+    {
+      name: "unknown token",
+      value: "kOsMagic | kOsIos",
+      type: "SINGLE_VALUE_TYPE",
+      want: "kOsMagic, iOS",
+    },
+    { name: "empty untyped", value: "", type: "bool", want: "no default" },
+    { name: "firefox value untouched", value: "true", type: "bool", want: "true" },
+    {
+      name: "firefox substitution",
+      value: "@IS_NIGHTLY_BUILD@",
+      type: "bool",
+      want: "Nightly only",
+    },
+  ])("valueLabel $name", ({ value, type, want }) => {
+    expect(valueLabel(value, type)).toBe(want);
+  });
+
+  it.each([
+    { name: "Blink platform", when: "platform=Android", want: "Android" },
+    { name: "preprocessor condition", when: "defined(XP_WIN)", want: "defined(XP_WIN)" },
+    { name: "Buildflag", when: "BUILDFLAG(IS_ANDROID)", want: "BUILDFLAG(IS_ANDROID)" },
+  ])("whenLabel $name", ({ when, want }) => {
+    expect(whenLabel(when)).toBe(want);
+  });
+
+  it("summarizes Blink variants with platform labels", () => {
+    const status = (value: string, when?: string): Variant => ({
+      value,
+      type: "status",
+      ...(when && { when }),
+    });
+    expect(summarizeVariants([status("test"), status("experimental", "platform=Android")])).toBe(
+      "test | Android: experimental",
+    );
+    expect(summarizeVariants([status("")])).toBe("no status");
+    expect(summarizeDefs({ a: [status("stable")] }, ["a"])).toBe("stable");
+    expect(summarizeDefs({ a: [{ value: "kOsAll", type: "SINGLE_VALUE_TYPE" }] }, ["a"])).toBe(
+      "all platforms",
+    );
+  });
+
+  it("ignores expiry sources when summarizing a flag", () => {
+    const defs = {
+      a: [{ value: "kOsAll", type: "SINGLE_VALUE_TYPE" }],
+      m: [{ value: "104", type: "milestone" }],
+      n: [{ value: "true", type: "never-expire" }],
+    };
+    expect(summarizeDefs(defs, ["a", "m", "n"])).toBe("all platforms");
+    expect(summarizeDefs({ m: defs.m }, ["m"])).toBe("expires after M104");
   });
 });

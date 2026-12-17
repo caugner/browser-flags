@@ -2,7 +2,7 @@ import { cp, mkdtemp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/pr
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import type { Flag, FlagsFile, Shard } from "../src/data/contract.ts";
+import type { Commit, Flag, FlagsFile, Shard } from "../src/data/contract.ts";
 import type { FlagsTableFile, HistoryFile, IndexFile } from "../src/data/prepared.ts";
 import {
   BUCKETS,
@@ -11,6 +11,7 @@ import {
   orderBrowsers,
   prepareData,
   PrepareError,
+  versionForPosition,
 } from "./prepare-data.ts";
 
 const FIXTURES = path.resolve(import.meta.dirname, "../../fixtures/data");
@@ -70,7 +71,7 @@ describe("prepareData on fixtures", () => {
   it("writes index.json with weeks newest first and matching counts", async () => {
     const index = await readJson<IndexFile>("index.json");
     expect(index.schema).toBe(1);
-    expect(index.browsers.map((b) => b.id)).toEqual(["firefox"]);
+    expect(index.browsers.map((b) => b.id)).toEqual(["firefox", "chromium"]);
     const b = index.browsers[0]!;
     expect(b.weeks.map((w) => w.week)).toEqual(["2023-W39", "2023-W38", "2023-W37"]);
     expect(b.weeks.reduce((n, w) => n + w.events, 0)).toBe(26);
@@ -180,6 +181,62 @@ describe("prepareData on fixtures", () => {
   });
 });
 
+describe("versionForPosition", () => {
+  const milestones = [
+    { milestone: 93, position: 902210 },
+    { milestone: 94, position: 911515 },
+    { milestone: 95, position: 920003 },
+  ];
+  it.each([
+    { name: "before the first milestone", position: 1, want: "93" },
+    { name: "exactly a branch point", position: 902210, want: "93" },
+    { name: "just after a branch point", position: 902211, want: "94" },
+    { name: "between milestones", position: 915000, want: "95" },
+    { name: "the last branch point", position: 920003, want: "95" },
+    { name: "after the last milestone", position: 920004, want: "96" },
+  ])("$name", ({ position, want }) => {
+    expect(versionForPosition(milestones, position)).toBe(want);
+  });
+
+  it("returns undefined without milestones", () => {
+    expect(versionForPosition([], 5)).toBeUndefined();
+  });
+});
+
+describe("prepareData Chromium versions", () => {
+  it("sets commit versions from positions in weeks and history", async () => {
+    const week = await readJson<Shard>("chromium", "weeks", "2022-W25.json");
+    const versions = Object.fromEntries(week.commits.map((c: Commit) => [c.revision, c.version]));
+    expect(versions).toEqual({
+      "3696276": "105",
+      "3713710": "105",
+      "3722820": "105",
+      "3730001": "105",
+    });
+    const first = await readJson<Shard>("chromium", "weeks", "2021-W22.json");
+    expect(first.commits.map((c) => c.version)).toEqual(["93", "93", "93"]);
+
+    const bucket = await readJson<HistoryFile>(
+      "chromium",
+      "history",
+      `${bucketOf("CSSPseudoHas")}.json`,
+    );
+    expect(bucket["CSSPseudoHas"]!.events.map((e) => e.commit.version)).toEqual([
+      "93",
+      "101",
+      "105",
+    ]);
+  });
+
+  it("leaves Firefox commits without a version unchanged", async () => {
+    const week = await readJson<Shard>("firefox", "weeks", "2023-W38.json");
+    const original = JSON.parse(
+      await readFile(path.join(FIXTURES, "firefox/events/2023/2023-W38.json"), "utf8"),
+    ) as Shard;
+    expect(week.commits).toEqual(original.commits);
+  });
+});
+
 describe("prepareData lines", () => {
   const FLAG = "dom.webgpu.enabled";
 
@@ -262,6 +319,19 @@ describe("prepareData errors", () => {
         return d;
       },
       message: /unsupported schema version 2/,
+    },
+    {
+      name: "unsupported milestones schema version",
+      setup: async () => {
+        const d = path.join(scratch, "badmilestones");
+        await cp(path.join(FIXTURES, "chromium"), path.join(d, "chromium"), { recursive: true });
+        await writeFile(
+          path.join(d, "chromium/milestones.json"),
+          JSON.stringify({ schema: 2, browser: "chromium", milestones: [] }),
+        );
+        return d;
+      },
+      message: /milestones\.json.*unsupported schema version 2/,
     },
     {
       name: "invalid JSON",

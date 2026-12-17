@@ -37,12 +37,31 @@ function truth(variants: readonly Variant[] | undefined): Truth | null {
 const byChannel = (variants: readonly Variant[]) =>
   variants.some((v) => CHANNEL.test(v.when ?? "") || CHANNEL.test(v.value));
 
+/** Order of Blink statuses; a flag without a `status` variant is off. */
+const STATUS_RANK: Record<string, number> = { "": 0, test: 1, experimental: 2, stable: 3 };
+
+const baseStatus = (variants: readonly Variant[] | undefined): string =>
+  variants?.find((v) => v.type === "status" && !v.when)?.value ?? "";
+
+/** Blink status change judged by the unconditional variant; null when not a status change. */
+function statusKind(e: Pick<FlagEvent, "before" | "after">): ChangeKind | null {
+  if (![...(e.before ?? []), ...(e.after ?? [])].some((v) => v.type === "status")) return null;
+  const before = baseStatus(e.before);
+  const after = baseStatus(e.after);
+  const [rb, ra] = [STATUS_RANK[before], STATUS_RANK[after]];
+  if (rb === undefined || ra === undefined || rb === ra) return "changed";
+  if (ra < rb) return "disabled";
+  return after === "stable" ? "shipping" : "enabled";
+}
+
 /**
  * `enabled` when a boolean becomes true somewhere it was false, `disabled` for the reverse,
  * `shipping` when a channel-dependent value (such as Nightly only) becomes true everywhere.
  */
 export function changeKind(e: Pick<FlagEvent, "action" | "before" | "after">): ChangeKind {
   if (e.action !== "changed") return e.action;
+  const status = statusKind(e);
+  if (status) return status;
   const before = truth(e.before);
   const after = truth(e.after);
   if (!before || !after || before === after) return "changed";

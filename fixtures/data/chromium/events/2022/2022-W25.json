@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2022-W25",
+  "commits": [
+    {"sha":"6fab0635006e8f6658a9b0db50855d9d374e25a2","date":"2022-06-20T08:39:04Z","subject":"Enable CSSPseudoHas","bugs":[669058],"revision":"3696276","position":1015831,"events":1},
+    {"sha":"3724dfc22499891287acc5d333df0a23ee85544b","date":"2022-06-20T09:50:35Z","subject":"Prerender2: Extend related flags expiry milestones for Desktop","bugs":[1332400],"revision":"3713710","position":1015844,"events":1},
+    {"sha":"d84f4275d14ed3deb323da38501ad4282b3b8f89","date":"2022-06-25T02:11:08Z","subject":"[omnibox][bookmark-paths][short-bookmarks] Add flags to android.","bugs":[1129524,925815],"revision":"3722820","position":1017909,"events":1},
+    {"sha":"916a5abc6420159dbfb2684f9043c5297182b705","date":"2022-06-26T12:30:00Z","subject":"flags: Add enable-experimental-web-platform-features to never-expire list","bugs":[],"revision":"3730001","position":1019000,"events":1}
+  ],
+  "events": [
+    {"commit":"6fab0635006e8f6658a9b0db50855d9d374e25a2","flag":"CSSPseudoHas","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"3724dfc22499891287acc5d333df0a23ee85544b","flag":"enable-prerender2","source":"flag-metadata","action":"changed","before":[{"value":"104","type":"milestone"}],"after":[{"value":"106","type":"milestone"}],"changes":["value"]},
+    {"commit":"d84f4275d14ed3deb323da38501ad4282b3b8f89","flag":"omnibox-bookmark-paths","source":"about-flags","action":"changed","before":[{"when":"BUILDFLAG(IS_ANDROID)","value":"kOsAndroid","type":"FEATURE_WITH_PARAMS_VALUE_TYPE","meta":{"feature":"omnibox::kBookmarkPaths","trial":"OmniboxBundledExperimentV1","variations":"kOmniboxBookmarkPathsVariations"}},{"when":"!BUILDFLAG(IS_ANDROID)","value":"kOsDesktop","type":"FEATURE_WITH_PARAMS_VALUE_TYPE","meta":{"feature":"omnibox::kBookmarkPaths","trial":"OmniboxBundledExperimentV1","variations":"kOmniboxBookmarkPathsVariations"}}],"after":[{"value":"kOsAll","type":"FEATURE_WITH_PARAMS_VALUE_TYPE","meta":{"feature":"omnibox::kBookmarkPaths","trial":"OmniboxBundledExperimentV1","variations":"kOmniboxBookmarkPathsVariations"}}],"changes":["condition","value"]},
+    {"commit":"916a5abc6420159dbfb2684f9043c5297182b705","flag":"enable-experimental-web-platform-features","source":"flag-never-expire","action":"added","after":[{"value":"true","type":"never-expire"}]}
+  ]
+}
