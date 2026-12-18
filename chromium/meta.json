@@ -4,8 +4,8 @@
   "label": "Chromium",
   "repo": "https://github.com/chromium/chromium",
   "ref": "main",
-  "last_commit": "525fadede53d0afa482df2d81b3cc4b9fbcce268",
-  "last_commit_date": "2026-12-17T11:27:26Z",
+  "last_commit": "1965401f6b296cdcbd1663fa9f085abcf62ef660",
+  "last_commit_date": "2026-12-18T11:09:19Z",
   "version": "162",
   "urls": {
     "commit": "https://chromium.googlesource.com/chromium/src/+/{sha}",
