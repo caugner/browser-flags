@@ -172,7 +172,9 @@
     {"sha":"1c1fc97ad1920b5ce76d72169167a69c98be50d0","date":"2026-12-19T00:13:44Z","subject":"[Blink] Add parser-scoped attribute cache in AtomicHTMLToken","bugs":[],"revision":"8971945","position":1778217,"events":1},
     {"sha":"9593967855e2956ff56340fe7a05798d9a73fd57","date":"2026-12-19T01:17:29Z","subject":"[Blink] Add tag-indexed HTMLElementFactory and built-in fast paths","bugs":[],"revision":"8971985","position":1778280,"events":1},
     {"sha":"0070c9281e210027aa010dd9fa89a69ab0687d9b","date":"2026-12-19T02:07:03Z","subject":"Remove NodeIteratorRemovalFix feature flag, which shipped in M158.","bugs":[532607274],"revision":"8991234","position":1778301,"events":1},
-    {"sha":"b36497ad137fa8cc829806d215cc8562483612b2","date":"2026-12-19T03:33:51Z","subject":"Enable MenuElements feature flag (status: stable) to ship HTML menu elements.","bugs":[406566432],"revision":"9010049","position":1778339,"events":1}
+    {"sha":"b36497ad137fa8cc829806d215cc8562483612b2","date":"2026-12-19T03:33:51Z","subject":"Enable MenuElements feature flag (status: stable) to ship HTML menu elements.","bugs":[406566432],"revision":"9010049","position":1778339,"events":1},
+    {"sha":"5a54b10343f6f2fffc83628a85447b68e2b94e15","date":"2026-12-19T16:11:04Z","subject":"[CSS] Don't let reads of MediaQueryList.matches hide change events","bugs":[592283575],"revision":"8959774","position":1778493,"events":1},
+    {"sha":"a317b34a0443a01e91bae310fb1f6d689754bce4","date":"2026-12-19T20:45:30Z","subject":"[TTC] Always capture where the user points as they speak","bugs":[],"revision":"9006463","position":1778537,"events":1}
   ],
   "events": [
     {"commit":"cacfb7f1360ba211c7f5cb22501714f677aab214","flag":"InlineContainingBlockSkipOpaque","source":"blink-runtime","action":"changed","before":[{"value":"stable","type":"status"}],"after":[{"value":"test","type":"status"}],"changes":["value"]},
@@ -426,6 +428,8 @@
     {"commit":"1c1fc97ad1920b5ce76d72169167a69c98be50d0","flag":"HTMLParserAttrCache","source":"blink-runtime","action":"added","after":[{"value":"test","type":"status"}]},
     {"commit":"9593967855e2956ff56340fe7a05798d9a73fd57","flag":"HTMLParserBuiltinElementFastPath","source":"blink-runtime","action":"added","after":[{"value":"test","type":"status"}]},
     {"commit":"0070c9281e210027aa010dd9fa89a69ab0687d9b","flag":"NodeIteratorRemovalFix","source":"blink-runtime","action":"removed","before":[{"value":"stable","type":"status"}]},
-    {"commit":"b36497ad137fa8cc829806d215cc8562483612b2","flag":"MenuElements","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]}
+    {"commit":"b36497ad137fa8cc829806d215cc8562483612b2","flag":"MenuElements","source":"blink-runtime","action":"changed","before":[{"value":"experimental","type":"status"}],"after":[{"value":"stable","type":"status"}],"changes":["value"]},
+    {"commit":"5a54b10343f6f2fffc83628a85447b68e2b94e15","flag":"MediaQueryListChangeAfterMatchesRead","source":"blink-runtime","action":"added","after":[{"value":"stable","type":"status"}]},
+    {"commit":"a317b34a0443a01e91bae310fb1f6d689754bce4","flag":"ttc-get-pointer","source":"about-flags","action":"changed","before":[{"value":"kOsAndroid | kOsDesktop","type":"FEATURE_WITH_PARAMS_VALUE_TYPE","meta":{"feature":"actor::kActorGetPointerTool","trial":"TtcGetPointer","variations":"kTtcGetPointerVariations"}}],"after":[{"value":"kOsAndroid | kOsDesktop","type":"FEATURE_VALUE_TYPE","meta":{"feature":"actor::kActorGetPointerTool"}}],"changes":["type","meta"]}
   ]
 }

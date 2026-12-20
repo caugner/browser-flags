@@ -62,7 +62,11 @@
     {"sha":"51616b7d9603e9754abd683e465289bd9e9d63b7","date":"2026-12-18T20:35:27Z","subject":"Bug 2067007 - Turn layout.css.grid-intrinsic-sizing.measure-bsize on. r=layout-reviewers,dshin","bugs":[2067007],"revision":"D353772","version":"164.0a1","events":1},
     {"sha":"98a51689b64537e48039f64cfc54ac1439fbeb08","date":"2026-12-19T00:27:47Z","subject":"Bug 2106837 - Prevent requesting conversation starters until Retry-After r=czhou,cdipersio","bugs":[2106837],"revision":"D345303","version":"164.0a1","events":1},
     {"sha":"14a39c65ccd52fb3d30a8ea08c60ff21883c2eb2","date":"2026-12-19T00:27:49Z","subject":"Bug 2103997 - part 1: choose when to show suggestions above the webpage r=czhou,fluent-reviewers,flod","bugs":[2103997],"revision":"D351518","version":"164.0a1","events":1},
-    {"sha":"5e73435dea2483db6b37aa6d8e4c9b83abbbaf45","date":"2026-12-19T00:27:51Z","subject":"Bug 2103961 - share suggestions with the sidebar's starters r=echa,fluent-reviewers,flod","bugs":[2103961],"revision":"D351822","version":"164.0a1","events":2}
+    {"sha":"5e73435dea2483db6b37aa6d8e4c9b83abbbaf45","date":"2026-12-19T00:27:51Z","subject":"Bug 2103961 - share suggestions with the sidebar's starters r=echa,fluent-reviewers,flod","bugs":[2103961],"revision":"D351822","version":"164.0a1","events":2},
+    {"sha":"acc90aa4a65374e72b667c56fca5e11568c2096c","date":"2026-12-19T06:30:09Z","subject":"Bug 2097961 - AccessService that tracks Smart Window can use MLPA r=baku,gazhibekova","bugs":[2097961],"revision":"D348044","version":"164.0a1","events":1},
+    {"sha":"786f91e907ce236ca6450e06bf8d8dd81e23b6ea","date":"2026-12-19T12:56:56Z","subject":"Bug 2081433 - Part 4: Show starter matching existing journey in Smart Window sidebar r=cdipersio,echa,Mardak,fluent-reviewers,bolsson","bugs":[2081433],"revision":"D340192","version":"164.0a1","events":1},
+    {"sha":"ae90d5ff137dc3586a3fdd8ff566db55083aae0f","date":"2026-12-19T12:56:57Z","subject":"Bug 2103965 - offer to pick up a journey matching the page in the suggestions toolbar r=echa,fluent-reviewers,flod","bugs":[2103965],"revision":"D351819","version":"164.0a1","events":4},
+    {"sha":"acf5e22500bb5ef59912885e401b61817c331dd5","date":"2026-12-19T18:01:22Z","subject":"Bug 1787352 - Remove the Android wifi tickler. r=necko-reviewers,valentin","bugs":[1787352],"revision":"D354141","version":"164.0a1","events":4}
   ],
   "events": [
     {"commit":"d794208d9da84aeff868cd3cb44634e96134b50c","flag":"network.http.referer.defaultPolicy.trackers","source":"static-prefs","action":"removed","before":[{"value":"2","type":"uint32_t","mirror":"always"}]},
@@ -150,6 +154,16 @@
     {"commit":"98a51689b64537e48039f64cfc54ac1439fbeb08","flag":"browser.smartwindow.conversationStarters.blockedUntil","source":"firefox-js","action":"added","after":[{"value":"0","type":"int","kind":"pref"}]},
     {"commit":"14a39c65ccd52fb3d30a8ea08c60ff21883c2eb2","flag":"browser.smartwindow.actionsToolbar.visible","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
     {"commit":"5e73435dea2483db6b37aa6d8e4c9b83abbbaf45","flag":"browser.smartwindow.actionsToolbar.moveChatsToSidebar","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
-    {"commit":"5e73435dea2483db6b37aa6d8e4c9b83abbbaf45","flag":"browser.smartwindow.actionsToolbar.sidebarMenu","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]}
+    {"commit":"5e73435dea2483db6b37aa6d8e4c9b83abbbaf45","flag":"browser.smartwindow.actionsToolbar.sidebarMenu","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"acc90aa4a65374e72b667c56fca5e11568c2096c","flag":"browser.smartwindow.auth.guest.refusal","source":"firefox-js","action":"added","after":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"786f91e907ce236ca6450e06bf8d8dd81e23b6ea","flag":"browser.smartwindow.resumeActivity.sidebar.enabled","source":"firefox-js","action":"added","after":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"ae90d5ff137dc3586a3fdd8ff566db55083aae0f","flag":"browser.smartwindow.actionsToolbar.blockedActions","source":"firefox-js","action":"added","after":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"ae90d5ff137dc3586a3fdd8ff566db55083aae0f","flag":"browser.smartwindow.actionsToolbar.blockedKinds","source":"firefox-js","action":"added","after":[{"value":"\"\"","type":"string","kind":"pref"}]},
+    {"commit":"ae90d5ff137dc3586a3fdd8ff566db55083aae0f","flag":"browser.smartwindow.actionsToolbar.experimentalMenu","source":"firefox-js","action":"added","after":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"ae90d5ff137dc3586a3fdd8ff566db55083aae0f","flag":"browser.smartwindow.actionsToolbar.modelTypes","source":"firefox-js","action":"added","after":[{"value":"\"chat,jump,search\"","type":"string","kind":"pref"}]},
+    {"commit":"acf5e22500bb5ef59912885e401b61817c331dd5","flag":"network.tickle-wifi.delay","source":"all-js","action":"removed","before":[{"value":"16","type":"int","kind":"pref"}]},
+    {"commit":"acf5e22500bb5ef59912885e401b61817c331dd5","flag":"network.tickle-wifi.duration","source":"all-js","action":"removed","before":[{"value":"400","type":"int","kind":"pref"}]},
+    {"commit":"acf5e22500bb5ef59912885e401b61817c331dd5","flag":"network.tickle-wifi.enabled","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"acf5e22500bb5ef59912885e401b61817c331dd5","flag":"network.tickle-wifi.enabled","source":"geckoview-prefs-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]}
   ]
 }
