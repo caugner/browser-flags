@@ -66,7 +66,8 @@
     {"sha":"acc90aa4a65374e72b667c56fca5e11568c2096c","date":"2026-12-19T06:30:09Z","subject":"Bug 2097961 - AccessService that tracks Smart Window can use MLPA r=baku,gazhibekova","bugs":[2097961],"revision":"D348044","version":"164.0a1","events":1},
     {"sha":"786f91e907ce236ca6450e06bf8d8dd81e23b6ea","date":"2026-12-19T12:56:56Z","subject":"Bug 2081433 - Part 4: Show starter matching existing journey in Smart Window sidebar r=cdipersio,echa,Mardak,fluent-reviewers,bolsson","bugs":[2081433],"revision":"D340192","version":"164.0a1","events":1},
     {"sha":"ae90d5ff137dc3586a3fdd8ff566db55083aae0f","date":"2026-12-19T12:56:57Z","subject":"Bug 2103965 - offer to pick up a journey matching the page in the suggestions toolbar r=echa,fluent-reviewers,flod","bugs":[2103965],"revision":"D351819","version":"164.0a1","events":4},
-    {"sha":"acf5e22500bb5ef59912885e401b61817c331dd5","date":"2026-12-19T18:01:22Z","subject":"Bug 1787352 - Remove the Android wifi tickler. r=necko-reviewers,valentin","bugs":[1787352],"revision":"D354141","version":"164.0a1","events":4}
+    {"sha":"acf5e22500bb5ef59912885e401b61817c331dd5","date":"2026-12-19T18:01:22Z","subject":"Bug 1787352 - Remove the Android wifi tickler. r=necko-reviewers,valentin","bugs":[1787352],"revision":"D354141","version":"164.0a1","events":4},
+    {"sha":"9bb17ee56f20ab6a4d6e6697b041359ffeab287c","date":"2026-12-20T06:12:48Z","subject":"Bug 2097965 - Smart Window guest onboarding: switcher and inline ToU acceptance r=pdahiya,omc-reviewers,mimi","bugs":[2097965],"revision":"D348341","version":"164.0a1","events":1}
   ],
   "events": [
     {"commit":"d794208d9da84aeff868cd3cb44634e96134b50c","flag":"network.http.referer.defaultPolicy.trackers","source":"static-prefs","action":"removed","before":[{"value":"2","type":"uint32_t","mirror":"always"}]},
@@ -164,6 +165,7 @@
     {"commit":"acf5e22500bb5ef59912885e401b61817c331dd5","flag":"network.tickle-wifi.delay","source":"all-js","action":"removed","before":[{"value":"16","type":"int","kind":"pref"}]},
     {"commit":"acf5e22500bb5ef59912885e401b61817c331dd5","flag":"network.tickle-wifi.duration","source":"all-js","action":"removed","before":[{"value":"400","type":"int","kind":"pref"}]},
     {"commit":"acf5e22500bb5ef59912885e401b61817c331dd5","flag":"network.tickle-wifi.enabled","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
-    {"commit":"acf5e22500bb5ef59912885e401b61817c331dd5","flag":"network.tickle-wifi.enabled","source":"geckoview-prefs-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]}
+    {"commit":"acf5e22500bb5ef59912885e401b61817c331dd5","flag":"network.tickle-wifi.enabled","source":"geckoview-prefs-js","action":"removed","before":[{"value":"true","type":"bool","kind":"pref"}]},
+    {"commit":"9bb17ee56f20ab6a4d6e6697b041359ffeab287c","flag":"browser.smartwindow.tos.consentSource","source":"firefox-js","action":"added","after":[{"value":"\"\"","type":"string","kind":"pref"}]}
   ]
 }

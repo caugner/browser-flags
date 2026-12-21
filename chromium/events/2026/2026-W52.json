@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2026-W52",
+  "commits": [
+    {"sha":"355a8c63975626c382afcd9e63e886d53a7d8b63","date":"2026-12-21T03:53:56Z","subject":"Add feature flag for remove billing address edit from payments settings","bugs":[],"revision":"8996725","position":1778803,"events":2},
+    {"sha":"a2798287f2032635577c3688fcfe7d95297456b9","date":"2026-12-21T10:36:42Z","subject":"[Agents] Enable AgentsPermissionElement via chrome://flags/#agents","bugs":[593046030],"revision":"9021231","position":1778924,"events":1}
+  ],
+  "events": [
+    {"commit":"355a8c63975626c382afcd9e63e886d53a7d8b63","flag":"autofill-enable-remove-billing-address-edit-from-payments-settings","source":"about-flags","action":"added","after":[{"when":"BUILDFLAG(IS_ANDROID)","value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"autofill::features::kAutofillEnableRemoveBillingAddressEditFromPaymentsSettings"}}]},
+    {"commit":"355a8c63975626c382afcd9e63e886d53a7d8b63","flag":"autofill-enable-remove-billing-address-edit-from-payments-settings","source":"flag-metadata","action":"added","after":[{"value":"170","type":"milestone"}]},
+    {"commit":"a2798287f2032635577c3688fcfe7d95297456b9","flag":"agents","source":"about-flags","action":"changed","before":[{"value":"kOsAndroid | kOsDesktop","type":"ENABLE_DISABLE_VALUE_TYPE_AND_VALUE","meta":{"disable_switch":"switches::kDisableFeatures","disable_switch_value":"kAgentsFeatures","enable_switch":"switches::kEnableFeatures","enable_switch_value":"kAgentsFeatures"}}],"after":[{"value":"kOsAndroid | kOsDesktop","type":"MULTI_VALUE_TYPE","meta":{"choices":"kAgentsChoices"}}],"changes":["type","meta"]}
+  ]
+}
