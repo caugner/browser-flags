@@ -4,8 +4,8 @@
   "label": "Firefox",
   "repo": "https://github.com/mozilla-firefox/firefox",
   "ref": "main",
-  "last_commit": "0b0e034a2d6d128cd8f3a27dd28548a61cae1e77",
-  "last_commit_date": "2026-12-23T06:38:00Z",
+  "last_commit": "dda4d5c3661e65d2cf7f4fe65c3fc8b7b7c202df",
+  "last_commit_date": "2026-12-24T04:20:03Z",
   "version": "164.0a1",
   "urls": {
     "commit": "https://github.com/mozilla-firefox/firefox/commit/{sha}",
