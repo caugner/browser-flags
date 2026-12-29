@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "browser": "firefox",
+  "week": "2026-W53",
+  "commits": [
+    {"sha":"3b7326aa8af5051826dffd7b3704b551fb7ea6bf","date":"2026-12-28T11:39:44Z","subject":"Bug 2107824 - Remove the pref for lifting the adoptedStyleSheets restriction. r=emilio,firefox-style-system-reviewers","bugs":[2107824],"revision":"D355841","version":"164.0a1","events":1},
+    {"sha":"72cef445f3ac237b806170f77da6d6772f835462","date":"2026-12-28T15:14:20Z","subject":"Bug 2096354 - Set layout.css.inherit-function.enabled for release. r=firefox-style-system-reviewers,dshin","bugs":[2096354],"revision":"D345772","version":"164.0a1","events":1},
+    {"sha":"faf0dfdad176638f7093cfc3d4ef751e096bca4a","date":"2026-12-28T15:15:56Z","subject":"Bug 2096356 - Set layout.css.random-item.enabled for release. r=firefox-style-system-reviewers,dshin","bugs":[2096356],"revision":"D345774","version":"164.0a1","events":1},
+    {"sha":"846bbc9aaed601cb1e2dc669b5093f04dbdc0054","date":"2026-12-28T18:36:31Z","subject":"Bug 2109005 - Remove the unused javascript.options.wasm_verbose pref. r=bvisness","bugs":[2109005],"revision":"D354958","version":"164.0a1","events":1},
+    {"sha":"d5c7e1516114c139b974d066cb1342dafafb4034","date":"2026-12-28T19:13:13Z","subject":"Bug 2086663 - Remove the site list from the text selection menu. r=daleharvey,ngrato","bugs":[2086663],"revision":"D355033","version":"164.0a1","events":1},
+    {"sha":"4f8f30701bae255263db10dd41e299b5e62f8b20","date":"2026-12-29T07:39:23Z","subject":"Bug 2099064 - part 1: replace the monitor agent's page settle and snapshot wait hooks with a pref and the monitors-changed notification r=tetchart","bugs":[2099064],"revision":"D347283","version":"164.0a1","events":1}
+  ],
+  "events": [
+    {"commit":"3b7326aa8af5051826dffd7b3704b551fb7ea6bf","flag":"dom.webcomponents.lift-adoptedstylesheets-restriction.enabled","source":"static-prefs","action":"removed","before":[{"value":"false","type":"RelaxedAtomicBool","mirror":"always"}]},
+    {"commit":"72cef445f3ac237b806170f77da6d6772f835462","flag":"layout.css.inherit-function.enabled","source":"static-prefs","action":"changed","before":[{"value":"@IS_NIGHTLY_BUILD@","type":"RelaxedAtomicBool","mirror":"always","meta":{"rust":"true"}}],"after":[{"value":"true","type":"RelaxedAtomicBool","mirror":"always","meta":{"rust":"true"}}],"changes":["value"]},
+    {"commit":"faf0dfdad176638f7093cfc3d4ef751e096bca4a","flag":"layout.css.random-item.enabled","source":"static-prefs","action":"changed","before":[{"value":"@IS_NIGHTLY_BUILD@","type":"RelaxedAtomicBool","mirror":"always","meta":{"rust":"true"}}],"after":[{"value":"true","type":"RelaxedAtomicBool","mirror":"always","meta":{"rust":"true"}}],"changes":["value"]},
+    {"commit":"846bbc9aaed601cb1e2dc669b5093f04dbdc0054","flag":"javascript.options.wasm_verbose","source":"all-js","action":"removed","before":[{"value":"false","type":"bool","kind":"pref"}]},
+    {"commit":"d5c7e1516114c139b974d066cb1342dafafb4034","flag":"browser.highlightToSearch.ignoredSites","source":"firefox-js","action":"removed","before":[{"value":"\"atlassian.net,docs.google.com,read.amazon.com,read.readwise.io,hypothes.is,chatgpt.com,github.com,notion.so,notion.site,office.com,sharepoint.com,canva.com,figma.com\"","type":"string","kind":"pref"}]},
+    {"commit":"4f8f30701bae255263db10dd41e299b5e62f8b20","flag":"browser.smartwindow.agent.pageSettleDelayMs","source":"firefox-js","action":"added","after":[{"value":"10000","type":"int","kind":"pref"}]}
+  ]
+}

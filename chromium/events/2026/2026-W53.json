@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "browser": "chromium",
+  "week": "2026-W53",
+  "commits": [
+    {"sha":"624abaf66beb88231b61a888a377242dacb9851a","date":"2026-12-28T14:21:47Z","subject":"[Signin][Android] Clean up OpenSystemAccountSettingsDirectly","bugs":[543845783],"revision":"9050843","position":1782940,"events":2},
+    {"sha":"26b363c1c4633001fcf856234dbc40e640e3ea7f","date":"2026-12-28T16:27:43Z","subject":"[ContextualTasks] Remove unused tab clobber flag","bugs":[600137469],"revision":"9043193","position":1782986,"events":2},
+    {"sha":"c2afde2b6973becce63693f5fac79feebf569eb0","date":"2026-12-28T16:30:09Z","subject":"[Contextual Tasks] Remove back-button expand path","bugs":[599448657],"revision":"9026558","position":1782989,"events":2},
+    {"sha":"350137eda9d0efc879b7a582d146d7803b4384f3","date":"2026-12-28T18:20:13Z","subject":"[ContextualTasks] Remove unused no-animation flag","bugs":[600137469],"revision":"9044454","position":1783062,"events":2},
+    {"sha":"8139edee012c08004185b575825fd898f7585ba8","date":"2026-12-28T19:11:45Z","subject":"[ContextualTasks] Remove unused search query flag","bugs":[600137469],"revision":"9047671","position":1783104,"events":2},
+    {"sha":"b2f48aec436b743823d0ea678a54a75e9acb49d2","date":"2026-12-28T21:43:28Z","subject":"[lens-overlay] Add \"Ask about this page\" side door overlay button","bugs":[600179716],"revision":"9027183","position":1783210,"events":2},
+    {"sha":"d69084c93afdedc1ea66a0e511493f84f8e8e20e","date":"2026-12-28T22:13:03Z","subject":"[virtual-focus] Remove launched virtual focus feature flags","bugs":[],"revision":"8985120","position":1783233,"events":8},
+    {"sha":"38fd8c61ce274c481c4b295dbc132a8ef35e9229","date":"2026-12-29T01:05:37Z","subject":"Use a compact node for two-key HashTrieNode splits","bugs":[579492492],"revision":"8800674","position":1783351,"events":1},
+    {"sha":"060bf36bf788ad1b7f369c09438e2516cf8f41a6","date":"2026-12-29T08:37:49Z","subject":"[iOS][Signin] Remove kMigrateToSigninReauthCoordinator usages","bugs":[471207686],"revision":"9050425","position":1783471,"events":1},
+    {"sha":"9bff27d2d940e622c181f9c9c62cdff0d3118e18","date":"2026-12-29T11:15:02Z","subject":"[SupervisedUser] Expose verification flag in chrome://flags","bugs":[548918701],"revision":"9046664","position":1783524,"events":2}
+  ],
+  "events": [
+    {"commit":"624abaf66beb88231b61a888a377242dacb9851a","flag":"open-system-account-settings-directly","source":"about-flags","action":"removed","before":[{"when":"BUILDFLAG(IS_ANDROID)","value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"switches::kOpenSystemAccountSettingsDirectly"}}]},
+    {"commit":"624abaf66beb88231b61a888a377242dacb9851a","flag":"open-system-account-settings-directly","source":"flag-metadata","action":"removed","before":[{"value":"160","type":"milestone"}]},
+    {"commit":"26b363c1c4633001fcf856234dbc40e640e3ea7f","flag":"contextual-tasks-clobber-active-tab","source":"about-flags","action":"removed","before":[{"value":"kOsAndroid | kOsDesktop","type":"FEATURE_VALUE_TYPE","meta":{"feature":"contextual_tasks::kContextualTasksClobberActiveTab"}}]},
+    {"commit":"26b363c1c4633001fcf856234dbc40e640e3ea7f","flag":"contextual-tasks-clobber-active-tab","source":"flag-metadata","action":"removed","before":[{"value":"160","type":"milestone"}]},
+    {"commit":"c2afde2b6973becce63693f5fac79feebf569eb0","flag":"contextual-tasks-back-button-expands-side-panel","source":"about-flags","action":"removed","before":[{"value":"kOsAndroid | kOsDesktop","type":"FEATURE_VALUE_TYPE","meta":{"feature":"contextual_tasks::kContextualTasksBackButtonExpandsSidePanel"}}]},
+    {"commit":"c2afde2b6973becce63693f5fac79feebf569eb0","flag":"contextual-tasks-back-button-expands-side-panel","source":"flag-metadata","action":"removed","before":[{"value":"160","type":"milestone"}]},
+    {"commit":"350137eda9d0efc879b7a582d146d7803b4384f3","flag":"contextual-tasks-private-api-no-animation","source":"about-flags","action":"removed","before":[{"value":"kOsDesktop","type":"FEATURE_VALUE_TYPE","meta":{"feature":"contextual_tasks::kContextualTasksPrivateApiNoAnimation"}}]},
+    {"commit":"350137eda9d0efc879b7a582d146d7803b4384f3","flag":"contextual-tasks-private-api-no-animation","source":"flag-metadata","action":"removed","before":[{"value":"160","type":"milestone"}]},
+    {"commit":"8139edee012c08004185b575825fd898f7585ba8","flag":"contextual-tasks-search-query","source":"about-flags","action":"removed","before":[{"value":"kOsAndroid | kOsDesktop","type":"FEATURE_VALUE_TYPE","meta":{"feature":"contextual_tasks::kContextualTasksSearchQuery"}}]},
+    {"commit":"8139edee012c08004185b575825fd898f7585ba8","flag":"contextual-tasks-search-query","source":"flag-metadata","action":"removed","before":[{"value":"160","type":"milestone"}]},
+    {"commit":"b2f48aec436b743823d0ea678a54a75e9acb49d2","flag":"lens-overlay-side-door","source":"about-flags","action":"added","after":[{"when":"BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \\","value":"kOsDesktop","type":"FEATURE_VALUE_TYPE","meta":{"feature":"lens::features::kLensOverlaySideDoor"}}]},
+    {"commit":"b2f48aec436b743823d0ea678a54a75e9acb49d2","flag":"lens-overlay-side-door","source":"flag-metadata","action":"added","after":[{"value":"170","type":"milestone"}]},
+    {"commit":"d69084c93afdedc1ea66a0e511493f84f8e8e20e","flag":"enable-lens-overlay-virtual-focus","source":"about-flags","action":"removed","before":[{"value":"kOsDesktop","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kLensOverlayVirtualFocusNavigation"}}]},
+    {"commit":"d69084c93afdedc1ea66a0e511493f84f8e8e20e","flag":"enable-lens-overlay-virtual-focus","source":"flag-metadata","action":"removed","before":[{"value":"160","type":"milestone"}]},
+    {"commit":"d69084c93afdedc1ea66a0e511493f84f8e8e20e","flag":"enable-omnibox-everywhere-virtual-focus","source":"about-flags","action":"removed","before":[{"value":"kOsDesktop","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kOmniboxEverywhereVirtualFocusNavigation"}}]},
+    {"commit":"d69084c93afdedc1ea66a0e511493f84f8e8e20e","flag":"enable-omnibox-everywhere-virtual-focus","source":"flag-metadata","action":"removed","before":[{"value":"160","type":"milestone"}]},
+    {"commit":"d69084c93afdedc1ea66a0e511493f84f8e8e20e","flag":"enable-realbox-virtual-focus","source":"about-flags","action":"removed","before":[{"value":"kOsDesktop","type":"FEATURE_VALUE_TYPE","meta":{"feature":"ntp_features::kRealboxVirtualFocusNavigation"}}]},
+    {"commit":"d69084c93afdedc1ea66a0e511493f84f8e8e20e","flag":"enable-realbox-virtual-focus","source":"flag-metadata","action":"removed","before":[{"value":"160","type":"milestone"}]},
+    {"commit":"d69084c93afdedc1ea66a0e511493f84f8e8e20e","flag":"enable-webui-browser-virtual-focus","source":"about-flags","action":"removed","before":[{"value":"kOsDesktop","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kWebuiBrowserVirtualFocusNavigation"}}]},
+    {"commit":"d69084c93afdedc1ea66a0e511493f84f8e8e20e","flag":"enable-webui-browser-virtual-focus","source":"flag-metadata","action":"removed","before":[{"value":"160","type":"milestone"}]},
+    {"commit":"38fd8c61ce274c481c4b295dbc132a8ef35e9229","flag":"CompactHashTrieNode","source":"blink-runtime","action":"added","after":[{"value":"stable","type":"status"}]},
+    {"commit":"060bf36bf788ad1b7f369c09438e2516cf8f41a6","flag":"migrate-to-signin-reauth-coordinator","source":"flag-metadata","action":"changed","before":[{"value":"162","type":"milestone"}],"after":[{"value":"167","type":"milestone"}],"changes":["value"]},
+    {"commit":"9bff27d2d940e622c181f9c9c62cdff0d3118e18","flag":"supervised-user-verification-page-on-android","source":"about-flags","action":"added","after":[{"when":"BUILDFLAG(IS_ANDROID)","value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"supervised_user::kSupervisedUserVerificationPageOnAndroid"}}]},
+    {"commit":"9bff27d2d940e622c181f9c9c62cdff0d3118e18","flag":"supervised-user-verification-page-on-android","source":"flag-metadata","action":"added","after":[{"value":"170","type":"milestone"}]}
+  ]
+}
