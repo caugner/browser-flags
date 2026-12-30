@@ -12,7 +12,12 @@
     {"sha":"d69084c93afdedc1ea66a0e511493f84f8e8e20e","date":"2026-12-28T22:13:03Z","subject":"[virtual-focus] Remove launched virtual focus feature flags","bugs":[],"revision":"8985120","position":1783233,"events":8},
     {"sha":"38fd8c61ce274c481c4b295dbc132a8ef35e9229","date":"2026-12-29T01:05:37Z","subject":"Use a compact node for two-key HashTrieNode splits","bugs":[579492492],"revision":"8800674","position":1783351,"events":1},
     {"sha":"060bf36bf788ad1b7f369c09438e2516cf8f41a6","date":"2026-12-29T08:37:49Z","subject":"[iOS][Signin] Remove kMigrateToSigninReauthCoordinator usages","bugs":[471207686],"revision":"9050425","position":1783471,"events":1},
-    {"sha":"9bff27d2d940e622c181f9c9c62cdff0d3118e18","date":"2026-12-29T11:15:02Z","subject":"[SupervisedUser] Expose verification flag in chrome://flags","bugs":[548918701],"revision":"9046664","position":1783524,"events":2}
+    {"sha":"9bff27d2d940e622c181f9c9c62cdff0d3118e18","date":"2026-12-29T11:15:02Z","subject":"[SupervisedUser] Expose verification flag in chrome://flags","bugs":[548918701],"revision":"9046664","position":1783524,"events":2},
+    {"sha":"e199a492014e606ff6e2c9b0751a74d3ae382c43","date":"2026-12-29T14:13:28Z","subject":"[ios/flags] Add kAppBarAimFallbackSiC feature flag","bugs":[],"revision":"9047602","position":1783612,"events":1},
+    {"sha":"de52a87486af4020093f908dd5be1b6a8a3de8c6","date":"2026-12-29T23:02:54Z","subject":"[lens] Delete legacy side panel coordinator and router","bugs":[],"revision":"9057122","position":1784031,"events":2},
+    {"sha":"8a7375718700201092f2568ec35b8ee34fac4b23","date":"2026-12-30T03:17:47Z","subject":"[GlowUp] Remove WebuiRefresh2026 feature flag","bugs":[],"revision":"9057927","position":1784171,"events":2},
+    {"sha":"16773ccb05417879dda6ec8112fd50c14ff8eec9","date":"2026-12-30T11:15:23Z","subject":"[SyncPreview] Clean up kEnableAccountPreviewEntityPreviews","bugs":[601276337],"revision":"9044641","position":1784329,"events":2},
+    {"sha":"d5b498a64d716d9b5e47a072d24ba90540af3116","date":"2026-12-30T11:15:37Z","subject":"[SyncPreview] Clean up kEnableAccountPreviewData","bugs":[601276337],"revision":"9044642","position":1784330,"events":2}
   ],
   "events": [
     {"commit":"624abaf66beb88231b61a888a377242dacb9851a","flag":"open-system-account-settings-directly","source":"about-flags","action":"removed","before":[{"when":"BUILDFLAG(IS_ANDROID)","value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"switches::kOpenSystemAccountSettingsDirectly"}}]},
@@ -38,6 +43,15 @@
     {"commit":"38fd8c61ce274c481c4b295dbc132a8ef35e9229","flag":"CompactHashTrieNode","source":"blink-runtime","action":"added","after":[{"value":"stable","type":"status"}]},
     {"commit":"060bf36bf788ad1b7f369c09438e2516cf8f41a6","flag":"migrate-to-signin-reauth-coordinator","source":"flag-metadata","action":"changed","before":[{"value":"162","type":"milestone"}],"after":[{"value":"167","type":"milestone"}],"changes":["value"]},
     {"commit":"9bff27d2d940e622c181f9c9c62cdff0d3118e18","flag":"supervised-user-verification-page-on-android","source":"about-flags","action":"added","after":[{"when":"BUILDFLAG(IS_ANDROID)","value":"kOsAndroid","type":"FEATURE_VALUE_TYPE","meta":{"feature":"supervised_user::kSupervisedUserVerificationPageOnAndroid"}}]},
-    {"commit":"9bff27d2d940e622c181f9c9c62cdff0d3118e18","flag":"supervised-user-verification-page-on-android","source":"flag-metadata","action":"added","after":[{"value":"170","type":"milestone"}]}
+    {"commit":"9bff27d2d940e622c181f9c9c62cdff0d3118e18","flag":"supervised-user-verification-page-on-android","source":"flag-metadata","action":"added","after":[{"value":"170","type":"milestone"}]},
+    {"commit":"e199a492014e606ff6e2c9b0751a74d3ae382c43","flag":"app-bar-aim-fallback-sic","source":"flag-metadata","action":"added","after":[{"value":"165","type":"milestone"}]},
+    {"commit":"de52a87486af4020093f908dd5be1b6a8a3de8c6","flag":"enable-lens-overlay-side-panel-open-in-new-tab","source":"about-flags","action":"removed","before":[{"when":"!BUILDFLAG(IS_ANDROID)","value":"kOsDesktop","type":"FEATURE_VALUE_TYPE","meta":{"feature":"lens::features::kLensOverlaySidePanelOpenInNewTab"}}]},
+    {"commit":"de52a87486af4020093f908dd5be1b6a8a3de8c6","flag":"enable-lens-overlay-side-panel-open-in-new-tab","source":"flag-metadata","action":"removed","before":[{"value":"139","type":"milestone"}]},
+    {"commit":"8a7375718700201092f2568ec35b8ee34fac4b23","flag":"webui-refresh-2026","source":"about-flags","action":"removed","before":[{"value":"kOsDesktop","type":"FEATURE_VALUE_TYPE","meta":{"feature":"features::kWebuiRefresh2026"}}]},
+    {"commit":"8a7375718700201092f2568ec35b8ee34fac4b23","flag":"webui-refresh-2026","source":"flag-metadata","action":"removed","before":[{"value":"165","type":"milestone"}]},
+    {"commit":"16773ccb05417879dda6ec8112fd50c14ff8eec9","flag":"enable-account-preview-entity-previews","source":"about-flags","action":"removed","before":[{"value":"kOsAndroid | kOsLinux | kOsMac | kOsWin","type":"FEATURE_VALUE_TYPE","meta":{"feature":"switches::kEnableAccountPreviewEntityPreviews"}}]},
+    {"commit":"16773ccb05417879dda6ec8112fd50c14ff8eec9","flag":"enable-account-preview-entity-previews","source":"flag-metadata","action":"removed","before":[{"value":"170","type":"milestone"}]},
+    {"commit":"d5b498a64d716d9b5e47a072d24ba90540af3116","flag":"enable-account-preview-data","source":"about-flags","action":"removed","before":[{"value":"kOsAndroid | kOsLinux | kOsMac | kOsWin","type":"FEATURE_VALUE_TYPE","meta":{"feature":"switches::kEnableAccountPreviewData"}}]},
+    {"commit":"d5b498a64d716d9b5e47a072d24ba90540af3116","flag":"enable-account-preview-data","source":"flag-metadata","action":"removed","before":[{"value":"170","type":"milestone"}]}
   ]
 }
